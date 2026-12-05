@@ -68,9 +68,7 @@ DARK = [
         "source_id": "3798169910636154368",
         "G": "PaG",
         "mass": ("PfMtwo", "PfMoneS", "PfMtwoHi", "PfMtwoSrob"),
-        "mass_cell": "{PfMtwo} ({PfMoneS}-{PfMtwoHi})",
-        "bound_cell": "above {PfMtwoSrob}, allowing extra LAMOST error",
-        "mass_note": "2-sigma bound allows extra LAMOST error",
+        "mass_note": "the 2-sigma bound allows extra LAMOST error",
         "period": ("PfP", "PfeP", None),
         "period_basis": "joint fit of Gaia epoch astrometry and radial velocities",
         "summary": "M2 = {PfMtwo} Msun dark companion, {PfP}-d orbit, metal-poor halo dwarf",
@@ -89,8 +87,6 @@ DARK = [
         "source_id": "2092824730262458496",
         "G": "QbG",
         "mass": ("QbMtwoC", "QbMtwoCLo", "QbMtwoCHi", "QbMtwoCB"),
-        "mass_cell": "{QbMtwoC} ({QbMtwoCLo}-{QbMtwoCHi}), bias-corrected parallax; {QbMtwo} with the raw parallax",
-        "bound_cell": "above {QbMtwoCB} (raw parallax: above {QbMtwoB})",
         "mass_note": "bias-corrected parallax; the raw parallax gives {QbMtwo} Msun, above {QbMtwoB} at 2 sigma",
         "period": ("QbPdpac", "QbePdpac", "QbPyrDpac"),
         "period_basis": "Gaia DR4 catalogue orbit",
@@ -107,8 +103,6 @@ DARK = [
         "source_id": "3557553645007308800",
         "G": "QcG",
         "mass": ("QcMtwo", "QcMtwoLo", "QcMtwoHi", "QcMtwoB"),
-        "mass_cell": "{QcMtwo} ({QcMtwoLo}-{QcMtwoHi}), bias-corrected parallax",
-        "bound_cell": "above {QcMtwoB}",
         "mass_note": "bias-corrected parallax",
         "period": ("QcPd", "QcePd", "QcPyr"),
         "period_basis": "fit of Gaia DR4 epoch astrometry",
@@ -356,7 +350,6 @@ def build(pkgs, write_figures=True):
             "gaia_g": pkg.m(spec["G"]), "aliases": other_names(pkg, sid),
             "companion_mass_msun": m2, "companion_mass_68_lo": lo, "companion_mass_68_hi": hi,
             "companion_mass_2sigma_lower": b2, "companion_mass_note": pkg.fill(spec["mass_note"]),
-            "mass_cell": pkg.fill(spec["mass_cell"]), "bound_cell": pkg.fill(spec["bound_cell"]),
             "period_days": pd, "period_days_err": pde, "period_yr": pyr, "period_basis": spec["period_basis"],
             "host": pkg.fill(spec["host"]), "main_caveat": pkg.fill(spec["caveat"]),
             "figure": "figures/" + fig_out.name, "figure_sha256": sha256(fig), "figure_bytes": len(fig),
@@ -442,46 +435,90 @@ def table(header, rows):
     return "\n".join(out)
 
 
+NL = "\n"
+
+
+def slug(heading):
+    """GitHub's anchor for a heading."""
+    return re.sub(r"[^a-z0-9 _-]", "", heading.lower()).replace(" ", "-")
+
+
+def heading(e):
+    if e["kind"] == "candidate dark companion":
+        return "Gaia DR4 %s" % e["gaia_dr4_source_id"]
+    return "Event %s: lens Gaia DR4 %s" % (e["id"], e["gaia_dr4_source_id"])
+
+
+def period_text(e):
+    if e["period_yr"]:
+        return "%s yr (%s ± %s d)" % (e["period_yr"], e["period_days"], e["period_days_err"])
+    return "%s ± %s d" % (e["period_days"], e["period_days_err"])
+
+
 def render_blocks(entries):
     dark = [e for e in entries if e["kind"] == "candidate dark companion"]
     evs = [e for e in entries if e["kind"].startswith("predicted")]
     b = {}
-    b["dark-ids"] = table(
-        ["Gaia DR4 source_id", "RA, Dec (deg)", "RA, Dec (h:m:s, d:m:s)", "G", "Other names"],
-        [[e["gaia_dr4_source_id"], "%s, %s" % (e["ra_deg"], e["dec_deg"]), e["radec_sexagesimal"],
-          e["gaia_g"], "; ".join(e["aliases"])] for e in dark])
-    b["dark-key"] = table(
-        ["Gaia DR4 source_id", "Companion mass M2 (Msun; 68 % range)", "M2 at 2 sigma", "Orbital period",
-         "Host star", "Main caveat", "Status", "Papers"],
-        [[e["gaia_dr4_source_id"], e["mass_cell"], e["bound_cell"],
-          ("%s yr (%s ± %s d)" % (e["period_yr"], e["period_days"], e["period_days_err"]) if e["period_yr"]
-           else "%s ± %s d" % (e["period_days"], e["period_days_err"])) + "; " + e["period_basis"],
-          e["host"], e["main_caveat"], status_cell(e), papers(e)] for e in dark])
-    figs = []
+    rows = []
+    for i, e in enumerate(entries, 1):
+        if e in dark:
+            what = "dark companion, %s Msun, %s" % (
+                e["companion_mass_msun"], ("%s yr" % e["period_yr"]) if e["period_yr"] else "%s d" % e["period_days"])
+            obj = "[%s](#%s)" % (e["gaia_dr4_source_id"], slug(heading(e)))
+        else:
+            what = "lens of event %s, %s" % (e["id"], e["closest_approach"])
+            obj = "[%s](#%s)" % (e["gaia_dr4_source_id"], slug(heading(e)))
+        rec = e["zenodo_doi"].rsplit(".", 1)[1]
+        rows.append([str(i), obj, what, status_cell(e), "[%s](https://doi.org/%s)" % (rec, e["zenodo_doi"])])
+    b["summary"] = table(["#", "Object (Gaia DR4 id)", "What", "Status", "Zenodo"], rows)
+
+    out = []
     for e in dark:
-        figs.append("**Gaia DR4 %s.** %s Figure from the Zenodo record [%s](https://doi.org/%s) (CC BY 4.0).\n\n"
-                    "![Gaia DR4 %s](%s)" % (e["gaia_dr4_source_id"], e["caption"], e["zenodo_doi"],
-                                            e["zenodo_doi"], e["gaia_dr4_source_id"], e["figure"]))
-    b["dark-figs"] = "\n\n".join(figs)
-    b["event-ids"] = table(
-        ["Event", "Lens (Gaia DR4)", "Lens RA, Dec (deg)", "Lens G", "Source (Gaia DR4)", "Source RA, Dec (deg)",
-         "Source G", "Other names (lens)"],
-        [[e["id"], e["gaia_dr4_source_id"], "%s, %s" % (e["ra_deg"], e["dec_deg"]), e["gaia_g"],
-          e["source_gaia_dr4_id"], "%s, %s" % (e["source_ra_deg"], e["source_dec_deg"]), e["source_gaia_g"],
-          "; ".join(e["aliases"])] for e in evs])
-    b["event-key"] = table(
-        ["Event", "Lens class", "Closest approach (1 sigma)", "d_min (mas)", "Peak shift (mas; 16-84 %)",
-         "Observing window", "Shift left after a proper-motion fit, ±2 / ±5 yr (mas)", "Precision needed",
-         "Status", "Papers"],
-        [[e["id"], e["lens_class"], "%s (± %s d)" % (e["closest_approach"], e["closest_approach_sigma_days"]),
-          "%s ± %s" % (e["d_min_mas"], e["d_min_sigma_mas"]),
-          "%s (%s-%s)%s" % (e["peak_shift_mas"], e["peak_shift_lo_mas"], e["peak_shift_hi_mas"],
-                            "; " + e["peak_shift_note"] if e["peak_shift_note"] else ""),
-          e["observing_window"],
-          "%s / %s" % (e["shift_left_pm_fit_2yr_mas"], e["shift_left_pm_fit_5yr_mas"])
-          if e["shift_left_pm_fit_2yr_mas"] else "-",
-          "%s mas" % e["precision_needed_mas"], status_cell(e), papers(e)] for e in evs])
-    b["event-howto"] = "\n".join("- **%s:** %s" % (e["id"], e["how_to_observe"]) for e in evs)
+        out.append(NL.join([
+            "### " + heading(e), "",
+            "- **Position** (ICRS, J2017.5): RA %s, Dec %s (%s)" % (e["ra_deg"], e["dec_deg"], e["radec_sexagesimal"]),
+            "- **Gaia G:** %s" % e["gaia_g"],
+            "- **Other names:** %s" % "; ".join(e["aliases"]),
+            "- **Companion mass:** M2 = %s Msun (68 %%: %s-%s), above %s at 2 sigma; %s" % (
+                e["companion_mass_msun"], e["companion_mass_68_lo"], e["companion_mass_68_hi"],
+                e["companion_mass_2sigma_lower"], e["companion_mass_note"]),
+            "- **Period:** %s, %s" % (period_text(e), e["period_basis"]),
+            "- **Host:** %s" % e["host"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+            "",
+            '<img src="%s" width="600" alt="Figure for Gaia DR4 %s">' % (e["figure"], e["gaia_dr4_source_id"]),
+            "",
+            "*%s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
+        ]))
+    b["dark-sections"] = (NL + NL).join(out)
+
+    out = []
+    for e in evs:
+        pm = ("; a proper-motion fit over ±2 / ±5 yr leaves %s / %s mas of it" % (
+            e["shift_left_pm_fit_2yr_mas"], e["shift_left_pm_fit_5yr_mas"]) if e["shift_left_pm_fit_2yr_mas"] else "")
+        out.append(NL.join([
+            "### " + heading(e), "",
+            "- **Lens:** Gaia DR4 %s%s, RA %s, Dec %s (ICRS, J2017.5), G = %s; class: %s" % (
+                e["gaia_dr4_source_id"],
+                "".join(", also " + a for a in e["aliases"] if not a.startswith("Gaia DR3 ")),
+                e["ra_deg"], e["dec_deg"], e["gaia_g"], e["lens_class"]),
+            "- **Source:** Gaia DR4 %s, RA %s, Dec %s (ICRS, J2017.5), G = %s" % (
+                e["source_gaia_dr4_id"], e["source_ra_deg"], e["source_dec_deg"], e["source_gaia_g"]),
+            "- **Closest approach:** %s (± %s d, 1 sigma), d_min = %s ± %s mas" % (
+                e["closest_approach"], e["closest_approach_sigma_days"], e["d_min_mas"], e["d_min_sigma_mas"]),
+            "- **Peak shift:** %s mas (%s-%s)%s%s" % (
+                e["peak_shift_mas"], e["peak_shift_lo_mas"], e["peak_shift_hi_mas"],
+                "; " + e["peak_shift_note"] if e["peak_shift_note"] else "", pm),
+            "- **Observing window:** %s" % e["observing_window"],
+            "- **Precision needed:** %s mas" % e["precision_needed_mas"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+            "",
+            "**How to observe.** " + e["how_to_observe"][0].upper() + e["how_to_observe"][1:],
+        ]))
+    b["event-sections"] = (NL + NL).join(out)
     return b
 
 
