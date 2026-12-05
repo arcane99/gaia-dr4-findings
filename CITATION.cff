@@ -17,6 +17,9 @@ keywords:
   - astrometry
   - dark companion
   - astrometric microlensing
+  - eclipsing binary
+  - hierarchical triple
+  - TESS
 references:
   - type: data
     title: "Gaia DR4 3798169910636154368: data and code for a candidate 1.4 solar-mass dark companion (RNAAS note)"
@@ -62,3 +65,14 @@ references:
     publisher:
       name: Zenodo
     url: "https://doi.org/10.5281/zenodo.24843133"
+  - type: data
+    title: 'Data and code for "TIC 398268505: An Eccentric M-dwarf Eclipsing Binary in a Gaia DR4 Triple"'
+    authors:
+      - family-names: Badul
+        given-names: Adhir
+    doi: 10.5281/zenodo.24873199
+    date-released: 2026-12-05
+    year: 2026
+    publisher:
+      name: Zenodo
+    url: "https://doi.org/10.5281/zenodo.24873199"

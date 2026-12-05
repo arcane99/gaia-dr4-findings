@@ -14,6 +14,7 @@ predictions, not confirmed discoveries**: read each record's caveats before usin
 | 5 | [4474081489674847360](#event-b-lens-gaia-dr4-4474081489674847360) | lens of event B, 2035-02-17 | submitted | [24843133](https://doi.org/10.5281/zenodo.24843133) |
 | 6 | [5856715196952262784](#event-c-lens-gaia-dr4-5856715196952262784) | lens of event C, 2030-01-28 | submitted | [24843133](https://doi.org/10.5281/zenodo.24843133) |
 | 7 | [5887910884494098432](#event-d-lens-gaia-dr4-5887910884494098432) | lens of event D, 2034-02-23 | submitted | [24843133](https://doi.org/10.5281/zenodo.24843133) |
+| 8 | [3518575511126138240](#tic-398268505-gaia-dr4-3518575511126138240) | eclipsing M-dwarf pair in a triple, 2.8721042 d | candidate | [24873199](https://doi.org/10.5281/zenodo.24873199) |
 <!-- END summary -->
 
 Machine-readable list: [`findings.csv`](findings.csv). The numbers, dates, positions and names below are read from
@@ -143,6 +144,32 @@ yr around closest approach is listed.
 **How to observe.** The lens is 1.0 mag brighter than the source (G = 16.23) and must be resolved at 155.4 mas: an unresolved measurement keeps only 28 % of the shift. Graded of low practical value.
 <!-- END event-sections -->
 
+## Eclipsing binaries and triples
+
+Eclipsing binaries found in TESS full-frame-image light curves (2019 to 2026) whose eclipse times tie them to an
+orbit that Gaia DR4 measured astrometrically. The light-travel-time effect is the common delay of both eclipses as
+the eclipsing pair moves on that outer orbit. Positions are ICRS at epoch J2017.5, the Gaia DR4 reference epoch:
+propagate them with the Gaia DR4 proper motion before pointing. G is the Gaia DR4 mean G magnitude.
+
+<!-- BEGIN eb-sections -->
+### TIC 398268505: Gaia DR4 3518575511126138240
+
+- **Position** (ICRS, J2017.5): RA 181.3118405, Dec -19.5956861 (12:05:14.842 -19:35:44.47)
+- **Gaia G:** 15.73
+- **Other names:** TIC 398268505; SCR J1205-1935; Gaia DR3 3518575511126138240; 2MASS J12051509-1935435
+- **Eclipsing pair:** two M dwarfs eclipsing every 2.8721042 ± 0.0000004 d (sidereal period); e = 0.58293 ± 0.00007
+- **Eclipse timing:** the eclipses drift apart by 2.23 ± 0.05 min/yr, mainly through a falling eccentricity (de/dt = (-1.06 ± 0.03) × 10^-3 per yr)
+- **Third body:** a light-travel-time effect of semi-amplitude 5 ± 1 min on the 749.6-d Gaia DR4 astrometric orbit makes it a hierarchical triple; the third body gives light of its own
+- **Distance:** 97 pc (Gaia DR4 parallax 10.31 mas)
+- **Caveat:** no masses are measured; the light-travel-time amplitude leans most on the 2026 TESS visit (sector 101), whose QLP time stamps were repaired (4.7 ± 0.8 min without it); no usable radial velocities
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24873199) · RNAAS: -
+
+<img src="figures/fig_tic398.png" width="600" alt="Figure for TIC 398268505 (Gaia DR4 3518575511126138240)">
+
+*(a) The eclipses on the sector-63 depth scale (grey: data; black: 6-min means; colour: model). (b) Eclipse times, light-travel-time effect removed, against a linear ephemeris, with the model. (c) Sector-mean residuals from the binary model, with the fitted light-travel-time effect (green: median, 68 % band) and the one a dark tertiary would cause (dotted). Figure from the Zenodo record (CC BY 4.0).*
+<!-- END eb-sections -->
+
 ## Status
 
 Each entry has one status: **candidate** (Zenodo record published), **submitted** (note submitted to Research Notes
@@ -173,4 +200,7 @@ Our text, tables and figures: CC BY 4.0 (the figures are copied unchanged from t
 keep ESA's terms, CC BY-NC 3.0 IGO (ESA/Gaia/DPAC); credit Gaia DR4 (doi:10.57780/esa-da4c46f). Licences are also
 set per record on Zenodo. This work has made use of data from the European Space Agency (ESA) mission Gaia
 (https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC,
-https://www.cosmos.esa.int/web/gaia/dpac/consortium).
+https://www.cosmos.esa.int/web/gaia/dpac/consortium). This work includes data collected by the TESS mission, obtained
+from the Mikulski Archive for Space Telescopes (MAST) at the Space Telescope Science Institute (STScI). Funding for
+the TESS mission is provided by the NASA Explorer Program. STScI is operated by the Association of Universities for
+Research in Astronomy, Inc., under NASA contract NAS 5-26555.

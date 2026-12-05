@@ -2,11 +2,12 @@
 """Regenerate the tables of README.md, findings.csv, values.json and figures/ from the
 published Zenodo packages.
 
-Every number, date, coordinate and alias in the tables is read from the four published
+Every number, date, coordinate and alias in the tables is read from the five published
 Zenodo packages (the zip in each record):
   - note/numbers.tex     the numbers each note prints, as LaTeX macros;
   - data/coordinates.csv the dark-companion positions;
   - inputs/record/...    the Gaia DR4 rows of the microlensing events;
+  - gaia_dr4/gaia_source.csv  the eclipsing binary's Gaia DR4 row (position and G);
   - README.md            the other names of each star, and the phrases quoted below;
   - figure/*.png         the figures, checked against the package's CHECKSUMS.sha256.
 The text around the numbers is fixed in this file. Each phrase taken from a package
@@ -39,6 +40,7 @@ RECORDS = {
     "2092": {"record": "24824526", "zip": "gaia_dr4_2092824730262458496_v1.0.zip"},
     "3557": {"record": "24825014", "zip": "gaia_dr4_3557553645007308800_v1.0.zip"},
     "trackb": {"record": "24843133", "zip": "trackb_dr4_microlensing_predictions_v1.0.zip"},
+    "tic398": {"record": "24873199", "zip": "tic398268505_eclipsing_triple_v1.0.zip"},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -54,11 +56,13 @@ STATUS = {
     "B": ("submitted", "", "", "submitted (AAS84556)"),
     "C": ("submitted", "", "", "submitted (AAS84556)"),
     "D": ("submitted", "", "", "submitted (AAS84556)"),
+    "tic398": ("candidate", "", "", "not yet submitted"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
 
-PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04", "trackb": "2026-12-05"}
+PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04", "trackb": "2026-12-05",
+                 "tic398": "2026-12-05"}
 
 # ---------------------------------------------------------------- dark companions
 # {Macro} is replaced by the value printed in that package's note/numbers.tex.
@@ -182,6 +186,49 @@ EVENTS = [
     },
 ]
 EVENT_ANCHORS = ["Lens (Gaia DR4 = DR3 id)", "the shift passes 0.1 mas"]
+
+# ---------------------------------------------------------------- eclipsing binaries
+# Position and G come from the package's Gaia DR4 row (gaia_dr4/gaia_source.csv); the note
+# prints no G, so G is phot_g_mean_mag rounded to 0.01 mag. Everything else is a macro of
+# the package's note/numbers.tex.
+EBS = [
+    {
+        "key": "tic398",
+        "source_id": "3518575511126138240",
+        "tic": "398268505",
+        "summary": "eclipsing M-dwarf pair, P = {TqP} d, e = {Tqecc}, in a hierarchical triple "
+                   "({TqPout}-d Gaia DR4 outer orbit)",
+        "what": "eclipsing M-dwarf pair in a triple, {TqP} d",
+        "pair": "two M dwarfs eclipsing every {TqP} ± {TqeP} d (sidereal period); e = {Tqecc} ± {Tqeecc}",
+        "timing": "the eclipses drift apart by {TqRate} ± {TqeRate} min/yr, mainly through a falling eccentricity "
+                  "(de/dt = ({TqEdot} ± {TqeEdot}) × 10^-3 per yr)",
+        "third": "a light-travel-time effect of semi-amplitude {TqAltte} ± {TqeAltte} min on the {TqPout}-d "
+                 "Gaia DR4 astrometric orbit makes it a hierarchical triple; the third body gives light of its own",
+        "distance": "{TqDist} pc (Gaia DR4 parallax {TqPlx} mas)",
+        "period_basis": "sidereal period of the eclipsing pair, from TESS eclipse timing",
+        "caveat": "no masses are measured; the light-travel-time amplitude leans most on the 2026 TESS visit "
+                  "(sector 101), whose QLP time stamps were repaired ({TqAltteNo} ± {TqeAltteNo} min without it); "
+                  "no usable radial velocities",
+        "anchors": ["is an M dwarf {TqDist} pc away (Gaia DR4 parallax {TqPlx} mas)",
+                    "Sidereal period {TqP} +/- {TqeP} d",
+                    "e = {Tqecc} +/- {Tqeecc}",
+                    "The secondary moves against the primary by {TqRate} +/- {TqeRate} min/yr",
+                    "the fit gives de/dt = ({TqEdot} +/- {TqeEdot}) x 10^-3 /yr",
+                    "a light-travel-time effect (LTTE) of semi-amplitude {TqAltte} +/- {TqeAltte} min",
+                    "along the {TqPout}-d astrometric orbit that Gaia DR4 publishes for the star",
+                    "so the third body gives light of its own",
+                    "No masses are measured", "No usable radial velocities exist",
+                    "the LTTE leans on sector 101", "(2019, 2021, 2023, 2025, 2026)",
+                    "sector 101, the repaired sector",
+                    "QLP sector 101 (v01) carries a known barycentric-time error",
+                    "the amplitude is {TqAltteNo} +/- {TqeAltteNo} min without sector 101"],
+        "caption": "(a) The eclipses on the sector-63 depth scale (grey: data; black: 6-min means; colour: model). "
+                   "(b) Eclipse times, light-travel-time effect removed, against a linear ephemeris, with the model. "
+                   "(c) Sector-mean residuals from the binary model, with the fitted light-travel-time effect "
+                   "(green: median, 68 % band) and the one a dark tertiary would cause (dotted).",
+    },
+]
+EB_KIND = "eclipsing binary in a hierarchical triple"
 
 
 # ---------------------------------------------------------------- helpers
@@ -315,6 +362,48 @@ def sha256(b):
     return hashlib.sha256(b).hexdigest()
 
 
+def sexagesimal(ra, dec):
+    """RA, Dec in degrees -> 'hh:mm:ss.sss +dd:mm:ss.ss'."""
+    s = round(ra / 15.0 * 3600.0, 3)
+    h, rem = divmod(s, 3600.0)
+    mi, se = divmod(rem, 60.0)
+    sign = "-" if dec < 0 else "+"
+    d = round(abs(dec) * 3600.0, 2)
+    dd, drem = divmod(d, 3600.0)
+    dm, ds = divmod(drem, 60.0)
+    return "%02d:%02d:%06.3f %s%02d:%02d:%05.2f" % (h, mi, se, sign, dd, dm, ds)
+
+
+def eb_names(pkg, tic, source_id):
+    """The names in the package README's opening line: 'TIC n (name; name; ...) is ...'."""
+    m = re.search(r"TIC %s \(([^)]*)\) is an" % tic, pkg.readme_flat)
+    if not m:
+        die("%s: no 'TIC %s (...)' names in the README summary" % (pkg.key, tic))
+    names = ["TIC " + tic]
+    for n in (x.strip() for x in m.group(1).split(";")):
+        g = re.fullmatch(r"Gaia DR3 / DR4 (\d+)", n)
+        if g:
+            if g.group(1) != source_id:
+                die("%s: README Gaia id %s is not %s" % (pkg.key, g.group(1), source_id))
+            n = "Gaia DR3 " + source_id
+        names.append(n)
+    return names
+
+
+def figure_out(pkg, name, write_figures):
+    fig_rel = "figure/" + name
+    fig = pkg.read(fig_rel)
+    if sha256(fig) != pkg.checksums.get(fig_rel):
+        die("%s: %s does not match the package CHECKSUMS.sha256" % (pkg.key, fig_rel))
+    if len(fig) > 400 * 1024:
+        die("%s: figure over 400 KB" % pkg.key)
+    out = HERE / "figures" / name
+    if write_figures:
+        out.parent.mkdir(exist_ok=True)
+        out.write_bytes(fig)
+    return fig_rel, fig, out
+
+
 # ---------------------------------------------------------------- build entries
 def build(pkgs, write_figures=True):
     entries = []
@@ -402,6 +491,49 @@ def build(pkgs, write_figures=True):
             "sources": {"numbers": pkg.src("note/numbers.tex"), "positions": pkg.src(spec["rows"]),
                         "aliases": pkg.src("README.md")},
         })
+    for spec in EBS:
+        pkg = pkgs[spec["key"]]
+        for a in spec["anchors"]:
+            pkg.require(a)
+        sid = spec["source_id"]
+        rows = [r for r in csv.DictReader(io.StringIO(pkg.text("gaia_dr4/gaia_source.csv")))
+                if r["source_id"] == sid]
+        if len(rows) != 1:
+            die("%s: Gaia DR4 row of %s not found once" % (pkg.key, sid))
+        r = rows[0]
+        if r["ref_epoch"] != "2017.5":
+            die("%s: reference epoch is not 2017.5" % pkg.key)
+        ra, dec = float(r["ra"]), float(r["dec"])
+        fig_rel, fig, fig_out = figure_out(pkg, "fig_%s.png" % spec["key"], write_figures)
+        st = STATUS[spec["key"]]
+        entries.append({
+            "id": spec["key"], "kind": EB_KIND,
+            "object": "Gaia DR4 " + sid, "gaia_dr4_source_id": sid,
+            "summary": pkg.fill(spec["summary"]), "what": pkg.fill(spec["what"]), "tic": spec["tic"],
+            "zenodo_doi": pkg.doi, "published_utc": PUBLISHED_UTC[spec["key"]],
+            "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+            "ra_deg": "%.7f" % ra, "dec_deg": "%.7f" % dec, "radec_sexagesimal": sexagesimal(ra, dec),
+            "coord_epoch": "J2017.5",
+            "gaia_g": "%.2f" % float(r["phot_g_mean_mag"]), "aliases": eb_names(pkg, spec["tic"], sid),
+            "period_days": pkg.m("TqP"), "period_days_err": pkg.m("TqeP"), "period_yr": "",
+            "period_basis": spec["period_basis"],
+            "eccentricity": pkg.m("Tqecc"), "eccentricity_err": pkg.m("Tqeecc"),
+            "eclipse_drift_min_per_yr": pkg.m("TqRate"), "eclipse_drift_err_min_per_yr": pkg.m("TqeRate"),
+            "de_dt_1e-3_per_yr": pkg.m("TqEdot"), "de_dt_err_1e-3_per_yr": pkg.m("TqeEdot"),
+            "ltte_semi_amplitude_min": pkg.m("TqAltte"), "ltte_semi_amplitude_err_min": pkg.m("TqeAltte"),
+            "ltte_without_s101_min": pkg.m("TqAltteNo"), "ltte_without_s101_err_min": pkg.m("TqeAltteNo"),
+            "outer_period_days": pkg.m("TqPout"), "outer_period_days_err": pkg.m("TqePout"),
+            "distance_pc": pkg.m("TqDist"),
+            "pair": pkg.fill(spec["pair"]), "timing": pkg.fill(spec["timing"]),
+            "third_body": pkg.fill(spec["third"]), "distance": pkg.fill(spec["distance"]),
+            "main_caveat": pkg.fill(spec["caveat"]),
+            "figure": "figures/" + fig_out.name, "figure_sha256": sha256(fig), "figure_bytes": len(fig),
+            "figure_source": pkg.src(fig_rel), "caption": spec["caption"],
+            "sources": {"numbers": pkg.src("note/numbers.tex"),
+                        "position_and_g": pkg.src("gaia_dr4/gaia_source.csv") + " (ra, dec, ref_epoch; "
+                                          "phot_g_mean_mag rounded to 0.01)",
+                        "aliases": pkg.src("README.md")},
+        })
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
@@ -446,6 +578,8 @@ def slug(heading):
 def heading(e):
     if e["kind"] == "candidate dark companion":
         return "Gaia DR4 %s" % e["gaia_dr4_source_id"]
+    if e["kind"] == EB_KIND:
+        return "TIC %s: Gaia DR4 %s" % (e["tic"], e["gaia_dr4_source_id"])
     return "Event %s: lens Gaia DR4 %s" % (e["id"], e["gaia_dr4_source_id"])
 
 
@@ -458,12 +592,16 @@ def period_text(e):
 def render_blocks(entries):
     dark = [e for e in entries if e["kind"] == "candidate dark companion"]
     evs = [e for e in entries if e["kind"].startswith("predicted")]
+    ebs = [e for e in entries if e["kind"] == EB_KIND]
     b = {}
     rows = []
     for i, e in enumerate(entries, 1):
         if e in dark:
             what = "dark companion, %s Msun, %s" % (
                 e["companion_mass_msun"], ("%s yr" % e["period_yr"]) if e["period_yr"] else "%s d" % e["period_days"])
+            obj = "[%s](#%s)" % (e["gaia_dr4_source_id"], slug(heading(e)))
+        elif e in ebs:
+            what = e["what"]
             obj = "[%s](#%s)" % (e["gaia_dr4_source_id"], slug(heading(e)))
         else:
             what = "lens of event %s, %s" % (e["id"], e["closest_approach"])
@@ -519,6 +657,28 @@ def render_blocks(entries):
             "**How to observe.** " + e["how_to_observe"][0].upper() + e["how_to_observe"][1:],
         ]))
     b["event-sections"] = (NL + NL).join(out)
+
+    out = []
+    for e in ebs:
+        out.append(NL.join([
+            "### " + heading(e), "",
+            "- **Position** (ICRS, J2017.5): RA %s, Dec %s (%s)" % (e["ra_deg"], e["dec_deg"], e["radec_sexagesimal"]),
+            "- **Gaia G:** %s" % e["gaia_g"],
+            "- **Other names:** %s" % "; ".join(e["aliases"]),
+            "- **Eclipsing pair:** %s" % e["pair"],
+            "- **Eclipse timing:** %s" % e["timing"],
+            "- **Third body:** %s" % e["third_body"],
+            "- **Distance:** %s" % e["distance"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+            "",
+            '<img src="%s" width="600" alt="Figure for TIC %s (Gaia DR4 %s)">' % (
+                e["figure"], e["tic"], e["gaia_dr4_source_id"]),
+            "",
+            "*%s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
+        ]))
+    b["eb-sections"] = (NL + NL).join(out)
     return b
 
 
@@ -533,6 +693,11 @@ CSV_COLUMNS = [
     "lens_class", "closest_approach", "closest_approach_sigma_days", "d_min_mas", "d_min_sigma_mas",
     "peak_shift_mas", "peak_shift_lo_mas", "peak_shift_hi_mas", "peak_shift_note", "observing_window",
     "shift_left_pm_fit_2yr_mas", "shift_left_pm_fit_5yr_mas", "precision_needed_mas", "how_to_observe", "figure",
+    # eclipsing binaries (added with TIC 398268505; appended so earlier columns keep their places)
+    "eccentricity", "eccentricity_err", "eclipse_drift_min_per_yr", "eclipse_drift_err_min_per_yr",
+    "de_dt_1e-3_per_yr", "de_dt_err_1e-3_per_yr", "ltte_semi_amplitude_min", "ltte_semi_amplitude_err_min",
+    "ltte_without_s101_min", "ltte_without_s101_err_min", "outer_period_days", "outer_period_days_err",
+    "distance_pc",
 ]
 
 
