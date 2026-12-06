@@ -16,6 +16,10 @@ predictions, not confirmed discoveries**: read each record's caveats before usin
 | 7 | [5887910884494098432](#event-d-lens-gaia-dr4-5887910884494098432) | lens of event D, 2034-02-23 | submitted | [24843133](https://doi.org/10.5281/zenodo.24843133) |
 | 8 | [3518575511126138240](#tic-398268505-gaia-dr4-3518575511126138240) | eclipsing M-dwarf pair in a triple, 2.8721042 d | submitted | [24873199](https://doi.org/10.5281/zenodo.24873199) |
 | 9 | [3045485305853841536](#tic-178484144-gaia-dr4-3045485305853841536) | transiting companion (~1.5 RJ giant planet or low-mass star), 5.3851832 d | candidate | [24873406](https://doi.org/10.5281/zenodo.24873406) |
+| 10 | [2436461352756899200](#hd-220798-gaia-dr4-2436461352756899200) | dark companion, 1.32 Msun, 971.9 d | candidate | [24905796](https://doi.org/10.5281/zenodo.24905796) |
+| 11 | [343331100005596800](#gaia-dr4-343331100005596800) | dark companion (secondary list), 1.28 Msun, 51.278 d | candidate | [24905796](https://doi.org/10.5281/zenodo.24905796) |
+| 12 | [3495404982901948416](#gaia-dr4-3495404982901948416) | dark companion (secondary list), 1.18 Msun, 35.898 d | candidate | [24905796](https://doi.org/10.5281/zenodo.24905796) |
+| 13 | [6012744383779376640](#gaia-dr4-6012744383779376640) | dark companion (secondary list), 1.35 Msun, 345.02 d | candidate | [24905796](https://doi.org/10.5281/zenodo.24905796) |
 <!-- END summary -->
 
 Machine-readable list: [`findings.csv`](findings.csv). The numbers, dates, positions and names below are read from
@@ -197,6 +201,87 @@ Positions are J2000, to the precision the record gives; G is the Gaia mean G mag
 *Figure 1 of the report, rendered from its PDF: QLP SAP light curves folded on the fitted ephemeris, one column per sector (S7, S33, S87). Top: the transit with the fitted model (orange). Bottom: the same data around phase 0.5; the blue band is the box used to measure a phase-0.5 dip. Grey: individual points; black: means in 0.75-h (top) and 1-h (bottom) bins. Figure from the Zenodo record (CC BY 4.0).*
 <!-- END tc-sections -->
 
+## Dark-companion candidates: independent re-fits (one record, ten systems)
+
+One Zenodo record, [10.5281/zenodo.24905796](https://doi.org/10.5281/zenodo.24905796), independently re-fits the
+Gaia DR4 epoch astrometry (jointly with the RVS epoch velocities where they constrain the orbit) of ten DR4 binaries
+whose DPAC companion masses are about 1.2 to 1.5 solar masses, and tests whether each companion gives off light. The
+binaries, their orbits and the DPAC masses are Gaia DR4's own values; the re-fits and tests are this project's. Only
+the four systems of the note's Table 1, for which no earlier report was found, are entries of this list: HD 220798
+is the candidate, and the other three, with lower 2-sigma floors, are a secondary list. The other six systems are
+listed after them as the record's independent checks, not as findings of this project. If the companions are dark,
+the masses allow a massive white dwarf or a neutron star; spectra are the decisive test. Positions are ICRS at epoch
+J2017.5, the Gaia DR4 reference epoch; G is the Gaia DR4 mean G magnitude. The record has no figure.
+
+<!-- BEGIN dcn-sections -->
+### HD 220798: Gaia DR4 2436461352756899200
+
+- **Position** (ICRS, J2017.5): RA 351.7053684, Dec -11.7255937 (23:26:49.288 -11:43:32.14)
+- **Gaia G:** 10.29
+- **Other names:** HD 220798; TOI-254; TIC 49687222; 2MASS J23264932-1143314
+- **In the note:** Table 1 (the candidate)
+- **Companion mass:** M2 = 1.32 Msun (68 %: 1.29-1.35), above 1.26 at 2 sigma; dynamical (K1, P, e, astrometric inclination; parallax-free); DPAC nss_masses: 1.32 (1.27-1.36)
+- **Period:** 971.9 ± 1.4 d, Gaia DR4 DPAC AstroSpectroSB1 orbit; this project's re-fit: 972.5 d
+- **Host:** G subgiant; M1 prior uniform 1.152-1.275 Msun (DPAC nss_masses m1 range)
+- **Dark-companion test:** photocentre orbit / primary's orbit a0/a1 = 1.00 (2 sigma: 0.97-1.03), so the companion gives at most 1.4 % of the G-band light (2 sigma); one main-sequence star of mass M2 is excluded by a factor 1.78 and an equal pair of them by 1.13 (2-sigma lower bounds)
+- **Caveat:** HD 220798 = TOI-254 (TFOPWG false alarm, 20.2 d); AstroSpectroSB1 in DR3 and DR4 (a catalogued SB1). Primary mass uncertain (evolved, metal-rich): with the Gaia FLAME mass (1.0 Msun) M2 is ~1.20 (floor ~1.15). The pair margin (1.13) is the smallest of the five; the luminous-pair exclusion rests mainly on a0/a1 (companion light below ~1.5 %). Archival TRES, NRES, FEROS and APOGEE spectra (eight epochs, phases 0.25-0.57, 2018-2019) follow the Gaia DR4 orbit to within 0.6 km/s (rms 0.37 km/s) with Gaia's systemic velocity and show a single symmetric cross-correlation peak; none covers periastron, and a companion giving less than a few per cent of the light would not show in them.
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24905796) · RNAAS: -
+
+### Gaia DR4 343331100005596800
+
+- **Position** (ICRS, J2017.5): RA 29.1417041, Dec 39.2061593 (01:56:34.009 +39:12:22.17)
+- **Gaia G:** 12.43
+- **Other names:** TYC 2816-439-1; TIC 67462851; 2MASS J01563398+3912221
+- **In the note:** Table 1 (secondary list)
+- **Companion mass:** M2 = 1.28 Msun (68 %: 1.22-1.34), above 1.16 at 2 sigma; dynamical (K1, P, e, astrometric inclination; parallax-free); DPAC nss_masses: 1.28 (1.17-1.36)
+- **Period:** 51.278 ± 0.009 d, Gaia DR4 DPAC AstroSpectroSB1 orbit; this project's re-fit: 51.284 d
+- **Host:** G dwarf; M1 prior uniform 0.816-0.952 Msun (DPAC nss_masses m1 range)
+- **Dark-companion test:** photocentre orbit / primary's orbit a0/a1 = 1.01 (2 sigma: 0.95-1.08), so the companion gives at most 3.2 % of the G-band light (2 sigma); one main-sequence star of mass M2 is excluded by a factor 2.04 and an equal pair of them by 1.32 (2-sigma lower bounds)
+- **Caveat:** A near twin of 2828547783337411200. The RV result is driven by a single epoch; 6 of 37 RVS transits deblended; Gaia RVs only, used in DPAC's AstroSpectroSB1 fit.
+- **Earlier mentions:** listed (not as a candidate) in the 282-star intermediate sample of Srivastava 2026, Zenodo doi:10.5281/zenodo.24886963 (data/candidates_v1.csv); not in his 85-star gold sample or his candidates
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24905796) · RNAAS: -
+
+### Gaia DR4 3495404982901948416
+
+- **Position** (ICRS, J2017.5): RA 193.0649026, Dec -27.9878228 (12:52:15.577 -27:59:16.16)
+- **Gaia G:** 11.57
+- **Other names:** TYC 6705-312-1; TIC 9525012; 2MASS J12521562-2759162
+- **In the note:** Table 1 (secondary list)
+- **Companion mass:** M2 = 1.18 Msun (68 %: 1.13-1.24), above 1.08 at 2 sigma; dynamical (K1, P, e, astrometric inclination; parallax-free); DPAC nss_masses: 1.19 (1.12-1.26)
+- **Period:** 35.898 ± 0.006 d, Gaia DR4 DPAC Orbital+SB1 orbit; this project's re-fit: 35.904 d
+- **Host:** G dwarf; M1 prior uniform 0.944-1.100 Msun (DPAC nss_masses m1 range)
+- **Dark-companion test:** photocentre orbit / primary's orbit a0/a1 = 1.04 (2 sigma: 0.97-1.11), so the companion gives at most 1.5 % of the G-band light (2 sigma); one main-sequence star of mass M2 is excluded by a factor 1.84 and an equal pair of them by 1.18 (2-sigma lower bounds)
+- **Caveat:** DR4 Orbital and SB1 solutions at the same period (DPAC flags 49/54/55, as for 2828547783337411200); DPAC flux ratio below 0; DR4 RUWE 1.7; Gaia RVs only.
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24905796) · RNAAS: -
+
+### Gaia DR4 6012744383779376640
+
+- **Position** (ICRS, J2017.5): RA 233.6017026, Dec -36.7129374 (15:34:24.409 -36:42:46.57)
+- **Gaia G:** 13.04
+- **Other names:** Gaia DR2 6012744383777728128; TIC 263063958; 2MASS J15342451-3642462
+- **In the note:** Table 1 (secondary list)
+- **Companion mass:** M2 = 1.35 Msun (68 %: 1.23-1.47), above 1.12 at 2 sigma; dynamical (K1, P, e, astrometric inclination; parallax-free); DPAC nss_masses: 1.35 (1.23-1.48)
+- **Period:** 345.02 ± 0.12 d, Gaia DR4 DPAC AstroSpectroSB1 orbit; this project's re-fit: 344.88 d
+- **Host:** K dwarf; M1 prior uniform 0.620-0.649 Msun (DPAC nss_masses m1 range)
+- **Dark-companion test:** photocentre orbit / primary's orbit a0/a1 = 0.94 (2 sigma: 0.86-1.05), so the companion gives at most 9.7 % of the G-band light (2 sigma); one main-sequence star of mass M2 is excluded by a factor 2.51 and an equal pair of them by 1.68 (2-sigma lower bounds)
+- **Caveat:** The strongest luminous-companion exclusion in either table (mass ratio 2.1, pair margin 1.68). 10 of 39 RVS transits deblended; DPAC flux ratio 0.042 (bounds 0.006-0.078); no independent RV.
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24905796) · RNAAS: -
+
+**Reported earlier by others** (Table 2 of the note): this project's re-fit of these is an independent check, not a first report, and they are not entries of this list.
+
+- Gaia DR4 2828547783337411200 (G/K dwarf): independent re-fit; first reported by Paliwal 2026 ([10.5281/zenodo.24773378](https://doi.org/10.5281/zenodo.24773378), posted 2026-12-03 07:55 UTC), then Kadlec 2026b ([10.5281/zenodo.24805011](https://doi.org/10.5281/zenodo.24805011), posted 2026-12-04 06:01 UTC) and Stahl 2026 ([10.5281/zenodo.24883529](https://doi.org/10.5281/zenodo.24883529), posted 2026-12-06 02:23 UTC). Re-fit M2 = 1.34 Msun (68 %: 1.30-1.38); DPAC nss_masses: 1.37 (1.33-1.41).
+- Gaia DR4 1106573382943852032 (active G dwarf): independent re-fit; first reported by Paliwal 2026 ([10.5281/zenodo.24773378](https://doi.org/10.5281/zenodo.24773378), posted 2026-12-03 07:55 UTC), then Kadlec 2026b ([10.5281/zenodo.24805011](https://doi.org/10.5281/zenodo.24805011), posted 2026-12-04 06:01 UTC) and Stahl 2026 ([10.5281/zenodo.24883529](https://doi.org/10.5281/zenodo.24883529), posted 2026-12-06 02:23 UTC). Re-fit M2 = 1.36 Msun (68 %: 1.30-1.42); DPAC nss_masses: 1.35 (1.28-1.42).
+- Gaia DR4 2682965155260322688 (K dwarf): independent re-fit; first reported by Kadlec 2026a ([10.5281/zenodo.24803018](https://doi.org/10.5281/zenodo.24803018), posted 2026-12-03 23:25 UTC). Re-fit M2 = 1.31 Msun (68 %: 1.22-1.40); DPAC nss_masses: 1.27 (1.10-1.47).
+- Gaia DR4 2350600421024487680 (G dwarf): independent re-fit; first reported by Stahl 2026 ([10.5281/zenodo.24883529](https://doi.org/10.5281/zenodo.24883529), posted 2026-12-06 02:23 UTC). Re-fit M2 = 1.35 Msun (68 %: 1.29-1.41); DPAC nss_masses: 1.31 (1.22-1.40).
+- Gaia DR4 2804607463830744832 (G turn-off star): independent re-fit; first reported by Srivastava 2026 ([10.5281/zenodo.24886963](https://doi.org/10.5281/zenodo.24886963), posted 2026-12-06 06:51 UTC). Re-fit M2 = 1.38 Msun (68 %: 1.33-1.43); DPAC nss_masses: 1.41 (1.34-1.46).
+
+**Appendix** (already flagged by Gaia DPAC, not our claim): Gaia DR4 3082412751767070720 (F star): DPAC nss_masses gives 1.51 (1.40-1.63) Msun; this project's re-fit gives 1.51 (68 %: 1.42-1.61); a hierarchical triple is not excluded. Also listed by Rush 2026 ([10.5281/zenodo.24752647](https://doi.org/10.5281/zenodo.24752647), posted 2026-12-02 14:37 UTC) and Srivastava 2026 ([10.5281/zenodo.24886963](https://doi.org/10.5281/zenodo.24886963), posted 2026-12-06 06:51 UTC).
+<!-- END dcn-sections -->
+
 ## Status
 
 Each entry has one status: **candidate** (Zenodo record published), **submitted** (note submitted to Research Notes
@@ -232,4 +317,5 @@ https://www.cosmos.esa.int/web/gaia/dpac/consortium). This work includes data co
 from the Mikulski Archive for Space Telescopes (MAST) at the Space Telescope Science Institute (STScI). Funding for
 the TESS mission is provided by the NASA Explorer Program. STScI is operated by the Association of Universities for
 Research in Astronomy, Inc., under NASA contract NAS 5-26555. The TIC 178484144 entry also quotes the GALAH DR4
-temperature (Buder et al. 2025), which keeps its provider's terms.
+temperature (Buder et al. 2025), which keeps its provider's terms. Data from other surveys named in the
+dark-companion re-fit entries (for example the archival spectra in the HD 220798 caveat) keep their providers' terms.

@@ -88,3 +88,14 @@ references:
     publisher:
       name: Zenodo
     url: "https://doi.org/10.5281/zenodo.24873406"
+  - type: report
+    title: "Independent epoch-level re-fits of Gaia DR4 dark-companion candidates: four not previously reported, and five reported earlier by others"
+    authors:
+      - family-names: Badul
+        given-names: Adhir
+    doi: 10.5281/zenodo.24905796
+    date-released: 2026-12-06
+    year: 2026
+    publisher:
+      name: Zenodo
+    url: "https://doi.org/10.5281/zenodo.24905796"

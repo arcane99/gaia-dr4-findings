@@ -21,6 +21,12 @@ each file's md5 pinned):
   - the report PDF       its Figure 1, rendered to PNG with poppler's pdftoppm
                          (--render-pdf-figures) and pinned by sha256.
 
+The dark-companion re-fit note's record also holds loose files (FILE_RECORDS, md5 pinned):
+  - GaiaDR4_dark_companion_candidates.csv  every value of its four entries (the note's
+                         Table 1) and of the six systems it lists as checks (Table 2 and the
+                         appendix), rounded as the note prints them (DCN below);
+  - README.md            the phrases that tie the CSV to the record's own summary.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
@@ -42,6 +48,7 @@ import subprocess
 import sys
 import urllib.request
 import zipfile
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -65,6 +72,11 @@ FILE_RECORDS = {
         "ephem_178484144_2026-27.csv": "be87dc2897e085531ec5e1d4efde0a20",
         "TIC178484144_candidate_report.pdf": "83b4d1995baa6a722909eab49a30e7cf",
     }},
+    "dcn": {"record": "24905796", "files": {
+        "GaiaDR4_dark_companion_candidates.csv": "b91cd49327269202941eebbae58f2696",
+        "GaiaDR4_dark_companion_candidates_columns.csv": "7835280324416853710bd1e2a8ae76fe",
+        "README.md": "c4a237d08000f93290e4e5c8443fc9a9",
+    }},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -82,6 +94,10 @@ STATUS = {
     "D": ("submitted", "", "", "submitted (AAS84556)"),
     "tic398": ("submitted", "", "", "submitted (AAS84595)"),
     "tic178": ("candidate", "", "", "none"),
+    "2436": ("candidate", "", "", "none"),
+    "343331": ("candidate", "", "", "none"),
+    "3495": ("candidate", "", "", "none"),
+    "6012": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
@@ -90,7 +106,9 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  "tic398": "2026-12-05",
                  # A FILE_RECORDS entry is checked against the UTC time the record went live (the API's
                  # "created"): 24873406 went live 2026-12-06 03:58 UTC; its metadata date is 2026-12-05.
-                 "tic178": "2026-12-06"}
+                 "tic178": "2026-12-06",
+                 # 24905796 went live 2026-12-06 20:38 UTC.
+                 "dcn": "2026-12-06"}
 
 # ---------------------------------------------------------------- dark companions
 # {Macro} is replaced by the value printed in that package's note/numbers.tex.
@@ -331,6 +349,42 @@ CAPTURE = {
     "twomass": r"2MASS J\d{8}[-+]\d{7}",
 }
 
+# ---------------------------------------------------------------- dark-companion re-fit note (one record, ten systems)
+# Record 24905796 re-fits ten Gaia DR4 binaries. Only the four systems of its Table 1 (CSV column `table` =
+# new_main: the candidate; new_lower: the secondary list with lower 2-sigma floors), for which no earlier report
+# was found, are entries of this list. Its Table 2 (prior_reported: first reported by others) and its appendix
+# system (appendix_dpac: already flagged by Gaia DPAC) are listed in the same README section as the record's
+# checks, not as findings of this project, and are not rows of findings.csv. Every value is read from the
+# published CSV and rounded (half up) as the note prints it; the record README's phrases below are required,
+# and its summary figures are rebuilt from the CSV and required too.
+DCN = {
+    "key": "dcn",
+    "csv": "GaiaDR4_dark_companion_candidates.csv",
+    "entries": [  # in this order: the candidate first, then the secondary list
+        {"key": "2436", "source_id": "2436461352756899200", "table": "new_main", "name": "HD 220798"},
+        {"key": "343331", "source_id": "343331100005596800", "table": "new_lower"},
+        {"key": "3495", "source_id": "3495404982901948416", "table": "new_lower"},
+        {"key": "6012", "source_id": "6012744383779376640", "table": "new_lower"},
+    ],
+    "groups": {"new_main": 1, "new_lower": 3, "prior_reported": 5, "appendix_dpac": 1},
+    "anchors": [
+        ("README.md", "**Candidates only.** None of these systems is a confirmed or classified compact object"),
+        ("README.md", "**Not previously reported (Table 1 of the note):**"),
+        ("README.md", "**Reported earlier by others (Table 2; an independent check, not a first report):**"),
+        ("README.md", "**Appendix (already flagged by Gaia DPAC, not our claim):**"),
+        ("README.md", "If the companions are dark, these masses allow a massive white dwarf or a neutron star"),
+    ],
+    # rebuilt from the CSV and required in the record README
+    "main_phrase": "the candidate: companion {m2} Msun, 2-sigma floor {floor} Msun",
+    "lower_phrase": "with companions of {m2_lo}-{m2_hi} Msun and floors of {fl_lo}-{fl_hi} Msun",
+    "appendix_phrase": "(a hierarchical triple) is not excluded",
+}
+DCN_TABLE = {"new_main": "Table 1 (the candidate)", "new_lower": "Table 1 (secondary list)"}
+DCN_CHECKS = []  # the record's Table 2 and appendix systems, filled by build(); README only
+# One earlier report in the CSV's prior_public_reports: "<Author> 2026[a|b], Zenodo doi:<doi> (posted <UTC>): ..."
+DCN_REPORT = re.compile(r"^(?P<who>[A-Z][a-z]+ 2026[ab]?), Zenodo doi:(?P<doi>10\.5281/zenodo\.\d+) "
+                        r"\(posted (?P<when>\d{4}-\d\d-\d\d \d\d:\d\d) UTC\):")
+
 
 # ---------------------------------------------------------------- helpers
 def die(msg):
@@ -473,6 +527,19 @@ def sexagesimal(ra, dec, ra_dp=3, dec_dp=2):
     dd, drem = divmod(d, 3600.0)
     dm, ds = divmod(drem, 60.0)
     return "%02d:%02d:%0*.*f %s%02d:%02d:%0*.*f" % (h, mi, ra_dp + 3, ra_dp, se, sign, dd, dm, dec_dp + 3, dec_dp, ds)
+
+
+def rnd(s, dp):
+    """The decimal string s rounded half up to dp decimals (no binary-float rounding)."""
+    return str(Decimal(s).quantize(Decimal(1).scaleb(-dp), rounding=ROUND_HALF_UP))
+
+
+def rnd_err(v, e):
+    """Value and error, the error to 2 significant digits if it starts with 1, else 1; the value to match."""
+    d = Decimal(e)
+    exp = d.adjusted()
+    dp = max(0, (2 if d.scaleb(-exp) < 2 else 1) - 1 - exp)
+    return rnd(v, dp), rnd(e, dp), dp
 
 
 def eb_names(pkg, tic, source_id):
@@ -831,11 +898,113 @@ def build(pkgs, write_figures=True, recs=None, render=False):
                                     "%.2f arcsec from the record's 2MASS J2000 designation)" % off,
                         "ephemeris": rec.src(spec["ephemeris"]) + " (every row checked against T_mid and P)"},
         })
+    if recs and DCN["key"] in recs:
+        entries += build_dcn(recs[DCN["key"]])
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
         if e["status"] == "refuted" and not REFUTED_REASON.get(e["id"]):
             die("%s: a refuted entry needs its reason" % e["id"])
+    return entries
+
+
+def dcn_reports(r):
+    """The earlier reports named in a CSV row's prior_public_reports, earliest first."""
+    reps = [mm.groupdict() for mm in (DCN_REPORT.match(s) for s in r["prior_public_reports"].split("; ")) if mm]
+    return sorted(reps, key=lambda x: x["when"])
+
+
+def build_dcn(rec):
+    """The four entries of the re-fit note's Table 1; its Table 2 and appendix systems go to DCN_CHECKS."""
+    for name, template in DCN["anchors"]:
+        rec.require(name, template)
+    rows = list(csv.DictReader(io.StringIO(rec.text(DCN["csv"]))))
+    by_id = {r["gaia_dr4_source_id"]: r for r in rows}
+    by_table = {}
+    for r in rows:
+        by_table.setdefault(r["table"], []).append(r)
+    if len(by_id) != len(rows) or {k: len(v) for k, v in by_table.items()} != DCN["groups"]:
+        die("dcn: the CSV's tables are %s" % {k: len(v) for k, v in by_table.items()})
+
+    def m(r, col):
+        return rnd(r[col], 2)
+
+    main = by_table["new_main"][0]
+    rec.require("README.md", DCN["main_phrase"].format(m2=m(main, "M2_med"), floor=m(main, "M2_floor_2sigma")))
+    low = by_table["new_lower"]
+    ms = sorted((Decimal(m(r, "M2_med")) for r in low))
+    fl = sorted((Decimal(m(r, "M2_floor_2sigma")) for r in low))
+    rec.require("README.md", DCN["lower_phrase"].format(m2_lo=ms[0], m2_hi=ms[-1], fl_lo=fl[0], fl_hi=fl[-1]))
+
+    entries = []
+    for spec in DCN["entries"]:
+        sid = spec["source_id"]
+        r = by_id.get(sid)
+        if r is None or r["table"] != spec["table"]:
+            die("dcn: %s is not in the CSV's %s" % (sid, spec["table"]))
+        if dcn_reports(r):
+            die("dcn: %s has an earlier report in the CSV, so it cannot be an entry" % sid)
+        aliases = r["other_ids"].split("; ")
+        if spec.get("name") and aliases[0] != spec["name"]:
+            die("dcn: %s's first other id is %s, not %s" % (sid, aliases[0], spec["name"]))
+        m1 = re.fullmatch(r"uniform (\d\.\d+)-(\d\.\d+) \(DPAC nss_masses m1 range\)", r["M1_prior"])
+        if not m1:
+            die("dcn: %s: unexpected M1 prior %r" % (sid, r["M1_prior"]))
+        p, pe, pdp = rnd_err(r["dpac_P_d"], r["dpac_P_err_d"])
+        ra, dec = rnd(r["ra_deg"], 7), rnd(r["dec_deg"], 7)
+        lower = r["table"] == "new_lower"
+        light = rnd(str(Decimal(r["light_fraction_max_2sigma"]) * 100), 1)
+        st = STATUS[spec["key"]]
+        entries.append({
+            "id": spec["key"], "kind": "candidate dark companion", "dcn": True, "name": spec.get("name", ""),
+            "object": "Gaia DR4 " + sid, "gaia_dr4_source_id": sid,
+            "summary": "M2 = %s Msun dark companion%s, %s-d orbit, %s" % (
+                m(r, "M2_med"), " (secondary list, lower 2-sigma floor)" if lower else "", p, r["description"]),
+            "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[DCN["key"]],
+            "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+            "ra_deg": ra, "dec_deg": dec, "radec_sexagesimal": sexagesimal(float(ra), float(dec)),
+            "coord_epoch": "J2017.5", "gaia_g": rnd(r["G_mag"], 2), "aliases": aliases,
+            "note_table": DCN_TABLE[r["table"]],
+            "companion_mass_msun": m(r, "M2_med"), "companion_mass_68_lo": m(r, "M2_lo1"),
+            "companion_mass_68_hi": m(r, "M2_hi1"), "companion_mass_2sigma_lower": m(r, "M2_floor_2sigma"),
+            "companion_mass_note": r["M2_mass_kind"],
+            "dpac_m2_msun": m(r, "dpac_m2"), "dpac_m2_lower": m(r, "dpac_m2_lower"),
+            "dpac_m2_upper": m(r, "dpac_m2_upper"),
+            "period_days": p, "period_days_err": pe, "period_yr": "",
+            "period_basis": "Gaia DR4 DPAC %s orbit; this project's re-fit: %s d" % (
+                r["dpac_solution_types"], rnd(r["fit_P_d"], pdp)),
+            "host": "%s; M1 prior uniform %s-%s Msun (DPAC nss_masses m1 range)" % (
+                r["description"], m1.group(1), m1.group(2)),
+            "a0_over_a1": m(r, "a0_over_a1_med"), "a0_over_a1_2sigma_lo": m(r, "a0_over_a1_lo2"),
+            "a0_over_a1_2sigma_hi": m(r, "a0_over_a1_hi2"), "companion_light_max_2sigma_pct": light,
+            "single_star_margin_2sigma": m(r, "a0_over_max_single_lo2"),
+            "pair_margin_2sigma": m(r, "a0_over_max_pair_lo2"),
+            "dark_test": "photocentre orbit / primary's orbit a0/a1 = %s (2 sigma: %s-%s), so the companion gives "
+                         "at most %s %% of the G-band light (2 sigma); one main-sequence star of mass M2 is "
+                         "excluded by a factor %s and an equal pair of them by %s (2-sigma lower bounds)" % (
+                             m(r, "a0_over_a1_med"), m(r, "a0_over_a1_lo2"), m(r, "a0_over_a1_hi2"), light,
+                             m(r, "a0_over_max_single_lo2"), m(r, "a0_over_max_pair_lo2")),
+            "main_caveat": r["caveats"], "earlier_mentions": r["prior_public_reports"],
+            "sources": {"values": rec.src(DCN["csv"]) + " (row %s; rounded half up as the note prints them)" % sid,
+                        "phrases": rec.src("README.md")},
+        })
+
+    DCN_CHECKS.clear()
+    for r in by_table["prior_reported"] + by_table["appendix_dpac"]:
+        sid = r["gaia_dr4_source_id"]
+        reps = dcn_reports(r)
+        if not reps:
+            die("dcn: %s (%s) names no earlier report in the CSV" % (sid, r["table"]))
+        if sid not in rec.flat["README.md"]:
+            die("dcn: %s is not in the record README" % sid)
+        if r["table"] == "appendix_dpac" and DCN["appendix_phrase"] not in r["caveats"]:
+            die("dcn: %s's caveats lack %r" % (sid, DCN["appendix_phrase"]))
+        DCN_CHECKS.append({
+            "table": r["table"], "gaia_dr4_source_id": sid, "description": r["description"],
+            "refit_m2": m(r, "M2_med"), "refit_m2_68_lo": m(r, "M2_lo1"), "refit_m2_68_hi": m(r, "M2_hi1"),
+            "dpac_m2": m(r, "dpac_m2"), "dpac_m2_lower": m(r, "dpac_m2_lower"), "dpac_m2_upper": m(r, "dpac_m2_upper"),
+            "reports": reps, "source": rec.src(DCN["csv"]) + " (row %s)" % sid,
+        })
     return entries
 
 
@@ -873,6 +1042,8 @@ def slug(heading):
 
 
 def heading(e):
+    if e.get("dcn") and e["name"]:
+        return "%s: Gaia DR4 %s" % (e["name"], e["gaia_dr4_source_id"])
     if e["kind"] == "candidate dark companion":
         return "Gaia DR4 %s" % e["gaia_dr4_source_id"]
     if e["kind"] == EB_KIND:
@@ -889,14 +1060,20 @@ def period_text(e):
 
 
 def render_blocks(entries):
-    dark = [e for e in entries if e["kind"] == "candidate dark companion"]
+    dark = [e for e in entries if e["kind"] == "candidate dark companion" and not e.get("dcn")]
+    dcn = [e for e in entries if e.get("dcn")]
     evs = [e for e in entries if e["kind"].startswith("predicted")]
     ebs = [e for e in entries if e["kind"] == EB_KIND]
     tcs = [e for e in entries if e["kind"] == TC_KIND]
     b = {}
     rows = []
     for i, e in enumerate(entries, 1):
-        if e in dark:
+        if e in dcn:
+            what = "dark companion%s, %s Msun, %s d" % (
+                " (secondary list)" if e["note_table"] == DCN_TABLE["new_lower"] else "",
+                e["companion_mass_msun"], e["period_days"])
+            obj = "[%s](#%s)" % (e["gaia_dr4_source_id"], slug(heading(e)))
+        elif e in dark:
             what = "dark companion, %s Msun, %s" % (
                 e["companion_mass_msun"], ("%s yr" % e["period_yr"]) if e["period_yr"] else "%s d" % e["period_days"])
             obj = "[%s](#%s)" % (e["gaia_dr4_source_id"], slug(heading(e)))
@@ -1002,6 +1179,56 @@ def render_blocks(entries):
             "*%s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
         ]))
     b["tc-sections"] = (NL + NL).join(out)
+
+    out = []
+    for e in dcn:
+        out.append(NL.join([
+            "### " + heading(e), "",
+            "- **Position** (ICRS, J2017.5): RA %s, Dec %s (%s)" % (e["ra_deg"], e["dec_deg"], e["radec_sexagesimal"]),
+            "- **Gaia G:** %s" % e["gaia_g"],
+            "- **Other names:** %s" % "; ".join(e["aliases"]),
+            "- **In the note:** %s" % e["note_table"],
+            "- **Companion mass:** M2 = %s Msun (68 %%: %s-%s), above %s at 2 sigma; %s; DPAC nss_masses: %s "
+            "(%s-%s)" % (e["companion_mass_msun"], e["companion_mass_68_lo"], e["companion_mass_68_hi"],
+                         e["companion_mass_2sigma_lower"], e["companion_mass_note"], e["dpac_m2_msun"],
+                         e["dpac_m2_lower"], e["dpac_m2_upper"]),
+            "- **Period:** %s, %s" % (period_text(e), e["period_basis"]),
+            "- **Host:** %s" % e["host"],
+            "- **Dark-companion test:** %s" % e["dark_test"],
+            "- **Caveat:** %s" % e["main_caveat"],
+        ] + (["- **Earlier mentions:** %s" % e["earlier_mentions"]] if e["earlier_mentions"] else []) + [
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+        ]))
+
+    def cite(rep):
+        return "%s ([%s](https://doi.org/%s), posted %s UTC)" % (rep["who"], rep["doi"], rep["doi"], rep["when"])
+
+    def cites(reps):
+        rest = [cite(x) for x in reps[1:]]
+        return cite(reps[0]) + ("" if not rest else ", then " + (rest[0] if len(rest) == 1 else
+                                                                 ", ".join(rest[:-1]) + " and " + rest[-1]))
+
+    prior = [c for c in DCN_CHECKS if c["table"] == "prior_reported"]
+    if prior:
+        out.append(NL.join(
+            ["**Reported earlier by others** (Table 2 of the note): this project's re-fit of these is an "
+             "independent check, not a first report, and they are not entries of this list.", ""]
+            + ["- Gaia DR4 %s (%s): independent re-fit; first reported by %s. Re-fit M2 = %s Msun (68 %%: %s-%s); "
+               "DPAC nss_masses: %s (%s-%s)." % (
+                   c["gaia_dr4_source_id"], c["description"], cites(c["reports"]), c["refit_m2"],
+                   c["refit_m2_68_lo"], c["refit_m2_68_hi"], c["dpac_m2"], c["dpac_m2_lower"], c["dpac_m2_upper"])
+               for c in prior]))
+    for c in DCN_CHECKS:
+        if c["table"] == "appendix_dpac":
+            reps = [cite(x) for x in c["reports"]]
+            out.append("**Appendix** (already flagged by Gaia DPAC, not our claim): Gaia DR4 %s (%s): DPAC "
+                       "nss_masses gives %s (%s-%s) Msun; this project's re-fit gives %s (68 %%: %s-%s); a "
+                       "hierarchical triple is not excluded. Also listed by %s." % (
+                           c["gaia_dr4_source_id"], c["description"], c["dpac_m2"], c["dpac_m2_lower"],
+                           c["dpac_m2_upper"], c["refit_m2"], c["refit_m2_68_lo"], c["refit_m2_68_hi"],
+                           reps[0] if len(reps) == 1 else ", ".join(reps[:-1]) + " and " + reps[-1]))
+    b["dcn-sections"] = (NL + NL).join(out)
     return b
 
 
@@ -1026,6 +1253,10 @@ CSV_COLUMNS = [
     "transit_depth_systematic_ppm", "transit_duration_h", "tess_sectors", "companion_radius_rjup",
     "companion_radius_err_rjup", "companion_radius_range_rjup", "companion_mass_if_star_msun", "host_teff_k",
     "host_radius_rsun", "host_radius_err_rsun", "host_mass_msun", "host_mass_err_msun", "distance_kpc",
+    # dark-companion re-fit note (added with record 24905796; appended so earlier columns keep their places)
+    "note_table", "dpac_m2_msun", "dpac_m2_lower", "dpac_m2_upper", "a0_over_a1", "a0_over_a1_2sigma_lo",
+    "a0_over_a1_2sigma_hi", "companion_light_max_2sigma_pct", "single_star_margin_2sigma", "pair_margin_2sigma",
+    "earlier_mentions",
 ]
 
 
@@ -1064,7 +1295,8 @@ def main():
     values = {"generated_by": "gen_tables.py", "packages": meta,
               "macros_used": {k: dict(sorted(p.used.items())) for k, p in pkgs.items()},
               "values_captured": {k: dict(sorted(r.captured.items())) for k, r in recs.items()},
-              "entries": entries}
+              "entries": entries,
+              "listed_not_entries": DCN_CHECKS}
     (HERE / "values.json").write_text(json.dumps(values, indent=1, ensure_ascii=False) + "\n",
                                       encoding="utf-8", newline="\n")
     write_csv(entries, HERE / "findings.csv")

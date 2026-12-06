@@ -47,6 +47,17 @@
    "checked_against_zenodo": true,
    "title": "TIC 178484144: a transiting-companion candidate (giant planet or low-mass star) on an evolved F star from TESS full-frame images, with archival vetting",
    "live_utc": "2026-12-06T03:58:17.995395+00:00"
+  },
+  "dcn": {
+   "doi": "10.5281/zenodo.24905796",
+   "files_md5": {
+    "GaiaDR4_dark_companion_candidates.csv": "b91cd49327269202941eebbae58f2696",
+    "GaiaDR4_dark_companion_candidates_columns.csv": "7835280324416853710bd1e2a8ae76fe",
+    "README.md": "c4a237d08000f93290e4e5c8443fc9a9"
+   },
+   "checked_against_zenodo": true,
+   "title": "Independent epoch-level re-fits of Gaia DR4 dark-companion candidates: four not previously reported, and five reported earlier by others",
+   "live_utc": "2026-12-06T20:38:46.399491+00:00"
   }
  },
  "macros_used": {
@@ -210,7 +221,8 @@
    "tmid": "2459315.56048",
    "tmid_e": "0.00275",
    "vmag": "13.2"
-  }
+  },
+  "dcn": {}
  },
  "entries": [
   {
@@ -656,6 +668,356 @@
     "position": "doi:10.5281/zenodo.24873406 vetting_summary.md (5 decimals, no epoch given; labelled J2000, 0.18 arcsec from the record's 2MASS J2000 designation)",
     "ephemeris": "doi:10.5281/zenodo.24873406 ephem_178484144_2026-27.csv (every row checked against T_mid and P)"
    }
+  },
+  {
+   "id": "2436",
+   "kind": "candidate dark companion",
+   "dcn": true,
+   "name": "HD 220798",
+   "object": "Gaia DR4 2436461352756899200",
+   "gaia_dr4_source_id": "2436461352756899200",
+   "summary": "M2 = 1.32 Msun dark companion, 971.9-d orbit, G subgiant",
+   "zenodo_doi": "10.5281/zenodo.24905796",
+   "published_utc": "2026-12-06",
+   "status": "candidate",
+   "rnaas_doi": "",
+   "ads_url": "",
+   "rnaas_status": "none",
+   "ra_deg": "351.7053684",
+   "dec_deg": "-11.7255937",
+   "radec_sexagesimal": "23:26:49.288 -11:43:32.14",
+   "coord_epoch": "J2017.5",
+   "gaia_g": "10.29",
+   "aliases": [
+    "HD 220798",
+    "TOI-254",
+    "TIC 49687222",
+    "2MASS J23264932-1143314"
+   ],
+   "note_table": "Table 1 (the candidate)",
+   "companion_mass_msun": "1.32",
+   "companion_mass_68_lo": "1.29",
+   "companion_mass_68_hi": "1.35",
+   "companion_mass_2sigma_lower": "1.26",
+   "companion_mass_note": "dynamical (K1, P, e, astrometric inclination; parallax-free)",
+   "dpac_m2_msun": "1.32",
+   "dpac_m2_lower": "1.27",
+   "dpac_m2_upper": "1.36",
+   "period_days": "971.9",
+   "period_days_err": "1.4",
+   "period_yr": "",
+   "period_basis": "Gaia DR4 DPAC AstroSpectroSB1 orbit; this project's re-fit: 972.5 d",
+   "host": "G subgiant; M1 prior uniform 1.152-1.275 Msun (DPAC nss_masses m1 range)",
+   "a0_over_a1": "1.00",
+   "a0_over_a1_2sigma_lo": "0.97",
+   "a0_over_a1_2sigma_hi": "1.03",
+   "companion_light_max_2sigma_pct": "1.4",
+   "single_star_margin_2sigma": "1.78",
+   "pair_margin_2sigma": "1.13",
+   "dark_test": "photocentre orbit / primary's orbit a0/a1 = 1.00 (2 sigma: 0.97-1.03), so the companion gives at most 1.4 % of the G-band light (2 sigma); one main-sequence star of mass M2 is excluded by a factor 1.78 and an equal pair of them by 1.13 (2-sigma lower bounds)",
+   "main_caveat": "HD 220798 = TOI-254 (TFOPWG false alarm, 20.2 d); AstroSpectroSB1 in DR3 and DR4 (a catalogued SB1). Primary mass uncertain (evolved, metal-rich): with the Gaia FLAME mass (1.0 Msun) M2 is ~1.20 (floor ~1.15). The pair margin (1.13) is the smallest of the five; the luminous-pair exclusion rests mainly on a0/a1 (companion light below ~1.5 %). Archival TRES, NRES, FEROS and APOGEE spectra (eight epochs, phases 0.25-0.57, 2018-2019) follow the Gaia DR4 orbit to within 0.6 km/s (rms 0.37 km/s) with Gaia's systemic velocity and show a single symmetric cross-correlation peak; none covers periastron, and a companion giving less than a few per cent of the light would not show in them.",
+   "earlier_mentions": "",
+   "sources": {
+    "values": "doi:10.5281/zenodo.24905796 GaiaDR4_dark_companion_candidates.csv (row 2436461352756899200; rounded half up as the note prints them)",
+    "phrases": "doi:10.5281/zenodo.24905796 README.md"
+   }
+  },
+  {
+   "id": "343331",
+   "kind": "candidate dark companion",
+   "dcn": true,
+   "name": "",
+   "object": "Gaia DR4 343331100005596800",
+   "gaia_dr4_source_id": "343331100005596800",
+   "summary": "M2 = 1.28 Msun dark companion (secondary list, lower 2-sigma floor), 51.278-d orbit, G dwarf",
+   "zenodo_doi": "10.5281/zenodo.24905796",
+   "published_utc": "2026-12-06",
+   "status": "candidate",
+   "rnaas_doi": "",
+   "ads_url": "",
+   "rnaas_status": "none",
+   "ra_deg": "29.1417041",
+   "dec_deg": "39.2061593",
+   "radec_sexagesimal": "01:56:34.009 +39:12:22.17",
+   "coord_epoch": "J2017.5",
+   "gaia_g": "12.43",
+   "aliases": [
+    "TYC 2816-439-1",
+    "TIC 67462851",
+    "2MASS J01563398+3912221"
+   ],
+   "note_table": "Table 1 (secondary list)",
+   "companion_mass_msun": "1.28",
+   "companion_mass_68_lo": "1.22",
+   "companion_mass_68_hi": "1.34",
+   "companion_mass_2sigma_lower": "1.16",
+   "companion_mass_note": "dynamical (K1, P, e, astrometric inclination; parallax-free)",
+   "dpac_m2_msun": "1.28",
+   "dpac_m2_lower": "1.17",
+   "dpac_m2_upper": "1.36",
+   "period_days": "51.278",
+   "period_days_err": "0.009",
+   "period_yr": "",
+   "period_basis": "Gaia DR4 DPAC AstroSpectroSB1 orbit; this project's re-fit: 51.284 d",
+   "host": "G dwarf; M1 prior uniform 0.816-0.952 Msun (DPAC nss_masses m1 range)",
+   "a0_over_a1": "1.01",
+   "a0_over_a1_2sigma_lo": "0.95",
+   "a0_over_a1_2sigma_hi": "1.08",
+   "companion_light_max_2sigma_pct": "3.2",
+   "single_star_margin_2sigma": "2.04",
+   "pair_margin_2sigma": "1.32",
+   "dark_test": "photocentre orbit / primary's orbit a0/a1 = 1.01 (2 sigma: 0.95-1.08), so the companion gives at most 3.2 % of the G-band light (2 sigma); one main-sequence star of mass M2 is excluded by a factor 2.04 and an equal pair of them by 1.32 (2-sigma lower bounds)",
+   "main_caveat": "A near twin of 2828547783337411200. The RV result is driven by a single epoch; 6 of 37 RVS transits deblended; Gaia RVs only, used in DPAC's AstroSpectroSB1 fit.",
+   "earlier_mentions": "listed (not as a candidate) in the 282-star intermediate sample of Srivastava 2026, Zenodo doi:10.5281/zenodo.24886963 (data/candidates_v1.csv); not in his 85-star gold sample or his candidates",
+   "sources": {
+    "values": "doi:10.5281/zenodo.24905796 GaiaDR4_dark_companion_candidates.csv (row 343331100005596800; rounded half up as the note prints them)",
+    "phrases": "doi:10.5281/zenodo.24905796 README.md"
+   }
+  },
+  {
+   "id": "3495",
+   "kind": "candidate dark companion",
+   "dcn": true,
+   "name": "",
+   "object": "Gaia DR4 3495404982901948416",
+   "gaia_dr4_source_id": "3495404982901948416",
+   "summary": "M2 = 1.18 Msun dark companion (secondary list, lower 2-sigma floor), 35.898-d orbit, G dwarf",
+   "zenodo_doi": "10.5281/zenodo.24905796",
+   "published_utc": "2026-12-06",
+   "status": "candidate",
+   "rnaas_doi": "",
+   "ads_url": "",
+   "rnaas_status": "none",
+   "ra_deg": "193.0649026",
+   "dec_deg": "-27.9878228",
+   "radec_sexagesimal": "12:52:15.577 -27:59:16.16",
+   "coord_epoch": "J2017.5",
+   "gaia_g": "11.57",
+   "aliases": [
+    "TYC 6705-312-1",
+    "TIC 9525012",
+    "2MASS J12521562-2759162"
+   ],
+   "note_table": "Table 1 (secondary list)",
+   "companion_mass_msun": "1.18",
+   "companion_mass_68_lo": "1.13",
+   "companion_mass_68_hi": "1.24",
+   "companion_mass_2sigma_lower": "1.08",
+   "companion_mass_note": "dynamical (K1, P, e, astrometric inclination; parallax-free)",
+   "dpac_m2_msun": "1.19",
+   "dpac_m2_lower": "1.12",
+   "dpac_m2_upper": "1.26",
+   "period_days": "35.898",
+   "period_days_err": "0.006",
+   "period_yr": "",
+   "period_basis": "Gaia DR4 DPAC Orbital+SB1 orbit; this project's re-fit: 35.904 d",
+   "host": "G dwarf; M1 prior uniform 0.944-1.100 Msun (DPAC nss_masses m1 range)",
+   "a0_over_a1": "1.04",
+   "a0_over_a1_2sigma_lo": "0.97",
+   "a0_over_a1_2sigma_hi": "1.11",
+   "companion_light_max_2sigma_pct": "1.5",
+   "single_star_margin_2sigma": "1.84",
+   "pair_margin_2sigma": "1.18",
+   "dark_test": "photocentre orbit / primary's orbit a0/a1 = 1.04 (2 sigma: 0.97-1.11), so the companion gives at most 1.5 % of the G-band light (2 sigma); one main-sequence star of mass M2 is excluded by a factor 1.84 and an equal pair of them by 1.18 (2-sigma lower bounds)",
+   "main_caveat": "DR4 Orbital and SB1 solutions at the same period (DPAC flags 49/54/55, as for 2828547783337411200); DPAC flux ratio below 0; DR4 RUWE 1.7; Gaia RVs only.",
+   "earlier_mentions": "",
+   "sources": {
+    "values": "doi:10.5281/zenodo.24905796 GaiaDR4_dark_companion_candidates.csv (row 3495404982901948416; rounded half up as the note prints them)",
+    "phrases": "doi:10.5281/zenodo.24905796 README.md"
+   }
+  },
+  {
+   "id": "6012",
+   "kind": "candidate dark companion",
+   "dcn": true,
+   "name": "",
+   "object": "Gaia DR4 6012744383779376640",
+   "gaia_dr4_source_id": "6012744383779376640",
+   "summary": "M2 = 1.35 Msun dark companion (secondary list, lower 2-sigma floor), 345.02-d orbit, K dwarf",
+   "zenodo_doi": "10.5281/zenodo.24905796",
+   "published_utc": "2026-12-06",
+   "status": "candidate",
+   "rnaas_doi": "",
+   "ads_url": "",
+   "rnaas_status": "none",
+   "ra_deg": "233.6017026",
+   "dec_deg": "-36.7129374",
+   "radec_sexagesimal": "15:34:24.409 -36:42:46.57",
+   "coord_epoch": "J2017.5",
+   "gaia_g": "13.04",
+   "aliases": [
+    "Gaia DR2 6012744383777728128",
+    "TIC 263063958",
+    "2MASS J15342451-3642462"
+   ],
+   "note_table": "Table 1 (secondary list)",
+   "companion_mass_msun": "1.35",
+   "companion_mass_68_lo": "1.23",
+   "companion_mass_68_hi": "1.47",
+   "companion_mass_2sigma_lower": "1.12",
+   "companion_mass_note": "dynamical (K1, P, e, astrometric inclination; parallax-free)",
+   "dpac_m2_msun": "1.35",
+   "dpac_m2_lower": "1.23",
+   "dpac_m2_upper": "1.48",
+   "period_days": "345.02",
+   "period_days_err": "0.12",
+   "period_yr": "",
+   "period_basis": "Gaia DR4 DPAC AstroSpectroSB1 orbit; this project's re-fit: 344.88 d",
+   "host": "K dwarf; M1 prior uniform 0.620-0.649 Msun (DPAC nss_masses m1 range)",
+   "a0_over_a1": "0.94",
+   "a0_over_a1_2sigma_lo": "0.86",
+   "a0_over_a1_2sigma_hi": "1.05",
+   "companion_light_max_2sigma_pct": "9.7",
+   "single_star_margin_2sigma": "2.51",
+   "pair_margin_2sigma": "1.68",
+   "dark_test": "photocentre orbit / primary's orbit a0/a1 = 0.94 (2 sigma: 0.86-1.05), so the companion gives at most 9.7 % of the G-band light (2 sigma); one main-sequence star of mass M2 is excluded by a factor 2.51 and an equal pair of them by 1.68 (2-sigma lower bounds)",
+   "main_caveat": "The strongest luminous-companion exclusion in either table (mass ratio 2.1, pair margin 1.68). 10 of 39 RVS transits deblended; DPAC flux ratio 0.042 (bounds 0.006-0.078); no independent RV.",
+   "earlier_mentions": "",
+   "sources": {
+    "values": "doi:10.5281/zenodo.24905796 GaiaDR4_dark_companion_candidates.csv (row 6012744383779376640; rounded half up as the note prints them)",
+    "phrases": "doi:10.5281/zenodo.24905796 README.md"
+   }
+  }
+ ],
+ "listed_not_entries": [
+  {
+   "table": "prior_reported",
+   "gaia_dr4_source_id": "2828547783337411200",
+   "description": "G/K dwarf",
+   "refit_m2": "1.34",
+   "refit_m2_68_lo": "1.30",
+   "refit_m2_68_hi": "1.38",
+   "dpac_m2": "1.37",
+   "dpac_m2_lower": "1.33",
+   "dpac_m2_upper": "1.41",
+   "reports": [
+    {
+     "who": "Paliwal 2026",
+     "doi": "10.5281/zenodo.24773378",
+     "when": "2026-12-03 07:55"
+    },
+    {
+     "who": "Kadlec 2026b",
+     "doi": "10.5281/zenodo.24805011",
+     "when": "2026-12-04 06:01"
+    },
+    {
+     "who": "Stahl 2026",
+     "doi": "10.5281/zenodo.24883529",
+     "when": "2026-12-06 02:23"
+    }
+   ],
+   "source": "doi:10.5281/zenodo.24905796 GaiaDR4_dark_companion_candidates.csv (row 2828547783337411200)"
+  },
+  {
+   "table": "prior_reported",
+   "gaia_dr4_source_id": "1106573382943852032",
+   "description": "active G dwarf",
+   "refit_m2": "1.36",
+   "refit_m2_68_lo": "1.30",
+   "refit_m2_68_hi": "1.42",
+   "dpac_m2": "1.35",
+   "dpac_m2_lower": "1.28",
+   "dpac_m2_upper": "1.42",
+   "reports": [
+    {
+     "who": "Paliwal 2026",
+     "doi": "10.5281/zenodo.24773378",
+     "when": "2026-12-03 07:55"
+    },
+    {
+     "who": "Kadlec 2026b",
+     "doi": "10.5281/zenodo.24805011",
+     "when": "2026-12-04 06:01"
+    },
+    {
+     "who": "Stahl 2026",
+     "doi": "10.5281/zenodo.24883529",
+     "when": "2026-12-06 02:23"
+    }
+   ],
+   "source": "doi:10.5281/zenodo.24905796 GaiaDR4_dark_companion_candidates.csv (row 1106573382943852032)"
+  },
+  {
+   "table": "prior_reported",
+   "gaia_dr4_source_id": "2682965155260322688",
+   "description": "K dwarf",
+   "refit_m2": "1.31",
+   "refit_m2_68_lo": "1.22",
+   "refit_m2_68_hi": "1.40",
+   "dpac_m2": "1.27",
+   "dpac_m2_lower": "1.10",
+   "dpac_m2_upper": "1.47",
+   "reports": [
+    {
+     "who": "Kadlec 2026a",
+     "doi": "10.5281/zenodo.24803018",
+     "when": "2026-12-03 23:25"
+    }
+   ],
+   "source": "doi:10.5281/zenodo.24905796 GaiaDR4_dark_companion_candidates.csv (row 2682965155260322688)"
+  },
+  {
+   "table": "prior_reported",
+   "gaia_dr4_source_id": "2350600421024487680",
+   "description": "G dwarf",
+   "refit_m2": "1.35",
+   "refit_m2_68_lo": "1.29",
+   "refit_m2_68_hi": "1.41",
+   "dpac_m2": "1.31",
+   "dpac_m2_lower": "1.22",
+   "dpac_m2_upper": "1.40",
+   "reports": [
+    {
+     "who": "Stahl 2026",
+     "doi": "10.5281/zenodo.24883529",
+     "when": "2026-12-06 02:23"
+    }
+   ],
+   "source": "doi:10.5281/zenodo.24905796 GaiaDR4_dark_companion_candidates.csv (row 2350600421024487680)"
+  },
+  {
+   "table": "prior_reported",
+   "gaia_dr4_source_id": "2804607463830744832",
+   "description": "G turn-off star",
+   "refit_m2": "1.38",
+   "refit_m2_68_lo": "1.33",
+   "refit_m2_68_hi": "1.43",
+   "dpac_m2": "1.41",
+   "dpac_m2_lower": "1.34",
+   "dpac_m2_upper": "1.46",
+   "reports": [
+    {
+     "who": "Srivastava 2026",
+     "doi": "10.5281/zenodo.24886963",
+     "when": "2026-12-06 06:51"
+    }
+   ],
+   "source": "doi:10.5281/zenodo.24905796 GaiaDR4_dark_companion_candidates.csv (row 2804607463830744832)"
+  },
+  {
+   "table": "appendix_dpac",
+   "gaia_dr4_source_id": "3082412751767070720",
+   "description": "F star",
+   "refit_m2": "1.51",
+   "refit_m2_68_lo": "1.42",
+   "refit_m2_68_hi": "1.61",
+   "dpac_m2": "1.51",
+   "dpac_m2_lower": "1.40",
+   "dpac_m2_upper": "1.63",
+   "reports": [
+    {
+     "who": "Rush 2026",
+     "doi": "10.5281/zenodo.24752647",
+     "when": "2026-12-02 14:37"
+    },
+    {
+     "who": "Srivastava 2026",
+     "doi": "10.5281/zenodo.24886963",
+     "when": "2026-12-06 06:51"
+    }
+   ],
+   "source": "doi:10.5281/zenodo.24905796 GaiaDR4_dark_companion_candidates.csv (row 3082412751767070720)"
   }
  ]
 }
