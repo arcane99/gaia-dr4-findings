@@ -14,7 +14,7 @@ predictions, not confirmed discoveries**: read each record's caveats before usin
 | 5 | [4474081489674847360](#event-b-lens-gaia-dr4-4474081489674847360) | lens of event B, 2035-02-17 | submitted | [24843133](https://doi.org/10.5281/zenodo.24843133) |
 | 6 | [5856715196952262784](#event-c-lens-gaia-dr4-5856715196952262784) | lens of event C, 2030-01-28 | submitted | [24843133](https://doi.org/10.5281/zenodo.24843133) |
 | 7 | [5887910884494098432](#event-d-lens-gaia-dr4-5887910884494098432) | lens of event D, 2034-02-23 | submitted | [24843133](https://doi.org/10.5281/zenodo.24843133) |
-| 8 | [3518575511126138240](#tic-398268505-gaia-dr4-3518575511126138240) | eclipsing M-dwarf pair in a triple, 2.8721042 d | candidate | [24873199](https://doi.org/10.5281/zenodo.24873199) |
+| 8 | [3518575511126138240](#tic-398268505-gaia-dr4-3518575511126138240) | eclipsing M-dwarf pair in a triple, 2.8721042 d | submitted | [24873199](https://doi.org/10.5281/zenodo.24873199) |
 | 9 | [3045485305853841536](#tic-178484144-gaia-dr4-3045485305853841536) | transiting companion (~1.5 RJ giant planet or low-mass star), 5.3851832 d | candidate | [24873406](https://doi.org/10.5281/zenodo.24873406) |
 <!-- END summary -->
 
@@ -163,7 +163,7 @@ propagate them with the Gaia DR4 proper motion before pointing. G is the Gaia DR
 - **Third body:** a light-travel-time effect of semi-amplitude 5 ± 1 min on the 749.6-d Gaia DR4 astrometric orbit makes it a hierarchical triple; the third body gives light of its own
 - **Distance:** 97 pc (Gaia DR4 parallax 10.31 mas)
 - **Caveat:** no masses are measured; the light-travel-time amplitude leans most on the 2026 TESS visit (sector 101), whose QLP time stamps were repaired (4.7 ± 0.8 min without it); no usable radial velocities
-- **Status:** candidate
+- **Status:** submitted
 - **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24873199) · RNAAS: -
 
 <img src="figures/fig_tic398.png" width="600" alt="Figure for TIC 398268505 (Gaia DR4 3518575511126138240)">

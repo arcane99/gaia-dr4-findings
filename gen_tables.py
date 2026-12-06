@@ -80,7 +80,7 @@ STATUS = {
     "B": ("submitted", "", "", "submitted (AAS84556)"),
     "C": ("submitted", "", "", "submitted (AAS84556)"),
     "D": ("submitted", "", "", "submitted (AAS84556)"),
-    "tic398": ("candidate", "", "", "not yet submitted"),
+    "tic398": ("submitted", "", "", "submitted (AAS84595)"),
     "tic178": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
