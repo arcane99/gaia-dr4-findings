@@ -20,6 +20,7 @@ predictions, not confirmed discoveries**: read each record's caveats before usin
 | 11 | [343331100005596800](#gaia-dr4-343331100005596800) | dark companion (secondary list), 1.28 Msun, 51.278 d | candidate | [24905796](https://doi.org/10.5281/zenodo.24905796) |
 | 12 | [3495404982901948416](#gaia-dr4-3495404982901948416) | dark companion (secondary list), 1.18 Msun, 35.898 d | candidate | [24905796](https://doi.org/10.5281/zenodo.24905796) |
 | 13 | [6012744383779376640](#gaia-dr4-6012744383779376640) | dark companion (secondary list), 1.35 Msun, 345.02 d | candidate | [24905796](https://doi.org/10.5281/zenodo.24905796) |
+| 14 | [2035388334469594624](#v2874-cyg-gaia-dr4-2035388334469594624) | W UMa eclipsing binary in a triple, 7.6-yr outer orbit | candidate | [24907339](https://doi.org/10.5281/zenodo.24907339) |
 <!-- END summary -->
 
 Machine-readable list: [`findings.csv`](findings.csv). The numbers, dates, positions and names below are read from
@@ -151,10 +152,13 @@ yr around closest approach is listed.
 
 ## Eclipsing binaries and triples
 
-Eclipsing binaries found in TESS full-frame-image light curves (2019 to 2026) whose eclipse times tie them to an
-orbit that Gaia DR4 measured astrometrically. The light-travel-time effect is the common delay of both eclipses as
-the eclipsing pair moves on that outer orbit. Positions are ICRS at epoch J2017.5, the Gaia DR4 reference epoch:
-propagate them with the Gaia DR4 proper motion before pointing. G is the Gaia DR4 mean G magnitude.
+Eclipsing binaries whose eclipse times tie them to an outer orbit seen in the Gaia DR4 astrometry. For TIC 398268505
+the times come from TESS full-frame-image light curves (2019 to 2026) and the orbit is the one Gaia DR4 publishes; for
+V2874 Cyg they come from TESS, ASAS-SN and Gaia DR4 epoch photometry (2015 to 2026) and the orbit is fitted jointly
+with its Gaia DR4 epoch astrometry. The light-travel-time effect is the common delay of both eclipses as the eclipsing
+pair moves on that outer orbit. Positions are ICRS at epoch J2017.5, the Gaia DR4 reference epoch: propagate them with
+the Gaia DR4 proper motion before pointing (V2874 Cyg: an approximate J2000 position, the query centre in its record's
+code). G is the Gaia DR4 mean G magnitude (V2874 Cyg: G as its note prints it).
 
 <!-- BEGIN eb-sections -->
 ### TIC 398268505: Gaia DR4 3518575511126138240
@@ -173,6 +177,24 @@ propagate them with the Gaia DR4 proper motion before pointing. G is the Gaia DR
 <img src="figures/fig_tic398.png" width="600" alt="Figure for TIC 398268505 (Gaia DR4 3518575511126138240)">
 
 *(a) The eclipses on the sector-63 depth scale (grey: data; black: 6-min means; colour: model). (b) Eclipse times, light-travel-time effect removed, against a linear ephemeris, with the model. (c) Sector-mean residuals from the binary model, with the fitted light-travel-time effect (green: median, 68 % band) and the one a dark tertiary would cause (dotted). Figure from the Zenodo record (CC BY 4.0).*
+
+### V2874 Cyg: Gaia DR4 2035388334469594624
+
+- **Position** (approximate, J2000: the query centre in the record's code): RA 297.83200, Dec 34.15842 (19:51:19.68 +34:09:30.3)
+- **Gaia G:** 11.8 (as the note prints it)
+- **Other names:** V2874 Cyg; TIC 83978706; Gaia DR3 2035388334469594624; HAT 199-15419
+- **Eclipsing pair:** a known W UMa-type eclipsing binary, P = 0.33966 d (HATNet, ASAS-SN, GCVS)
+- **Eclipse timing:** 42 eclipse times from TESS, ASAS-SN and Gaia DR4 epoch photometry (2015-2026) follow a light-travel-time orbit: P3 = 7.6 ± 0.4 yr, e = 0.52 ± 0.05, semi-amplitude 710 ± 30 s (a12 sin i = 1.42 ± 0.06 AU), periastron passages 2014.96 and 2022.53
+- **Third body:** in a joint fit the Gaia DR4 epoch astrometry (99 transits) shares this orbit: photocentre semi-major axis 3.5 mas, outer inclination 70.6 ± 1.0 deg, and a measured timing amplitude of 0.91 ± 0.05 times the astrometric prediction; an eclipse-locked photocentre shift (0.30 ± 0.02 of the orbital offset) shows the third body is luminous; mass function 0.050 Msun, so m3 is about 0.65 ± 0.02 Msun (at least 0.6) for a 1.5 Msun inner binary
+- **New:** the identification as a triple, its light-travel-time orbit, and the agreement of that orbit with the Gaia DR4 epoch astrometry and the eclipse-locked photocentre shift
+- **Earlier mentions:** the eclipsing binary itself (HATNet, ASAS-SN, GCVS); a companion implied by the Gaia DR3 astrometric acceleration solution (Gaia DR4 lists no astrometric solution for it); a fitted third-light ratio l3 = 0.38 ± 0.12 in a 2025 neural-network light-curve catalogue (ApJS 277, 51), which does not interpret it as a companion
+- **Caveat:** picked after the fact from a search whose registered outcome was inconclusive; the timing covers 1.4 outer cycles and the second O-C minimum has not yet been observed; the quoted errors are widened over analysis choices; m3 assumes the inner-binary mass; no spectrum or high-resolution image exists
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24907339) · RNAAS: -
+
+<img src="figures/fig_v2874.png" width="600" alt="Figure for V2874 Cyg (Gaia DR4 2035388334469594624)">
+
+*Figure 1 of the note, rendered from its PDF: eclipse timing and Gaia DR4 epoch astrometry described by one orbit (the tied joint fit). Top: O-C of the eclipse minima (TESS, ASAS-SN V and g, Gaia DR4 G) with the joint fit whose timing amplitude is tied to the astrometric orbit (solid) and the fit with a free amplitude (dashed), and residuals. Bottom: Gaia DR4 along-scan abscissae of the 99 transits minus the five-parameter solution, with the orbit model including the eclipse-locked photocentre shift, and residuals. The grey band is the Gaia DR4 time span. Figure from the Zenodo record (CC BY 4.0).*
 <!-- END eb-sections -->
 
 ## Transiting-companion candidates
@@ -308,7 +330,7 @@ Report errors or follow-up via [Issues](https://github.com/arcane99/gaia-dr4-fin
 ## Licences
 
 Our text, tables and figures: CC BY 4.0 (the figures are copied unchanged from the Zenodo records;
-`fig_tic178.png` is Figure 1 of that record's PDF report, rendered as an image). Code
+`fig_tic178.png` and `fig_v2874.png` are Figure 1 of those records' PDFs, rendered as images). Code
 (`gen_tables.py`): MIT. Gaia-derived values (source_ids, positions, magnitudes and values computed from Gaia data)
 keep ESA's terms, CC BY-NC 3.0 IGO (ESA/Gaia/DPAC); credit Gaia DR4 (doi:10.57780/esa-da4c46f). Licences are also
 set per record on Zenodo. This work has made use of data from the European Space Agency (ESA) mission Gaia
@@ -317,5 +339,6 @@ https://www.cosmos.esa.int/web/gaia/dpac/consortium). This work includes data co
 from the Mikulski Archive for Space Telescopes (MAST) at the Space Telescope Science Institute (STScI). Funding for
 the TESS mission is provided by the NASA Explorer Program. STScI is operated by the Association of Universities for
 Research in Astronomy, Inc., under NASA contract NAS 5-26555. The TIC 178484144 entry also quotes the GALAH DR4
-temperature (Buder et al. 2025), which keeps its provider's terms. Data from other surveys named in the
+temperature (Buder et al. 2025), which keeps its provider's terms. The V2874 Cyg entry quotes values derived
+in part from ASAS-SN photometry, which keeps its provider's terms. Data from other surveys named in the
 dark-companion re-fit entries (for example the archival spectra in the HD 220798 caveat) keep their providers' terms.

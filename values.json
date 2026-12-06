@@ -58,6 +58,19 @@
    "checked_against_zenodo": true,
    "title": "Independent epoch-level re-fits of Gaia DR4 dark-companion candidates: four not previously reported, and five reported earlier by others",
    "live_utc": "2026-12-06T20:38:46.399491+00:00"
+  },
+  "v2874": {
+   "doi": "10.5281/zenodo.24907339",
+   "files_md5": {
+    "README.md": "88a6b1477b38385315f27e86b41438ea",
+    "V2874Cyg_fit_results.csv": "f1b348a4e38115b6ed65393afb2aa150",
+    "V2874Cyg_eclipse_timing.csv": "a704c38017b2f3d2ff263ec3085b6138",
+    "V2874Cyg_code.zip": "367f8f01e176672c553a6bb680c9880a",
+    "V2874Cyg_triple_note.pdf": "70b23cfad344861a4620bbc08328b59c"
+   },
+   "checked_against_zenodo": true,
+   "title": "V2874 Cyg is a hierarchical triple: a 7.6 yr light-travel-time orbit that matches its Gaia DR4 astrometric orbit",
+   "live_utc": "2026-12-06T21:33:59.243560+00:00"
   }
  },
  "macros_used": {
@@ -222,7 +235,15 @@
    "tmid_e": "0.00275",
    "vmag": "13.2"
   },
-  "dcn": {}
+  "dcn": {},
+  "v2874": {
+   "P3": "7.6",
+   "Pin": "0.33966",
+   "gaia": "2035388334469594624",
+   "hat": "199-15419",
+   "n_oc": "42",
+   "tic": "83978706"
+  }
  },
  "entries": [
   {
@@ -876,6 +897,78 @@
    "sources": {
     "values": "doi:10.5281/zenodo.24905796 GaiaDR4_dark_companion_candidates.csv (row 6012744383779376640; rounded half up as the note prints them)",
     "phrases": "doi:10.5281/zenodo.24905796 README.md"
+   }
+  },
+  {
+   "id": "v2874",
+   "kind": "eclipsing binary in a hierarchical triple",
+   "name": "V2874 Cyg",
+   "ltte_fit": true,
+   "object": "Gaia DR4 2035388334469594624",
+   "gaia_dr4_source_id": "2035388334469594624",
+   "summary": "known W UMa eclipsing binary (P = 0.33966 d) in a hierarchical triple: a 7.6-yr light-travel-time orbit that matches its Gaia DR4 epoch astrometry",
+   "what": "W UMa eclipsing binary in a triple, 7.6-yr outer orbit",
+   "tic": "83978706",
+   "zenodo_doi": "10.5281/zenodo.24907339",
+   "published_utc": "2026-12-06",
+   "status": "candidate",
+   "rnaas_doi": "",
+   "ads_url": "",
+   "rnaas_status": "none",
+   "ra_deg": "297.83200",
+   "dec_deg": "34.15842",
+   "radec_sexagesimal": "19:51:19.68 +34:09:30.3",
+   "coord_epoch": "J2000 (approximate)",
+   "ra_deg_j2000": "297.83200",
+   "dec_deg_j2000": "34.15842",
+   "gaia_g": "11.8",
+   "aliases": [
+    "V2874 Cyg",
+    "TIC 83978706",
+    "Gaia DR3 2035388334469594624",
+    "HAT 199-15419"
+   ],
+   "period_days": "0.33966",
+   "period_days_err": "",
+   "period_yr": "",
+   "period_basis": "the eclipsing pair's period as the record's README gives it; the outer period is P3",
+   "outer_period_yr": "7.6",
+   "outer_period_yr_err": "0.4",
+   "outer_eccentricity": "0.52",
+   "outer_eccentricity_err": "0.05",
+   "ltte_semi_amplitude_s": "710",
+   "ltte_semi_amplitude_err_s": "30",
+   "a12_sini_au": "1.42",
+   "a12_sini_err_au": "0.06",
+   "periastron_passages_yr": "2014.96; 2022.53",
+   "outer_inclination_deg": "70.6",
+   "outer_inclination_err_deg": "1.0",
+   "photocentre_a0_mas": "3.5",
+   "timing_amplitude_ratio": "0.91",
+   "timing_amplitude_ratio_err": "0.05",
+   "eclipse_photocentre_ratio": "0.30",
+   "eclipse_photocentre_ratio_err": "0.02",
+   "mass_function_msun": "0.050",
+   "m3_msun_for_1p5_inner": "0.65",
+   "m3_err_msun": "0.02",
+   "m3_min_msun_for_1p5_inner": "0.6",
+   "n_oc_points": "42",
+   "pair": "a known W UMa-type eclipsing binary, P = 0.33966 d (HATNet, ASAS-SN, GCVS)",
+   "timing": "42 eclipse times from TESS, ASAS-SN and Gaia DR4 epoch photometry (2015-2026) follow a light-travel-time orbit: P3 = 7.6 ± 0.4 yr, e = 0.52 ± 0.05, semi-amplitude 710 ± 30 s (a12 sin i = 1.42 ± 0.06 AU), periastron passages 2014.96 and 2022.53",
+   "third_body": "in a joint fit the Gaia DR4 epoch astrometry (99 transits) shares this orbit: photocentre semi-major axis 3.5 mas, outer inclination 70.6 ± 1.0 deg, and a measured timing amplitude of 0.91 ± 0.05 times the astrometric prediction; an eclipse-locked photocentre shift (0.30 ± 0.02 of the orbital offset) shows the third body is luminous; mass function 0.050 Msun, so m3 is about 0.65 ± 0.02 Msun (at least 0.6) for a 1.5 Msun inner binary",
+   "new": "the identification as a triple, its light-travel-time orbit, and the agreement of that orbit with the Gaia DR4 epoch astrometry and the eclipse-locked photocentre shift",
+   "earlier_mentions": "the eclipsing binary itself (HATNet, ASAS-SN, GCVS); a companion implied by the Gaia DR3 astrometric acceleration solution (Gaia DR4 lists no astrometric solution for it); a fitted third-light ratio l3 = 0.38 ± 0.12 in a 2025 neural-network light-curve catalogue (ApJS 277, 51), which does not interpret it as a companion",
+   "main_caveat": "picked after the fact from a search whose registered outcome was inconclusive; the timing covers 1.4 outer cycles and the second O-C minimum has not yet been observed; the quoted errors are widened over analysis choices; m3 assumes the inner-binary mass; no spectrum or high-resolution image exists",
+   "figure": "figures/fig_v2874.png",
+   "figure_sha256": "4e03b5d7368185f78911b0b8391bd25a3c6d80d378081006282927b1d293e86d",
+   "figure_bytes": 157411,
+   "figure_source": "doi:10.5281/zenodo.24907339 V2874Cyg_triple_note.pdf, page 2 (Figure 1), rendered with pdftoppm -r 200, crop x 270 y 334 W 1116 H 1386 px",
+   "caption": "Figure 1 of the note, rendered from its PDF: eclipse timing and Gaia DR4 epoch astrometry described by one orbit (the tied joint fit). Top: O-C of the eclipse minima (TESS, ASAS-SN V and g, Gaia DR4 G) with the joint fit whose timing amplitude is tied to the astrometric orbit (solid) and the fit with a free amplitude (dashed), and residuals. Bottom: Gaia DR4 along-scan abscissae of the 99 transits minus the five-parameter solution, with the orbit model including the eclipse-locked photocentre shift, and residuals. The grey band is the Gaia DR4 time span.",
+   "sources": {
+    "names_and_periods": "doi:10.5281/zenodo.24907339 README.md (phrases in gen_tables.py TRIPLES)",
+    "orbit_values": "doi:10.5281/zenodo.24907339 V2874Cyg_fit_results.csv (quoted_value, quoted_err; rounded half up as the note prints them)",
+    "position": "doi:10.5281/zenodo.24907339 V2874Cyg_code.zip/code/fetch_phot.py (query centre, 5 decimals; approximate, J2000)",
+    "g_caveats_earlier_mentions": "doi:10.5281/zenodo.24907339 V2874Cyg_triple_note.pdf (phrases in gen_tables.py TRIPLES; checked with pdftotext in this run)"
    }
   }
  ],

@@ -99,3 +99,14 @@ references:
     publisher:
       name: Zenodo
     url: "https://doi.org/10.5281/zenodo.24905796"
+  - type: report
+    title: "V2874 Cyg is a hierarchical triple: a 7.6 yr light-travel-time orbit that matches its Gaia DR4 astrometric orbit"
+    authors:
+      - family-names: Badul
+        given-names: Adhir
+    doi: 10.5281/zenodo.24907339
+    date-released: 2026-12-06
+    year: 2026
+    publisher:
+      name: Zenodo
+    url: "https://doi.org/10.5281/zenodo.24907339"

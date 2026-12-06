@@ -27,13 +27,23 @@ The dark-companion re-fit note's record also holds loose files (FILE_RECORDS, md
                          appendix), rounded as the note prints them (DCN below);
   - README.md            the phrases that tie the CSV to the record's own summary.
 
+The V2874 Cyg record also holds loose files (FILE_RECORDS, md5 pinned):
+  - README.md            the names, the inner period and the outer period, captured from phrases
+                         of the published text (TRIPLES below); a phrase not found stops the run;
+  - V2874Cyg_fit_results.csv  every orbit value, as the note quotes it (column quoted_value);
+  - V2874Cyg_eclipse_timing.csv  its row count is the number of O-C points;
+  - V2874Cyg_code.zip    the position: the query centre in code/fetch_phot.py (approximate, J2000);
+  - the note PDF         G, the caveats and the earlier mentions are phrases of the note, checked
+                         with poppler's pdftotext, and its Figure 1 rendered with pdftoppm, both
+                         with --render-pdf-figures; the PNG is pinned by sha256.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
     python gen_tables.py --offline        # no network: skip the Zenodo checksum check
-    python gen_tables.py --render-pdf-figures   # re-render figures taken from a PDF
+    python gen_tables.py --render-pdf-figures   # re-render figures taken from a PDF and check PDF phrases
 
-Needs only the Python 3 standard library (and pdftoppm for --render-pdf-figures).
+Needs only the Python 3 standard library (and pdftoppm and pdftotext for --render-pdf-figures).
 Licence: MIT (see README).
 """
 import argparse
@@ -77,6 +87,13 @@ FILE_RECORDS = {
         "GaiaDR4_dark_companion_candidates_columns.csv": "7835280324416853710bd1e2a8ae76fe",
         "README.md": "c4a237d08000f93290e4e5c8443fc9a9",
     }},
+    "v2874": {"record": "24907339", "files": {
+        "README.md": "88a6b1477b38385315f27e86b41438ea",
+        "V2874Cyg_fit_results.csv": "f1b348a4e38115b6ed65393afb2aa150",
+        "V2874Cyg_eclipse_timing.csv": "a704c38017b2f3d2ff263ec3085b6138",
+        "V2874Cyg_code.zip": "367f8f01e176672c553a6bb680c9880a",
+        "V2874Cyg_triple_note.pdf": "70b23cfad344861a4620bbc08328b59c",
+    }},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -98,6 +115,7 @@ STATUS = {
     "343331": ("candidate", "", "", "none"),
     "3495": ("candidate", "", "", "none"),
     "6012": ("candidate", "", "", "none"),
+    "v2874": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
@@ -108,7 +126,9 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  # "created"): 24873406 went live 2026-12-06 03:58 UTC; its metadata date is 2026-12-05.
                  "tic178": "2026-12-06",
                  # 24905796 went live 2026-12-06 20:38 UTC.
-                 "dcn": "2026-12-06"}
+                 "dcn": "2026-12-06",
+                 # 24907339 went live 2026-12-06 21:33 UTC.
+                 "v2874": "2026-12-06"}
 
 # ---------------------------------------------------------------- dark companions
 # {Macro} is replaced by the value printed in that package's note/numbers.tex.
@@ -342,11 +362,108 @@ TRANSITS = [
     },
 ]
 TC_KIND = "transiting-companion candidate"
+
+# ---------------------------------------------------------------- eclipsing binaries with a light-travel-time orbit
+# A known eclipsing binary whose eclipse times follow a light-travel-time orbit that its Gaia DR4 epoch astrometry
+# also describes (record of loose files). Names and periods are captured from the published README.md ("capture",
+# as in TRANSITS); every orbit value is the note's quoted value in V2874Cyg_fit_results.csv ("fit": parameter ->
+# decimals as the note prints them); the position is the query centre in the record's code/fetch_phot.py. G, the
+# caveats and the earlier mentions are phrases of the note ("pdf_phrases"), checked with pdftotext when run with
+# --render-pdf-figures, as the figure is.
+TRIPLES = [
+    {
+        "key": "v2874",
+        "name": "V2874 Cyg",
+        "source_id": "2035388334469594624",
+        "tic": "83978706",
+        "capture": [
+            ("README.md", "V2874 Cyg = TIC {tic:int} = Gaia DR4 (and DR3) {gaia:int} = HAT {hat:hat}, a known W "
+                          "UMa-type eclipsing binary (P = {Pin} d)"),
+            ("README.md", "follow a {P3} yr light-travel-time orbit that also describes its Gaia DR4 epoch astrometry"),
+            ("README.md", "the {n_oc:int} eclipse-timing O-C points"),
+        ],
+        "anchors": [
+            ("README.md", "Its eclipse times (TESS, ASAS-SN, Gaia DR4 epoch photometry, 2015-2026)"),
+            ("README.md", "Read the caveats in Section 1 of the note"),
+        ],
+        "fit": {  # name: (parameter in V2874Cyg_fit_results.csv, decimals of the value, decimals of the error)
+            "P3": ("P3 (outer period)", 1, 1),
+            "e": ("e (outer eccentricity)", 2, 2),
+            "A": ("light-time semi-amplitude", 0, 0),
+            "a12": ("a12 sin i", 2, 2),
+            "T1": ("periastron passage 1", 2, None),
+            "T2": ("periastron passage 2", 2, None),
+            "inc": ("inclination (outer)", 1, 1),
+            "a0": ("a0 (photocentre semi-major axis)", 1, None),
+            "kappa": ("kappa (eclipse-locked photocentre shift / orbital offset)", 2, 2),
+            "ratio": ("measured / predicted timing amplitude", 2, 2),
+            "fm": ("mass function", 3, None),
+            "m3": ("m3 for a 1.5 Msun inner binary", 2, 2),
+            "m3min": ("minimum m3 for a 1.5 Msun inner binary", 1, None),
+        },
+        "fit_rows_required": ["chi2 astrometry (99 transits)", "chi2 timing ({n_oc} points)"],
+        "gaia_g": "11.8",
+        "pdf": "V2874Cyg_triple_note.pdf",
+        "pdf_phrases": [
+            "(TIC {tic}, Gaia DR4 {gaia}; G = 11.8) is a known W UMa-type eclipsing binary with P = {Pin} d",
+            "New: the identification of V2874 Cyg as a triple; its light-travel-time orbit; and the agreement of "
+            "that orbit, in period, shape, orientation and amplitude, with the Gaia DR4 epoch astrometry and the "
+            "eclipse-locked photocentre shift",
+            "the eclipsing binary (HATNet, ASAS-SN, GCVS)",
+            "which Gaia DR3 implied with an astrometric acceleration solution (Gaia DR4 lists no astrometric "
+            "solution for it)",
+            "a fitted third-light ratio l3 = 0.38", "ApJS 277, 51",
+            "and that work does not interpret it as a companion",
+            "The star was picked after the fact from a search whose registered outcome was inconclusive",
+            "The timing covers 1.4 outer cycles, and the second O-C minimum has not yet been observed",
+            "The quoted errors are widened to cover the spread between analysis choices",
+            "The third-body mass assumes the inner-binary mass",
+            "No spectrum or high-resolution image exists",
+            "epoch astrometry (99 transits, 2014.9", "The mass function is {fm}",
+            "the measured timing amplitude is {ratio}",
+        ],
+        "summary": "known W UMa eclipsing binary (P = {Pin} d) in a hierarchical triple: a {P3}-yr light-travel-time "
+                   "orbit that matches its Gaia DR4 epoch astrometry",
+        "what": "W UMa eclipsing binary in a triple, {P3}-yr outer orbit",
+        "pair": "a known W UMa-type eclipsing binary, P = {Pin} d (HATNet, ASAS-SN, GCVS)",
+        "timing": "{n_oc} eclipse times from TESS, ASAS-SN and Gaia DR4 epoch photometry (2015-2026) follow a "
+                  "light-travel-time orbit: P3 = {P3} ± {P3_e} yr, e = {e} ± {e_e}, semi-amplitude {A} ± {A_e} s "
+                  "(a12 sin i = {a12} ± {a12_e} AU), periastron passages {T1} and {T2}",
+        "third": "in a joint fit the Gaia DR4 epoch astrometry (99 transits) shares this orbit: photocentre "
+                 "semi-major axis {a0} mas, outer inclination {inc} ± {inc_e} deg, and a measured timing amplitude "
+                 "of {ratio} ± {ratio_e} times the astrometric prediction; an eclipse-locked photocentre shift "
+                 "({kappa} ± {kappa_e} of the orbital offset) shows the third body is luminous; mass function "
+                 "{fm} Msun, so m3 is about {m3} ± {m3_e} Msun (at least {m3min}) for a 1.5 Msun inner binary",
+        "new": "the identification as a triple, its light-travel-time orbit, and the agreement of that orbit with "
+               "the Gaia DR4 epoch astrometry and the eclipse-locked photocentre shift",
+        "earlier": "the eclipsing binary itself (HATNet, ASAS-SN, GCVS); a companion implied by the Gaia DR3 "
+                   "astrometric acceleration solution (Gaia DR4 lists no astrometric solution for it); a fitted "
+                   "third-light ratio l3 = 0.38 ± 0.12 in a 2025 neural-network light-curve catalogue (ApJS 277, 51), "
+                   "which does not interpret it as a companion",
+        "caveat": "picked after the fact from a search whose registered outcome was inconclusive; the timing covers "
+                  "1.4 outer cycles and the second O-C minimum has not yet been observed; the quoted errors are "
+                  "widened over analysis choices; m3 assumes the inner-binary mass; no spectrum or high-resolution "
+                  "image exists",
+        "period_basis": "the eclipsing pair's period as the record's README gives it; the outer period is P3",
+        # Figure 1 of the note PDF (page 2), rendered with pdftoppm -r 200 and cropped to the figure with its
+        # title and axis labels (x, y, width, height in pixels at 200 dpi): the caption is not part of the image.
+        "figure": {"name": "fig_v2874.png", "pdf": "V2874Cyg_triple_note.pdf", "label": "Figure 1",
+                   "page": 2, "dpi": 200, "crop_px": (270, 334, 1116, 1386),
+                   "sha256": "4e03b5d7368185f78911b0b8391bd25a3c6d80d378081006282927b1d293e86d"},
+        "caption": "Figure 1 of the note, rendered from its PDF: eclipse timing and Gaia DR4 epoch astrometry "
+                   "described by one orbit (the tied joint fit). Top: O-C of the eclipse minima (TESS, ASAS-SN V and "
+                   "g, Gaia DR4 G) with the joint fit whose timing amplitude is tied to the astrometric orbit (solid) "
+                   "and the fit with a free amplitude (dashed), and residuals. Bottom: Gaia DR4 along-scan abscissae "
+                   "of the 99 transits minus the five-parameter solution, with the orbit model including the "
+                   "eclipse-locked photocentre shift, and residuals. The grey band is the Gaia DR4 time span.",
+    },
+]
 CAPTURE = {
     "num": r"[-+]?\d+(?:\.\d+)?",
     "int": r"\d+",
     "list": r"\d+(?:, \d+)* and \d+",
     "twomass": r"2MASS J\d{8}[-+]\d{7}",
+    "hat": r"\d{3}-\d{5}",
 }
 
 # ---------------------------------------------------------------- dark-companion re-fit note (one record, ten systems)
@@ -691,6 +808,51 @@ def check_ephemeris(rec, name):
             "sigma": "%g" % sig[0] if len(sig) == 1 else "%g-%g" % (sig[0], sig[-1])}
 
 
+def fit_values(rec, spec):
+    """The note's quoted values from V2874Cyg_fit_results.csv, rounded (half up) as the note prints them."""
+    rows = {r["parameter"]: r for r in csv.DictReader(io.StringIO(rec.text("V2874Cyg_fit_results.csv")))}
+    out = {}
+    for name, (param, dp, dpe) in spec["fit"].items():
+        if param not in rows or not rows[param]["quoted_value"]:
+            die("%s: no quoted value for %r in the fit results" % (rec.key, param))
+        out[name] = rnd(rows[param]["quoted_value"], dp)
+        if dpe is not None:
+            if not rows[param]["quoted_err"]:
+                die("%s: no quoted error for %r" % (rec.key, param))
+            out[name + "_e"] = rnd(rows[param]["quoted_err"], dpe)
+    for param in spec["fit_rows_required"]:
+        if rec.fill(param) not in rows:
+            die("%s: no row %r in the fit results" % (rec.key, rec.fill(param)))
+    return out
+
+
+def code_position(rec, member="code/fetch_phot.py"):
+    """RA, Dec (degrees, as strings) of the query centre in the record's code zip."""
+    with zipfile.ZipFile(rec.path("V2874Cyg_code.zip")) as z:
+        text = z.read(member).decode("utf-8")
+    m = re.search(r"^RA, DEC = (\d+\.\d+), ([-+]?\d+\.\d+)$", text, re.M)
+    if not m:
+        die("%s: no 'RA, DEC = ...' line in %s" % (rec.key, member))
+    return m.group(1), m.group(2), "doi:%s V2874Cyg_code.zip/%s" % (rec.doi, member)
+
+
+def pdf_phrases(rec, pdf, phrases, values, render):
+    """Each phrase (with {name} values filled) must be in the note's text layer (pdftotext). Only with
+    --render-pdf-figures, as poppler is then needed anyway; returns whether the check ran."""
+    if not render:
+        return False
+    exe = shutil.which("pdftotext")
+    if not exe:
+        die("--render-pdf-figures needs poppler's pdftotext on PATH")
+    text = flat(subprocess.run([exe, "-enc", "UTF-8", str(rec.path(pdf)), "-"], check=True,
+                               capture_output=True).stdout.decode("utf-8")).replace("\u2212", "-")  # TeX minus
+    for p in phrases:
+        phrase = flat(re.sub(r"\{(\w+)\}", lambda mm: values[mm.group(1)], p))
+        if phrase not in text:
+            die("%s: phrase not in the note PDF: %r" % (rec.key, phrase))
+    return True
+
+
 def pdf_figure(rec, spec, render):
     """A figure of the record's PDF, rendered by pdftoppm; the PNG is pinned by its sha256."""
     out = HERE / "figures" / spec["name"]
@@ -900,6 +1062,67 @@ def build(pkgs, write_figures=True, recs=None, render=False):
         })
     if recs and DCN["key"] in recs:
         entries += build_dcn(recs[DCN["key"]])
+    # after the re-fit note's entries: entries are listed in the order their records went live
+    for spec in TRIPLES:
+        rec = recs[spec["key"]]
+        for name, template in spec["capture"]:
+            rec.capture(name, template)
+        for name, template in spec["anchors"]:
+            rec.require(name, template)
+        sid, tic = spec["source_id"], spec["tic"]
+        if rec.v("gaia") != sid or rec.v("tic") != tic:
+            die("%s: the record's ids are TIC %s / Gaia %s" % (rec.key, rec.v("tic"), rec.v("gaia")))
+        n_rows = len(list(csv.DictReader(io.StringIO(rec.text("V2874Cyg_eclipse_timing.csv")))))
+        if str(n_rows) != rec.v("n_oc"):
+            die("%s: %d O-C rows, the README says %s" % (rec.key, n_rows, rec.v("n_oc")))
+        fv = fit_values(rec, spec)
+        if fv["P3"] != rec.v("P3"):
+            die("%s: P3 is %s in the fit results and %s in the README" % (rec.key, fv["P3"], rec.v("P3")))
+        vals = dict(rec.captured, **fv)
+
+        def fill(t):
+            return re.sub(r"\{(\w+)\}", lambda mm: vals[mm.group(1)], t)
+        checked = pdf_phrases(rec, spec["pdf"], spec["pdf_phrases"], vals, render)
+        ra_s, dec_s, pos_src = code_position(rec)
+        ra, dec = float(ra_s), float(dec_s)
+        fig, fig_out, fig_src = pdf_figure(rec, spec["figure"], render)
+        st = STATUS[spec["key"]]
+        entries.append({
+            "id": spec["key"], "kind": EB_KIND, "name": spec["name"], "ltte_fit": True,
+            "object": "Gaia DR4 " + sid, "gaia_dr4_source_id": sid,
+            "summary": fill(spec["summary"]), "what": fill(spec["what"]), "tic": tic,
+            "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[spec["key"]],
+            "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+            "ra_deg": ra_s, "dec_deg": dec_s, "radec_sexagesimal": sexagesimal(ra, dec, 2, 1),
+            "coord_epoch": "J2000 (approximate)", "ra_deg_j2000": ra_s, "dec_deg_j2000": dec_s,
+            "gaia_g": spec["gaia_g"],
+            "aliases": [spec["name"], "TIC " + tic, "Gaia DR3 " + sid, "HAT " + rec.v("hat")],
+            "period_days": rec.v("Pin"), "period_days_err": "", "period_yr": "",
+            "period_basis": spec["period_basis"],
+            "outer_period_yr": fv["P3"], "outer_period_yr_err": fv["P3_e"],
+            "outer_eccentricity": fv["e"], "outer_eccentricity_err": fv["e_e"],
+            "ltte_semi_amplitude_s": fv["A"], "ltte_semi_amplitude_err_s": fv["A_e"],
+            "a12_sini_au": fv["a12"], "a12_sini_err_au": fv["a12_e"],
+            "periastron_passages_yr": "%s; %s" % (fv["T1"], fv["T2"]),
+            "outer_inclination_deg": fv["inc"], "outer_inclination_err_deg": fv["inc_e"],
+            "photocentre_a0_mas": fv["a0"],
+            "timing_amplitude_ratio": fv["ratio"], "timing_amplitude_ratio_err": fv["ratio_e"],
+            "eclipse_photocentre_ratio": fv["kappa"], "eclipse_photocentre_ratio_err": fv["kappa_e"],
+            "mass_function_msun": fv["fm"], "m3_msun_for_1p5_inner": fv["m3"], "m3_err_msun": fv["m3_e"],
+            "m3_min_msun_for_1p5_inner": fv["m3min"], "n_oc_points": rec.v("n_oc"),
+            "pair": fill(spec["pair"]), "timing": fill(spec["timing"]), "third_body": fill(spec["third"]),
+            "new": spec["new"], "earlier_mentions": spec["earlier"], "main_caveat": spec["caveat"],
+            "figure": "figures/" + fig_out.name, "figure_sha256": sha256(fig), "figure_bytes": len(fig),
+            "figure_source": fig_src, "caption": spec["caption"],
+            "sources": {"names_and_periods": rec.src("README.md") + " (phrases in gen_tables.py TRIPLES)",
+                        "orbit_values": rec.src("V2874Cyg_fit_results.csv") + " (quoted_value, quoted_err; "
+                                        "rounded half up as the note prints them)",
+                        "position": pos_src + " (query centre, 5 decimals; approximate, J2000)",
+                        "g_caveats_earlier_mentions": rec.src(spec["pdf"]) + " (phrases in gen_tables.py TRIPLES; "
+                                                      "%s)" % ("checked with pdftotext in this run" if checked else
+                                                               "checked with pdftotext only with "
+                                                               "--render-pdf-figures")},
+        })
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
@@ -1046,6 +1269,8 @@ def heading(e):
         return "%s: Gaia DR4 %s" % (e["name"], e["gaia_dr4_source_id"])
     if e["kind"] == "candidate dark companion":
         return "Gaia DR4 %s" % e["gaia_dr4_source_id"]
+    if e["kind"] == EB_KIND and e.get("name"):
+        return "%s: Gaia DR4 %s" % (e["name"], e["gaia_dr4_source_id"])
     if e["kind"] == EB_KIND:
         return "TIC %s: Gaia DR4 %s" % (e["tic"], e["gaia_dr4_source_id"])
     if e["kind"] == TC_KIND:
@@ -1137,6 +1362,28 @@ def render_blocks(entries):
 
     out = []
     for e in ebs:
+        if e.get("ltte_fit"):
+            out.append(NL.join([
+                "### " + heading(e), "",
+                "- **Position** (approximate, J2000: the query centre in the record's code): RA %s, Dec %s (%s)" % (
+                    e["ra_deg"], e["dec_deg"], e["radec_sexagesimal"]),
+                "- **Gaia G:** %s (as the note prints it)" % e["gaia_g"],
+                "- **Other names:** %s" % "; ".join(e["aliases"]),
+                "- **Eclipsing pair:** %s" % e["pair"],
+                "- **Eclipse timing:** %s" % e["timing"],
+                "- **Third body:** %s" % e["third_body"],
+                "- **New:** %s" % e["new"],
+                "- **Earlier mentions:** %s" % e["earlier_mentions"],
+                "- **Caveat:** %s" % e["main_caveat"],
+                "- **Status:** %s" % status_cell(e),
+                "- **Papers:** %s" % papers(e),
+                "",
+                '<img src="%s" width="600" alt="Figure for %s (Gaia DR4 %s)">' % (
+                    e["figure"], e["name"], e["gaia_dr4_source_id"]),
+                "",
+                "*%s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
+            ]))
+            continue
         out.append(NL.join([
             "### " + heading(e), "",
             "- **Position** (ICRS, J2017.5): RA %s, Dec %s (%s)" % (e["ra_deg"], e["dec_deg"], e["radec_sexagesimal"]),
@@ -1257,6 +1504,13 @@ CSV_COLUMNS = [
     "note_table", "dpac_m2_msun", "dpac_m2_lower", "dpac_m2_upper", "a0_over_a1", "a0_over_a1_2sigma_lo",
     "a0_over_a1_2sigma_hi", "companion_light_max_2sigma_pct", "single_star_margin_2sigma", "pair_margin_2sigma",
     "earlier_mentions",
+    # eclipsing binary with a light-travel-time orbit (added with V2874 Cyg; appended so earlier columns keep
+    # their places)
+    "outer_period_yr", "outer_period_yr_err", "outer_eccentricity", "outer_eccentricity_err",
+    "ltte_semi_amplitude_s", "ltte_semi_amplitude_err_s", "a12_sini_au", "a12_sini_err_au", "periastron_passages_yr",
+    "outer_inclination_deg", "outer_inclination_err_deg", "photocentre_a0_mas", "timing_amplitude_ratio",
+    "timing_amplitude_ratio_err", "eclipse_photocentre_ratio", "eclipse_photocentre_ratio_err", "mass_function_msun",
+    "m3_msun_for_1p5_inner", "m3_err_msun", "m3_min_msun_for_1p5_inner", "n_oc_points", "new",
 ]
 
 
