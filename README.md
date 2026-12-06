@@ -15,6 +15,7 @@ predictions, not confirmed discoveries**: read each record's caveats before usin
 | 6 | [5856715196952262784](#event-c-lens-gaia-dr4-5856715196952262784) | lens of event C, 2030-01-28 | submitted | [24843133](https://doi.org/10.5281/zenodo.24843133) |
 | 7 | [5887910884494098432](#event-d-lens-gaia-dr4-5887910884494098432) | lens of event D, 2034-02-23 | submitted | [24843133](https://doi.org/10.5281/zenodo.24843133) |
 | 8 | [3518575511126138240](#tic-398268505-gaia-dr4-3518575511126138240) | eclipsing M-dwarf pair in a triple, 2.8721042 d | candidate | [24873199](https://doi.org/10.5281/zenodo.24873199) |
+| 9 | [3045485305853841536](#tic-178484144-gaia-dr4-3045485305853841536) | transiting companion (~1.5 RJ giant planet or low-mass star), 5.3851832 d | candidate | [24873406](https://doi.org/10.5281/zenodo.24873406) |
 <!-- END summary -->
 
 Machine-readable list: [`findings.csv`](findings.csv). The numbers, dates, positions and names below are read from
@@ -170,6 +171,32 @@ propagate them with the Gaia DR4 proper motion before pointing. G is the Gaia DR
 *(a) The eclipses on the sector-63 depth scale (grey: data; black: 6-min means; colour: model). (b) Eclipse times, light-travel-time effect removed, against a linear ephemeris, with the model. (c) Sector-mean residuals from the binary model, with the fitted light-travel-time effect (green: median, 68 % band) and the one a dark tertiary would cause (dotted). Figure from the Zenodo record (CC BY 4.0).*
 <!-- END eb-sections -->
 
+## Transiting-companion candidates
+
+Transit-like dips found in TESS full-frame-image light curves and vetted against archival data (Gaia DR3 and DR4,
+archival spectra, ground photometry). A companion of about Jupiter's size can be a giant planet or a low-mass star:
+only radial velocities can tell which, so each record gives transit and quadrature times for planning them.
+Positions are J2000, to the precision the record gives; G is the Gaia mean G magnitude.
+
+<!-- BEGIN tc-sections -->
+### TIC 178484144: Gaia DR4 3045485305853841536
+
+- **Position** (J2000): RA 108.56521, Dec -11.26869 (07:14:15.65 -11:16:07.3)
+- **Magnitudes:** Gaia G 13.02; V 13.2
+- **Other names:** TIC 178484144; Gaia DR3 3045485305853841536; 2MASS J07141565-1116071
+- **Transit:** a 3660 ± 160 ppm (QLP; adopted pipeline systematic +700 / -400 ppm), 7.2-h transit-like dip every 5.3851832 ± 0.0000161 d (T_mid 2459315.56048 ± 0.00275 BJD_TDB) in TESS sectors 7, 33 and 87
+- **Companion:** about 1.5 RJ (1.49 ± 0.15 RJ; 1.4-1.6 RJ across the depth systematic): an inflated hot Jupiter or a 0.13-0.16 Msun star
+- **Host:** evolved F star, Teff 6083 K (GALAH DR4); adopted R* = 2.7 ± 0.25 Rsun, M* = 1.6 ± 0.15 Msun; distance about 1.18 kpc (Gaia DR3 parallax)
+- **Caveat:** unverified by spectroscopy, and not a TOI or a CTOI; a ~250 ppm (2.4 sigma) dip at phase 0.5 in sectors 7 and 33 (absent in sector 87); a bound companion seen in the Gaia DR4 astrometry (5.2 sigma acceleration); Gaia RVS epochs (K 2.8 ± 2.0 km/s) disfavour, but do not rule out, a stellar companion
+- **Ephemeris:** predicted times of 27 transits (2026-12-08 to 2027-04-27) and of the quadratures (phases 0.25 and 0.75) are in the record's `ephem_178484144_2026-27.csv` (realistic error 20-21 min)
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24873406) · RNAAS: -
+
+<img src="figures/fig_tic178.png" width="600" alt="Figure for TIC 178484144 (Gaia DR4 3045485305853841536)">
+
+*Figure 1 of the report, rendered from its PDF: QLP SAP light curves folded on the fitted ephemeris, one column per sector (S7, S33, S87). Top: the transit with the fitted model (orange). Bottom: the same data around phase 0.5; the blue band is the box used to measure a phase-0.5 dip. Grey: individual points; black: means in 0.75-h (top) and 1-h (bottom) bins. Figure from the Zenodo record (CC BY 4.0).*
+<!-- END tc-sections -->
+
 ## Status
 
 Each entry has one status: **candidate** (Zenodo record published), **submitted** (note submitted to Research Notes
@@ -195,7 +222,8 @@ Report errors or follow-up via [Issues](https://github.com/arcane99/gaia-dr4-fin
 
 ## Licences
 
-Our text, tables and figures: CC BY 4.0 (the figures are copied unchanged from the Zenodo records). Code
+Our text, tables and figures: CC BY 4.0 (the figures are copied unchanged from the Zenodo records;
+`fig_tic178.png` is Figure 1 of that record's PDF report, rendered as an image). Code
 (`gen_tables.py`): MIT. Gaia-derived values (source_ids, positions, magnitudes and values computed from Gaia data)
 keep ESA's terms, CC BY-NC 3.0 IGO (ESA/Gaia/DPAC); credit Gaia DR4 (doi:10.57780/esa-da4c46f). Licences are also
 set per record on Zenodo. This work has made use of data from the European Space Agency (ESA) mission Gaia
@@ -203,4 +231,5 @@ set per record on Zenodo. This work has made use of data from the European Space
 https://www.cosmos.esa.int/web/gaia/dpac/consortium). This work includes data collected by the TESS mission, obtained
 from the Mikulski Archive for Space Telescopes (MAST) at the Space Telescope Science Institute (STScI). Funding for
 the TESS mission is provided by the NASA Explorer Program. STScI is operated by the Association of Universities for
-Research in Astronomy, Inc., under NASA contract NAS 5-26555.
+Research in Astronomy, Inc., under NASA contract NAS 5-26555. The TIC 178484144 entry also quotes the GALAH DR4
+temperature (Buder et al. 2025), which keeps its provider's terms.

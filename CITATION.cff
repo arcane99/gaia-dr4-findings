@@ -20,6 +20,7 @@ keywords:
   - eclipsing binary
   - hierarchical triple
   - TESS
+  - transiting exoplanet candidate
 references:
   - type: data
     title: "Gaia DR4 3798169910636154368: data and code for a candidate 1.4 solar-mass dark companion (RNAAS note)"
@@ -76,3 +77,14 @@ references:
     publisher:
       name: Zenodo
     url: "https://doi.org/10.5281/zenodo.24873199"
+  - type: report
+    title: "TIC 178484144: a transiting-companion candidate (giant planet or low-mass star) on an evolved F star from TESS full-frame images, with archival vetting"
+    authors:
+      - family-names: Badul
+        given-names: Adhir
+    doi: 10.5281/zenodo.24873406
+    date-released: 2026-12-06
+    year: 2026
+    publisher:
+      name: Zenodo
+    url: "https://doi.org/10.5281/zenodo.24873406"

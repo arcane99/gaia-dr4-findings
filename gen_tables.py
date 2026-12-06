@@ -13,19 +13,32 @@ Zenodo packages (the zip in each record):
 The text around the numbers is fixed in this file. Each phrase taken from a package
 README is checked to be in that README, so a changed package fails loudly.
 
+The transiting-companion candidate's record holds loose files, not a zip (FILE_RECORDS,
+each file's md5 pinned):
+  - README.md, vetting_summary.md  every value, captured from a phrase of the published
+                         text (TRANSITS below); a phrase not found stops the run;
+  - ephem_*.csv          checked against the captured T_mid and period;
+  - the report PDF       its Figure 1, rendered to PNG with poppler's pdftoppm
+                         (--render-pdf-figures) and pinned by sha256.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
     python gen_tables.py --offline        # no network: skip the Zenodo checksum check
+    python gen_tables.py --render-pdf-figures   # re-render figures taken from a PDF
 
-Needs only the Python 3 standard library. Licence: MIT (see README).
+Needs only the Python 3 standard library (and pdftoppm for --render-pdf-figures).
+Licence: MIT (see README).
 """
 import argparse
 import csv
 import hashlib
 import io
 import json
+import math
 import re
+import shutil
+import subprocess
 import sys
 import urllib.request
 import zipfile
@@ -43,6 +56,17 @@ RECORDS = {
     "tic398": {"record": "24873199", "zip": "tic398268505_eclipsing_triple_v1.0.zip"},
 }
 
+# Records of loose files (no zip): each file's md5, pinned to the published version and also
+# checked against the Zenodo API. Downloaded into ./_zenodo/<record>/.
+FILE_RECORDS = {
+    "tic178": {"record": "24873406", "files": {
+        "README.md": "53ec43d1b2e1b46c3db0fd59838d8a39",
+        "vetting_summary.md": "a01cbdad3c3c14bce8dd9ea972c9a3c6",
+        "ephem_178484144_2026-27.csv": "be87dc2897e085531ec5e1d4efde0a20",
+        "TIC178484144_candidate_report.pdf": "83b4d1995baa6a722909eab49a30e7cf",
+    }},
+}
+
 # Status vocabulary (README, "Status"). Entries are never deleted.
 STATUS_VOCAB = ("candidate", "submitted", "published", "confirmed", "refuted")
 
@@ -57,12 +81,16 @@ STATUS = {
     "C": ("submitted", "", "", "submitted (AAS84556)"),
     "D": ("submitted", "", "", "submitted (AAS84556)"),
     "tic398": ("candidate", "", "", "not yet submitted"),
+    "tic178": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
 
 PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04", "trackb": "2026-12-05",
-                 "tic398": "2026-12-05"}
+                 "tic398": "2026-12-05",
+                 # A FILE_RECORDS entry is checked against the UTC time the record went live (the API's
+                 # "created"): 24873406 went live 2026-12-06 03:58 UTC; its metadata date is 2026-12-05.
+                 "tic178": "2026-12-06"}
 
 # ---------------------------------------------------------------- dark companions
 # {Macro} is replaced by the value printed in that package's note/numbers.tex.
@@ -230,6 +258,79 @@ EBS = [
 ]
 EB_KIND = "eclipsing binary in a hierarchical triple"
 
+# ---------------------------------------------------------------- transiting-companion candidates
+# Every value is captured from a phrase of the record's published README.md or vetting_summary.md:
+# in "capture", {name} stands for a number and {name:kind} for a token of CAPTURE[kind]; each phrase
+# must be found (whitespace-flattened), or the run stops. The output texts then use {name}. The
+# record gives the position to 5 decimals with no epoch; it is labelled J2000, and checked to lie
+# within 1 arcsec of the record's own 2MASS (J2000) designation.
+TRANSITS = [
+    {
+        "key": "tic178",
+        "source_id": "3045485305853841536",
+        "tic": "178484144",
+        "capture": [
+            ("vetting_summary.md", "TIC {tic:int} = Gaia DR3 / DR4 {gaia:int} = {tmass:twomass} (RA {ra}, Dec {dec}; "
+                                   "V {vmag}, Gaia G {gmag}, TESS T {tmag})"),
+            ("README.md", "TESS sectors {sectors:list} show a {depth} +- {depth_e} ppm (QLP; adopted pipeline "
+                          "systematic +{dsys_hi} / -{dsys_lo} ppm), {dur}-h transit-like dip every {P} +- {Pe} d "
+                          "(T_mid {tmid} +- {tmid_e} BJD_TDB)"),
+            ("README.md", "On the adopted host (R* {rstar} +- {rstar_e} Rsun, M* {mstar} +- {mstar_e} Msun) the "
+                          "companion is about {rp_about} RJ ({rp} +- {rp_e} RJ; {rp_lo}-{rp_hi} RJ across the depth "
+                          "systematic): an inflated hot Jupiter or a {ms_lo}-{ms_hi} Msun star."),
+            ("README.md", "a ~{p05} ppm ({p05_sig} sigma) dip at phase 0.5 in sectors {p05_in:list} "
+                          "(absent in sector {p05_out:int})"),
+            ("README.md", "a bound companion seen in the Gaia DR4 astrometry ({acc_sig} sigma acceleration)"),
+            ("README.md", "and Gaia RVS epochs (K {rvs_k} +- {rvs_ke} km/s) that disfavour, but do not rule out, "
+                          "a stellar companion"),
+            ("vetting_summary.md", "the TIC value ({teff_tic} K) is wrong; GALAH DR4 {teff} K,"),
+            ("vetting_summary.md", "Parallax {plx} +- {plx_e} mas, no zero-point correction (adopted: {dist_kpc} kpc;"),
+            ("vetting_summary.md", "transit fit | P {P} +- {Pe} d; T_mid {tmid} +- {tmid_e} BJD_TDB"),
+        ],
+        "anchors": [
+            ("README.md", "a transiting-companion candidate (giant planet or low-mass star) on an evolved F star"),
+            ("README.md", "unverified by spectroscopy"),
+            ("README.md", "It is not a TOI or a CTOI, and it is not a confirmed or validated planet"),
+            ("README.md", "a phase-folded TESS light curve per sector with the fit and the phase-0.5 window (Figure 1)"),
+            ("vetting_summary.md", "agree on a ~6100 K evolved F star"),
+            ("vetting_summary.md", "batman + emcee on QLP SAP_FLUX (quality 0), S7 + S33 + S87"),
+            ("vetting_summary.md", "A bound companion exists"),
+        ],
+        "ephemeris": "ephem_178484144_2026-27.csv",
+        "summary": "transiting companion of about {rp_about} RJ (inflated hot Jupiter or {ms_lo}-{ms_hi} Msun star), "
+                   "P = {P} d, on an evolved F star",
+        "what": "transiting companion (~{rp_about} RJ giant planet or low-mass star), {P} d",
+        "transit": "a {depth} ± {depth_e} ppm (QLP; adopted pipeline systematic +{dsys_hi} / -{dsys_lo} ppm), "
+                   "{dur}-h transit-like dip every {P} ± {Pe} d (T_mid {tmid} ± {tmid_e} BJD_TDB) in TESS "
+                   "sectors {sectors}",
+        "companion": "about {rp_about} RJ ({rp} ± {rp_e} RJ; {rp_lo}-{rp_hi} RJ across the depth systematic): "
+                     "an inflated hot Jupiter or a {ms_lo}-{ms_hi} Msun star",
+        "host": "evolved F star, Teff {teff} K (GALAH DR4); adopted R* = {rstar} ± {rstar_e} Rsun, "
+                "M* = {mstar} ± {mstar_e} Msun; distance about {dist_kpc} kpc (Gaia DR3 parallax)",
+        "period_basis": "transit fit to the QLP light curves of TESS sectors {sectors}",
+        "caveat": "unverified by spectroscopy, and not a TOI or a CTOI; a ~{p05} ppm ({p05_sig} sigma) dip at "
+                  "phase 0.5 in sectors {p05_in} (absent in sector {p05_out}); a bound companion seen in the Gaia "
+                  "DR4 astrometry ({acc_sig} sigma acceleration); Gaia RVS epochs (K {rvs_k} ± {rvs_ke} km/s) "
+                  "disfavour, but do not rule out, a stellar companion",
+        # Figure 1 of the report PDF (page 2), rendered with pdftoppm -r 200 and cropped to the figure
+        # (x, y, width, height in pixels at 200 dpi): the caption is not part of the image.
+        "figure": {"name": "fig_tic178.png", "pdf": "TIC178484144_candidate_report.pdf", "label": "Figure 1",
+                   "page": 2, "dpi": 200, "crop_px": (164, 111, 1328, 714),
+                   "sha256": "2574fd673c1a0a731b876fdefbb5775bd6cb454b68766750af5fe2a079e3f289"},
+        "caption": "Figure 1 of the report, rendered from its PDF: QLP SAP light curves folded on the fitted "
+                   "ephemeris, one column per sector (S7, S33, S87). Top: the transit with the fitted model "
+                   "(orange). Bottom: the same data around phase 0.5; the blue band is the box used to measure a "
+                   "phase-0.5 dip. Grey: individual points; black: means in 0.75-h (top) and 1-h (bottom) bins.",
+    },
+]
+TC_KIND = "transiting-companion candidate"
+CAPTURE = {
+    "num": r"[-+]?\d+(?:\.\d+)?",
+    "int": r"\d+",
+    "list": r"\d+(?:, \d+)* and \d+",
+    "twomass": r"2MASS J\d{8}[-+]\d{7}",
+}
+
 
 # ---------------------------------------------------------------- helpers
 def die(msg):
@@ -362,16 +463,16 @@ def sha256(b):
     return hashlib.sha256(b).hexdigest()
 
 
-def sexagesimal(ra, dec):
-    """RA, Dec in degrees -> 'hh:mm:ss.sss +dd:mm:ss.ss'."""
-    s = round(ra / 15.0 * 3600.0, 3)
+def sexagesimal(ra, dec, ra_dp=3, dec_dp=2):
+    """RA, Dec in degrees -> 'hh:mm:ss.sss +dd:mm:ss.ss' (ra_dp, dec_dp decimals of the seconds)."""
+    s = round(ra / 15.0 * 3600.0, ra_dp)
     h, rem = divmod(s, 3600.0)
     mi, se = divmod(rem, 60.0)
     sign = "-" if dec < 0 else "+"
-    d = round(abs(dec) * 3600.0, 2)
+    d = round(abs(dec) * 3600.0, dec_dp)
     dd, drem = divmod(d, 3600.0)
     dm, ds = divmod(drem, 60.0)
-    return "%02d:%02d:%06.3f %s%02d:%02d:%05.2f" % (h, mi, se, sign, dd, dm, ds)
+    return "%02d:%02d:%0*.*f %s%02d:%02d:%0*.*f" % (h, mi, ra_dp + 3, ra_dp, se, sign, dd, dm, dec_dp + 3, dec_dp, ds)
 
 
 def eb_names(pkg, tic, source_id):
@@ -404,8 +505,151 @@ def figure_out(pkg, name, write_figures):
     return fig_rel, fig, out
 
 
+# ---------------------------------------------------------------- records of loose files
+def capture_regex(template):
+    """'text {name} text {name:kind}' -> a regex with one named group per placeholder."""
+    out, pos = [], 0
+    for mm in re.finditer(r"\{(\w+)(?::(\w+))?\}", template):
+        out.append(re.escape(template[pos:mm.start()]))
+        out.append("(?P<%s>%s)" % (mm.group(1), CAPTURE[mm.group(2) or "num"]))
+        pos = mm.end()
+    out.append(re.escape(template[pos:]))
+    return "".join(out)
+
+
+class FileRecord:
+    def __init__(self, key, folder):
+        self.key = key
+        self.folder = folder
+        self.doi = "10.5281/zenodo." + FILE_RECORDS[key]["record"]
+        self.flat = {n: flat(self.text(n)) for n in FILE_RECORDS[key]["files"] if n.endswith(".md")}
+        self.captured = {}
+
+    def path(self, name):
+        return self.folder / name
+
+    def text(self, name):
+        return self.path(name).read_text(encoding="utf-8")
+
+    def src(self, name):
+        return "doi:%s %s" % (self.doi, name)
+
+    def capture(self, name, template):
+        """Capture the values of a phrase of the published file `name`; stop if it is not there."""
+        hits = [h.groupdict() for h in re.finditer(capture_regex(template), self.flat[name])]
+        if not hits:
+            die("%s: phrase not in the published %s: %r" % (self.key, name, template))
+        if any(h != hits[0] for h in hits):
+            die("%s: phrase %r has differing values in %s" % (self.key, template, name))
+        for k, v in hits[0].items():
+            if self.captured.setdefault(k, v) != v:
+                die("%s: %s is %s in one phrase and %s in another" % (self.key, k, self.captured[k], v))
+
+    def v(self, name):
+        if name not in self.captured:
+            die("%s: value %s was not captured from the published text" % (self.key, name))
+        return self.captured[name]
+
+    def fill(self, template):
+        return re.sub(r"\{(\w+)\}", lambda mm: self.v(mm.group(1)), template)
+
+    def require(self, name, template):
+        phrase = flat(self.fill(template))
+        if phrase not in self.flat[name]:
+            die("%s: phrase not in the published %s: %r" % (self.key, name, phrase))
+
+
+def get_file_records(pkgdir, offline):
+    recs, meta = {}, {}
+    for key, rec in FILE_RECORDS.items():
+        folder = pkgdir / rec["record"]
+        folder.mkdir(parents=True, exist_ok=True)
+        api = None
+        if not offline:
+            req = urllib.request.Request(ZENODO_API.format(rec=rec["record"]), headers=UA)
+            with urllib.request.urlopen(req, timeout=120) as r:
+                api = json.load(r)
+            if api["created"][:10] != PUBLISHED_UTC[key]:
+                die("%s: Zenodo record went live on %s, not %s" % (key, api["created"], PUBLISHED_UTC[key]))
+            files = {f["key"]: f for f in api["files"]}
+        for name, want in rec["files"].items():
+            path = folder / name
+            if api:
+                if name not in files:
+                    die("%s not in Zenodo record %s" % (name, rec["record"]))
+                if files[name]["checksum"] != "md5:" + want:
+                    die("%s: md5 of %s on Zenodo is not the pinned one" % (key, name))
+                if not path.exists():
+                    url = files[name]["links"]["self"]
+                    print("downloading", url)
+                    req = urllib.request.Request(url, headers=UA)
+                    with urllib.request.urlopen(req, timeout=600) as r:
+                        path.write_bytes(r.read())
+            elif not path.exists():
+                die("%s missing and --offline given" % path)
+            if md5(path) != want:
+                die("%s: %s does not match its pinned md5" % (key, name))
+        recs[key] = FileRecord(key, folder)
+        meta[key] = {"doi": recs[key].doi, "files_md5": dict(rec["files"]), "checked_against_zenodo": not offline,
+                     "title": api["metadata"]["title"] if api else None,
+                     "live_utc": api["created"] if api else None}
+    return recs, meta
+
+
+def twomass_offset_arcsec(name, ra, dec):
+    """Offset of (ra, dec) from the J2000 position a '2MASS Jhhmmssss+ddmmsss' designation encodes
+    (hh mm ss.ss, dd mm ss.s, truncated)."""
+    m = re.fullmatch(r"2MASS J(\d\d)(\d\d)(\d\d\d\d)([-+])(\d\d)(\d\d)(\d\d\d)", name)
+    if not m:
+        die("cannot read the 2MASS designation %r" % name)
+    ra2 = 15.0 * (int(m.group(1)) + int(m.group(2)) / 60.0 + int(m.group(3)) / 100.0 / 3600.0)
+    dec2 = (-1 if m.group(4) == "-" else 1) * (int(m.group(5)) + int(m.group(6)) / 60.0
+                                               + int(m.group(7)) / 10.0 / 3600.0)
+    return 3600.0 * math.hypot((ra - ra2) * math.cos(math.radians(dec)), dec - dec2)
+
+
+def check_ephemeris(rec, name):
+    """Every row of the record's ephemeris table must lie at T_mid + (n + phase) P."""
+    tmid, p = float(rec.v("tmid")), float(rec.v("P"))
+    rows = list(csv.DictReader(io.StringIO(rec.text(name))))
+    for r in rows:
+        ph = 0.0 if r["event"] == "transit mid" else float(re.match(r"quadrature phase (0\.\d+)", r["event"]).group(1))
+        if abs(float(r["bjd_tdb"]) - (tmid + (int(r["epoch_n"]) + ph) * p)) > 2e-4:
+            die("%s: %s row %s is off the captured ephemeris" % (rec.key, name, r["epoch_n"]))
+    tr = [r for r in rows if r["event"] == "transit mid"]
+    if not tr:
+        die("%s: no transit rows in %s" % (rec.key, name))
+    sig = sorted({float(r["sigma_realistic_min"]) for r in rows})
+    return {"n_transits": len(tr), "first": tr[0]["utc_geocentric"][:10], "last": tr[-1]["utc_geocentric"][:10],
+            "sigma": "%g" % sig[0] if len(sig) == 1 else "%g-%g" % (sig[0], sig[-1])}
+
+
+def pdf_figure(rec, spec, render):
+    """A figure of the record's PDF, rendered by pdftoppm; the PNG is pinned by its sha256."""
+    out = HERE / "figures" / spec["name"]
+    if render:
+        exe = shutil.which("pdftoppm")
+        if not exe:
+            die("--render-pdf-figures needs poppler's pdftoppm on PATH")
+        x, y, w, h = spec["crop_px"]
+        out.parent.mkdir(exist_ok=True)
+        subprocess.run([exe, "-f", str(spec["page"]), "-l", str(spec["page"]), "-r", str(spec["dpi"]),
+                        "-x", str(x), "-y", str(y), "-W", str(w), "-H", str(h), "-png", "-singlefile",
+                        str(rec.path(spec["pdf"])), str(out.with_suffix(""))], check=True)
+    if not out.exists():
+        die("%s missing: run with --render-pdf-figures" % out)
+    fig = out.read_bytes()
+    if sha256(fig) != spec["sha256"]:
+        die("%s: sha256 %s is not the pinned render" % (out.name, sha256(fig)))
+    if len(fig) > 400 * 1024:
+        die("%s: figure over 400 KB" % rec.key)
+    src = "%s, page %d (%s), rendered with pdftoppm -r %d, crop x %d y %d W %d H %d px" % (
+        rec.src(spec["pdf"]), spec["page"], spec["label"], spec["dpi"], *spec["crop_px"])
+    return fig, out, src
+
+
 # ---------------------------------------------------------------- build entries
-def build(pkgs, write_figures=True):
+def build(pkgs, write_figures=True, recs=None, render=False):
     entries = []
     figdir = HERE / "figures"
     for spec in DARK:
@@ -534,6 +778,59 @@ def build(pkgs, write_figures=True):
                                           "phot_g_mean_mag rounded to 0.01)",
                         "aliases": pkg.src("README.md")},
         })
+    for spec in TRANSITS:
+        rec = recs[spec["key"]]
+        for name, template in spec["capture"]:
+            rec.capture(name, template)
+        for name, template in spec["anchors"]:
+            rec.require(name, template)
+        sid, tic = spec["source_id"], spec["tic"]
+        if rec.v("gaia") != sid or rec.v("tic") != tic:
+            die("%s: the record's ids are TIC %s / Gaia %s" % (rec.key, rec.v("tic"), rec.v("gaia")))
+        ra, dec = float(rec.v("ra")), float(rec.v("dec"))
+        off = twomass_offset_arcsec(rec.v("tmass"), ra, dec)
+        if off > 1.0:
+            die("%s: position is %.2f arcsec from its 2MASS (J2000) designation" % (rec.key, off))
+        eph = check_ephemeris(rec, spec["ephemeris"])
+        fig, fig_out, fig_src = pdf_figure(rec, spec["figure"], render)
+        sectors = re.split(r", | and ", rec.v("sectors"))
+        st = STATUS[spec["key"]]
+        entries.append({
+            "id": spec["key"], "kind": TC_KIND,
+            "object": "Gaia DR4 " + sid, "gaia_dr4_source_id": sid,
+            "summary": rec.fill(spec["summary"]), "what": rec.fill(spec["what"]), "tic": tic,
+            "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[spec["key"]],
+            "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+            "ra_deg": rec.v("ra"), "dec_deg": rec.v("dec"), "radec_sexagesimal": sexagesimal(ra, dec, 2, 1),
+            "coord_epoch": "J2000", "ra_deg_j2000": rec.v("ra"), "dec_deg_j2000": rec.v("dec"),
+            "position_vs_2mass_arcsec": "%.2f" % off,
+            "gaia_g": rec.v("gmag"), "v_mag": rec.v("vmag"),
+            "aliases": ["TIC " + tic, "Gaia DR3 " + sid, rec.v("tmass")],
+            "period_days": rec.v("P"), "period_days_err": rec.v("Pe"), "period_yr": "",
+            "period_basis": rec.fill(spec["period_basis"]),
+            "t_mid_bjd_tdb": rec.v("tmid"), "t_mid_err_d": rec.v("tmid_e"),
+            "transit_depth_ppm": rec.v("depth"), "transit_depth_err_ppm": rec.v("depth_e"),
+            "transit_depth_systematic_ppm": "+%s/-%s" % (rec.v("dsys_hi"), rec.v("dsys_lo")),
+            "transit_duration_h": rec.v("dur"), "tess_sectors": "; ".join(sectors),
+            "companion_radius_rjup": rec.v("rp"), "companion_radius_err_rjup": rec.v("rp_e"),
+            "companion_radius_range_rjup": "%s-%s" % (rec.v("rp_lo"), rec.v("rp_hi")),
+            "companion_mass_if_star_msun": "%s-%s" % (rec.v("ms_lo"), rec.v("ms_hi")),
+            "host_teff_k": rec.v("teff"), "host_radius_rsun": rec.v("rstar"), "host_radius_err_rsun": rec.v("rstar_e"),
+            "host_mass_msun": rec.v("mstar"), "host_mass_err_msun": rec.v("mstar_e"),
+            "distance_kpc": rec.v("dist_kpc"),
+            "transit": rec.fill(spec["transit"]), "companion": rec.fill(spec["companion"]),
+            "host": rec.fill(spec["host"]), "main_caveat": rec.fill(spec["caveat"]),
+            "ephemeris": "predicted times of %d transits (%s to %s) and of the quadratures (phases 0.25 and 0.75) "
+                         "are in the record's `%s` (realistic error %s min)" % (
+                             eph["n_transits"], eph["first"], eph["last"], spec["ephemeris"], eph["sigma"]),
+            "figure": "figures/" + fig_out.name, "figure_sha256": sha256(fig), "figure_bytes": len(fig),
+            "figure_source": fig_src, "caption": spec["caption"],
+            "sources": {"values": "%s and %s (phrases in gen_tables.py TRANSITS, each found in the published text)"
+                                  % (rec.src("README.md"), rec.src("vetting_summary.md")),
+                        "position": rec.src("vetting_summary.md") + " (5 decimals, no epoch given; labelled J2000, "
+                                    "%.2f arcsec from the record's 2MASS J2000 designation)" % off,
+                        "ephemeris": rec.src(spec["ephemeris"]) + " (every row checked against T_mid and P)"},
+        })
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
@@ -580,6 +877,8 @@ def heading(e):
         return "Gaia DR4 %s" % e["gaia_dr4_source_id"]
     if e["kind"] == EB_KIND:
         return "TIC %s: Gaia DR4 %s" % (e["tic"], e["gaia_dr4_source_id"])
+    if e["kind"] == TC_KIND:
+        return "TIC %s: Gaia DR4 %s" % (e["tic"], e["gaia_dr4_source_id"])
     return "Event %s: lens Gaia DR4 %s" % (e["id"], e["gaia_dr4_source_id"])
 
 
@@ -593,6 +892,7 @@ def render_blocks(entries):
     dark = [e for e in entries if e["kind"] == "candidate dark companion"]
     evs = [e for e in entries if e["kind"].startswith("predicted")]
     ebs = [e for e in entries if e["kind"] == EB_KIND]
+    tcs = [e for e in entries if e["kind"] == TC_KIND]
     b = {}
     rows = []
     for i, e in enumerate(entries, 1):
@@ -600,7 +900,7 @@ def render_blocks(entries):
             what = "dark companion, %s Msun, %s" % (
                 e["companion_mass_msun"], ("%s yr" % e["period_yr"]) if e["period_yr"] else "%s d" % e["period_days"])
             obj = "[%s](#%s)" % (e["gaia_dr4_source_id"], slug(heading(e)))
-        elif e in ebs:
+        elif e in ebs or e in tcs:
             what = e["what"]
             obj = "[%s](#%s)" % (e["gaia_dr4_source_id"], slug(heading(e)))
         else:
@@ -679,6 +979,29 @@ def render_blocks(entries):
             "*%s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
         ]))
     b["eb-sections"] = (NL + NL).join(out)
+
+    out = []
+    for e in tcs:
+        out.append(NL.join([
+            "### " + heading(e), "",
+            "- **Position** (%s): RA %s, Dec %s (%s)" % (e["coord_epoch"], e["ra_deg"], e["dec_deg"],
+                                                       e["radec_sexagesimal"]),
+            "- **Magnitudes:** Gaia G %s; V %s" % (e["gaia_g"], e["v_mag"]),
+            "- **Other names:** %s" % "; ".join(e["aliases"]),
+            "- **Transit:** %s" % e["transit"],
+            "- **Companion:** %s" % e["companion"],
+            "- **Host:** %s" % e["host"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Ephemeris:** %s" % e["ephemeris"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+            "",
+            '<img src="%s" width="600" alt="Figure for TIC %s (Gaia DR4 %s)">' % (
+                e["figure"], e["tic"], e["gaia_dr4_source_id"]),
+            "",
+            "*%s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
+        ]))
+    b["tc-sections"] = (NL + NL).join(out)
     return b
 
 
@@ -698,6 +1021,11 @@ CSV_COLUMNS = [
     "de_dt_1e-3_per_yr", "de_dt_err_1e-3_per_yr", "ltte_semi_amplitude_min", "ltte_semi_amplitude_err_min",
     "ltte_without_s101_min", "ltte_without_s101_err_min", "outer_period_days", "outer_period_days_err",
     "distance_pc",
+    # transiting-companion candidates (added with TIC 178484144; appended so earlier columns keep their places)
+    "v_mag", "t_mid_bjd_tdb", "t_mid_err_d", "transit_depth_ppm", "transit_depth_err_ppm",
+    "transit_depth_systematic_ppm", "transit_duration_h", "tess_sectors", "companion_radius_rjup",
+    "companion_radius_err_rjup", "companion_radius_range_rjup", "companion_mass_if_star_msun", "host_teff_k",
+    "host_radius_rsun", "host_radius_err_rsun", "host_mass_msun", "host_mass_err_msun", "distance_kpc",
 ]
 
 
@@ -727,11 +1055,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--packages", type=Path, default=HERE / "_zenodo")
     ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--render-pdf-figures", action="store_true")
     a = ap.parse_args()
     pkgs, meta = get_packages(a.packages, a.offline)
-    entries = build(pkgs)
+    recs, rec_meta = get_file_records(a.packages, a.offline)
+    meta.update(rec_meta)
+    entries = build(pkgs, recs=recs, render=a.render_pdf_figures)
     values = {"generated_by": "gen_tables.py", "packages": meta,
               "macros_used": {k: dict(sorted(p.used.items())) for k, p in pkgs.items()},
+              "values_captured": {k: dict(sorted(r.captured.items())) for k, r in recs.items()},
               "entries": entries}
     (HERE / "values.json").write_text(json.dumps(values, indent=1, ensure_ascii=False) + "\n",
                                       encoding="utf-8", newline="\n")
