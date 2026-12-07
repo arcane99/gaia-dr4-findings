@@ -46,6 +46,14 @@ The eclipse-timing record (one entry, sixteen systems) also holds loose files (F
                          against its text with poppler's pdftotext (with --render-pdf-figures).
   Online, the tier lists and the caveats are also checked against the record's published description.
 
+The wide co-moving pairs record (one entry, 24 pairs in 23 systems) also holds loose files (FILE_RECORDS, md5
+pinned):
+  - E17_subset.csv       every per-pair value, printed as the note's Table 1 prints it (E17 below);
+  - README.md            the phrases that tie the files to the record's own summary;
+  - the note PDF         its Table 1 columns and the caveats are checked against its text with pdftotext (with
+                         --render-pdf-figures). The record has no figure.
+  Online, the counts, flags and caveats are also checked against the record's published description.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
@@ -111,6 +119,11 @@ FILE_RECORDS = {
         "ETVtriples_oc_figure.png": "35c556f6656732718ad269d39d9bf81f",
         "ETVtriples_note.pdf": "c95940c4fb53ea234be2bc902061d049",
     }},
+    "e17": {"record": "24956918", "files": {
+        "README.md": "624eb2ffcb113d5a800d95fc2869b3f2",
+        "E17_subset.csv": "0647be8cdd26be2da74b7b622664f329",
+        "E17_note.pdf": "993207ab53cc46fc969a30c2a8015112",
+    }},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -134,6 +147,7 @@ STATUS = {
     "6012": ("candidate", "", "", "none"),
     "v2874": ("submitted", "", "", "submitted (AAS84640)"),
     "etv": ("candidate", "", "", "none"),
+    "e17": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
@@ -148,7 +162,9 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  # 24907339 went live 2026-12-06 21:33 UTC.
                  "v2874": "2026-12-06",
                  # 24946743 went live 2026-12-07 18:11 UTC.
-                 "etv": "2026-12-07"}
+                 "etv": "2026-12-07",
+                 # 24956918 went live 2026-12-07 22:38 UTC.
+                 "e17": "2026-12-07"}
 
 # ---------------------------------------------------------------- dark companions
 # {Macro} is replaced by the value printed in that package's note/numbers.tex.
@@ -687,6 +703,134 @@ ETV = {
                "some systems sit off the TESS points.",
 }
 ETV_KIND = "eclipse-timing confirmations of Gaia DR4 outer orbits"
+
+# ---------------------------------------------------------------- wide co-moving pairs (one record, 23 systems)
+# Record 24956918 lists candidate wide co-moving pairs: a nearby primary and a faint companion that is a cool
+# white-dwarf candidate (Gaia photometry) or, in one system, a spectroscopic L0 dwarf. It is ONE entry of this list.
+# Pairs are numbered as the record numbers them ("#": the rank in its frozen ranking), which its caveats use. Every
+# value is read from E17_subset.csv and printed as the note's Table 1 prints it; with --render-pdf-figures the
+# printed columns are checked against the note's text. The counts, flags and caveats below are computed from the CSV
+# where they can be, and every phrase is checked against the published description when run online.
+E17 = {
+    "key": "e17",
+    "title": "{n_sys} candidate wide co-moving systems with a cool white dwarf or an L0 dwarf in Gaia DR4: a dated list",
+    "csv": "E17_subset.csv",
+    "pdf": "E17_note.pdf",
+    "types": {"cool WD (Gaia photometry)": "cwd", "L0 (SDSS optical spectrum)": "l0"},
+    "primary_class": {"WD": "WD", "MS-K": "K", "MS-M": "M", "MS-F/G": "FG", "giant/subgiant": "Gi"},
+    "l0": {"rank": "1", "companion": "SDSS J134338.74-022044.6", "primary": "UPM J1343-0220"},
+    "dpac_primary": {"rank": "4", "primary": "BD+17 2085"},
+    "anchors": [
+        ("README.md", "These are candidates for follow-up: binding is not shown, no spectra of the white-dwarf "
+                      "candidates exist, and the list makes no completeness claim."),
+        ("README.md", "Known pairs were removed first, and the rest were checked in the named literature sources on "
+                      "the dates given in the note."),
+    ],
+    "pdf_phrases": [
+        "Candidates, not binaries: binding is not shown; projected separations reach {s_max} au",
+        "in an old system an L0 object is expected to be a very-low-mass star near the hydrogen-burning limit, not a "
+        "brown dwarf",
+        "already listed in public code repositories; this note claims nothing about it",
+        "Companions are cool white-dwarf candidates from Gaia photometry except #{l0_rank}",
+        "The search recovers 233 of 265 known wide ultracool companions (87.9 %); this measures the code, not the "
+        "completeness of the list",
+        "no completeness is claimed, and novelty only against the named, dated sources; a DR4 wide-binary catalogue "
+        "will supersede this list",
+    ],
+    "desc_phrases": [
+        "I searched Gaia DR4 for wide co-moving companions of nearby stars among 320,621 ultracool-dwarf and "
+        "cool-white-dwarf candidates.",
+        "a shifted-position null of 3,847,452 trials calibrates a false-pair probability for each companion class.",
+        "keeps {n_pairs} pairs in {n_sys} systems that I did not find in those sources: {n_cwd} with a cool "
+        "white-dwarf candidate ({n_wdwd} of them with a white-dwarf primary), and {l0_name}, an L0 dwarf with an "
+        "SDSS spectrum that shares the 190 mas/yr motion of the M dwarf {l0_primary} at {l0_theta} arcsec (about "
+        "{l0_s} au).",
+        "New: the pairing of each listed companion with its primary: co-motion and consistent Gaia DR4 parallaxes, "
+        "with a false-pair probability from the shifted-position null of its class; the survivor-level false-pair "
+        "rate of the list: pushed through the same vetting, known-object gate and subset cuts, the null leaves 0.08 "
+        "chance pairs per search; the dated record of what was checked (below).",
+        "Not new: the Gaia DR4 astrometry and photometry of every star, and the Gaia DR4 orbit solutions of "
+        "{n_dpac} of the primaries, which are results of the Gaia Data Processing and Analysis Consortium (DPAC).",
+        "The inner companion of {dpac_primary} is DPAC's astrometric-spectroscopic orbit, already listed in public "
+        "code repositories; nothing is claimed about it;",
+        "the L0 spectral type of {l0_name} (from its SDSS spectrum; Schmidt et al. 2010, AJ 139, 1808);",
+        "the method: a common-proper-motion pair rule and a shifted-position chance-alignment null in the style of "
+        "El-Badry, Rix & Heintz (2021, MNRAS 506, 2269).",
+        "With the subset rule's non-literature cuts, the 12 null searches leave 1 (0.08 per search), against 25 real "
+        "pairs that pass the same cuts ({n_pairs} after the literature grade). The rate is whole-sky.",
+        "Recovery of known wide ultracool companions: 233 of 265 (87.9 %). This measures the code, not the "
+        "completeness of the list.",
+        "These are candidates, not binaries: binding is not shown. Projected separations reach {s_max} au.",
+        "\"Cool white dwarf\" rests on Gaia BP-RP photometry of sources with G = {g_lo}-{g_hi}; colour errors from "
+        "the Gaia DR3 fluxes are {ce_lo}-{ce_hi} mag (median 0.17); the list selects BP-RP >= 0.80 near the faint "
+        "limit (Eddington bias). No spectra exist.",
+        "Distances are uncertain: in {n_wd_far} of the {n_wdwd} white dwarf + white dwarf rows the companion's "
+        "parallax exceeds the primary's (median ratio 1.09), a selection bias of the companion list.",
+        "{l0_name}: the kinematics are flagged as possibly thick-disc, and in an old system an L0 object is expected "
+        "to be a very-low-mass star near the hydrogen-burning limit, not a brown dwarf; no mass or age is derived. "
+        "Its own parallax is a {l0_plx_sig}-sigma measurement, and the DPAC orbit of its primary (P = 2,056 d) is "
+        "untested here.",
+        "Flags: |b| < 10 deg: {low_b}; primary RUWE above 1.4 in DR4: none; no DR4 RUWE for {no_ruwe}, with DPAC DR4 "
+        "orbits for {dpac_ranks}.",
+        "Neighbours: the white dwarf of #34 lies 4.6 arcsec from a G = 14.8 star, the primary's known wide companion "
+        "(El-Badry & Rix 2018; Tian et al. 2020), so its BP-RP may be contaminated and \"cool\" is less secure; a "
+        "background G = 10.4 star (TYC 6141-446-1, parallax 2.7 mas) lies 19-23 arcsec from both members of #15.",
+        "Post-hoc choices, all disclosed in the note: the subset rule was proposed by the independent reviewer after "
+        "the results were known;",
+        "No completeness is claimed, and novelty is claimed only against the named, dated sources. Gaia DR4 is days "
+        "old, and a DR4 wide-binary catalogue from DPAC or the community will supersede this list.",
+    ],
+    "object": "{n_sys} candidate wide co-moving systems ({n_pairs} pairs) with a cool white dwarf or an L0 dwarf",
+    "summary": "{n_pairs} candidate wide co-moving pairs in {n_sys} systems: a nearby primary and a cool white-dwarf "
+               "candidate from Gaia photometry ({n_cwd} pairs) or the L0 dwarf {l0_name} ({l0_rank_h}); binding not "
+               "shown",
+    "what": "candidate wide co-moving companions: cool white-dwarf candidates (photometric) and one L0 dwarf",
+    "systems": "{n_pairs} pairs in {n_sys} systems not found in the named, dated sources: {n_cwd} with a cool "
+               "white-dwarf candidate ({n_wdwd} of them with a white-dwarf primary), and {l0_name} ({l0_rank_h}), an L0 "
+               "dwarf with an SDSS spectrum that shares the 190 mas/yr motion of the M dwarf {l0_primary} at "
+               "{l0_theta} arcsec (about {l0_s} au); one companion with two primaries ({shared}) is one system. Pairs "
+               "were selected from 320,621 ultracool-dwarf and cool-white-dwarf candidates by parallax and "
+               "proper-motion agreement within a pre-registered tolerance; known pairs were removed first",
+    "new": "the pairing of each listed companion with its primary (co-motion and consistent Gaia DR4 parallaxes, with "
+           "a false-pair probability from the shifted-position null of its class); the survivor-level false-pair rate "
+           "of the list; the dated record of what was checked",
+    "not_new": "the Gaia DR4 astrometry and photometry of every star, and the Gaia DR4 orbit solutions of {n_dpac} of "
+               "the primaries, which are results of the Gaia Data Processing and Analysis Consortium (DPAC); the inner "
+               "companion of {dpac_primary} ({dpac_rank_h}), DPAC's astrometric-spectroscopic orbit, already listed in "
+               "public code repositories: nothing is claimed about it; entries of some members in single-object "
+               "catalogues and samples (white-dwarf candidate catalogues, ultracool-dwarf samples), which do not pair "
+               "them; the L0 spectral type of {l0_name} (from its SDSS spectrum; Schmidt et al. 2010, AJ 139, 1808); "
+               "the method, a common-proper-motion pair rule and a shifted-position chance-alignment null in the style "
+               "of El-Badry, Rix & Heintz (2021, MNRAS 506, 2269)",
+    "controls": "a shifted-position null (3,847,452 trials at 12 positions in Galactic longitude, per companion class) "
+                "pushed through the same vetting, known-object gate and subset cuts leaves 0.08 chance pairs per "
+                "search, against 25 real pairs that pass the same cuts (a whole-sky rate); the search recovers 233 of "
+                "265 known wide ultracool companions (87.9 %), which measures the code, not the completeness of the "
+                "list",
+    "caveat": "these are candidates, not binaries: binding is not shown, and projected separations reach {s_max} au; "
+              "\"cool white dwarf\" is photometric: it rests on Gaia BP-RP of sources with G = {g_lo}-{g_hi} (colour "
+              "errors {ce_lo}-{ce_hi} mag; Eddington bias near the faint limit), and no spectra exist; distances are "
+              "uncertain (in {n_wd_far} of the {n_wdwd} white dwarf + white dwarf rows the companion's parallax exceeds "
+              "the primary's); {l0_rank_h}, {l0_name}, is an L0 object that in an old system is expected to be a "
+              "very-low-mass star near the hydrogen-burning limit, not a brown dwarf (its kinematics are flagged as "
+              "possibly thick-disc; no mass or age is derived; its parallax is a {l0_plx_sig}-sigma measurement); "
+              "nothing is claimed about the inner DPAC companion of {dpac_primary}; post-hoc choices are disclosed in "
+              "the note (the subset rule was proposed by the independent reviewer after the results were known); no "
+              "completeness is claimed, novelty is claimed only against the named, dated sources, and a Gaia DR4 "
+              "wide-binary catalogue will supersede this list",
+    "flags": "|b| < 10 deg: {low_b}; no DR4 RUWE for {no_ruwe}, with DPAC DR4 orbits for {dpac_ranks}; the white dwarf "
+             "of #34 lies 4.6 arcsec from a G = 14.8 star, the primary's known wide companion, so its BP-RP may be "
+             "contaminated and \"cool\" is less secure; a background G = 10.4 star (TYC 6141-446-1, parallax 2.7 mas) "
+             "lies 19-23 arcsec from both members of #15",
+}
+E17_KIND = "candidate wide co-moving systems"
+# E17_subset.csv columns kept per pair in values.json
+E17_COLS = ["rank", "system", "companion", "companion_gaia_dr4_id", "companion_gaia_dr3_id", "companion_type",
+            "primary", "primary_gaia_dr4_id", "primary_gaia_dr3_id", "primary_class", "primary_G", "companion_G",
+            "ra_primary_deg", "dec_primary_deg", "ra_companion_deg", "dec_companion_deg", "epoch", "gal_b_deg",
+            "sep_arcsec", "proj_sep_au", "plx_primary_mas", "plx_err_primary_mas", "plx_companion_mas",
+            "plx_err_companion_mas", "companion_bp_rp_dr4", "companion_bp_rp_err_dr3", "p_false",
+            "primary_ruwe", "primary_ruwe_dr3", "primary_dr4_orbit_dpac"]
 
 
 # ---------------------------------------------------------------- helpers
@@ -1322,6 +1466,8 @@ def build(pkgs, write_figures=True, recs=None, render=False):
         })
     if recs and ETV["key"] in recs:  # went live after V2874 Cyg
         entries.append(build_etv(recs[ETV["key"]], render))
+    if recs and E17["key"] in recs:  # went live after the eclipse-timing record
+        entries.append(build_e17(recs[E17["key"]], render))
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
@@ -1432,6 +1578,120 @@ def build_dcn(rec):
 
 def and_list(names):
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def build_e17(rec, render):
+    """The one entry of the wide co-moving pairs record: its pairs, numbered as the record numbers them."""
+    spec = E17
+    for name, template in spec["anchors"]:
+        rec.require(name, template)
+    rows = list(csv.DictReader(io.StringIO(rec.text(spec["csv"]))))
+    if len({r["rank"] for r in rows}) != len(rows):
+        die("e17: pair numbers are not unique")
+    for r in rows:
+        if r["companion_type"] not in spec["types"] or r["primary_class"] not in spec["primary_class"]:
+            die("e17: #%s: unexpected companion type or primary class" % r["rank"])
+        if r["verdict"] != "CREDIBLE" or r["grade"] != "NEW":
+            die("e17: #%s has verdict %s, grade %s" % (r["rank"], r["verdict"], r["grade"]))
+    by_rank = {r["rank"]: r for r in rows}
+    l0 = [r for r in rows if spec["types"][r["companion_type"]] == "l0"]
+    if len(l0) != 1 or {k: l0[0][k] for k in spec["l0"]} != spec["l0"]:
+        die("e17: the L0 row is not %s" % spec["l0"])
+    l0 = l0[0]
+    dp = by_rank.get(spec["dpac_primary"]["rank"])
+    if dp is None or dp["primary"] != spec["dpac_primary"]["primary"] or dp["primary_dr4_orbit_dpac"] == "none":
+        die("e17: #%s is not %s with a DPAC orbit" % (spec["dpac_primary"]["rank"], spec["dpac_primary"]["primary"]))
+    cwd = [r for r in rows if spec["types"][r["companion_type"]] == "cwd"]
+    wdwd = [r for r in cwd if r["primary_class"] == "WD"]
+    comp_ids = [r["companion_gaia_dr4_id"] for r in rows]
+    shared = [r["rank"] for r in rows if comp_ids.count(r["companion_gaia_dr4_id"]) > 1]
+    systems = {r["system"] for r in rows}
+    if len(systems) != len({c for c in comp_ids}):
+        die("e17: %d systems but %d distinct companions" % (len(systems), len(set(comp_ids))))
+    for r in rows:
+        if r["primary_ruwe"] and float(r["primary_ruwe"]) > 1.4:
+            die("e17: #%s has a DR4 RUWE above 1.4" % r["rank"])
+    no_ruwe = [r for r in rows if not r["primary_ruwe"]]
+    dpac = [r for r in rows if r["primary_dr4_orbit_dpac"] != "none"]
+
+    def h(rs):
+        return and_list(["#" + r["rank"] for r in rs])
+
+    def au(s):
+        return "{:,.0f}".format(float(s))
+    vals = {
+        "n_pairs": str(len(rows)), "n_sys": str(len(systems)), "n_cwd": str(len(cwd)), "n_wdwd": str(len(wdwd)),
+        "n_wd_far": str(sum(float(r["plx_companion_mas"]) > float(r["plx_primary_mas"]) for r in wdwd)),
+        "l0_name": l0["companion"], "l0_primary": l0["primary"], "l0_rank": l0["rank"], "l0_rank_h": "#" + l0["rank"],
+        "l0_theta": "%.1f" % float(l0["sep_arcsec"]), "l0_s": au(l0["proj_sep_au"]),
+        "l0_plx_sig": "%.1f" % (float(l0["plx_companion_mas"]) / float(l0["plx_err_companion_mas"])),
+        "dpac_primary": dp["primary"], "dpac_rank_h": "#" + dp["rank"],
+        "n_dpac": str(len({r["primary_gaia_dr4_id"] for r in dpac})), "dpac_ranks": h(dpac),
+        "s_max": au(max(float(r["proj_sep_au"]) for r in rows)),
+        "g_lo": "%.1f" % min(float(r["companion_G"]) for r in cwd),
+        "g_hi": "%.1f" % max(float(r["companion_G"]) for r in cwd),
+        "ce_lo": "%.2f" % min(float(r["companion_bp_rp_err_dr3"]) for r in cwd),
+        "ce_hi": "%.2f" % max(float(r["companion_bp_rp_err_dr3"]) for r in cwd),
+        "low_b": h([r for r in rows if abs(float(r["gal_b_deg"])) < 10]),
+        "no_ruwe": and_list(["#%s (%s%.1f)" % (r["rank"], "DR3: " if i == 0 else "", float(r["primary_ruwe_dr3"]))
+                             for i, r in enumerate(no_ruwe)]),
+        "shared": h([by_rank[k] for k in shared]),
+    }
+
+    def fill(t):
+        return re.sub(r"\{(\w+)\}", lambda mm: vals[mm.group(1)], t)
+    title = fill(spec["title"])
+    if rec.title is not None and rec.title != title:
+        die("e17: the record's title is %r, not %r" % (rec.title, title))
+    if rec.description is not None:
+        for p in spec["desc_phrases"]:
+            if flat(fill(p)) not in rec.description:
+                die("e17: phrase not in the published description: %r" % fill(p))
+
+    def named(n):
+        return not n.startswith("Gaia DR")
+    letters, pairs = iter("abcdefghijklmnopqrstuvwxyz"), []
+    for r in rows:
+        mc = next(letters) if named(r["companion"]) else ""
+        mp = next(letters) if named(r["primary"]) else ""
+        pairs.append({
+            **{c: r[c] for c in E17_COLS},
+            "printed": {"theta_arcsec": "%.1f" % float(r["sep_arcsec"]), "s_au": au(r["proj_sep_au"]),
+                        "primary_class": spec["primary_class"][r["primary_class"]], "mark_c": mc, "mark_p": mp},
+            "source": "%s (row #%s)" % (rec.src(spec["csv"]), r["rank"]),
+        })
+    # the note's Table 1 as pdftotext reads it: the "#" and companion column, the primary column, then row by row
+    phrases = [fill(p) for p in spec["pdf_phrases"]] + [
+        " ".join("%s %s%s" % (p["rank"], p["companion_gaia_dr4_id"], p["printed"]["mark_c"]) for p in pairs),
+        " ".join("%s%s" % (p["primary_gaia_dr4_id"], p["printed"]["mark_p"]) for p in pairs)] + [
+        "%s %s %s " % (p["printed"]["primary_class"], p["printed"]["theta_arcsec"], p["printed"]["s_au"]) for p in pairs]
+    checked = pdf_phrases(rec, spec["pdf"], phrases, {}, render)
+
+    st = STATUS[spec["key"]]
+    names = []
+    for r in rows:
+        for n in (r["companion"], r["primary"]):
+            if named(n) and n not in names:
+                names.append(n)
+    return {
+        "id": spec["key"], "kind": E17_KIND, "e17": True, "name": title,
+        "object": fill(spec["object"]), "gaia_dr4_source_id": "; ".join(comp_ids),
+        "primary_source_ids": "; ".join(r["primary_gaia_dr4_id"] for r in rows),
+        "pair_numbers": "; ".join(r["rank"] for r in rows),
+        "summary": fill(spec["summary"]), "what": fill(spec["what"]),
+        "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[spec["key"]],
+        "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+        "aliases": names, "n_pairs": len(rows), "n_systems": len(systems),
+        "systems_text": fill(spec["systems"]), "new": spec["new"], "earlier_mentions": fill(spec["not_new"]),
+        "controls": spec["controls"], "main_caveat": fill(spec["caveat"]), "flags": fill(spec["flags"]),
+        "pairs": pairs,
+        "sources": {"per_pair_values": "%s (printed as the note's Table 1 prints them; %s)" % (
+                        rec.src(spec["csv"]), "checked against the note's text with pdftotext in this run" if checked
+                        else "checked with pdftotext only with --render-pdf-figures"),
+                    "text": "the record's published description (phrases in gen_tables.py E17; %s) and %s" % (
+                        "checked against the Zenodo API in this run" if rec.description is not None else
+                        "checked only when run online", rec.src("README.md"))},
+    }
 
 
 def build_etv(rec, render):
@@ -1612,7 +1872,7 @@ def slug(heading):
 
 
 def heading(e):
-    if e.get("etv"):
+    if e.get("etv") or e.get("e17"):
         return e["name"]
     if e.get("dcn") and e["name"]:
         return "%s: Gaia DR4 %s" % (e["name"], e["gaia_dr4_source_id"])
@@ -1646,6 +1906,9 @@ def render_blocks(entries):
             what = e["what"]
             obj = "[%d systems (tier A %d, tier B %d)](#%s)" % (
                 e["n_tier_a"] + e["n_tier_b"], e["n_tier_a"], e["n_tier_b"], slug(heading(e)))
+        elif e.get("e17"):
+            what = e["what"]
+            obj = "[%d systems (%d pairs)](#%s)" % (e["n_systems"], e["n_pairs"], slug(heading(e)))
         elif e in dcn:
             what = "dark companion%s, %s Msun, %s d" % (
                 " (secondary list)" if e["note_table"] == DCN_TABLE["new_lower"] else "",
@@ -1867,6 +2130,37 @@ def render_blocks(entries):
             "*%s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
         ]))
     b["etv-sections"] = (NL + NL).join(out)
+
+    def member(gid, name):
+        return gid if name.startswith("Gaia DR") else "%s (%s)" % (gid, name)
+    out = []
+    for e in (x for x in entries if x.get("e17")):
+        out.append(NL.join([
+            "### " + heading(e), "",
+            "- **Systems:** %s" % e["systems_text"],
+            "- **New:** %s" % e["new"],
+            "- **Not new:** %s" % e["earlier_mentions"],
+            "- **Controls:** %s" % e["controls"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Flags:** %s" % e["flags"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+            "",
+            table(["#", "System", "Companion (Gaia DR4)", "Companion class", "Primary (Gaia DR4)", "Cl.",
+                   "θ (arcsec)", "s (au)"],
+                  [[p["rank"], p["system"], member(p["companion_gaia_dr4_id"], p["companion"]), p["companion_type"],
+                    member(p["primary_gaia_dr4_id"], p["primary"]), p["printed"]["primary_class"],
+                    p["printed"]["theta_arcsec"], p["printed"]["s_au"]] for p in e["pairs"]]),
+            "",
+            "Column #: the record's pair number (the rank in its frozen ranking of the gate-passing pairs), which its caveats "
+            "use; one companion with two primaries is one system. Companion class: cool WD (Gaia photometry) = a cool "
+            "white-dwarf candidate from Gaia BP-RP and M_G only; L0 = spectral type from the SDSS optical spectrum. "
+            "Cl.: photometric class of the primary (WD: white dwarf; K, M, FG: main sequence; Gi: giant or subgiant). "
+            "θ: separation at J2017.5; s: projected separation at the primary's parallax. Values as the note's Table 1 "
+            "prints them; the record's `%s` gives the positions (ICRS, J2017.5), parallaxes, proper motions, colours, "
+            "the false-pair calibration and notes of every pair. The record has no figure." % E17["csv"],
+        ]))
+    b["e17-sections"] = (NL + NL).join(out)
     return b
 
 
@@ -1906,6 +2200,11 @@ CSV_COLUMNS = [
     # columns keep their places). For this entry gaia_dr4_source_id and aliases list its tier-A then tier-B systems,
     # separated by "; ", in the same order; the per-system values are in values.json and the README.
     "tier_a_source_ids", "tier_b_source_ids", "previously_reported_source_ids",
+    # wide co-moving pairs, one entry of several pairs (added with record 24956918; appended so earlier columns keep
+    # their places). For this entry gaia_dr4_source_id lists the companions, primary_source_ids the primaries and
+    # pair_numbers the record's pair numbers, one per pair in the same order, separated by "; "; aliases lists the
+    # members that have a name other than a Gaia identifier.
+    "primary_source_ids", "pair_numbers",
 ]
 
 

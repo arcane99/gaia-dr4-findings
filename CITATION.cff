@@ -21,6 +21,8 @@ keywords:
   - eclipsing binary
   - hierarchical triple
   - eclipse timing
+  - wide binary
+  - white dwarf
   - TESS
   - transiting exoplanet candidate
 references:
@@ -123,3 +125,14 @@ references:
     publisher:
       name: Zenodo
     url: "https://doi.org/10.5281/zenodo.24946743"
+  - type: data
+    title: "23 candidate wide co-moving systems with a cool white dwarf or an L0 dwarf in Gaia DR4: a dated list"
+    authors:
+      - family-names: Badul
+        given-names: Adhir
+    doi: 10.5281/zenodo.24956918
+    date-released: 2026-12-07
+    year: 2026
+    publisher:
+      name: Zenodo
+    url: "https://doi.org/10.5281/zenodo.24956918"

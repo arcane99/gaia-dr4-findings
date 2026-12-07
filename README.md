@@ -22,6 +22,7 @@ predictions, not confirmed discoveries**: read each record's caveats before usin
 | 13 | [6012744383779376640](#gaia-dr4-6012744383779376640) | dark companion (secondary list), 1.35 Msun, 345.02 d | candidate | [24905796](https://doi.org/10.5281/zenodo.24905796) |
 | 14 | [2035388334469594624](#v2874-cyg-gaia-dr4-2035388334469594624) | W UMa eclipsing binary in a triple, 7.6-yr outer orbit | submitted | [24907339](https://doi.org/10.5281/zenodo.24907339) |
 | 15 | [15 systems (tier A 9, tier B 6)](#eclipse-timing-confirmation-of-gaia-dr4-astrometric-orbits-9-eclipsing-binaries-in-hierarchical-triples-and-6-further-candidates) | eclipse-timing confirmation of Gaia DR4 outer orbits (1.2-5.2 yr) of eclipsing binaries in hierarchical triples | candidate | [24946743](https://doi.org/10.5281/zenodo.24946743) |
+| 16 | [23 systems (24 pairs)](#23-candidate-wide-co-moving-systems-with-a-cool-white-dwarf-or-an-l0-dwarf-in-gaia-dr4-a-dated-list) | candidate wide co-moving companions: cool white-dwarf candidates (photometric) and one L0 dwarf | candidate | [24956918](https://doi.org/10.5281/zenodo.24956918) |
 <!-- END summary -->
 
 Machine-readable list: [`findings.csv`](findings.csv). The numbers, dates, positions and names below are read from
@@ -358,6 +359,60 @@ Values as the note's Tables 1 and 2 print them. P_in: the eclipse period; P_out:
 
 *Figure 1 of the note: O-C of the 16 systems after subtraction of the fitted linear ephemeris, ordered by tier (in brackets) and outer period. Circles: TESS sectors; triangles: ASAS-SN V; squares: ASAS-SN g (120-day segments). Solid: the LTT curve of the Gaia DR4 outer orbit (P, e, ω, T_peri fixed) with the fitted amplitude (DR4 elements fixed); dashed: the same curve with the amplitude predicted for a dark third body. No offset between bands is fitted in this plot, and the ASAS-SN segments of some systems sit off the TESS points. Figure from the Zenodo record (CC BY 4.0).*
 <!-- END etv-sections -->
+
+## Candidate wide co-moving systems (one record, 23 systems)
+
+One Zenodo record, [10.5281/zenodo.24956918](https://doi.org/10.5281/zenodo.24956918), lists candidate wide
+co-moving pairs found in Gaia DR4 by a pre-registered search: a nearby primary star and a faint companion that is a
+cool white-dwarf candidate (from Gaia photometry) or, in one system, a spectroscopic L0 dwarf, with consistent Gaia
+DR4 parallaxes and proper motions. The Gaia DR4 astrometry and photometry of every star, and the Gaia DR4 orbit
+solutions of four of the primaries, are results of the Gaia Data Processing and Analysis Consortium (DPAC). These are
+candidates for follow-up, not binaries: binding is not shown, and the list makes no completeness claim. The record's
+24 pairs in 23 systems are one entry of this list. In `findings.csv` the entry is one row whose `gaia_dr4_source_id`
+lists the companions, `primary_source_ids` the primaries and `pair_numbers` the record's pair numbers, one per pair in
+the same order, separated by `; `; `values.json` holds every pair's values with its source.
+
+<!-- BEGIN e17-sections -->
+### 23 candidate wide co-moving systems with a cool white dwarf or an L0 dwarf in Gaia DR4: a dated list
+
+- **Systems:** 24 pairs in 23 systems not found in the named, dated sources: 23 with a cool white-dwarf candidate (12 of them with a white-dwarf primary), and SDSS J134338.74-022044.6 (#1), an L0 dwarf with an SDSS spectrum that shares the 190 mas/yr motion of the M dwarf UPM J1343-0220 at 45.1 arcsec (about 3,592 au); one companion with two primaries (#32 and #33) is one system. Pairs were selected from 320,621 ultracool-dwarf and cool-white-dwarf candidates by parallax and proper-motion agreement within a pre-registered tolerance; known pairs were removed first
+- **New:** the pairing of each listed companion with its primary (co-motion and consistent Gaia DR4 parallaxes, with a false-pair probability from the shifted-position null of its class); the survivor-level false-pair rate of the list; the dated record of what was checked
+- **Not new:** the Gaia DR4 astrometry and photometry of every star, and the Gaia DR4 orbit solutions of 4 of the primaries, which are results of the Gaia Data Processing and Analysis Consortium (DPAC); the inner companion of BD+17 2085 (#4), DPAC's astrometric-spectroscopic orbit, already listed in public code repositories: nothing is claimed about it; entries of some members in single-object catalogues and samples (white-dwarf candidate catalogues, ultracool-dwarf samples), which do not pair them; the L0 spectral type of SDSS J134338.74-022044.6 (from its SDSS spectrum; Schmidt et al. 2010, AJ 139, 1808); the method, a common-proper-motion pair rule and a shifted-position chance-alignment null in the style of El-Badry, Rix & Heintz (2021, MNRAS 506, 2269)
+- **Controls:** a shifted-position null (3,847,452 trials at 12 positions in Galactic longitude, per companion class) pushed through the same vetting, known-object gate and subset cuts leaves 0.08 chance pairs per search, against 25 real pairs that pass the same cuts (a whole-sky rate); the search recovers 233 of 265 known wide ultracool companions (87.9 %), which measures the code, not the completeness of the list
+- **Caveat:** these are candidates, not binaries: binding is not shown, and projected separations reach 73,127 au; "cool white dwarf" is photometric: it rests on Gaia BP-RP of sources with G = 19.0-20.7 (colour errors 0.05-0.33 mag; Eddington bias near the faint limit), and no spectra exist; distances are uncertain (in 11 of the 12 white dwarf + white dwarf rows the companion's parallax exceeds the primary's); #1, SDSS J134338.74-022044.6, is an L0 object that in an old system is expected to be a very-low-mass star near the hydrogen-burning limit, not a brown dwarf (its kinematics are flagged as possibly thick-disc; no mass or age is derived; its parallax is a 7.8-sigma measurement); nothing is claimed about the inner DPAC companion of BD+17 2085; post-hoc choices are disclosed in the note (the subset rule was proposed by the independent reviewer after the results were known); no completeness is claimed, novelty is claimed only against the named, dated sources, and a Gaia DR4 wide-binary catalogue will supersede this list
+- **Flags:** |b| < 10 deg: #10 and #20; no DR4 RUWE for #1 (DR3: 6.7), #4 (7.9), #26 (2.0), #28 (4.0) and #33 (1.2), with DPAC DR4 orbits for #1, #4, #26 and #28; the white dwarf of #34 lies 4.6 arcsec from a G = 14.8 star, the primary's known wide companion, so its BP-RP may be contaminated and "cool" is less secure; a background G = 10.4 star (TYC 6141-446-1, parallax 2.7 mas) lies 19-23 arcsec from both members of #15
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24956918) · RNAAS: -
+
+| # | System | Companion (Gaia DR4) | Companion class | Primary (Gaia DR4) | Cl. | θ (arcsec) | s (au) |
+|---|---|---|---|---|---|---|---|
+| 1 | 1 | 3658413667689105920 (SDSS J134338.74-022044.6) | L0 (SDSS optical spectrum) | 3658413770767688192 (UPM J1343-0220) | M | 45.1 | 3,592 |
+| 3 | 2 | 704558740319607808 | cool WD (Gaia photometry) | 704558740320407040 | WD | 6.9 | 935 |
+| 4 | 3 | 631415133734220800 | cool WD (Gaia photometry) | 631415065014727552 (BD+17 2085) | K | 44.4 | 3,473 |
+| 5 | 4 | 2403436004892993152 | cool WD (Gaia photometry) | 2403430060658247040 | WD | 64.5 | 9,527 |
+| 6 | 5 | 3800075810963624576 | cool WD (Gaia photometry) | 3800075810963625088 | WD | 7.1 | 1,124 |
+| 7 | 6 | 4011357759198283648 | cool WD (Gaia photometry) | 4011357651823925248 | WD | 33.9 | 5,592 |
+| 8 | 7 | 4600419391504680064 | cool WD (Gaia photometry) | 4600419327073316992 | WD | 13.7 | 1,239 |
+| 10 | 8 | 423744295229246080 | cool WD (Gaia photometry) | 423744295224945792 | WD | 10.8 | 1,881 |
+| 11 | 9 | 2729799334081542400 | cool WD (Gaia photometry) | 2729799338376279808 | WD | 7.1 | 1,345 |
+| 12 | 10 | 87398667463757824 | cool WD (Gaia photometry) | 87398701823496832 (GALEX J022920.9+201053) | WD | 13.0 | 2,103 |
+| 15 | 11 | 6294510009510777088 | cool WD (Gaia photometry) | 6294510078230253696 | WD | 5.5 | 890 |
+| 18 | 12 | 6318841853942697472 | cool WD (Gaia photometry) | 6318841853941219968 | WD | 12.9 | 1,958 |
+| 19 | 13 | 2464422448847163776 | cool WD (Gaia photometry) | 2464371523419537792 (GALEX J014427.7-093506) | WD | 522.3 | 73,127 |
+| 20 | 14 | 5595061253781794304 | cool WD (Gaia photometry) | 5595061253779635328 | WD | 4.5 | 765 |
+| 25 | 15 | 355026841411507200 | cool WD (Gaia photometry) | 355026089793804288 | K | 26.7 | 3,870 |
+| 26 | 16 | 2387487627386526336 | cool WD (Gaia photometry) | 2387487627386818048 (HD 222768) | Gi | 16.1 | 2,037 |
+| 27 | 17 | 2432990675583939200 | cool WD (Gaia photometry) | 2432990675584105984 | K | 6.8 | 752 |
+| 28 | 18 | 2965113312261228800 | cool WD (Gaia photometry) | 2965113312264777088 (TYC 5929-1518-1) | K | 11.1 | 1,445 |
+| 29 | 19 | 4088026533207008896 | cool WD (Gaia photometry) | 4088026533221435520 (TYC 6296-534-1) | K | 10.8 | 1,347 |
+| 30 | 20 | 4186285454974988288 | cool WD (Gaia photometry) | 4186285381957927808 (HD 184340) | FG | 51.7 | 5,928 |
+| 31 | 21 | 4083941916227935872 | cool WD (Gaia photometry) | 4083941916242044800 | M | 12.4 | 1,755 |
+| 32 | 22 | 3607916603318461312 | cool WD (Gaia photometry) | 3607915950483053952 | M | 45.0 | 5,119 |
+| 33 | 22 | 3607916603318461312 | cool WD (Gaia photometry) | 3607915950484603776 | M | 44.6 | 5,028 |
+| 34 | 23 | 6227254120191239936 | cool WD (Gaia photometry) | 6227254188917026304 | K | 25.3 | 3,124 |
+
+Column #: the record's pair number (the rank in its frozen ranking of the gate-passing pairs), which its caveats use; one companion with two primaries is one system. Companion class: cool WD (Gaia photometry) = a cool white-dwarf candidate from Gaia BP-RP and M_G only; L0 = spectral type from the SDSS optical spectrum. Cl.: photometric class of the primary (WD: white dwarf; K, M, FG: main sequence; Gi: giant or subgiant). θ: separation at J2017.5; s: projected separation at the primary's parallax. Values as the note's Table 1 prints them; the record's `E17_subset.csv` gives the positions (ICRS, J2017.5), parallaxes, proper motions, colours, the false-pair calibration and notes of every pair. The record has no figure.
+<!-- END e17-sections -->
 
 ## Status
 
