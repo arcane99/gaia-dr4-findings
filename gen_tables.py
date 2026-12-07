@@ -115,7 +115,7 @@ STATUS = {
     "343331": ("candidate", "", "", "none"),
     "3495": ("candidate", "", "", "none"),
     "6012": ("candidate", "", "", "none"),
-    "v2874": ("candidate", "", "", "none"),
+    "v2874": ("submitted", "", "", "submitted (AAS84640)"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}

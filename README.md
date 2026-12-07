@@ -20,7 +20,7 @@ predictions, not confirmed discoveries**: read each record's caveats before usin
 | 11 | [343331100005596800](#gaia-dr4-343331100005596800) | dark companion (secondary list), 1.28 Msun, 51.278 d | candidate | [24905796](https://doi.org/10.5281/zenodo.24905796) |
 | 12 | [3495404982901948416](#gaia-dr4-3495404982901948416) | dark companion (secondary list), 1.18 Msun, 35.898 d | candidate | [24905796](https://doi.org/10.5281/zenodo.24905796) |
 | 13 | [6012744383779376640](#gaia-dr4-6012744383779376640) | dark companion (secondary list), 1.35 Msun, 345.02 d | candidate | [24905796](https://doi.org/10.5281/zenodo.24905796) |
-| 14 | [2035388334469594624](#v2874-cyg-gaia-dr4-2035388334469594624) | W UMa eclipsing binary in a triple, 7.6-yr outer orbit | candidate | [24907339](https://doi.org/10.5281/zenodo.24907339) |
+| 14 | [2035388334469594624](#v2874-cyg-gaia-dr4-2035388334469594624) | W UMa eclipsing binary in a triple, 7.6-yr outer orbit | submitted | [24907339](https://doi.org/10.5281/zenodo.24907339) |
 <!-- END summary -->
 
 Machine-readable list: [`findings.csv`](findings.csv). The numbers, dates, positions and names below are read from
@@ -189,7 +189,7 @@ code). G is the Gaia DR4 mean G magnitude (V2874 Cyg: G as its note prints it).
 - **New:** the identification as a triple, its light-travel-time orbit, and the agreement of that orbit with the Gaia DR4 epoch astrometry and the eclipse-locked photocentre shift
 - **Earlier mentions:** the eclipsing binary itself (HATNet, ASAS-SN, GCVS); a companion implied by the Gaia DR3 astrometric acceleration solution (Gaia DR4 lists no astrometric solution for it); a fitted third-light ratio l3 = 0.38 ± 0.12 in a 2025 neural-network light-curve catalogue (ApJS 277, 51), which does not interpret it as a companion
 - **Caveat:** picked after the fact from a search whose registered outcome was inconclusive; the timing covers 1.4 outer cycles and the second O-C minimum has not yet been observed; the quoted errors are widened over analysis choices; m3 assumes the inner-binary mass; no spectrum or high-resolution image exists
-- **Status:** candidate
+- **Status:** submitted
 - **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24907339) · RNAAS: -
 
 <img src="figures/fig_v2874.png" width="600" alt="Figure for V2874 Cyg (Gaia DR4 2035388334469594624)">
