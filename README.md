@@ -43,6 +43,7 @@ DR4 reference epoch (`findings.csv` also gives J2000.0); G is as the notes print
 - **Period:** 48.612 ± 0.007 d, joint fit of Gaia epoch astrometry and radial velocities
 - **Host:** metal-poor halo dwarf, [Fe/H] = -1.6 (LAMOST), M1 = 0.60 ± 0.03 Msun
 - **Caveat:** the companion is not detected; K1's precision rests on five LAMOST spectra; a 3 mmag scan-angle signal in G is unexplained
+- **Earlier mentions:** first reported as a dark-companion candidate by Paliwal 2026, Zenodo doi:10.5281/zenodo.24773378 (public 2026-12-03 07:55 UTC, about 22 h before this record), and independently by Kadlec 2026, doi:10.5281/zenodo.24805011 (2026-12-04 06:01 UTC); this record is an independent analysis (epoch-level joint fit, LAMOST/DESI velocities, mass bound) with consistent values and claims no priority
 - **Status:** submitted
 - **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24812906) · RNAAS: -
 
