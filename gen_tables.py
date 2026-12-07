@@ -37,6 +37,15 @@ The V2874 Cyg record also holds loose files (FILE_RECORDS, md5 pinned):
                          with poppler's pdftotext, and its Figure 1 rendered with pdftoppm, both
                          with --render-pdf-figures; the PNG is pinned by sha256.
 
+The eclipse-timing record (one entry, sixteen systems) also holds loose files (FILE_RECORDS, md5 pinned):
+  - ETVtriples_final_set.csv  every per-system value, printed as the note's Tables 1 and 2 print it (ETV below);
+  - ETVtriples_prior_catalogues.csv  each system's group (tier A, tier B, previously reported) and prior;
+  - README.md            the phrases that tie the files to the record's own summary;
+  - ETVtriples_oc_figure.png  Figure 1 of the note, copied unchanged;
+  - the note PDF         the group lists, every printed table column, the caveats and the caption are checked
+                         against its text with poppler's pdftotext (with --render-pdf-figures).
+  Online, the tier lists and the caveats are also checked against the record's published description.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
@@ -49,6 +58,7 @@ Licence: MIT (see README).
 import argparse
 import csv
 import hashlib
+import html
 import io
 import json
 import math
@@ -94,6 +104,13 @@ FILE_RECORDS = {
         "V2874Cyg_code.zip": "367f8f01e176672c553a6bb680c9880a",
         "V2874Cyg_triple_note.pdf": "70b23cfad344861a4620bbc08328b59c",
     }},
+    "etv": {"record": "24946743", "files": {
+        "README.md": "ac0966f58f36bd8a57b6cc2726b08a92",
+        "ETVtriples_final_set.csv": "787624a701dad84d5e18e90835b95a7c",
+        "ETVtriples_prior_catalogues.csv": "ba6e48f193b0dbfd1a6f80d2ed3757a5",
+        "ETVtriples_oc_figure.png": "35c556f6656732718ad269d39d9bf81f",
+        "ETVtriples_note.pdf": "c95940c4fb53ea234be2bc902061d049",
+    }},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -116,6 +133,7 @@ STATUS = {
     "3495": ("candidate", "", "", "none"),
     "6012": ("candidate", "", "", "none"),
     "v2874": ("submitted", "", "", "submitted (AAS84640)"),
+    "etv": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
@@ -128,7 +146,9 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  # 24905796 went live 2026-12-06 20:38 UTC.
                  "dcn": "2026-12-06",
                  # 24907339 went live 2026-12-06 21:33 UTC.
-                 "v2874": "2026-12-06"}
+                 "v2874": "2026-12-06",
+                 # 24946743 went live 2026-12-07 18:11 UTC.
+                 "etv": "2026-12-07"}
 
 # ---------------------------------------------------------------- dark companions
 # {Macro} is replaced by the value printed in that package's note/numbers.tex.
@@ -150,6 +170,13 @@ DARK = [
                     "Unexplained photometric signal",
                     "varies with scan angle by about {PfPhot} mmag",
                     "is a metal-poor halo dwarf"],
+        # Not from the package: earlier reports found after the record went live (added to this list on
+        # 2026-12-07); fixed text, kept here so that a regeneration keeps it.
+        "earlier": "first reported as a dark-companion candidate by Paliwal 2026, Zenodo doi:10.5281/zenodo.24773378 "
+                   "(public 2026-12-03 07:55 UTC, about 22 h before this record), and independently by Kadlec 2026, "
+                   "doi:10.5281/zenodo.24805011 (2026-12-04 06:01 UTC); this record is an independent analysis "
+                   "(epoch-level joint fit, LAMOST/DESI velocities, mass bound) with consistent values and claims no "
+                   "priority",
         "caption": "The Gaia DR4 single-lined spectroscopic orbit with the LAMOST and DESI DR1 radial velocities.",
     },
     {
@@ -502,6 +529,165 @@ DCN_CHECKS = []  # the record's Table 2 and appendix systems, filled by build();
 DCN_REPORT = re.compile(r"^(?P<who>[A-Z][a-z]+ 2026[ab]?), Zenodo doi:(?P<doi>10\.5281/zenodo\.\d+) "
                         r"\(posted (?P<when>\d{4}-\d\d-\d\d \d\d:\d\d) UTC\):")
 
+# ---------------------------------------------------------------- eclipse-timing confirmations (one record, 16 systems)
+# Record 24946743 times the eclipses of eclipsing binaries whose Gaia DR4 orbit (a few years) can only be the outer
+# orbit of a hierarchical triple. It is ONE entry of this list: its tier-A systems and tier-B candidates. The one
+# previously reported system it confirms is listed in the same section, not as a finding of this project. Each
+# system's group is read from ETVtriples_prior_catalogues.csv and checked against the final set's tier, photocentre
+# and branch columns; the names and their order are the note's (Tables 1 and 2). Per-system values are those of
+# ETVtriples_final_set.csv, printed as the note's tables print them ("%.Nf" of the CSV value); with
+# --render-pdf-figures every printed column is checked against the note's text. The figure is the record's
+# ETVtriples_oc_figure.png (Figure 1 of the note), copied unchanged (md5 pinned in FILE_RECORDS).
+ETV = {
+    "key": "etv",
+    "title": "Eclipse-timing confirmation of Gaia DR4 astrometric orbits: {n_a} eclipsing binaries in hierarchical "
+             "triples and {n_b} further candidates",
+    "csv": "ETVtriples_final_set.csv",
+    "groups_csv": "ETVtriples_prior_catalogues.csv",
+    "pdf": "ETVtriples_note.pdf",
+    "figure": {"name": "fig_etv_triples.png", "file": "ETVtriples_oc_figure.png", "max_kb": 600},
+    # group: column `group` of groups_csv; tier: column `tier` of the final set; label: as the note's tables print it;
+    # short: the README table's group column; desc: the tier-A group as the record description names it;
+    # require: final-set values every member must have; names: the note's order
+    "groups": [
+        {"group": "A", "tier": "A", "label": "Tier A: full V2874 pattern (photocentre LUMINOUS)",
+         "short": "A: full V2874 pattern", "desc": "full V2874 pattern (photocentre LUMINOUS)",
+         "require": {"full_v2874_pattern": "True", "photocentre": "LUMINOUS", "joint_branch": "D"},
+         "names": ["V489 Cep", "TIC 420802071", "CRTS J070350.3-531149"]},
+        {"group": "A", "tier": "A", "label": "Tier A: luminous tertiary dominant (branch L)",
+         "short": "A: luminous tertiary dominant", "desc": "luminous tertiary dominant (branch L)",
+         "require": {"full_v2874_pattern": "False", "photocentre": "LUMINOUS_TERTIARY_DOMINANT", "joint_branch": "L"},
+         "names": ["TYC 9380-1073-1", "HD 8560", "TIC 684956744"]},
+        {"group": "A", "tier": "A", "label": "Tier A: photocentre undetermined",
+         "short": "A: photocentre undetermined", "desc": "photocentre undetermined",
+         "require": {"full_v2874_pattern": "False", "photocentre": "UNDETERMINED"},
+         "names": ["CD-81 10", "TIC 464199693", "CRTS J100529.4-144406"]},
+        {"group": "B", "tier": "B", "label": "Tier B: ratio poorly constrained, more timing needed",
+         "short": "B", "desc": None, "require": {"full_v2874_pattern": "False"},
+         "names": ["TYC 9184-344-1", "UCAC4 093-011801", "TYC 4275-344-1", "TIC 372747875",
+                   "ASASSN-V J062601.93-554111.4", "TIC 355702950"]},
+        {"group": "R", "tier": "B", "label": "Previously reported, confirmed here",
+         "short": "previously reported", "desc": None, "require": {"full_v2874_pattern": "False"},
+         "names": ["ATO J139.5673-18.8004"]},
+    ],
+    # the note's abbreviations (Table 2)
+    "sol": {"Orbital": "Orb", "OrbitalAlternative": "OrbAlt", "AstroSpectroSB1": "ASB1"},
+    "photocentre": {"LUMINOUS": "lum.", "LUMINOUS_TERTIARY_DOMINANT": "lum. (3rd)", "UNDETERMINED": "undet.",
+                    "DARK": "dark"},
+    "prior": {"new": "new", "EM": "EM", "reported": "rep."},
+    # systems whose ASAS-SN times alone do not support the DR4 phase (column asassn_alone_support "no: ...")
+    "asassn_not": {"A": ["CD-81 10", "HD 8560", "CRTS J070350.3-531149"],
+                   "B": ["TYC 9184-344-1", "TYC 4275-344-1", "ASASSN-V J062601.93-554111.4"]},
+    "asassn_counts": {"yes": 4, "marginal": 6, "no": 6},
+    "anchors": [
+        ("README.md", "The outer orbits were found by Gaia DPAC; these are timing confirmations of DR4 orbits."),
+        ("README.md", "Systems are graded in tier A (the timing amplitude is tested against the astrometric "
+                      "prediction), tier B (that ratio is poorly constrained; more timing needed), and a separate group "
+                      "of systems whose outer orbit was reported before and is confirmed here."),
+        ("README.md", "| `ETVtriples_oc_figure.png` | Figure 1 of the note |"),
+    ],
+    # phrases of the note (pdftotext, with --render-pdf-figures); the table columns are added by build_etv()
+    "pdf_phrases": [
+        "The outer orbits were found by the Gaia Data Processing and Analysis Consortium: these are timing "
+        "confirmations of DR4 orbits, not independent discoveries of the third bodies",
+        "The rules are conservative: they select clean cases and say nothing about completeness",
+        "The tiers were defined after the joint fits were seen. The limit of 0.3 on the ratio error and the three "
+        "tier-A groups describe the result; they are not part of the registered rule",
+        "O-C of the {n_all} systems after subtraction of the fitted linear ephemeris, ordered by tier (in brackets) "
+        "and outer period",
+        "dashed: the same curve with the amplitude predicted for a dark third body",
+        "No offset between bands is fitted in this plot, and the ASAS-SN segments of some systems sit off the TESS "
+        "points",
+    ],
+    # phrases of the record's published description (Zenodo API), checked when run online
+    "desc_phrases": [
+        "I tested this on the 60 highest-ranked of 163 such Gaia DR4 systems for which a literature screen had found "
+        "no third-body report.",
+        "In {n_all} systems the eclipse times follow the DR4 outer orbit (P_out = {p_lo}-{p_hi} yr, LTT "
+        "semi-amplitudes {a_lo}-{a_hi} s), and a joint fit with the Gaia DR4 epoch astrometry describes both data "
+        "sets with one orbit.",
+        "Tier A ({n_a}; third body at this period not reported before): the timing amplitude is also consistent with "
+        "the amplitude predicted from the DR4 photocentre orbit (within 3 sigma; within 2 sigma for seven). By the "
+        "photocentre test: {tier_a_desc}.",
+        "Tier B ({n_b}; third body at this period not reported before): that ratio is poorly constrained; these are "
+        "candidates that need more timing. {tier_b_desc}.",
+        "Previously reported, confirmed here (one): {prev}. It had a Gaia DR3 orbit consistent with the DR4 period "
+        "(P = 1330 +- 286 d) and a reported eclipse-timing variation (Lohr et al. 2015, A&A 578, A136).",
+        "New: for each system, the identification of the eclipsing pair as the inner binary of the DR4 outer orbit, "
+        "the LTT orbit in its eclipse times, a12 sin i and the LTT mass function, and the joint fit with the Gaia "
+        "epoch astrometry.",
+        "the outer orbits, which were detected by the Gaia Data Processing and Analysis Consortium (Gaia DR4);",
+        "the eclipsing binaries themselves;",
+        "for {prev}, the Gaia DR3 orbit and the timing variation (listed separately above);",
+        "for TYC 9184-344-1, a radial-velocity companion candidate at a different period (Mueller-Horn et al. 2026, "
+        "A&A 709, A62: fitted period 76.5 d; the DR4 orbit is 439 d);",
+        "Gaia DR3 acceleration solutions (four) and a radial-velocity trend (one), which implied unseen companions "
+        "without a period;",
+        "the methods: eclipse timing, and the joint timing and epoch-astrometry fit used for V2874 Cyg "
+        "(doi:10.5281/zenodo.24907339).",
+        "End-to-end decoy run: every system was given another system's DR4 orbit (five independent assignments) and "
+        "the whole chain ran unchanged. False leads per real lead: 0.020 for rule v2 counted at the real selection "
+        "threshold, 0.012 under the registered reading, and 0.058 for rule v1 (pre-stated limit 0.10).",
+        "Recall on 12 published triples: rule v1 recovers 5 and rule v2 4 (4 and 3 of 11 without the system used to "
+        "calibrate rule v1). The rules are conservative, and the set makes no statement about completeness.",
+        "These are timing confirmations of Gaia DR4 orbits, not independent discoveries of the third bodies.",
+        "The selection used TESS eclipse times, so the TESS part of the test is not independent. The ASAS-SN times, "
+        "which no selection step used, support the DR4 phase on their own at p <= 0.01 for four systems, marginally "
+        "for six, and not for six ({asassn_not}); for those the confirmation rests on TESS and the astrometry.",
+        "The tiers were defined after the joint fits were seen: the limit of 0.3 on the ratio error and the three "
+        "tier-A groups describe the result and are not part of the registered rule.",
+        "Dynamical eclipse-timing terms are not modelled, and masses are indicative.",
+    ],
+    # the entry's text; {name} is filled by build_etv()
+    "object": "{n_a} eclipsing binaries in hierarchical triples (tier A) and {n_b} further candidates (tier B)",
+    "summary": "eclipse times of {n_ab} eclipsing binaries follow their Gaia DR4 outer orbits (P_out = {p_lo}-{p_hi} "
+               "yr), with a joint fit of the Gaia DR4 epoch astrometry: {n_a} in hierarchical triples (tier A) and "
+               "{n_b} further candidates (tier B); timing confirmations of orbits detected by Gaia DPAC",
+    "what": "eclipse-timing confirmation of Gaia DR4 outer orbits ({p_lo}-{p_hi} yr) of eclipsing binaries in "
+            "hierarchical triples",
+    "systems": "{n_all} eclipsing binaries whose TESS and ASAS-SN eclipse times follow their Gaia DR4 outer orbit "
+               "(P_out = {p_lo}-{p_hi} yr, LTT semi-amplitudes {a_lo}-{a_hi} s); a joint fit with the Gaia DR4 epoch "
+               "astrometry describes both data sets with one orbit. They come from the 60 highest-ranked of 163 such "
+               "Gaia DR4 systems for which a literature screen had found no third-body report, tested with a verdict "
+               "rule fixed before any of them was timed and a stricter rule (v2) registered before its own tests "
+               "were run",
+    "tier_a": "{n_a}, third body at this period not reported before: the timing amplitude is also consistent with the "
+              "amplitude predicted from the DR4 photocentre orbit (within 3 sigma; within 2 sigma for seven). By the "
+              "photocentre test: {tier_a_desc}",
+    "tier_b": "{n_b}, third body at this period not reported before: that ratio is poorly constrained; these are "
+              "candidates that need more timing: {tier_b_desc}",
+    "previous": "{prev}, not an entry of this list: it had a Gaia DR3 orbit consistent with the DR4 period "
+                "(P = 1330 ± 286 d) and a reported eclipse-timing variation (Lohr et al. 2015, A&A 578, A136)",
+    "new": "for each system, the identification of the eclipsing pair as the inner binary of the DR4 outer orbit, the "
+           "LTT orbit in its eclipse times, a12 sin i and the LTT mass function, and the joint fit with the Gaia epoch "
+           "astrometry",
+    "not_new": "the outer orbits, which were detected by the Gaia Data Processing and Analysis Consortium (Gaia DR4); "
+               "the eclipsing binaries themselves; for {prev}, the Gaia DR3 orbit and the timing variation; for "
+               "TYC 9184-344-1, a radial-velocity companion candidate at a different period (Mueller-Horn et al. 2026, "
+               "A&A 709, A62: fitted period 76.5 d; the DR4 orbit is 439 d); Gaia DR3 acceleration solutions (four) "
+               "and a radial-velocity trend (one), which implied unseen companions without a period; the methods: "
+               "eclipse timing, and the joint timing and epoch-astrometry fit used for V2874 Cyg "
+               "(doi:10.5281/zenodo.24907339)",
+    "controls": "in an end-to-end decoy run every system was given another system's DR4 orbit (five independent "
+                "assignments): 0.020 false leads per real lead for rule v2 at the real selection threshold and 0.058 "
+                "for rule v1 (pre-stated limit 0.10); on 12 published triples rule v1 recovers 5 and rule v2 4, so the "
+                "rules are conservative",
+    "caveat": "these are timing confirmations of Gaia DR4 orbits, not independent discoveries of the third bodies: "
+              "Gaia DPAC detected the outer orbits; the set makes no statement about completeness; the tiers were "
+              "defined after the joint fits were seen (the limit of 0.3 on the ratio error and the three tier-A groups "
+              "describe the result and are not part of the registered rule); the selection used TESS eclipse times, "
+              "so the TESS part of the test is not independent, and the ASAS-SN times alone do not support the DR4 "
+              "phase for six systems ({asassn_not}), for which the confirmation rests on TESS and the astrometry; "
+              "dynamical eclipse-timing terms are not modelled, and masses are indicative",
+    "caption": "Figure 1 of the note: O-C of the {n_all} systems after subtraction of the fitted linear ephemeris, "
+               "ordered by tier (in brackets) and outer period. Circles: TESS sectors; triangles: ASAS-SN V; squares: "
+               "ASAS-SN g (120-day segments). Solid: the LTT curve of the Gaia DR4 outer orbit (P, e, ω, T_peri fixed) "
+               "with the fitted amplitude (DR4 elements fixed); dashed: the same curve with the amplitude predicted "
+               "for a dark third body. No offset between bands is fitted in this plot, and the ASAS-SN segments of "
+               "some systems sit off the TESS points.",
+}
+ETV_KIND = "eclipse-timing confirmations of Gaia DR4 outer orbits"
+
 
 # ---------------------------------------------------------------- helpers
 def die(msg):
@@ -708,6 +894,8 @@ class FileRecord:
         self.doi = "10.5281/zenodo." + FILE_RECORDS[key]["record"]
         self.flat = {n: flat(self.text(n)) for n in FILE_RECORDS[key]["files"] if n.endswith(".md")}
         self.captured = {}
+        self.title = None        # the record's title and description (Zenodo API), when run online
+        self.description = None
 
     def path(self, name):
         return self.folder / name
@@ -743,6 +931,11 @@ class FileRecord:
             die("%s: phrase not in the published %s: %r" % (self.key, name, phrase))
 
 
+def desc_text(api):
+    """A record's published description (Zenodo API, HTML) as plain, whitespace-flattened text."""
+    return flat(html.unescape(re.sub(r"<[^>]+>", " ", api["metadata"].get("description") or "")))
+
+
 def get_file_records(pkgdir, offline):
     recs, meta = {}, {}
     for key, rec in FILE_RECORDS.items():
@@ -774,6 +967,9 @@ def get_file_records(pkgdir, offline):
             if md5(path) != want:
                 die("%s: %s does not match its pinned md5" % (key, name))
         recs[key] = FileRecord(key, folder)
+        if api:
+            recs[key].title = api["metadata"]["title"]
+            recs[key].description = desc_text(api)
         meta[key] = {"doi": recs[key].doi, "files_md5": dict(rec["files"]), "checked_against_zenodo": not offline,
                      "title": api["metadata"]["title"] if api else None,
                      "live_utc": api["created"] if api else None}
@@ -914,6 +1110,7 @@ def build(pkgs, write_figures=True, recs=None, render=False):
             "companion_mass_2sigma_lower": b2, "companion_mass_note": pkg.fill(spec["mass_note"]),
             "period_days": pd, "period_days_err": pde, "period_yr": pyr, "period_basis": spec["period_basis"],
             "host": pkg.fill(spec["host"]), "main_caveat": pkg.fill(spec["caveat"]),
+            **({"earlier_mentions": spec["earlier"]} if spec.get("earlier") else {}),
             "figure": "figures/" + fig_out.name, "figure_sha256": sha256(fig), "figure_bytes": len(fig),
             "figure_source": pkg.src(fig_rel), "caption": spec["caption"],
             "sources": {"numbers": pkg.src("note/numbers.tex"), "coordinates": pkg.src("data/coordinates.csv"),
@@ -1123,6 +1320,8 @@ def build(pkgs, write_figures=True, recs=None, render=False):
                                                                "checked with pdftotext only with "
                                                                "--render-pdf-figures")},
         })
+    if recs and ETV["key"] in recs:  # went live after V2874 Cyg
+        entries.append(build_etv(recs[ETV["key"]], render))
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
@@ -1231,6 +1430,154 @@ def build_dcn(rec):
     return entries
 
 
+def and_list(names):
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def build_etv(rec, render):
+    """The one entry of the eclipse-timing record: its tier-A and tier-B systems (and, listed with them, the one
+    previously reported system it confirms)."""
+    spec = ETV
+    for name, template in spec["anchors"]:
+        rec.require(name, template)
+    rows = list(csv.DictReader(io.StringIO(rec.text(spec["csv"]))))
+    by_name = {r["main_name"]: r for r in rows}
+    grp = {r["source_id"]: r for r in csv.DictReader(io.StringIO(rec.text(spec["groups_csv"])))}
+    if len(by_name) != len(rows) or len({r["source_id"] for r in rows}) != len(rows) \
+            or {r["source_id"] for r in rows} != set(grp):
+        die("etv: the final set and the prior-catalogue table do not list the same systems once each")
+
+    def f(s, dp):  # as the note's tables print a CSV value
+        return "%.*f" % (dp, float(s))
+
+    systems = []
+    for g in spec["groups"]:
+        for name in g["names"]:
+            r = by_name.get(name)
+            if r is None:
+                die("etv: %s is not in the final set" % name)
+            sid = r["source_id"]
+            p = grp[sid]
+            if p["main_name"] != name or p["group"] != g["group"] or r["tier"] != g["tier"]:
+                die("etv: %s is group %s / tier %s, not %s / %s" % (name, p["group"], r["tier"], g["group"], g["tier"]))
+            for col, want in g["require"].items():
+                if r[col] != want:
+                    die("etv: %s has %s = %s, not %s" % (name, col, r[col], want))
+            if p["prior"] not in spec["prior"] or r["photocentre"] not in spec["photocentre"] \
+                    or r["dr4_solution_type"] not in spec["sol"]:
+                die("etv: %s: unexpected prior / photocentre / solution type" % name)
+            ratio, ratio_e = r["joint_ratio_kappa_free"], r["e_joint_ratio"]
+            systems.append({
+                "group": g["short"], "group_label": g["label"], "tier": r["tier"], "name": name,
+                "gaia_dr4_source_id": sid, "other_names": [n for n in r["names"].split(";") if n != name],
+                "dr4_solution_type": r["dr4_solution_type"], "joint_branch": r["joint_branch"],
+                "p_in_d": r["P_in_d"], "p_out_dr4_d": r["P_out_dr4_d"], "p_out_dr4_err_d": r["e_P_out_dr4_d"],
+                "a_ltt_s": r["A_elements_free_s"], "a_ltt_err_s": r["e_A_elements_free_s"],
+                "a_over_a_pred": ratio, "a_over_a_pred_err": ratio_e,
+                "photocentre": r["photocentre"], "prior": p["prior"],
+                "asassn_alone_support": r["asassn_alone_support"].split(":", 1)[0],
+                "printed": {
+                    "p_in_d": f(r["P_in_d"], 5),
+                    "p_out_d": "%s ± %s" % (f(r["P_out_dr4_d"], 0), f(r["e_P_out_dr4_d"], 0)),
+                    "a_s": "%s ± %s" % (f(r["A_elements_free_s"], 0), f(r["e_A_elements_free_s"], 0)),
+                    "a_over_a_pred": ("%s ± %s" % (f(ratio, 1), f(ratio_e, 0)) if float(ratio_e) >= 10
+                                      else "%s ± %s" % (f(ratio, 2), f(ratio_e, 2))),
+                    "photocentre": spec["photocentre"][r["photocentre"]], "prior": spec["prior"][p["prior"]],
+                    "sol": spec["sol"][r["dr4_solution_type"]],
+                },
+                "source": "%s and %s (row %s)" % (rec.src(spec["csv"]), rec.src(spec["groups_csv"]), sid),
+            })
+    if len(systems) != len(rows):
+        die("etv: %d systems in the final set, %d in the groups" % (len(rows), len(systems)))
+    tier_a = [s for s in systems if s["tier"] == "A"]
+    tier_b = [s for s in systems if s["tier"] == "B" and s["prior"] != "reported"]
+    prev = [s for s in systems if s["prior"] == "reported"]
+    if len(prev) != 1:
+        die("etv: %d previously reported systems, the record says one" % len(prev))
+    asn = {}
+    for s in systems:
+        asn.setdefault(s["asassn_alone_support"], []).append(s["name"])
+    if {k: len(v) for k, v in asn.items()} != spec["asassn_counts"]:
+        die("etv: ASAS-SN-alone support counts are %s" % {k: len(v) for k, v in asn.items()})
+    if set(asn["no"]) != set(spec["asassn_not"]["A"] + spec["asassn_not"]["B"]) \
+            or any(by_name[n]["tier"] != t for t in "AB" for n in spec["asassn_not"][t]):
+        die("etv: the systems without ASAS-SN-alone support are %s" % asn["no"])
+    p_out = [float(s["p_out_dr4_d"]) / 365.25 for s in systems]
+    amp = [abs(float(s["a_ltt_s"])) for s in systems]
+    vals = {
+        "n_all": str(len(systems)), "n_a": str(len(tier_a)), "n_b": str(len(tier_b)),
+        "n_ab": str(len(tier_a) + len(tier_b)), "prev": prev[0]["name"],
+        "p_lo": "%.1f" % min(p_out), "p_hi": "%.1f" % max(p_out), "a_lo": "%.0f" % min(amp), "a_hi": "%.0f" % max(amp),
+        "tier_a_desc": "; ".join("%s: %s" % (g["desc"], and_list(g["names"])) for g in spec["groups"] if g["desc"]),
+        "tier_b_desc": "; ".join(s["name"] for s in tier_b),
+        "asassn_not": "%s in tier A; %s in tier B" % (and_list(spec["asassn_not"]["A"]),
+                                                      and_list(spec["asassn_not"]["B"])),
+    }
+
+    def fill(t):
+        return re.sub(r"\{(\w+)\}", lambda mm: vals[mm.group(1)], t)
+    title = fill(spec["title"])
+    if rec.title is not None and rec.title != title:
+        die("etv: the record's title is %r, not %r" % (rec.title, title))
+    if rec.description is not None:
+        for p in spec["desc_phrases"]:
+            if flat(fill(p)) not in rec.description:
+                die("etv: phrase not in the published description: %r" % fill(p))
+
+    # the note's tables as pdftotext reads them: Table 1 column by column, Table 2 row by row for its first columns
+    def col(head, key):
+        return head + " " + " ".join(s["printed"][key] for s in systems)
+    table1 = "Name Gaia DR4 source_id " + " ".join(
+        g["label"] + " " + " ".join("%s %s" % (s["name"], s["gaia_dr4_source_id"]) for s in systems
+                                    if s["group_label"] == g["label"]) for g in spec["groups"])
+    table2 = "Name Sol. Branch A/Apred " + " ".join(
+        g["label"] + " " + " ".join("%s %s %s %s" % (s["name"], s["printed"]["sol"], s["joint_branch"],
+                                                      s["printed"]["a_over_a_pred"]) for s in systems
+                                    if s["group_label"] == g["label"]) for g in spec["groups"])
+    phrases = [fill(p) for p in spec["pdf_phrases"]] + [
+        table1, col("Pin (d)", "p_in_d"), col("Pout (d)", "p_out_d"), col("A (s)", "a_s"), table2,
+        col("Photocentre", "photocentre"), col("Prior", "prior")]
+    checked = pdf_phrases(rec, spec["pdf"], phrases, {}, render)
+
+    fs = spec["figure"]
+    fig = rec.path(fs["file"]).read_bytes()
+    if len(fig) > fs["max_kb"] * 1024:
+        die("etv: figure over %d KB" % fs["max_kb"])
+    fig_out = HERE / "figures" / fs["name"]
+    fig_out.parent.mkdir(exist_ok=True)
+    fig_out.write_bytes(fig)
+
+    st = STATUS[spec["key"]]
+    ab = tier_a + tier_b
+    return {
+        "id": spec["key"], "kind": ETV_KIND, "etv": True, "name": title,
+        "object": fill(spec["object"]), "gaia_dr4_source_id": "; ".join(s["gaia_dr4_source_id"] for s in ab),
+        "summary": fill(spec["summary"]), "what": fill(spec["what"]),
+        "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[spec["key"]],
+        "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+        "aliases": [s["name"] for s in ab],
+        "tier_a_source_ids": "; ".join(s["gaia_dr4_source_id"] for s in tier_a),
+        "tier_b_source_ids": "; ".join(s["gaia_dr4_source_id"] for s in tier_b),
+        "previously_reported_source_ids": "; ".join(s["gaia_dr4_source_id"] for s in prev),
+        "n_tier_a": len(tier_a), "n_tier_b": len(tier_b),
+        "systems_text": fill(spec["systems"]), "tier_a_text": fill(spec["tier_a"]),
+        "tier_b_text": fill(spec["tier_b"]), "previous_text": fill(spec["previous"]),
+        "new": spec["new"], "earlier_mentions": fill(spec["not_new"]), "controls": spec["controls"],
+        "main_caveat": fill(spec["caveat"]),
+        "figure": "figures/" + fig_out.name, "figure_sha256": sha256(fig), "figure_bytes": len(fig),
+        "figure_source": rec.src(fs["file"]) + " (Figure 1 of the note, copied unchanged)",
+        "caption": fill(spec["caption"]),
+        "systems": systems,
+        "sources": {"per_system_values": "%s (printed as the note's Tables 1 and 2 print them; %s)" % (
+                        rec.src(spec["csv"]), "checked against the note's text with pdftotext in this run" if checked
+                        else "checked with pdftotext only with --render-pdf-figures"),
+                    "groups": rec.src(spec["groups_csv"]) + " (column group; names and order as the note's tables)",
+                    "text": "the record's published description (phrases in gen_tables.py ETV; %s) and %s" % (
+                        "checked against the Zenodo API in this run" if rec.description is not None else
+                        "checked only when run online", rec.src("README.md"))},
+    }
+
+
 # ---------------------------------------------------------------- render
 def papers(e):
     parts = ["[Zenodo](https://doi.org/%s)" % e["zenodo_doi"]]
@@ -1265,6 +1612,8 @@ def slug(heading):
 
 
 def heading(e):
+    if e.get("etv"):
+        return e["name"]
     if e.get("dcn") and e["name"]:
         return "%s: Gaia DR4 %s" % (e["name"], e["gaia_dr4_source_id"])
     if e["kind"] == "candidate dark companion":
@@ -1293,7 +1642,11 @@ def render_blocks(entries):
     b = {}
     rows = []
     for i, e in enumerate(entries, 1):
-        if e in dcn:
+        if e.get("etv"):
+            what = e["what"]
+            obj = "[%d systems (tier A %d, tier B %d)](#%s)" % (
+                e["n_tier_a"] + e["n_tier_b"], e["n_tier_a"], e["n_tier_b"], slug(heading(e)))
+        elif e in dcn:
             what = "dark companion%s, %s Msun, %s d" % (
                 " (secondary list)" if e["note_table"] == DCN_TABLE["new_lower"] else "",
                 e["companion_mass_msun"], e["period_days"])
@@ -1325,6 +1678,7 @@ def render_blocks(entries):
             "- **Period:** %s, %s" % (period_text(e), e["period_basis"]),
             "- **Host:** %s" % e["host"],
             "- **Caveat:** %s" % e["main_caveat"],
+        ] + (["- **Earlier mentions:** %s" % e["earlier_mentions"]] if e.get("earlier_mentions") else []) + [
             "- **Status:** %s" % status_cell(e),
             "- **Papers:** %s" % papers(e),
             "",
@@ -1476,6 +1830,43 @@ def render_blocks(entries):
                            c["dpac_m2_upper"], c["refit_m2"], c["refit_m2_68_lo"], c["refit_m2_68_hi"],
                            reps[0] if len(reps) == 1 else ", ".join(reps[:-1]) + " and " + reps[-1]))
     b["dcn-sections"] = (NL + NL).join(out)
+
+    out = []
+    for e in (x for x in entries if x.get("etv")):
+        out.append(NL.join([
+            "### " + heading(e), "",
+            "- **Systems:** %s" % e["systems_text"],
+            "- **Tier A:** %s" % e["tier_a_text"],
+            "- **Tier B:** %s" % e["tier_b_text"],
+            "- **Previously reported, confirmed here:** %s" % e["previous_text"],
+            "- **New:** %s" % e["new"],
+            "- **Not new:** %s" % e["earlier_mentions"],
+            "- **Controls:** %s" % e["controls"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+            "",
+            table(["Group", "Name", "Gaia DR4 source_id", "P_in (d)", "P_out (d)", "A (s)", "A/A_pred", "Photocentre",
+                   "Prior"],
+                  [[s["group"], s["name"], s["gaia_dr4_source_id"], s["printed"]["p_in_d"], s["printed"]["p_out_d"],
+                    s["printed"]["a_s"], s["printed"]["a_over_a_pred"], s["printed"]["photocentre"],
+                    s["printed"]["prior"]] for s in e["systems"]]),
+            "",
+            "Values as the note's Tables 1 and 2 print them. P_in: the eclipse period; P_out: the Gaia DR4 outer "
+            "period; A: the light-travel-time semi-amplitude with the DR4 elements free within ±3 sigma (its sign "
+            "follows the astrometric ω convention); A/A_pred: the timing amplitude over the amplitude predicted from "
+            "the DR4 photocentre orbit. Photocentre in eclipse: lum. = shift detected, light of the pair dominates; "
+            "lum. (3rd) = shift detected, the third star dominates the light; dark = no shift; undet. = not "
+            "determined. Prior: new = no earlier third-body report found; EM = an earlier mention at another period "
+            "or without a period; rep. = the outer orbit was reported before. The record's `%s` gives every value "
+            "at full precision, with the other names of each star." % ETV["csv"],
+            "",
+            '<img src="%s" width="800" alt="O-C diagrams of the %d systems of the eclipse-timing record">' % (
+                e["figure"], len(e["systems"])),
+            "",
+            "*%s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
+        ]))
+    b["etv-sections"] = (NL + NL).join(out)
     return b
 
 
@@ -1511,6 +1902,10 @@ CSV_COLUMNS = [
     "outer_inclination_deg", "outer_inclination_err_deg", "photocentre_a0_mas", "timing_amplitude_ratio",
     "timing_amplitude_ratio_err", "eclipse_photocentre_ratio", "eclipse_photocentre_ratio_err", "mass_function_msun",
     "m3_msun_for_1p5_inner", "m3_err_msun", "m3_min_msun_for_1p5_inner", "n_oc_points", "new",
+    # eclipse-timing confirmations, one entry of several systems (added with record 24946743; appended so earlier
+    # columns keep their places). For this entry gaia_dr4_source_id and aliases list its tier-A then tier-B systems,
+    # separated by "; ", in the same order; the per-system values are in values.json and the README.
+    "tier_a_source_ids", "tier_b_source_ids", "previously_reported_source_ids",
 ]
 
 

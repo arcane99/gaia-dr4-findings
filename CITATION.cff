@@ -6,6 +6,7 @@ authors:
   - family-names: Badul
     given-names: Adhir
     affiliation: "Independent Researcher, Johannesburg, South Africa"
+    orcid: "https://orcid.org/0009-0001-4370-2446"
 repository-code: "https://github.com/arcane99/gaia-dr4-findings"
 url: "https://github.com/arcane99/gaia-dr4-findings"
 date-released: 2026-12-04
@@ -19,6 +20,7 @@ keywords:
   - astrometric microlensing
   - eclipsing binary
   - hierarchical triple
+  - eclipse timing
   - TESS
   - transiting exoplanet candidate
 references:
@@ -110,3 +112,14 @@ references:
     publisher:
       name: Zenodo
     url: "https://doi.org/10.5281/zenodo.24907339"
+  - type: report
+    title: "Eclipse-timing confirmation of Gaia DR4 astrometric orbits: 9 eclipsing binaries in hierarchical triples and 6 further candidates"
+    authors:
+      - family-names: Badul
+        given-names: Adhir
+    doi: 10.5281/zenodo.24946743
+    date-released: 2026-12-07
+    year: 2026
+    publisher:
+      name: Zenodo
+    url: "https://doi.org/10.5281/zenodo.24946743"
