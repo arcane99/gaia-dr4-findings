@@ -182,3 +182,14 @@ references:
     publisher:
       name: Zenodo
     url: "https://doi.org/10.5281/zenodo.24974694"
+  - type: report
+    title: "Gaia DR4 epoch radial velocities at TESS ephemerides (addendum II): TOI-7891.01 has a companion at or above the hydrogen-burning boundary"
+    authors:
+      - family-names: Badul
+        given-names: Adhir
+    doi: 10.5281/zenodo.24988002
+    date-released: 2026-12-08
+    year: 2026
+    publisher:
+      name: Zenodo
+    url: "https://doi.org/10.5281/zenodo.24988002"

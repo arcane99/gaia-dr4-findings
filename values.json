@@ -144,6 +144,18 @@
    "checked_against_zenodo": true,
    "title": "Gaia DR4 epoch radial velocities at TESS ephemerides (addendum): 6 further TOI planet candidates with RV signals at the TOI period",
    "live_utc": "2026-12-08T13:07:30.605487+00:00"
+  },
+  "rvephadd2": {
+   "doi": "10.5281/zenodo.24988002",
+   "files_md5": {
+    "README.md": "fee834ed38ee713a7fe38ece66ecbdab",
+    "RVEPHadd2_candidates.csv": "17870ff77ce6517c54faa819f1d95ba2",
+    "RVEPHadd2_numbers.csv": "4c0c0f909fccf9e69d50418ef8680fde",
+    "RVEPHadd2_note.pdf": "2fb32a60a5e16c607da2390ab5338b3f"
+   },
+   "checked_against_zenodo": true,
+   "title": "Gaia DR4 epoch radial velocities at TESS ephemerides (addendum II): TOI-7891.01 has a companion at or above the hydrogen-burning boundary",
+   "live_utc": "2026-12-08T22:07:19.813229+00:00"
   }
  },
  "macros_used": {
@@ -322,7 +334,8 @@
   "etv2": {},
   "rveph": {},
   "etv3": {},
-  "rvephadd": {}
+  "rvephadd": {},
+  "rvephadd2": {}
  },
  "entries": [
   {
@@ -3419,6 +3432,7 @@
    "main_caveat": "these are RV companions of TOIs, not confirmed brown dwarfs; TOI-3276 is a candidate at the hydrogen-burning limit, not a confirmed brown dwarf; for TOI-7728 (a brown-dwarf-mass RV companion) the transit depth implies a grazing or diluted eclipse (depth-implied radius 0.46 RJ, below the BD radius range); TOI-2946 and TOI-3232 are on blended Gaia sources (close WDS pairs, multi-peak images), so only lower limits and no brown-dwarf label; masses are minimum masses from circular fits and scale with the primary mass; eccentric orbits and blended light make K low; below about 10 km/s recall rests on injections and a few controls; depth-implied radii assume an undiluted, non-grazing transit; dispositions are those of ExoFOP on 8 December 2026; rows with an occultation phase, shallow-eclipse rows from the Gaia eclipsing-binary table and TOIs with a discrepant period or phase were held back and are not in this record",
    "flags": "LL, lower limit (R3 or review): TOI-3232 (IPD 18; WDS 0.5\"), TOI-2946 (IPD 20; WDS 0.8\"), TOI-7134 (low S (5.4) and TESS contamination ratio 2.7), TOI-4922 (RUWE 15.21; WDS 0.1\"), TOI-1653 (RUWE 21.97; IPD 31) and TOI-305 (RUWE 1.60); A, noise-cell audit (R1): TOI-5348 (noise cell v2|vb40_70 borrows v2|vb20_40; own-cell model (59 stars): S 9.28, FAP_L 0.0005), TOI-4949 (noise cell v2|vb40_70 borrows v2|vb20_40; own-cell model (59 stars): S 12.78, FAP_L 0.0005), TOI-7134 (noise cell v2|vb40_70 borrows v2|vb20_40; own-cell model (59 stars): S 5.22, FAP_L 0.0005) and TOI-1653 (noise cell b1|vb70_up borrows b2|unk_cool; own cell has 2 stars (not re-evaluable); S 29.86 with errors x1.5); B, Binnenfeld et al. 2026 Table 2: TOI-6475, TOI-5861 and TOI-3400 (Binnenfeld et al. (2026) list them without an RV flag: their RV screening folded the epoch RVs on the Gaia photometric-pipeline ephemerides, which for these three stars are not the TESS periods, and at those ephemerides the record's frozen test detects nothing either; the two analyses agree); K, Kostov et al. 2025 unvetted EB candidate: TOI-3276, TOI-2946, TOI-5827, TOI-5348, TOI-5861, TOI-4196, TOI-3876, TOI-7731, TOI-4922, TOI-305 and TOI-860",
    "legend": "TOIs in the record's order; values as the note's Table 1 prints them. Tier (as the record defines it): 1 = companion at or below the hydrogen-burning limit; 2 = RV companion, blended source (lower limit); 3 = TOI false positive (low-mass-star EB, diluted stellar EB or large-amplitude SB). P: the TOI period; K: fitted semi-amplitude at the TOI period; m2 sin i: minimum companion mass (circular orbit), median (16-84th percentile) or lower limit (≥), none for the large-amplitude rows. Class: the record's row class (BD: brown dwarf; EB: eclipsing binary; SB: spectroscopic binary). Flags: LL lower limit (R3 or review), A noise-cell audit (R1), B Binnenfeld et al. 2026 Table 2, K Kostov et al. 2025 unvetted EB candidate. The record's `RVEPH_candidates.csv` gives every value at full precision, with the ephemeris, scores, phase and periodogram checks, blend flags, audit notes, prior public context and the record statement of each TOI; its controls (TOI-5422, TOI-7820, TOI-5946, TOI-4244, TOI-5375) are in `RVEPH_controls.csv` and are not entries of this list. The record has no figure.",
+   "erratum": "Erratum 8 Dec 2026: the G_mag column holds the Gaia RVS magnitude (grvs_mag), not G; no result affected (Zenodo description updated)",
    "tois": [
     {
      "tier": "1",
@@ -5109,6 +5123,7 @@
    "main_caveat": "the TOI-4831 mass is a minimum mass from a circular fit and scales with the primary mass; blended light makes K low; TOI-3490 rests on a post-hoc check; dispositions are those of ExoFOP on 8 December 2026",
    "flags": "LL, lower limit: TOI-4831; AP, anti-phase RV signal, no mass: TOI-4661, TOI-3606, TOI-346, TOI-7895; EC, TESS ephemeris corrected post hoc: TOI-346; PH, post hoc (fails the parent record's rank rule R2): TOI-3490; K, Kostov et al. 2025 unvetted EB candidate: TOI-3490",
    "legend": "TOIs in the record's order; values as the note's Table 1 prints them. Tier: 2 = RV companion at the TOI period with a blend-biased lower limit on m2 sin i; 3 = TOI false positive, no mass. P: the TOI period; K: fitted fixed-phase semi-amplitude at the TOI period (negative: anti-phase); m2 sin i: minimum companion mass (circular orbit), lower limit (≥; median rounded down, 16-84th percentiles rounded outward) or none. Flags: LL lower limit; AP anti-phase RV signal, no mass; EC TESS ephemeris corrected post hoc; PH post hoc (fails the parent record's rank rule R2); K Kostov et al. 2025 unvetted EB candidate. The record's `RVEPHadd_candidates.csv` gives every value at full precision, with the ephemeris, scores, phase and periodogram checks, blend flags, why each row was held, its disclosure and the record statement of each TOI. The record has no figure.",
+   "erratum": "Erratum 8 Dec 2026: the G_mag column holds the Gaia RVS magnitude (grvs_mag), not G; no result affected (Zenodo description updated)",
    "tois": [
     {
      "tier": "2",
@@ -5435,6 +5450,109 @@
     "per_toi_values": "doi:10.5281/zenodo.24974694 RVEPHadd_candidates.csv (printed as the note's Table 1 prints them; checked against the note's text with pdftotext in this run)",
     "counts": "doi:10.5281/zenodo.24974694 RVEPHadd_numbers.csv (the row counts checked against the candidate table)",
     "text": "the record's published description (phrases in gen_tables.py RVEPHADD; checked against the Zenodo API in this run) and doi:10.5281/zenodo.24974694 README.md"
+   }
+  },
+  {
+   "id": "rvephadd2",
+   "kind": "TOI planet candidate with an RV companion at or above the hydrogen-burning boundary (addendum II)",
+   "rvephadd2": true,
+   "name": "Gaia DR4 epoch radial velocities at TESS ephemerides (addendum II): TOI-7891.01 has a companion at or above the hydrogen-burning boundary",
+   "object": "TOI-7891.01 (TIC 450109396), a TOI planet candidate with an RV companion at or above the hydrogen-burning boundary",
+   "gaia_dr4_source_id": "3288629868407461888",
+   "tic_ids": "450109396",
+   "summary": "TOI-7891.01, a planet candidate (PC) on ExoFOP on 8 December 2026: its 50 Gaia DR4 RVS epoch velocities show one orbit at the TOI period (P = 19.856 d, K = 5.78 +- 1.01 km/s, circular); m2 sin i = 80 (65-96) MJ for the TIC primary mass and 85 MJ for the Gaia DR4 FLAME mass: a companion at or above the hydrogen-burning boundary (very-low-mass-star / BD-boundary candidate); the TOI is not a planet; circular orbit assumed; not confirmed by independent RVs; second addendum to the RV-EPH record (entry 18, Zenodo 10.5281/zenodo.24969301; first addendum: entry 20, 10.5281/zenodo.24974694)",
+   "what": "TOI-7891.01: RV companion at or above the hydrogen-burning boundary, 19.856 d; TOI not a planet (second addendum to entry 18; Gaia DR4 epoch RVs at TESS ephemerides)",
+   "zenodo_doi": "10.5281/zenodo.24988002",
+   "published_utc": "2026-12-08",
+   "status": "candidate",
+   "rnaas_doi": "",
+   "ads_url": "",
+   "rnaas_status": "none",
+   "aliases": [
+    "TOI-7891.01"
+   ],
+   "period_days": "19.85623",
+   "systems_text": "TOI-7891.01 (TIC 450109396; Gaia DR3/DR4 3288629868407461888), a planet candidate (PC) on ExoFOP on 8 December 2026, was a lead of the RV-EPH search (entry 18; Zenodo, doi:10.5281/zenodo.24969301; first addendum: entry 20, doi:10.5281/zenodo.24974694) that neither record posted, because the Gaia DPAC DR4 SB1 solution for the star, fitted to the same RVS epochs, has a different period. This record reports a one-or-two-orbit analysis of it that followed a pre-registration written before any new data of the star were opened (included in the code archive), with one independent review of the result. Its 50 Gaia DR4 RVS epoch velocities show an orbit at the TOI period, P = 19.856 d, with K = 5.78 ± 1.01 km/s (circular; FAR <= 0.001 with 1,000 nulls). This gives m2 sin i = 80 (65-96) MJ for M1 = 0.96 ± 0.12 Msun (TIC 8) and 85 MJ for the Gaia DR4 FLAME M1 = 1.08 Msun. Circular orbit assumed; e < 0.4 not excluded. A companion at or above the hydrogen-burning boundary (very-low-mass-star / BD-boundary candidate); TOI not a planet. One orbit explains the velocities: the DPAC SB1 period (5.963 d), fitted to the same epochs, is not required once the 19.856-d orbit is fitted and is consistent with leakage of it. The RVs prefer P over P/2. Two archival single-epoch RVs (TRES and LAMOST MRS) are consistent with the orbit but do not confirm it. Not confirmed by independent RVs",
+   "new": "the RV orbit at the TOI period in the Gaia DR4 epoch RVs, the companion's minimum mass, and the finding that the DPAC SB1 period is not required; a search found no published orbit, companion mass or RV analysis of this star",
+   "earlier_mentions": "the TOI and its ephemeris (TESS, ExoFOP; a planet candidate, TFOPWG PC); the Gaia DR4 epoch RVs and the DPAC SB1 solution (Gaia DPAC); the method of the parent record, and the idea of fitting Gaia DR4 epoch RVs at TESS ephemerides (Binnenfeld et al. 2026, arXiv:2612.03385); catalogue listings: an unvetted eclipsing-binary candidate of Kostov et al. (2025, no period); a T16 transit candidate at 9.930 d, half the TOI period, of Roth et al. (2026); the DPAC SB1 solution in one public GitHub selection list and the TOI in one public target queue, neither with a claim; ExoFOP follow-up: one TRES reconnaissance spectrum (2026-09-21, RV 24.46 km/s) and an observing note asking for a second TRES spectrum near phase 0.75, active follow-up by another team that may measure the orbit independently",
+   "main_caveat": "circular orbit assumed (e < 0.4 not excluded); the masses are minimum masses and scale with M1 (TIC 0.96 or FLAME 1.08 Msun); only Gaia RVs constrain the orbit, and the DPAC SB1 comes from the same epochs; second orbits with K below about 8 km/s are not excluded; the two archival ground RVs are consistent with the orbit but do not confirm it (instrument zero points); the SB1 nulls and injections, P against P/2, the fixed-phase K and the ground-RV predictions are post hoc; dispositions are those of ExoFOP on 8 December 2026",
+   "legend": "Values as the note's Table 1 prints them. P: the TOI period; K: fitted semi-amplitude of the circular orbit at the TOI period (free phase); m2 sin i: minimum companion mass (circular orbit), for the TIC 8 primary mass (M1 = 0.96 ± 0.12 Msun; median and 16-84th percentiles) and for the Gaia DR4 FLAME mass (M1 = 1.08 Msun). The record's `RVEPHadd2_candidates.csv` gives every value at full precision, with the ephemeris, false-alarm rates, phase checks, the fixed-phase fit, the DPAC SB1 tests, the TESS and ground-RV checks, prior public context and the record statement. The note's Figure 1 (the RV orbit and the TESS light curve) is in the record's PDF and is not reproduced here.",
+   "toi": {
+    "toi": "TOI-7891",
+    "toi_full": "7891.01",
+    "tic_id": "450109396",
+    "gaia_dr3_source_id": "3288629868407461888",
+    "gaia_dr4_source_id": "3288629868407461888",
+    "twomass_id": "2MASS J04583711+0734337",
+    "tfopwg_disposition": "PC",
+    "verdict": "ONE-ORBIT",
+    "grvs_mag": "12.25",
+    "phot_g_mean_mag": "13.05",
+    "P_d": "19.856234",
+    "T0_BJD_TDB": "2461023.41774",
+    "n_epochs": "50",
+    "T_span_d": "1850.4",
+    "K_kms": "5.780",
+    "K_err_kms": "1.010",
+    "gamma_kms": "29.13",
+    "gamma_err_kms": "0.82",
+    "FAR_A_nominal": "0.000999",
+    "FAR_A_errors_x1p5": "0.000999",
+    "FAR_A_free_jitter": "0.000999",
+    "n_null": "1000",
+    "dphi_free_cycles": "0.0704",
+    "dphi_sigma": "2.20",
+    "K_fixed_phase_kms": "5.395",
+    "K_fixed_phase_err_kms": "1.016",
+    "M1_TIC_msun": "0.96",
+    "M1_TIC_err_msun": "0.12",
+    "M1_FLAME_msun": "1.084",
+    "m2sini_MJ_median": "80.0",
+    "m2sini_MJ_16": "64.5",
+    "m2sini_MJ_84": "96.2",
+    "m2sini_MJ_FLAME": "85.3",
+    "m2sini_MJ_fixed_phase_TIC": "73.3",
+    "m2sini_MJ_fixed_phase_FLAME": "79.3",
+    "e84_A": "0.40",
+    "Lambda_P": "32.53",
+    "Lambda_P_half": "11.78",
+    "dpac_sb1_P_d": "5.96305",
+    "dpac_sb1_K1_kms": "5.77",
+    "sb1_added_K_kms": "2.204",
+    "sb1_added_K_err_kms": "1.393",
+    "sb1_Lambda_given_A": "2.68",
+    "sb1_leakage_frac": "0.160",
+    "reverse_frac": "0.019",
+    "recall_K5": "0.495",
+    "recall_K8": "0.940",
+    "tess_depth_ppt": "5.070",
+    "tess_snr": "15.02",
+    "tess_phase05_depth_ppt": "-0.80",
+    "tess_phase05_err_ppt": "0.47",
+    "lamost_rv_kms": "27.26",
+    "lamost_rv_err_kms": "0.81",
+    "lamost_phase": "0.510",
+    "lamost_pred_kms": "26.98",
+    "lamost_pred_err_kms": "1.65",
+    "tres_rv_kms": "24.456",
+    "tres_time_utc": "2026-09-21 11:37:37",
+    "tres_phase": "0.180",
+    "tres_pred_kms": "25.44",
+    "tres_pred_err_kms": "1.42",
+    "statement": "TOI-7891.01 (TIC 450109396; Gaia DR3/DR4 3288629868407461888): Gaia DR4 RVS epoch velocities (50 epochs) show an orbit at the TOI period, P = 19.856 d, K = 5.78 +- 1.01 km/s (circular; FAR <= 0.001 with 1000 nulls). m2 sin i = 80 (65-96) MJ for M1 = 0.96 +- 0.12 Msun (TIC 8); 85 MJ for the Gaia DR4 FLAME M1 = 1.08 Msun; 73-79 MJ with the phase fixed to the TESS T0 (K = 5.40 +- 1.02 km/s). Circular orbit assumed; e < 0.4 not excluded. A companion at or above the hydrogen-burning boundary (very-low-mass-star / BD-boundary candidate); TOI not a planet. One orbit at P = 19.856 d explains the DR4 RVS velocities. The DPAC SB1 period (5.963 d, fitted to the same epochs) is not required once the 19.856-d orbit is fitted (added K = 2.2 +- 1.4 km/s at the DPAC period). It is consistent with leakage of the 19.856-d orbit: 16 % of single-orbit simulations give a 5.96-d signal at least as strong. A 5.96-d orbit alone is disfavoured (it reproduces the 19.86-d signal in 1.9 % of simulations). A second orbit with K below ~8 km/s is not excluded (blind recall 49 % at 5 km/s, 94 % at 8 km/s). The RVs prefer P over P/2 (Lambda 32.5 vs 11.8). The RV phase offset from the TESS T0 is 0.07 cycle (2.2 sigma). Two archival single-epoch RVs are consistent with the orbit but do not confirm it (zero points): TRES 24.46 km/s at phase ~0.18 (predicted 25.4 +- 1.4) and LAMOST MRS 27.26 +- 0.81 km/s at phase 0.51 (predicted 27.0 +- 1.6). Not confirmed by independent RVs. Kostov+2025 lists it as an unvetted EB candidate; Roth+2026 lists a transit candidate at 9.930 d (half the period), and TESS shows no event at phase 0.5.",
+    "prior_context": "TFOPWG PC on ExoFOP; one TRES reconnaissance spectrum (ExoFOP observing note, 2026-09-21, single RV 24.456 km/s; a second TRES spectrum near phase 0.75 requested); Kostov+2025 unvetted eclipsing-binary candidate (no period); Roth+2026 T16 transit candidate at 9.930 d (half the TOI period); the DPAC SB1 solution is in one public GitHub selection list (derek/transit-trials TTS-0162) and the TOI in one public target queue (mariyaholic/ad_astra), neither with a claim",
+    "printed": {
+     "p_d": "19.85623",
+     "n_epochs": "50",
+     "k": "5.78 ± 1.01",
+     "m2_tic": "80 (65-96)",
+     "m2_flame": "85"
+    },
+    "source": "doi:10.5281/zenodo.24988002 RVEPHadd2_candidates.csv"
+   },
+   "sources": {
+    "values": "doi:10.5281/zenodo.24988002 RVEPHadd2_numbers.csv (as the note prints them; each one checked against doi:10.5281/zenodo.24988002 RVEPHadd2_candidates.csv; the quoted cells checked against the note's text with pdftotext in this run)",
+    "text": "the record's published description (phrases in gen_tables.py RVEPHADD2; checked against the Zenodo API in this run) and doi:10.5281/zenodo.24988002 README.md"
    }
   }
  ],

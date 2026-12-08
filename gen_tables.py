@@ -75,6 +75,15 @@ RVEPHadd_numbers.csv (its row counts are checked against the candidate table), R
 row by row, and the quoted sentences, with pdftotext, with --render-pdf-figures). Online, every quoted description
 phrase is checked against the record's published description. It has no figure.
 
+The second addendum to the RV-companion record (record 24988002, RVEPHADD2 below; one TOI, TOI-7891.01) holds loose
+files too (FILE_RECORDS, md5 pinned): RVEPHadd2_candidates.csv (the record row), RVEPHadd2_numbers.csv (every number
+of the note as it prints it; each one used is checked against the record row), README.md and the note PDF (its
+Table 1 cells and the quoted sentences, with pdftotext, with --render-pdf-figures). Online, every quoted description
+phrase is checked against the record's published description. Its figure is in the note PDF and is not reproduced.
+
+The two RV-companion records above (24969301, 24974694) carry an erratum of 8 December 2026 in their published
+descriptions (ERRATA below; checked online): their candidates CSV column G_mag holds the Gaia RVS magnitude.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
@@ -170,6 +179,12 @@ FILE_RECORDS = {
         "RVEPHadd_numbers.csv": "ad677c43627b6c185c5e1c21d0df4cf0",
         "RVEPHadd_note.pdf": "0f6e70c34ba5ed44fd9235633d3d4f34",
     }},
+    "rvephadd2": {"record": "24988002", "files": {
+        "README.md": "fee834ed38ee713a7fe38ece66ecbdab",
+        "RVEPHadd2_candidates.csv": "17870ff77ce6517c54faa819f1d95ba2",
+        "RVEPHadd2_numbers.csv": "4c0c0f909fccf9e69d50418ef8680fde",
+        "RVEPHadd2_note.pdf": "2fb32a60a5e16c607da2390ab5338b3f",
+    }},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -198,6 +213,7 @@ STATUS = {
     "rveph": ("candidate", "", "", "none"),
     "etv3": ("candidate", "", "", "none"),
     "rvephadd": ("candidate", "", "", "none"),
+    "rvephadd2": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
@@ -222,7 +238,19 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  # 24972171 went live 2026-12-08 11:23 UTC.
                  "etv3": "2026-12-08",
                  # 24974694 went live 2026-12-08 13:07 UTC.
-                 "rvephadd": "2026-12-08"}
+                 "rvephadd": "2026-12-08",
+                 # 24988002 went live 2026-12-08 22:07 UTC.
+                 "rvephadd2": "2026-12-08"}
+
+# Errata published in a record's description (Zenodo), quoted on that entry: the note shown, and the phrases of the
+# published description it rests on (checked online).
+ERRATA = {
+    k: {"note": "Erratum 8 Dec 2026: the G_mag column holds the Gaia RVS magnitude (grvs_mag), not G; no result affected "
+                "(Zenodo description updated)",
+        "desc_phrases": ["Erratum (8 December 2026): the column G_mag in the candidates CSV holds the Gaia DR4 RVS "
+                         "magnitude ( grvs_mag ; external_apparent_grvs where grvs_mag is missing), not the Gaia G "
+                         "magnitude as the columns file states. No result is affected."]}
+    for k in ("rveph", "rvephadd")}
 
 # ---------------------------------------------------------------- dark companions
 # {Macro} is replaced by the value printed in that package's note/numbers.tex.
@@ -1539,6 +1567,143 @@ RVEPHADD = {
               "held, its disclosure and the record statement of each TOI. The record has no figure.",
 }
 RVEPHADD_KIND = "further TOI planet candidates with RV signals at the TOI period (addendum)"
+
+
+# ---------------------------------------------------------------- RV-companion record, second addendum
+# Record 24988002 is a second addendum to record 24969301 (RVEPH; first addendum 24974694, RVEPHADD): one TOI.
+# {Key} is the value RVEPHadd2_numbers.csv gives for that key (as the note prints it); each one used is checked
+# against the record row (RVEPHadd2_candidates.csv) in build_rvephadd2.
+RVEPHADD2 = {
+    "key": "rvephadd2", "block": "rvephadd2-sections",
+    "title": "Gaia DR4 epoch radial velocities at TESS ephemerides (addendum II): {toi_full} has a companion at or "
+             "above the hydrogen-burning boundary",
+    "csv": "RVEPHadd2_candidates.csv", "numbers_csv": "RVEPHadd2_numbers.csv", "pdf": "RVEPHadd2_note.pdf",
+    "parent": "24969301", "first_addendum": "24974694",
+    "anchors": [
+        "This record is a second addendum to the RV-EPH record (Zenodo, doi:10.5281/zenodo.24969301), which fitted the "
+        "Gaia DR4 epoch radial velocities (RVs) of TESS objects of interest (TOIs) at their known transit ephemerides "
+        "with a pre-registered test; the first addendum is doi:10.5281/zenodo.24974694.",
+        "It reports one TOI of that search that neither record posted, {toi_full} (TIC {tic}; Gaia DR3/DR4 {gaia}), a "
+        "planet candidate on ExoFOP on 8 December 2026, after a pre-registered one-or-two-orbit analysis and one "
+        "independent review:",
+        "the {Nep} Gaia DR4 RVS epochs show one orbit at the TOI period (P = {Pa} d, K = {Ka} +- {sKa} km/s, "
+        "circular);",
+        "m2 sin i = {Mmed} ({Mlo}-{Mhi}) MJ for the TIC primary mass and {MFL} MJ for the Gaia DR4 FLAME mass: a "
+        "companion at or above the hydrogen-burning boundary (very-low-mass-star / BD-boundary candidate); the TOI is "
+        "not a planet;",
+        "the DPAC SB1 period ({Pdpac} d), fitted to the same epochs, is not required and is consistent with leakage of "
+        "the {Pa}-d orbit;",
+        "circular orbit assumed; not confirmed by independent RVs (two archival single-epoch RVs are consistent with "
+        "the orbit but do not confirm it).",
+        "Fits of Gaia DR4 epoch RVs at TESS ephemerides were first published by Binnenfeld et al. (2026, "
+        "arXiv:2612.03385).",
+    ],
+    "pdf_phrases": [
+        "Its {Nep} Gaia DR4 RVS epoch velocities show an orbit at the TOI period, P = {Pa} d, with K = {Ka} ± {sKa} "
+        "km/s (circular; FAR ≤ {FARa} with {Nnull_c} nulls).",
+        "This gives m2 sin i = {Mmed} ({Mlo}–{Mhi}) MJ for M1 = {MoneTIC} ± {sMoneTIC} M⊙ (TIC 8) and {MFL} MJ for "
+        "the Gaia DR4 FLAME M1 = {MoneFL} M⊙.",
+        "Circular orbit assumed; e < {Eeight} not excluded.",
+        "The orbit is not confirmed by independent RVs.",
+        "Not new: the TOI, the Gaia data, the DPAC solution, these listings and the method idea (A. Binnenfeld et al. "
+        "2026).",
+        # the note's Table 1 (pdftotext reads its label and value cells in turn), the cells quoted in the table below
+        "P (TOI); epochs (span) {Pafive} d; {Nep} ({Tspan_c} d) K (circular, free phase); γ {Ka} ± {sKa}; {Gam} ± "
+        "{sGam} km/s",
+        "m2 sin i, M1 = {MoneTIC} ± {sMoneTIC} (TIC) m2 sin i, M1 = {MoneFL} (FLAME)",
+        "{Mmed} ({Mlo}–{Mhi}) MJ {MFL} MJ {MfixLo}–{MfixHi} MJ",
+    ],
+    "desc_phrases": [
+        "the first addendum is doi:10.5281/zenodo.24974694.",
+        "{toi_full} was a lead of that search that neither record posted, because the Gaia DPAC DR4 SB1 solution for "
+        "the star, fitted to the same RVS epochs, has a different period. This record reports a one-or-two-orbit "
+        "analysis of it that followed a pre-registration written before any new data of the star were opened "
+        "(included in the code archive), with one independent review of the result.",
+        "{toi_full} (TIC {tic}; Gaia DR3/DR4 {gaia}) is a TESS planet candidate. Its {Nep} Gaia DR4 RVS epoch "
+        "velocities show an orbit at the TOI period, P = {Pa} d, with K = {Ka} +- {sKa} km/s (circular; FAR <= {FARa} "
+        "with {Nnull_c} nulls). This gives m2 sin i = {Mmed} ({Mlo}-{Mhi}) MJ for M1 = {MoneTIC} +- {sMoneTIC} Msun "
+        "(TIC 8) and {MFL} MJ for the Gaia DR4 FLAME M1 = {MoneFL} Msun. Circular orbit assumed; e < {Eeight} not "
+        "excluded. A companion at or above the hydrogen-burning boundary (very-low-mass-star / BD-boundary "
+        "candidate); TOI not a planet. One orbit explains the velocities: the DPAC SB1 period ({Pdpac} d), fitted to "
+        "the same epochs, is not required once the {Pa}-d orbit is fitted and is consistent with leakage of it. The "
+        "RVs prefer P over P/2. Two archival single-epoch RVs (TRES and LAMOST MRS) are consistent with the orbit but "
+        "do not confirm it. Not confirmed by independent RVs.",
+        "New: the RV orbit at the TOI period in the Gaia DR4 epoch RVs, the companion's minimum mass, and the finding "
+        "that the DPAC SB1 period is not required. A search found no published orbit, companion mass or RV analysis "
+        "of this star.",
+        "the TOI and its ephemeris (TESS, ExoFOP; a planet candidate, TFOPWG PC);",
+        "the Gaia DR4 epoch RVs and the DPAC SB1 solution (Gaia DPAC);",
+        "the method of the parent record, and the idea of fitting Gaia DR4 epoch RVs at TESS ephemerides (Binnenfeld "
+        "et al. 2026, arXiv:2612.03385);",
+        "catalogue listings: an unvetted eclipsing-binary candidate of Kostov et al. (2025, no period); a T16 transit "
+        "candidate at 9.930 d, half the TOI period, of Roth et al. (2026); the DPAC SB1 solution in one public GitHub "
+        "selection list and the TOI in one public target queue, neither with a claim;",
+        "ExoFOP follow-up: one TRES reconnaissance spectrum (2026-09-21, RV {TrRV} km/s) and an observing note asking "
+        "for a second TRES spectrum near phase 0.75. This is active follow-up by another team that may measure the "
+        "orbit independently.",
+        "Caveats: circular orbit assumed (e < {Eeight} not excluded); the masses are minimum masses and scale with M1 "
+        "(TIC {MoneTIC} or FLAME {MoneFL} Msun); only Gaia RVs constrain the orbit, and the DPAC SB1 comes from the "
+        "same epochs; second orbits with K below about {KinjEight} km/s are not excluded; the two archival ground RVs "
+        "are consistent with the orbit but do not confirm it (instrument zero points); the SB1 nulls and injections, "
+        "P against P/2, the fixed-phase K and the ground-RV predictions are post hoc; dispositions are those of ExoFOP "
+        "on 8 December 2026.",
+        "Gaia values are (c) ESA/Gaia/DPAC under CC BY-NC 3.0 IGO and are not covered by CC BY 4.0. TESS, ExoFOP and "
+        "LAMOST data keep their providers' terms.",
+    ],
+    # The entry's text: the description's sentences above (desc_phrases 1, 2 and 3; 4; 5 to 9; 10), with the entry
+    # numbers of the parent record and the first addendum.
+    "systems": "{toi_full} (TIC {tic}; Gaia DR3/DR4 {gaia}), a planet candidate (PC) on ExoFOP on 8 December 2026, was "
+               "a lead of the RV-EPH search (entry 18; Zenodo, doi:10.5281/zenodo.24969301; first addendum: entry 20, "
+               "doi:10.5281/zenodo.24974694) that neither record posted, because the Gaia DPAC DR4 SB1 solution for "
+               "the star, fitted to the same RVS epochs, has a different period. This record reports a "
+               "one-or-two-orbit analysis of it that followed a pre-registration written before any new data of the "
+               "star were opened (included in the code archive), with one independent review of the result. Its "
+               "{Nep} Gaia DR4 RVS epoch velocities show an orbit at the TOI period, P = {Pa} d, with K = {Ka} +- "
+               "{sKa} km/s (circular; FAR <= {FARa} with {Nnull_c} nulls). This gives m2 sin i = {Mmed} ({Mlo}-{Mhi}) "
+               "MJ for M1 = {MoneTIC} +- {sMoneTIC} Msun (TIC 8) and {MFL} MJ for the Gaia DR4 FLAME M1 = {MoneFL} "
+               "Msun. Circular orbit assumed; e < {Eeight} not excluded. A companion at or above the hydrogen-burning "
+               "boundary (very-low-mass-star / BD-boundary candidate); TOI not a planet. One orbit explains the "
+               "velocities: the DPAC SB1 period ({Pdpac} d), fitted to the same epochs, is not required once the "
+               "{Pa}-d orbit is fitted and is consistent with leakage of it. The RVs prefer P over P/2. Two archival "
+               "single-epoch RVs (TRES and LAMOST MRS) are consistent with the orbit but do not confirm it. Not "
+               "confirmed by independent RVs.",
+    "new": "the RV orbit at the TOI period in the Gaia DR4 epoch RVs, the companion's minimum mass, and the finding "
+           "that the DPAC SB1 period is not required; a search found no published orbit, companion mass or RV "
+           "analysis of this star",
+    "not_new": "the TOI and its ephemeris (TESS, ExoFOP; a planet candidate, TFOPWG PC); the Gaia DR4 epoch RVs and "
+               "the DPAC SB1 solution (Gaia DPAC); the method of the parent record, and the idea of fitting Gaia DR4 "
+               "epoch RVs at TESS ephemerides (Binnenfeld et al. 2026, arXiv:2612.03385); catalogue listings: an "
+               "unvetted eclipsing-binary candidate of Kostov et al. (2025, no period); a T16 transit candidate at "
+               "9.930 d, half the TOI period, of Roth et al. (2026); the DPAC SB1 solution in one public GitHub "
+               "selection list and the TOI in one public target queue, neither with a claim; ExoFOP follow-up: one "
+               "TRES reconnaissance spectrum (2026-09-21, RV {TrRV} km/s) and an observing note asking for a second "
+               "TRES spectrum near phase 0.75, active follow-up by another team that may measure the orbit "
+               "independently",
+    "caveat": "circular orbit assumed (e < {Eeight} not excluded); the masses are minimum masses and scale with M1 "
+              "(TIC {MoneTIC} or FLAME {MoneFL} Msun); only Gaia RVs constrain the orbit, and the DPAC SB1 comes from "
+              "the same epochs; second orbits with K below about {KinjEight} km/s are not excluded; the two archival "
+              "ground RVs are consistent with the orbit but do not confirm it (instrument zero points); the SB1 nulls "
+              "and injections, P against P/2, the fixed-phase K and the ground-RV predictions are post hoc; "
+              "dispositions are those of ExoFOP on 8 December 2026",
+    "object": "{toi_full} (TIC {tic}), a TOI planet candidate with an RV companion at or above the hydrogen-burning "
+              "boundary",
+    "summary": "{toi_full}, a planet candidate (PC) on ExoFOP on 8 December 2026: its {Nep} Gaia DR4 RVS epoch "
+               "velocities show one orbit at the TOI period (P = {Pa} d, K = {Ka} +- {sKa} km/s, circular); m2 sin i = "
+               "{Mmed} ({Mlo}-{Mhi}) MJ for the TIC primary mass and {MFL} MJ for the Gaia DR4 FLAME mass: a companion "
+               "at or above the hydrogen-burning boundary (very-low-mass-star / BD-boundary candidate); the TOI is not "
+               "a planet; circular orbit assumed; not confirmed by independent RVs; second addendum to the RV-EPH "
+               "record (entry 18, Zenodo 10.5281/zenodo.24969301; first addendum: entry 20, 10.5281/zenodo.24974694)",
+    "what": "{toi_full}: RV companion at or above the hydrogen-burning boundary, {Pa} d; TOI not a planet (second "
+            "addendum to entry 18; Gaia DR4 epoch RVs at TESS ephemerides)",
+    "legend": "Values as the note's Table 1 prints them. P: the TOI period; K: fitted semi-amplitude of the circular "
+              "orbit at the TOI period (free phase); m2 sin i: minimum companion mass (circular orbit), for the TIC 8 "
+              "primary mass (M1 = {MoneTIC} ± {sMoneTIC} Msun; median and 16-84th percentiles) and for the Gaia DR4 "
+              "FLAME mass (M1 = {MoneFL} Msun). The record's `{csv}` gives every value at full precision, with "
+              "the ephemeris, false-alarm rates, phase checks, the fixed-phase fit, the DPAC SB1 tests, the TESS and "
+              "ground-RV checks, prior public context and the record statement. The note's Figure 1 (the RV orbit and "
+              "the TESS light curve) is in the record's PDF and is not reproduced here.",
+}
+RVEPHADD2_KIND = "TOI planet candidate with an RV companion at or above the hydrogen-burning boundary (addendum II)"
 # RVEPH_candidates.csv columns kept per TOI in values.json
 RVEPH_COLS = ["tier", "class", "toi", "toi_full", "tic_id", "gaia_dr4_source_id", "gaia_dr3_source_id",
               "tfopwg_disposition", "P_d", "T0_BJD", "best_period", "G_mag", "n_epochs", "noise_cell", "K_kms",
@@ -2191,6 +2356,8 @@ def build(pkgs, write_figures=True, recs=None, render=False):
         entries.append(build_etv(recs[ETV3["key"]], ETV3, render))
     if recs and RVEPHADD["key"] in recs:  # went live after the second eclipse-timing addendum
         entries.append(build_rvephadd(recs[RVEPHADD["key"]], render))
+    if recs and RVEPHADD2["key"] in recs:  # went live after the RV-companion addendum
+        entries.append(build_rvephadd2(recs[RVEPHADD2["key"]], render))
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
@@ -2755,7 +2922,7 @@ def build_rveph(rec, render):
         "systems_text": typo(fill(spec["systems"])).rstrip("."), "new": spec["new"],
         "earlier_mentions": spec["not_new"],
         "controls": typo(fill(spec["controls_text"])).replace("). For ", "); for "), "main_caveat": fill(spec["caveat"]),
-        "flags": fill(spec["flags_text"]), "legend": fill(spec["legend"]),
+        "flags": fill(spec["flags_text"]), "legend": fill(spec["legend"]), "erratum": erratum(rec),
         "tois": tois,
         "controls_not_entries": [dict(c, source="%s (row %s)" % (rec.src(spec["controls_csv"]), c["toi"]))
                                  for c in ctl_rows],
@@ -2864,12 +3031,97 @@ def build_rvephadd(rec, render):
         "systems_text": typo(fill(spec["systems"])).rstrip("."), "new": spec["new"],
         "earlier_mentions": spec["not_new"], "main_caveat": spec["caveat"],
         "flags": "; ".join("%s, %s: %s" % (x, label, ", ".join(flagged[x])) for x, label in spec["flags"]),
-        "legend": spec["legend"], "tois": tois,
+        "legend": spec["legend"], "erratum": erratum(rec), "tois": tois,
         "sources": {"per_toi_values": "%s (printed as the note's Table 1 prints them; %s)" % (
                         rec.src(spec["csv"]), "checked against the note's text with pdftotext in this run" if checked
                         else "checked with pdftotext only with --render-pdf-figures"),
                     "counts": rec.src(spec["numbers_csv"]) + " (the row counts checked against the candidate table)",
                     "text": "the record's published description (phrases in gen_tables.py RVEPHADD; %s) and %s" % (
+                        "checked against the Zenodo API in this run" if rec.description is not None else
+                        "checked only when run online", rec.src("README.md"))},
+    }
+
+
+def erratum(rec):
+    """The erratum note of a record (ERRATA), its phrases checked against the published description when online."""
+    er = ERRATA[rec.key]
+    if rec.description is not None:
+        for p in er["desc_phrases"]:
+            if flat(p) not in rec.description:
+                die("%s: erratum phrase not in the published description: %r" % (rec.key, p))
+    return er["note"]
+
+
+def build_rvephadd2(rec, render):
+    """The one entry of the second addendum to the RV-companion record: one TOI."""
+    spec = RVEPHADD2
+    key = spec["key"]
+    rows = list(csv.DictReader(io.StringIO(rec.text(spec["csv"]))))
+    num = {r["key"]: r["value"] for r in csv.DictReader(io.StringIO(rec.text(spec["numbers_csv"])))}
+    if len(rows) != 1:
+        die("%s: the record row table has %d rows, not 1" % (key, len(rows)))
+    r = rows[0]
+    if r["tfopwg_disposition"] != "PC" or r["verdict"] != "ONE-ORBIT":
+        die("%s: disposition %s, verdict %s" % (key, r["tfopwg_disposition"], r["verdict"]))
+    if r["gaia_dr3_source_id"] != r["gaia_dr4_source_id"] or r["toi_full"].split(".")[0] != r["toi"][4:]:
+        die("%s: the Gaia DR3/DR4 ids or the TOI names disagree" % key)
+    toi_full = "TOI-" + r["toi_full"]
+
+    def hund(s):
+        return str(Decimal(s) * 100)
+    # each numbers.csv value used, against the record row: (row value, decimals as the note prints it)
+    tie = {"Pa": (r["P_d"], 3), "Pafive": (r["P_d"], 5), "Ka": (r["K_kms"], 2), "sKa": (r["K_err_kms"], 2),
+           "Nep": (r["n_epochs"], 0), "Nnull": (r["n_null"], 0), "Tspan": (r["T_span_d"], 0),
+           "Gam": (r["gamma_kms"], 1), "sGam": (r["gamma_err_kms"], 1),
+           "Mmed": (r["m2sini_MJ_median"], 0), "Mlo": (r["m2sini_MJ_16"], 0), "Mhi": (r["m2sini_MJ_84"], 0),
+           "MFL": (r["m2sini_MJ_FLAME"], 0), "MfixLo": (r["m2sini_MJ_fixed_phase_TIC"], 0),
+           "MfixHi": (r["m2sini_MJ_fixed_phase_FLAME"], 0), "MoneTIC": (r["M1_TIC_msun"], 2),
+           "sMoneTIC": (r["M1_TIC_err_msun"], 2), "MoneFL": (r["M1_FLAME_msun"], 2), "Eeight": (r["e84_A"], 1),
+           "Pdpac": (r["dpac_sb1_P_d"], 3), "TrRV": (r["tres_rv_kms"], 2), "RecEight": (hund(r["recall_K8"]), 0)}
+    for k, (v, dp) in tie.items():
+        if num.get(k) != rnd(v, dp):
+            die("%s: %s is %s in %s but %s in the record row" % (key, k, num.get(k), spec["numbers_csv"], rnd(v, dp)))
+    if "recall_K%s" % num["KinjEight"] not in r:
+        die("%s: no recall column for K = %s km/s in the record row" % (key, num["KinjEight"]))
+    fars = [float(r[c]) for c in ("FAR_A_nominal", "FAR_A_errors_x1p5", "FAR_A_free_jitter")]
+    if max(fars) > float(num["FARa"]) or float(num["FARa"]) != 1 / int(r["n_null"]):
+        die("%s: the FAR of orbit A is not <= %s (1 / %s nulls) in every noise variant" % (key, num["FARa"], r["n_null"]))
+    vals = dict(num, toi_full=toi_full, tic=r["tic_id"], gaia=r["gaia_dr4_source_id"], csv=spec["csv"],
+                Nnull_c="{:,}".format(int(num["Nnull"])), Tspan_c="{:,}".format(int(num["Tspan"])))
+
+    def fill(t):
+        return re.sub(r"\{(\w+)\}", lambda mm: vals[mm.group(1)], t)
+    title = fill(spec["title"])
+    if rec.title is not None and rec.title != title:
+        die("%s: the record's title is %r, not %r" % (key, rec.title, title))
+    for t in spec["anchors"]:
+        if flat(fill(t)) not in rec.flat["README.md"]:
+            die("%s: phrase not in the published README.md: %r" % (key, fill(t)))
+    if rec.description is not None:
+        for p in spec["desc_phrases"]:
+            if flat(fill(p)) not in rec.description:
+                die("%s: phrase not in the published description: %r" % (key, fill(p)))
+    checked = pdf_phrases(rec, spec["pdf"], [fill(p) for p in spec["pdf_phrases"]], {}, render)
+    printed = {"p_d": num["Pafive"], "n_epochs": num["Nep"], "k": "%s ± %s" % (num["Ka"], num["sKa"]),
+               "m2_tic": "%s (%s-%s)" % (num["Mmed"], num["Mlo"], num["Mhi"]), "m2_flame": num["MFL"]}
+
+    st = STATUS[key]
+    return {
+        "id": key, "kind": RVEPHADD2_KIND, "rvephadd2": True, "name": title,
+        "object": fill(spec["object"]), "gaia_dr4_source_id": r["gaia_dr4_source_id"], "tic_ids": r["tic_id"],
+        "summary": fill(spec["summary"]), "what": fill(spec["what"]),
+        "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[key],
+        "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+        "aliases": [toi_full], "period_days": num["Pafive"],
+        "systems_text": typo(fill(spec["systems"])).rstrip("."), "new": spec["new"],
+        "earlier_mentions": fill(spec["not_new"]), "main_caveat": fill(spec["caveat"]),
+        "legend": fill(spec["legend"]),
+        "toi": {**r, "printed": printed, "source": rec.src(spec["csv"])},
+        "sources": {"values": "%s (as the note prints them; each one checked against %s; the quoted cells %s)" % (
+                        rec.src(spec["numbers_csv"]), rec.src(spec["csv"]),
+                        "checked against the note's text with pdftotext in this run" if checked
+                        else "checked with pdftotext only with --render-pdf-figures"),
+                    "text": "the record's published description (phrases in gen_tables.py RVEPHADD2; %s) and %s" % (
                         "checked against the Zenodo API in this run" if rec.description is not None else
                         "checked only when run online", rec.src("README.md"))},
     }
@@ -2909,7 +3161,7 @@ def slug(heading):
 
 
 def heading(e):
-    if e.get("etv") or e.get("e17") or e.get("rveph") or e.get("rvephadd"):
+    if e.get("etv") or e.get("e17") or e.get("rveph") or e.get("rvephadd") or e.get("rvephadd2"):
         return e["name"]
     if e.get("dcn") and e["name"]:
         return "%s: Gaia DR4 %s" % (e["name"], e["gaia_dr4_source_id"])
@@ -2952,6 +3204,9 @@ def render_blocks(entries):
         elif e.get("rvephadd"):
             what = e["what"]
             obj = "[%d TOIs (tier 2: %d, tier 3: %d)](#%s)" % (e["n_tois"], *e["n_tiers"], slug(heading(e)))
+        elif e.get("rvephadd2"):
+            what = e["what"]
+            obj = "[%s](#%s)" % (e["gaia_dr4_source_id"], slug(heading(e)))
         elif e in dcn:
             what = "dark companion%s, %s Msun, %s d" % (
                 " (secondary list)" if e["note_table"] == DCN_TABLE["new_lower"] else "",
@@ -3193,6 +3448,7 @@ def render_blocks(entries):
             "- **Controls:** %s" % e["controls"],
             "- **Caveat:** %s" % e["main_caveat"],
             "- **Flags:** %s" % e["flags"],
+            erratum_line(e),
             "- **Status:** %s" % status_cell(e),
             "- **Papers:** %s" % papers(e),
             "",
@@ -3213,6 +3469,7 @@ def render_blocks(entries):
             "- **Not new:** %s" % e["earlier_mentions"],
             "- **Caveat:** %s" % e["main_caveat"],
             "- **Flags:** %s" % e["flags"],
+            erratum_line(e),
             "- **Status:** %s" % status_cell(e),
             "- **Papers:** %s" % papers(e),
             "",
@@ -3223,7 +3480,34 @@ def render_blocks(entries):
             e["legend"],
         ]))
     b[RVEPHADD["block"]] = (NL + NL).join(out)
+
+    out = []
+    for e in (x for x in entries if x.get("rvephadd2")):
+        t = e["toi"]["printed"]
+        out.append(NL.join([
+            "### " + heading(e), "",
+            "- **System:** %s" % e["systems_text"],
+            "- **New:** %s" % e["new"],
+            "- **Not new:** %s" % e["earlier_mentions"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+            "",
+            table(["TOI", "TIC", "Gaia DR4 source_id", "P (d)", "Epochs", "K (km/s)", "m2 sin i (MJ), TIC M1",
+                   "m2 sin i (MJ), FLAME M1"],
+                  [[e["aliases"][0], e["tic_ids"], e["gaia_dr4_source_id"], t["p_d"], t["n_epochs"], t["k"],
+                    t["m2_tic"], t["m2_flame"]]]),
+            "",
+            e["legend"],
+        ]))
+    b[RVEPHADD2["block"]] = (NL + NL).join(out)
     return b
+
+
+def erratum_line(e):
+    """An entry's erratum note as one README line: '- **Erratum <date>:** <text>'."""
+    head, text = e["erratum"].split(": ", 1)
+    return "- **%s:** %s" % (head, text)
 
 
 CSV_COLUMNS = [
@@ -3271,6 +3555,9 @@ CSV_COLUMNS = [
     # their places). For this entry gaia_dr4_source_id, aliases (the TOIs), tic_ids and tiers list the TOIs, one per
     # TOI in the record's order, separated by "; "; the per-TOI values are in values.json and the README.
     "tic_ids", "tiers",
+    # errata published in a record's description (added 9 December 2026 for the two RV-companion records; appended so
+    # earlier columns keep their places)
+    "erratum",
 ]
 
 
