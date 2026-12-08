@@ -1049,10 +1049,10 @@
    "what": "eclipse-timing confirmation of Gaia DR4 outer orbits (1.2-5.2 yr) of eclipsing binaries in hierarchical triples",
    "zenodo_doi": "10.5281/zenodo.24946743",
    "published_utc": "2026-12-07",
-   "status": "candidate",
+   "status": "submitted",
    "rnaas_doi": "",
    "ads_url": "",
-   "rnaas_status": "none",
+   "rnaas_status": "submitted (AAS84683)",
    "aliases": [
     "V489 Cep",
     "TIC 420802071",

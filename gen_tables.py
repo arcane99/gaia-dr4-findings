@@ -180,7 +180,7 @@ STATUS = {
     "3495": ("candidate", "", "", "none"),
     "6012": ("candidate", "", "", "none"),
     "v2874": ("submitted", "", "", "submitted (AAS84640)"),
-    "etv": ("candidate", "", "", "none"),
+    "etv": ("submitted", "", "", "submitted (AAS84683)"),
     "e17": ("candidate", "", "", "none"),
     "etv2": ("candidate", "", "", "none"),
     "rveph": ("candidate", "", "", "none"),
