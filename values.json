@@ -120,6 +120,18 @@
    "checked_against_zenodo": true,
    "title": "Gaia DR4 epoch radial velocities at TESS ephemerides: 26 TOI planet candidates with stellar or substellar-mass RV companions, including two at or below the hydrogen-burning limit",
    "live_utc": "2026-12-08T09:16:16.321221+00:00"
+  },
+  "etv3": {
+   "doi": "10.5281/zenodo.24972171",
+   "files_md5": {
+    "README.md": "045ca49cafebabddde7ce189ff073598",
+    "ETVtriplesIIadd_systems.csv": "16c99eb1ab81ac3b47e30efc85f6c63c",
+    "ETVtriplesIIadd_oc_figure.png": "cc4be827aaa2baefb8a8122b6908f12b",
+    "ETVtriplesIIadd_note.pdf": "66a2f21e857258c44a9b7d79fc515a88"
+   },
+   "checked_against_zenodo": true,
+   "title": "Eclipse-timing confirmation of Gaia DR4 astrometric orbits II (addendum): 1 more eclipsing binary in a hierarchical triple and 3 further candidates",
+   "live_utc": "2026-12-08T11:23:00.803504+00:00"
   }
  },
  "macros_used": {
@@ -296,7 +308,8 @@
   "etv": {},
   "e17": {},
   "etv2": {},
-  "rveph": {}
+  "rveph": {},
+  "etv3": {}
  },
  "entries": [
   {
@@ -4859,6 +4872,192 @@
     "controls": "doi:10.5281/zenodo.24969301 RVEPH_controls.csv (quoted in the text; not entries of this list)",
     "counts": "doi:10.5281/zenodo.24969301 RVEPH_numbers.csv (the row counts checked against the candidate table)",
     "text": "the record's published description (phrases in gen_tables.py RVEPH; checked against the Zenodo API in this run) and doi:10.5281/zenodo.24969301 README.md"
+   }
+  },
+  {
+   "id": "etv3",
+   "kind": "eclipse-timing confirmations of Gaia DR4 outer orbits",
+   "etv": true,
+   "name": "Eclipse-timing confirmation of Gaia DR4 astrometric orbits II (addendum): 1 more eclipsing binary in a hierarchical triple and 3 further candidates",
+   "object": "1 more eclipsing binary in a hierarchical triple (tier A) and 3 further candidates (tier B)",
+   "gaia_dr4_source_id": "599767894847520256; 101926106580223488; 2077110097767321216; 2121066717208921600",
+   "summary": "addendum to doi:10.5281/zenodo.24961410: eclipse times of 4 eclipsing binaries follow their Gaia DR4 outer orbits (P_out = 1.5-3.9 yr), with a joint fit of the Gaia DR4 epoch astrometry: 1 in a hierarchical triple (tier A) and 3 further candidates (tier B); timing confirmations of orbits detected by Gaia DPAC; held out of Papers I and II only because a literature cone had not completed",
+   "what": "eclipse-timing confirmation of Gaia DR4 outer orbits (1.5-3.9 yr) of eclipsing binaries in hierarchical triples, II (addendum)",
+   "zenodo_doi": "10.5281/zenodo.24972171",
+   "published_utc": "2026-12-08",
+   "status": "candidate",
+   "rnaas_doi": "",
+   "ads_url": "",
+   "rnaas_status": "none",
+   "aliases": [
+    "ATO J128.4289+09.6354",
+    "TIC 61010544",
+    "ATO J296.0455+41.8987",
+    "ATO J278.3246+50.1205"
+   ],
+   "tier_a_source_ids": "599767894847520256",
+   "tier_b_source_ids": "101926106580223488; 2077110097767321216; 2121066717208921600",
+   "previously_reported_source_ids": "",
+   "n_tier_a": 1,
+   "n_tier_b": 3,
+   "systems_text": "Paper II (Zenodo, doi:10.5281/zenodo.24961410) and Paper I (doi:10.5281/zenodo.24946743) left out four eclipsing binaries whose eclipse times passed every gate of the frozen verdict rule (v2) and whose joint fit with the Gaia DR4 epoch astrometry was CONSISTENT. They were held out for one reason only: the 30-arcsec VizieR all-catalogue cone at their positions never completed, so the literature check was incomplete. Those cones have now been completed and found no earlier report of a third body. The timing grades, joint fits and tiers are those frozen for Papers I and II; nothing was re-graded. The DR4 outer periods are 1.5-3.9 yr and the light-travel-time (LTT) semi-amplitudes 260-980 s.",
+   "tier_a_text": "1: ATO J128.4289+09.6354. Its timing amplitude agrees with the amplitude predicted from the DR4 photocentre orbit (ratio 0.909 ± 0.129), and the photocentre moves in eclipse with light dominated by the eclipsing pair: the pattern of V2874 Cyg. Paper I left it out for this cone alone.",
+   "tier_b_text": "3: TIC 61010544; ATO J296.0455+41.8987; ATO J278.3246+50.1205. The amplitude ratio is poorly constrained; these are candidates that need more timing. ATO J278.3246+50.1205 is timed in ZTF; ATO J296.0455+41.8987 and TIC 61010544 in the author's own photometry of the TESS full-frame images (FFI). For ATO J296.0455+41.8987 the ratio is 0.616 ± 0.301: its error is just above the tier-A limit of 0.3.",
+   "cones_text": "on 8 December 2026 the single all-catalogue request to the VizieR mirror at the Center for Astrophysics (CfA) was cut again at all four positions. The same cone (30 arcsec, at most five rows per table, Paper II's parser and flag rule) was asked once per VizieR collection (I to IX, B and J), and a part the mirror cut or answered empty was split by the next character of the catalogue name until every part answered. At a control position where the single request completes (ATO J139.5673-18.8004, Paper I), the parts hold all 83 of its tables plus 4 survey tables it missed. At the four targets every part answered (112, 66, 60 and 48 tables with rows). Not asked: one index, B/assocdata (VizieR's index of associated data files; the mirror cut it at every split depth, and it holds none of the B catalogues counted). Only the CfA mirror was used (CDS was offline). The flagged tables are survey listings of the eclipsing binaries; none is a Gaia DR3 non-single-star, WDS or SB9 entry, an eclipse-timing table or an outer orbit.",
+   "new": "for each system, the identification of the eclipsing pair as the inner binary of the DR4 outer orbit, the LTT orbit in its eclipse times, a12 sin i and the LTT mass function, and the joint fit with the Gaia epoch astrometry. For none of them did a literature search find an earlier report of the third body.",
+   "earlier_mentions": "the outer orbits, which were detected by the Gaia Data Processing and Analysis Consortium (Gaia DR4); the eclipsing binaries themselves; the eclipse times, rules, controls, joint fits and grades, which are those of Papers I and II (the four were graded before Paper II was published and are reported unchanged).",
+   "controls": "the scramble p with 100,000 draws (registered seeds) reproduces the stored values and stays at or below 0.01 for all four (largest 0.0064); of the four only ATO J128.4289+09.6354 uses QLP light curves, in sectors 61 and 88, whose measured time-stamp offsets are not flagged, so nothing changes.",
+   "novelty_text": "SIMBAD and VizieR through their CfA mirrors; NASA ADS full text, arXiv and GitHub code on every identifier; Zenodo; a local known-object table; the Li and Wang (2025) third-light catalogue; public repositories of other groups working on Gaia DR4, scanned for identifiers and positions. Apart from catalogue listings of the eclipsing binaries, the only records that name any of them are the author's own: Paper II, which lists the four as near misses, and Paper I, which names ATO J128.4289+09.6354 as one. A positional ADS search within 15 arcsec was not run (ADS's object service failed its control). A final re-check of ADS, arXiv, Zenodo, GitHub code and the local repository copies on every identifier finished on 8 December 2026 at 11:21 UTC and found no report of a third body.",
+   "main_caveat": "These are timing confirmations of Gaia DR4 orbits, not independent discoveries of the third bodies. The literature check of these four was completed later, and in a different way (one collection at a time), than that of the systems in Papers I and II. The ZTF and FFI routes of Paper II had first-stage decoy false-lead rates above the stated threshold of 0.10, so their three systems stand on their own p values and joint fits. The FFI systems are timed in the author's own FFI photometry and nothing else; their joint fits add the Gaia astrometry, but the timing and joint stages are not independent (Paper II). ATO J128.4289+09.6354: the ASAS-SN times alone support the DR4 phase only marginally (scramble p 0.026); the confirmation rests on TESS and the astrometry. ATO J278.3246+50.1205 and TIC 61010544: which star carries the light is not decided (the dark-third-body reading fits about as well).",
+   "figure": "figures/fig_etv_triples_ii_add.png",
+   "figure_sha256": "f482493119f5734a5129b586c8115f5155eee2cf432a2c6fee2de637578aeb8b",
+   "figure_bytes": 261249,
+   "figure_source": "doi:10.5281/zenodo.24972171 ETVtriplesIIadd_oc_figure.png (Figure 1 of the note, copied unchanged)",
+   "caption": "Figure 1 of the note: O-C of the 4 systems after subtraction of the fitted linear ephemeris, tier in brackets. Filled circles: TESS sectors; open circles: TESS FFI sectors (our photometry); triangles and squares: ASAS-SN V and g; down and left triangles: ZTF g and r. Solid: the LTT curve of the Gaia DR4 outer orbit (elements fixed) with the fitted amplitude; dashed: the amplitude predicted for a dark third body. No offset between data sets is fitted here.",
+   "systems": [
+    {
+     "group": "A: full V2874 Cyg pattern",
+     "group_label": "Tier A",
+     "tier": "A",
+     "name": "ATO J128.4289+09.6354",
+     "gaia_dr4_source_id": "599767894847520256",
+     "other_names": [
+      "UCAC4 499-050755",
+      "2MASS J08334294+0938076",
+      "WISE J083342.94+093807.6",
+      "TIC 468968316"
+     ],
+     "dr4_solution_type": "Orbital",
+     "joint_branch": "D",
+     "p_in_d": "0.42643",
+     "p_out_dr4_d": "1438.79",
+     "p_out_dr4_err_d": "6.48",
+     "a_ltt_s": "-980.2",
+     "a_ltt_err_s": "18.4",
+     "a_over_a_pred": "0.909",
+     "a_over_a_pred_err": "0.129",
+     "photocentre": "LUMINOUS",
+     "route": "B1",
+     "non_tess_alone_support": "marginal",
+     "printed": {
+      "p_in_d": "0.42643",
+      "p_out_d": "1439 ± 6",
+      "a_s": "-980 ± 18",
+      "a_over_a_pred": "0.909 ± 0.129",
+      "photocentre": "lum.",
+      "sol": "Orb",
+      "route": "B1"
+     },
+     "source": "doi:10.5281/zenodo.24972171 ETVtriplesIIadd_systems.csv (row 599767894847520256)"
+    },
+    {
+     "group": "B",
+     "group_label": "Tier B: ratio poorly constrained, more timing needed",
+     "tier": "B",
+     "name": "TIC 61010544",
+     "gaia_dr4_source_id": "101926106580223488",
+     "other_names": [
+      "2MASS J02311566+2347303"
+     ],
+     "dr4_solution_type": "Orbital",
+     "joint_branch": "L",
+     "p_in_d": "0.459204",
+     "p_out_dr4_d": "557.2",
+     "p_out_dr4_err_d": "2.75",
+     "a_ltt_s": "425.9",
+     "a_ltt_err_s": "38.4",
+     "a_over_a_pred": "0.497",
+     "a_over_a_pred_err": "37.277",
+     "photocentre": "UNDETERMINED",
+     "route": "FFI",
+     "non_tess_alone_support": "n/a",
+     "printed": {
+      "p_in_d": "0.45920",
+      "p_out_d": "557 ± 3",
+      "a_s": "426 ± 38",
+      "a_over_a_pred": "0.5 ± 37",
+      "photocentre": "undet.",
+      "sol": "Orb",
+      "route": "FFI"
+     },
+     "source": "doi:10.5281/zenodo.24972171 ETVtriplesIIadd_systems.csv (row 101926106580223488)"
+    },
+    {
+     "group": "B",
+     "group_label": "Tier B: ratio poorly constrained, more timing needed",
+     "tier": "B",
+     "name": "ATO J296.0455+41.8987",
+     "gaia_dr4_source_id": "2077110097767321216",
+     "other_names": [
+      "TIC 184251977",
+      "2MASS J19441093+4153555",
+      "KIC 6457343"
+     ],
+     "dr4_solution_type": "Orbital",
+     "joint_branch": "D",
+     "p_in_d": "0.596276",
+     "p_out_dr4_d": "780.62",
+     "p_out_dr4_err_d": "13.98",
+     "a_ltt_s": "259.7",
+     "a_ltt_err_s": "20.3",
+     "a_over_a_pred": "0.616",
+     "a_over_a_pred_err": "0.301",
+     "photocentre": "UNDETERMINED",
+     "route": "FFI",
+     "non_tess_alone_support": "n/a",
+     "printed": {
+      "p_in_d": "0.59628",
+      "p_out_d": "781 ± 14",
+      "a_s": "260 ± 20",
+      "a_over_a_pred": "0.616 ± 0.301",
+      "photocentre": "undet.",
+      "sol": "Orb",
+      "route": "FFI"
+     },
+     "source": "doi:10.5281/zenodo.24972171 ETVtriplesIIadd_systems.csv (row 2077110097767321216)"
+    },
+    {
+     "group": "B",
+     "group_label": "Tier B: ratio poorly constrained, more timing needed",
+     "tier": "B",
+     "name": "ATO J278.3246+50.1205",
+     "gaia_dr4_source_id": "2121066717208921600",
+     "other_names": [
+      "UCAC4 701-062669",
+      "2MASS J18331794+5007143",
+      "WISE J183317.92+500714.3",
+      "ZTF J183317.92+500714.1",
+      "TIC 47523317",
+      "KIC 11844906"
+     ],
+     "dr4_solution_type": "Orbital",
+     "joint_branch": "L",
+     "p_in_d": "0.25516",
+     "p_out_dr4_d": "966.88",
+     "p_out_dr4_err_d": "13.18",
+     "a_ltt_s": "566.7",
+     "a_ltt_err_s": "62.8",
+     "a_over_a_pred": "0.334",
+     "a_over_a_pred_err": "0.615",
+     "photocentre": "UNDETERMINED",
+     "route": "ZTF",
+     "non_tess_alone_support": "n/a",
+     "printed": {
+      "p_in_d": "0.25516",
+      "p_out_d": "967 ± 13",
+      "a_s": "567 ± 63",
+      "a_over_a_pred": "0.334 ± 0.615",
+      "photocentre": "undet.",
+      "sol": "Orb",
+      "route": "ZTF"
+     },
+     "source": "doi:10.5281/zenodo.24972171 ETVtriplesIIadd_systems.csv (row 2121066717208921600)"
+    }
+   ],
+   "sources": {
+    "per_system_values": "doi:10.5281/zenodo.24972171 ETVtriplesIIadd_systems.csv (printed as the note's Tables 1 and 2 print them; checked against the note's text with pdftotext in this run)",
+    "groups": "doi:10.5281/zenodo.24972171 ETVtriplesIIadd_systems.csv (column tier; photocentre groups, names and order as the note's tables)",
+    "text": "the record's published description (phrases in gen_tables.py ETV3; checked against the Zenodo API in this run) and doi:10.5281/zenodo.24972171 README.md"
    }
   }
  ],

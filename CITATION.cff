@@ -160,3 +160,14 @@ references:
     publisher:
       name: Zenodo
     url: "https://doi.org/10.5281/zenodo.24969301"
+  - type: report
+    title: "Eclipse-timing confirmation of Gaia DR4 astrometric orbits II (addendum): 1 more eclipsing binary in a hierarchical triple and 3 further candidates"
+    authors:
+      - family-names: Badul
+        given-names: Adhir
+    doi: 10.5281/zenodo.24972171
+    date-released: 2026-12-08
+    year: 2026
+    publisher:
+      name: Zenodo
+    url: "https://doi.org/10.5281/zenodo.24972171"

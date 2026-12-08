@@ -25,6 +25,7 @@ predictions, not confirmed discoveries**: read each record's caveats before usin
 | 16 | [23 systems (24 pairs)](#23-candidate-wide-co-moving-systems-with-a-cool-white-dwarf-or-an-l0-dwarf-in-gaia-dr4-a-dated-list) | candidate wide co-moving companions: cool white-dwarf candidates (photometric) and one L0 dwarf | candidate | [24956918](https://doi.org/10.5281/zenodo.24956918) |
 | 17 | [20 systems (tier A 13, tier B 7)](#eclipse-timing-confirmation-of-gaia-dr4-astrometric-orbits-ii-13-more-eclipsing-binaries-in-hierarchical-triples-and-7-further-candidates) | eclipse-timing confirmation of Gaia DR4 outer orbits (0.4-5.6 yr) of eclipsing binaries in hierarchical triples, II | candidate | [24961410](https://doi.org/10.5281/zenodo.24961410) |
 | 18 | [26 TOIs (tier 1: 2, tier 2: 2, tier 3: 22)](#gaia-dr4-epoch-radial-velocities-at-tess-ephemerides-26-toi-planet-candidates-with-stellar-or-substellar-mass-rv-companions-including-two-at-or-below-the-hydrogen-burning-limit) | TOI planet candidates with stellar or substellar-mass RV companions (Gaia DR4 epoch RVs at TESS ephemerides), including two at or below the hydrogen-burning limit | candidate | [24969301](https://doi.org/10.5281/zenodo.24969301) |
+| 19 | [4 systems (tier A 1, tier B 3)](#eclipse-timing-confirmation-of-gaia-dr4-astrometric-orbits-ii-addendum-1-more-eclipsing-binary-in-a-hierarchical-triple-and-3-further-candidates) | eclipse-timing confirmation of Gaia DR4 outer orbits (1.5-3.9 yr) of eclipsing binaries in hierarchical triples, II (addendum) | candidate | [24972171](https://doi.org/10.5281/zenodo.24972171) |
 <!-- END summary -->
 
 Machine-readable list: [`findings.csv`](findings.csv). The numbers, dates, positions and names below are read from
@@ -369,8 +370,8 @@ record above (10.5281/zenodo.24946743) with the same rules and code: eclipsing b
 years can only be the outer orbit of a hierarchical triple, so the eclipse times must show a light-travel-time delay
 with the DR4 period, eccentricity and phase. The outer orbits were detected by the Gaia Data Processing and Analysis
 Consortium (DPAC): these are timing confirmations of Gaia DR4 orbits, not independent discoveries of the third bodies.
-The record's tier-A systems and tier-B candidates are one entry of this list; its four near misses are not. In
-`findings.csv` the entry is one row whose `gaia_dr4_source_id` and `aliases` list the tier-A and then the tier-B
+The record's tier-A systems and tier-B candidates are one entry of this list; its four near misses are not
+(they are the entry of the addendum record below). In `findings.csv` the entry is one row whose `gaia_dr4_source_id` and `aliases` list the tier-A and then the tier-B
 systems, separated by `; `; `values.json` holds every per-system value with its source.
 
 <!-- BEGIN etv2-sections -->
@@ -528,6 +529,47 @@ values with its source.
 
 TOIs in the record's order; values as the note's Table 1 prints them. Tier (as the record defines it): 1 = companion at or below the hydrogen-burning limit; 2 = RV companion, blended source (lower limit); 3 = TOI false positive (low-mass-star EB, diluted stellar EB or large-amplitude SB). P: the TOI period; K: fitted semi-amplitude at the TOI period; m2 sin i: minimum companion mass (circular orbit), median (16-84th percentile) or lower limit (≥), none for the large-amplitude rows. Class: the record's row class (BD: brown dwarf; EB: eclipsing binary; SB: spectroscopic binary). Flags: LL lower limit (R3 or review), A noise-cell audit (R1), B Binnenfeld et al. 2026 Table 2, K Kostov et al. 2025 unvetted EB candidate. The record's `RVEPH_candidates.csv` gives every value at full precision, with the ephemeris, scores, phase and periodogram checks, blend flags, audit notes, prior public context and the record statement of each TOI; its controls (TOI-5422, TOI-7820, TOI-5946, TOI-4244, TOI-5375) are in `RVEPH_controls.csv` and are not entries of this list. The record has no figure.
 <!-- END rveph-sections -->
+
+## Addendum to the second eclipse-timing record (one record, 4 systems)
+
+One Zenodo record, [10.5281/zenodo.24972171](https://doi.org/10.5281/zenodo.24972171), is an addendum to the second
+eclipse-timing record (10.5281/zenodo.24961410, which continues 10.5281/zenodo.24946743). It reports the four
+eclipsing binaries that passed every timing gate of those records but were held out only because their 30-arcsec
+VizieR all-catalogue cone at their positions never completed (the four near misses named in the second record); the
+cones were completed on 8 December 2026 and found no earlier report of a third body. Nothing was re-graded. The outer
+orbits were detected by the Gaia Data Processing and Analysis Consortium (DPAC): these are timing confirmations of
+Gaia DR4 orbits, not independent discoveries of the third bodies. The record's tier-A system and tier-B candidates
+are one entry of this list. In `findings.csv` the entry is one row whose `gaia_dr4_source_id` and `aliases` list the
+tier-A and then the tier-B systems, separated by `; `; `values.json` holds every per-system value with its source.
+
+<!-- BEGIN etv3-sections -->
+### Eclipse-timing confirmation of Gaia DR4 astrometric orbits II (addendum): 1 more eclipsing binary in a hierarchical triple and 3 further candidates
+
+- **Systems:** Paper II (Zenodo, doi:10.5281/zenodo.24961410) and Paper I (doi:10.5281/zenodo.24946743) left out four eclipsing binaries whose eclipse times passed every gate of the frozen verdict rule (v2) and whose joint fit with the Gaia DR4 epoch astrometry was CONSISTENT. They were held out for one reason only: the 30-arcsec VizieR all-catalogue cone at their positions never completed, so the literature check was incomplete. Those cones have now been completed and found no earlier report of a third body. The timing grades, joint fits and tiers are those frozen for Papers I and II; nothing was re-graded. The DR4 outer periods are 1.5-3.9 yr and the light-travel-time (LTT) semi-amplitudes 260-980 s.
+- **Tier A:** 1: ATO J128.4289+09.6354. Its timing amplitude agrees with the amplitude predicted from the DR4 photocentre orbit (ratio 0.909 ± 0.129), and the photocentre moves in eclipse with light dominated by the eclipsing pair: the pattern of V2874 Cyg. Paper I left it out for this cone alone.
+- **Tier B:** 3: TIC 61010544; ATO J296.0455+41.8987; ATO J278.3246+50.1205. The amplitude ratio is poorly constrained; these are candidates that need more timing. ATO J278.3246+50.1205 is timed in ZTF; ATO J296.0455+41.8987 and TIC 61010544 in the author's own photometry of the TESS full-frame images (FFI). For ATO J296.0455+41.8987 the ratio is 0.616 ± 0.301: its error is just above the tier-A limit of 0.3.
+- **Literature cones:** on 8 December 2026 the single all-catalogue request to the VizieR mirror at the Center for Astrophysics (CfA) was cut again at all four positions. The same cone (30 arcsec, at most five rows per table, Paper II's parser and flag rule) was asked once per VizieR collection (I to IX, B and J), and a part the mirror cut or answered empty was split by the next character of the catalogue name until every part answered. At a control position where the single request completes (ATO J139.5673-18.8004, Paper I), the parts hold all 83 of its tables plus 4 survey tables it missed. At the four targets every part answered (112, 66, 60 and 48 tables with rows). Not asked: one index, B/assocdata (VizieR's index of associated data files; the mirror cut it at every split depth, and it holds none of the B catalogues counted). Only the CfA mirror was used (CDS was offline). The flagged tables are survey listings of the eclipsing binaries; none is a Gaia DR3 non-single-star, WDS or SB9 entry, an eclipse-timing table or an outer orbit.
+- **New:** for each system, the identification of the eclipsing pair as the inner binary of the DR4 outer orbit, the LTT orbit in its eclipse times, a12 sin i and the LTT mass function, and the joint fit with the Gaia epoch astrometry. For none of them did a literature search find an earlier report of the third body.
+- **Not new:** the outer orbits, which were detected by the Gaia Data Processing and Analysis Consortium (Gaia DR4); the eclipsing binaries themselves; the eclipse times, rules, controls, joint fits and grades, which are those of Papers I and II (the four were graded before Paper II was published and are reported unchanged).
+- **Checks:** the scramble p with 100,000 draws (registered seeds) reproduces the stored values and stays at or below 0.01 for all four (largest 0.0064); of the four only ATO J128.4289+09.6354 uses QLP light curves, in sectors 61 and 88, whose measured time-stamp offsets are not flagged, so nothing changes.
+- **Novelty checks:** SIMBAD and VizieR through their CfA mirrors; NASA ADS full text, arXiv and GitHub code on every identifier; Zenodo; a local known-object table; the Li and Wang (2025) third-light catalogue; public repositories of other groups working on Gaia DR4, scanned for identifiers and positions. Apart from catalogue listings of the eclipsing binaries, the only records that name any of them are the author's own: Paper II, which lists the four as near misses, and Paper I, which names ATO J128.4289+09.6354 as one. A positional ADS search within 15 arcsec was not run (ADS's object service failed its control). A final re-check of ADS, arXiv, Zenodo, GitHub code and the local repository copies on every identifier finished on 8 December 2026 at 11:21 UTC and found no report of a third body.
+- **Caveat:** These are timing confirmations of Gaia DR4 orbits, not independent discoveries of the third bodies. The literature check of these four was completed later, and in a different way (one collection at a time), than that of the systems in Papers I and II. The ZTF and FFI routes of Paper II had first-stage decoy false-lead rates above the stated threshold of 0.10, so their three systems stand on their own p values and joint fits. The FFI systems are timed in the author's own FFI photometry and nothing else; their joint fits add the Gaia astrometry, but the timing and joint stages are not independent (Paper II). ATO J128.4289+09.6354: the ASAS-SN times alone support the DR4 phase only marginally (scramble p 0.026); the confirmation rests on TESS and the astrometry. ATO J278.3246+50.1205 and TIC 61010544: which star carries the light is not decided (the dark-third-body reading fits about as well).
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24972171) · RNAAS: -
+
+| Group | Name | Gaia DR4 source_id | Route | P_in (d) | P_out (d) | A (s) | A/A_pred | Photocentre |
+|---|---|---|---|---|---|---|---|---|
+| A: full V2874 Cyg pattern | ATO J128.4289+09.6354 | 599767894847520256 | B1 | 0.42643 | 1439 ± 6 | -980 ± 18 | 0.909 ± 0.129 | lum. |
+| B | TIC 61010544 | 101926106580223488 | FFI | 0.45920 | 557 ± 3 | 426 ± 38 | 0.5 ± 37 | undet. |
+| B | ATO J296.0455+41.8987 | 2077110097767321216 | FFI | 0.59628 | 781 ± 14 | 260 ± 20 | 0.616 ± 0.301 | undet. |
+| B | ATO J278.3246+50.1205 | 2121066717208921600 | ZTF | 0.25516 | 967 ± 13 | 567 ± 63 | 0.334 ± 0.615 | undet. |
+
+Values as the note's Table 1 prints them. Route: B1 = timed in Paper I's first batch (TESS and ASAS-SN times); FFI = timed in the author's TESS full-frame-image photometry (Paper II's FFI route); ZTF = timed in ZTF light curves (Paper II's ZTF route). P_in: the eclipse period; P_out: the Gaia DR4 outer period; A: the light-travel-time semi-amplitude with the DR4 elements free within ±3 sigma (its sign follows the astrometric ω convention); A/A_pred: the timing amplitude over the amplitude predicted from the DR4 photocentre orbit (the joint fit's ratio). Photocentre in eclipse: lum. = shift detected, light dominated by the eclipsing pair; undet. = not determined. The record's `ETVtriplesIIadd_systems.csv` gives every value at full precision, with the other names of each star.
+
+<img src="figures/fig_etv_triples_ii_add.png" width="800" alt="O-C diagrams of the 4 systems of the addendum to the second eclipse-timing record">
+
+*Figure 1 of the note: O-C of the 4 systems after subtraction of the fitted linear ephemeris, tier in brackets. Filled circles: TESS sectors; open circles: TESS FFI sectors (our photometry); triangles and squares: ASAS-SN V and g; down and left triangles: ZTF g and r. Solid: the LTT curve of the Gaia DR4 outer orbit (elements fixed) with the fitted amplitude; dashed: the amplitude predicted for a dark third body. No offset between data sets is fitted here. Figure from the Zenodo record (CC BY 4.0).*
+<!-- END etv3-sections -->
 
 ## Status
 
