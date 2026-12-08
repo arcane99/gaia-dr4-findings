@@ -24,6 +24,7 @@ predictions, not confirmed discoveries**: read each record's caveats before usin
 | 15 | [15 systems (tier A 9, tier B 6)](#eclipse-timing-confirmation-of-gaia-dr4-astrometric-orbits-9-eclipsing-binaries-in-hierarchical-triples-and-6-further-candidates) | eclipse-timing confirmation of Gaia DR4 outer orbits (1.2-5.2 yr) of eclipsing binaries in hierarchical triples | candidate | [24946743](https://doi.org/10.5281/zenodo.24946743) |
 | 16 | [23 systems (24 pairs)](#23-candidate-wide-co-moving-systems-with-a-cool-white-dwarf-or-an-l0-dwarf-in-gaia-dr4-a-dated-list) | candidate wide co-moving companions: cool white-dwarf candidates (photometric) and one L0 dwarf | candidate | [24956918](https://doi.org/10.5281/zenodo.24956918) |
 | 17 | [20 systems (tier A 13, tier B 7)](#eclipse-timing-confirmation-of-gaia-dr4-astrometric-orbits-ii-13-more-eclipsing-binaries-in-hierarchical-triples-and-7-further-candidates) | eclipse-timing confirmation of Gaia DR4 outer orbits (0.4-5.6 yr) of eclipsing binaries in hierarchical triples, II | candidate | [24961410](https://doi.org/10.5281/zenodo.24961410) |
+| 18 | [26 TOIs (tier 1: 2, tier 2: 2, tier 3: 22)](#gaia-dr4-epoch-radial-velocities-at-tess-ephemerides-26-toi-planet-candidates-with-stellar-or-substellar-mass-rv-companions-including-two-at-or-below-the-hydrogen-burning-limit) | TOI planet candidates with stellar or substellar-mass RV companions (Gaia DR4 epoch RVs at TESS ephemerides), including two at or below the hydrogen-burning limit | candidate | [24969301](https://doi.org/10.5281/zenodo.24969301) |
 <!-- END summary -->
 
 Machine-readable list: [`findings.csv`](findings.csv). The numbers, dates, positions and names below are read from
@@ -470,6 +471,64 @@ the same order, separated by `; `; `values.json` holds every pair's values with 
 Column #: the record's pair number (the rank in its frozen ranking of the gate-passing pairs), which its caveats use; one companion with two primaries is one system. Companion class: cool WD (Gaia photometry) = a cool white-dwarf candidate from Gaia BP-RP and M_G only; L0 = spectral type from the SDSS optical spectrum. Cl.: photometric class of the primary (WD: white dwarf; K, M, FG: main sequence; Gi: giant or subgiant). θ: separation at J2017.5; s: projected separation at the primary's parallax. Values as the note's Table 1 prints them; the record's `E17_subset.csv` gives the positions (ICRS, J2017.5), parallaxes, proper motions, colours, the false-pair calibration and notes of every pair. The record has no figure.
 <!-- END e17-sections -->
 
+## RV companions of TOI planet candidates (one record, 26 TOIs)
+
+One Zenodo record, [10.5281/zenodo.24969301](https://doi.org/10.5281/zenodo.24969301), fits the Gaia DR4 epoch
+radial velocities (RVs) of TESS objects of interest (TOIs) at their known transit ephemerides with a pre-registered
+test whose false-alarm rate was measured on held-out constant stars before any target was analysed. It lists 26 TOIs,
+all still planet candidates (PC) on ExoFOP on 8 December 2026, whose RVs show a companion at the TOI period with a
+minimum mass far above the planetary range, so the TOI is not a planet. Masses are minimum masses (m2 sin i) from
+circular fits. These are RV companions of TOIs, not confirmed brown dwarfs. Not new: the TOIs and their ephemerides
+(TESS, ExoFOP) and the Gaia DR4 epoch RVs (Gaia DPAC); fits of Gaia DR4 epoch RVs at TESS ephemerides were first
+published by Binnenfeld et al. (2026, arXiv:2612.03385). The record's 26 TOIs are one entry of this list; its
+controls are not. In `findings.csv` the entry is one row whose `gaia_dr4_source_id`, `aliases` (the TOIs), `tic_ids`
+and `tiers` list the TOIs, one per TOI in the record's order, separated by `; `; `values.json` holds every TOI's
+values with its source.
+
+<!-- BEGIN rveph-sections -->
+### Gaia DR4 epoch radial velocities at TESS ephemerides: 26 TOI planet candidates with stellar or substellar-mass RV companions, including two at or below the hydrogen-burning limit
+
+- **Systems:** 26 TOIs, all still planet candidates (PC) on ExoFOP on 8 December 2026, whose RVs show a companion at the TOI period with a minimum mass far above the planetary range, so the TOI is not a planet. The Gaia DR4 epoch radial velocities (RVs) of TESS objects of interest (TOIs) were fitted at their known transit ephemerides with a pre-registered test whose false-alarm rate was measured on held-out constant stars before any target was analysed. Tier 1 (2): TOI-3276, a companion at the hydrogen-burning boundary, m2 sin i = 79 (68-90) MJ: a brown-dwarf or very-low-mass-star candidate, not a planet (listed without a period as an unvetted eclipsing-binary candidate by Kostov et al. 2025). TOI-7728, a brown-dwarf-mass RV companion, m2 sin i = 35 MJ; its transit depth implies a grazing or diluted eclipse. Tier 2 (2): TOI-2946 (m2 sin i ≥ 50 MJ) and TOI-3232 (≥ 36 MJ): RV companions at the TOI period on blended Gaia sources (close WDS pairs, multi-peak images), so only lower limits and no brown-dwarf label. Tier 3 (22): eclipsing low-mass-star binaries, TOI not a planet: TOI-5827, TOI-5348, TOI-4780, TOI-6475, TOI-5649, TOI-5861, TOI-4381, TOI-4196, TOI-3876, TOI-3124, TOI-7731, TOI-3962, TOI-3400, TOI-4949; lower limits (blended or contaminated): TOI-7134, TOI-4922, TOI-1653; a diluted stellar eclipsing binary: TOI-305; large-amplitude spectroscopic binaries (EB false positives, no mass quoted): TOI-860, TOI-7135, TOI-7846, TOI-3413
+- **New:** for each TOI, the RV companion at the TOI period in the Gaia DR4 epoch RVs, its minimum mass, and the resulting verdict that the TOI is not a planet; for none of them did a search find a published RV or spectroscopic companion
+- **Not new:** the TOIs and their ephemerides (TESS, ExoFOP); the Gaia DR4 epoch RVs (Gaia DPAC); the idea of fitting Gaia DR4 epoch RVs at TESS ephemerides, first published by Binnenfeld et al. (2026, arXiv:2612.03385), who flagged six TOIs including TOI-4244 (their result; shown here only as a comparison); photometric eclipsing-binary listings of some of these stars (Kostov et al. 2025; IJspeert et al. 2024) and ExoFOP comments on V-shaped transits
+- **Controls:** a test, thresholds and false-alarm controls fixed in advance: on 178,857 trials of held-out constant stars the false-detection rate was 0.477 %; on 641 known planets with small reflex amplitudes it was 0.62 %; recall on known binaries was 83.2 %; of 5,872 target rows, 3,276 were graded, 499 were detected and 97 reached the lead level (0.44 false leads expected); the fit recovers the published brown dwarf TOI-5422 b (3.67 ± 0.57 km/s against 3.068), TOI-5375 B (20.66 ± 1.14 against 18.26 ± 0.21 km/s, 2.1 sigma high) and TOI-4244 (9.08 against Binnenfeld et al.'s 10.42 km/s); for 37 graded stars with a Gaia DR4 spectroscopic orbit at the same period, the median ratio of fitted K to the DPAC K1 is 0.93 (0.977 for the 18 with e < 0.2); checks before this record: rows whose noise cell borrows another cell's model were refitted with the cell's own model (all stay above the lead threshold); every row's RV phase agrees with the TESS ephemeris within 0.063 cycle, and the TOI period ranks within the top 2 peaks of a blind periodogram over 0.3-100 d; m2 sin i is a lower limit wherever RUWE > 1.4, ipd_frac_multi_peak > 2 or a WDS pair is closer than 2 arcsec
+- **Caveat:** these are RV companions of TOIs, not confirmed brown dwarfs; TOI-3276 is a candidate at the hydrogen-burning limit, not a confirmed brown dwarf; for TOI-7728 (a brown-dwarf-mass RV companion) the transit depth implies a grazing or diluted eclipse (depth-implied radius 0.46 RJ, below the BD radius range); TOI-2946 and TOI-3232 are on blended Gaia sources (close WDS pairs, multi-peak images), so only lower limits and no brown-dwarf label; masses are minimum masses from circular fits and scale with the primary mass; eccentric orbits and blended light make K low; below about 10 km/s recall rests on injections and a few controls; depth-implied radii assume an undiluted, non-grazing transit; dispositions are those of ExoFOP on 8 December 2026; rows with an occultation phase, shallow-eclipse rows from the Gaia eclipsing-binary table and TOIs with a discrepant period or phase were held back and are not in this record
+- **Flags:** LL, lower limit (R3 or review): TOI-3232 (IPD 18; WDS 0.5"), TOI-2946 (IPD 20; WDS 0.8"), TOI-7134 (low S (5.4) and TESS contamination ratio 2.7), TOI-4922 (RUWE 15.21; WDS 0.1"), TOI-1653 (RUWE 21.97; IPD 31) and TOI-305 (RUWE 1.60); A, noise-cell audit (R1): TOI-5348 (noise cell v2|vb40_70 borrows v2|vb20_40; own-cell model (59 stars): S 9.28, FAP_L 0.0005), TOI-4949 (noise cell v2|vb40_70 borrows v2|vb20_40; own-cell model (59 stars): S 12.78, FAP_L 0.0005), TOI-7134 (noise cell v2|vb40_70 borrows v2|vb20_40; own-cell model (59 stars): S 5.22, FAP_L 0.0005) and TOI-1653 (noise cell b1|vb70_up borrows b2|unk_cool; own cell has 2 stars (not re-evaluable); S 29.86 with errors x1.5); B, Binnenfeld et al. 2026 Table 2: TOI-6475, TOI-5861 and TOI-3400 (Binnenfeld et al. (2026) list them without an RV flag: their RV screening folded the epoch RVs on the Gaia photometric-pipeline ephemerides, which for these three stars are not the TESS periods, and at those ephemerides the record's frozen test detects nothing either; the two analyses agree); K, Kostov et al. 2025 unvetted EB candidate: TOI-3276, TOI-2946, TOI-5827, TOI-5348, TOI-5861, TOI-4196, TOI-3876, TOI-7731, TOI-4922, TOI-305 and TOI-860
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24969301) · RNAAS: -
+
+| Tier | TOI | TIC | Gaia DR4 source_id | P (d) | K (km/s) | m2 sin i (MJ) | Class | Flags |
+|---|---|---|---|---|---|---|---|---|
+| 1 | TOI-7728 | 52024670 | 5664899311798233088 | 4.3740 | 4.27 ± 0.63 | 35 (28-41) | BD boundary |  |
+| 1 | TOI-3276 | 320327056 | 6445749448821248768 | 7.0327 | 8.94 ± 0.90 | 79 (68-90) | BD boundary | K |
+| 2 | TOI-3232 | 269439355 | 5249778009557940608 | 3.3898 | 4.41 ± 0.56 | ≥ 36 | RV companion (lower limit) | LL |
+| 2 | TOI-2946 | 302798365 | 5222155047634174592 | 4.9186 | 7.29 ± 1.12 | ≥ 50 | RV companion (lower limit) | LL,K |
+| 3 | TOI-5827 | 369062542 | 2019640274292295424 | 5.0493 | 10.22 ± 1.71 | 94 (76-113) | low-mass-star EB | K |
+| 3 | TOI-5348 | 366527844 | 181632212740955136 | 3.0890 | 11.70 ± 1.85 | 110 (89-130) | low-mass-star EB | A,K |
+| 3 | TOI-4780 | 231937828 | 5571624373160062848 | 4.6943 | 10.84 ± 1.29 | 111 (94-128) | low-mass-star EB |  |
+| 3 | TOI-6475 | 132314633 | 5534332306009877504 | 26.5989 | 6.01 ± 0.80 | 117 (98-138) | low-mass-star EB | B |
+| 3 | TOI-5649 | 392319808 | 1296532192940948864 | 4.7519 | 13.33 ± 1.37 | 119 (101-136) | low-mass-star EB |  |
+| 3 | TOI-5861 | 11034516 | 1828407095924880128 | 14.3033 | 9.18 ± 0.87 | 122 (106-139) | low-mass-star EB | B,K |
+| 3 | TOI-4381 | 305767364 | 5909925679911156608 | 1.4974 | 21.36 ± 1.46 | 124 (108-139) | low-mass-star EB |  |
+| 3 | TOI-4196 | 67566164 | 5028012114851693696 | 3.1259 | 16.03 ± 1.39 | 128 (112-145) | low-mass-star EB | K |
+| 3 | TOI-3876 | 150388393 | 1577143949943725696 | 6.5847 | 12.62 ± 1.43 | 130 (111-150) | low-mass-star EB | K |
+| 3 | TOI-3124 | 454918388 | 5224239068846508544 | 2.2546 | 20.45 ± 2.07 | 142 (120-163) | low-mass-star EB |  |
+| 3 | TOI-7731 | 455279465 | 3846296801598777344 | 3.2875 | 16.56 ± 1.88 | 143 (121-164) | low-mass-star EB | K |
+| 3 | TOI-3962 | 271761420 | 2015566618027162240 | 3.3501 | 16.58 ± 1.51 | 149 (128-170) | low-mass-star EB |  |
+| 3 | TOI-3400 | 437215469 | 5701554727373344640 | 3.8036 | 15.87 ± 1.82 | 157 (132-179) | low-mass-star EB | B |
+| 3 | TOI-4949 | 401028336 | 5877323132922011136 | 1.7819 | 22.08 ± 2.55 | 188 (159-218) | low-mass-star EB | A |
+| 3 | TOI-7134 | 269102377 | 2207583468971458816 | 3.5900 | 10.69 ± 2.31 | ≥ 95 | low-mass-star EB (lower limit) | LL,A |
+| 3 | TOI-4922 | 411943564 | 6060856951058066560 | 7.5492 | 18.25 ± 1.58 | ≥ 215 | low-mass-star EB (lower limit) | LL,K |
+| 3 | TOI-1653 | 156724719 | 200200696395432704 | 10.9569 | 20.48 ± 1.14 | ≥ 448 | low-mass-star EB (lower limit) | LL,A |
+| 3 | TOI-305 | 102030574 | 4981939210393843584 | 9.9491 | 5.69 ± 0.77 | ≥ 65 | diluted stellar EB | LL,K |
+| 3 | TOI-860 | 321011127 | 4948197358904032384 | 6.4535 | 49.45 ± 1.58 | – | large-amplitude SB | K |
+| 3 | TOI-7135 | 188539008 | 1372766625494118016 | 10.6186 | 42.85 ± 1.16 | – | large-amplitude SB |  |
+| 3 | TOI-7846 | 194721330 | 4039030091752380672 | 3.9375 | 70.95 ± 1.61 | – | large-amplitude SB |  |
+| 3 | TOI-3413 | 149745822 | 5594682472029695488 | 4.7114 | 80.16 ± 1.75 | – | large-amplitude SB |  |
+
+TOIs in the record's order; values as the note's Table 1 prints them. Tier (as the record defines it): 1 = companion at or below the hydrogen-burning limit; 2 = RV companion, blended source (lower limit); 3 = TOI false positive (low-mass-star EB, diluted stellar EB or large-amplitude SB). P: the TOI period; K: fitted semi-amplitude at the TOI period; m2 sin i: minimum companion mass (circular orbit), median (16-84th percentile) or lower limit (≥), none for the large-amplitude rows. Class: the record's row class (BD: brown dwarf; EB: eclipsing binary; SB: spectroscopic binary). Flags: LL lower limit (R3 or review), A noise-cell audit (R1), B Binnenfeld et al. 2026 Table 2, K Kostov et al. 2025 unvetted EB candidate. The record's `RVEPH_candidates.csv` gives every value at full precision, with the ephemeris, scores, phase and periodogram checks, blend flags, audit notes, prior public context and the record statement of each TOI; its controls (TOI-5422, TOI-7820, TOI-5946, TOI-4244, TOI-5375) are in `RVEPH_controls.csv` and are not entries of this list. The record has no figure.
+<!-- END rveph-sections -->
+
 ## Status
 
 Each entry has one status: **candidate** (Zenodo record published), **submitted** (note submitted to Research Notes
@@ -506,5 +565,7 @@ from the Mikulski Archive for Space Telescopes (MAST) at the Space Telescope Sci
 the TESS mission is provided by the NASA Explorer Program. STScI is operated by the Association of Universities for
 Research in Astronomy, Inc., under NASA contract NAS 5-26555. The TIC 178484144 entry also quotes the GALAH DR4
 temperature (Buder et al. 2025), which keeps its provider's terms. The V2874 Cyg and eclipse-timing entries quote
-values derived in part from ASAS-SN photometry, which keeps its provider's terms. Data from other surveys named in the
+values derived in part from ASAS-SN photometry, which keeps its provider's terms. The RV-companion entry quotes TOI
+and TIC identifiers and TOI periods from the ExoFOP TOI table; TESS data (MAST) and ExoFOP values keep their
+providers' terms. Data from other surveys named in the
 dark-companion re-fit entries (for example the archival spectra in the HD 220798 caveat) keep their providers' terms.

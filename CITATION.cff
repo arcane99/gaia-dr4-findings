@@ -24,6 +24,8 @@ keywords:
   - wide binary
   - white dwarf
   - TESS
+  - TESS objects of interest
+  - radial velocity
   - transiting exoplanet candidate
 references:
   - type: data
@@ -147,3 +149,14 @@ references:
     publisher:
       name: Zenodo
     url: "https://doi.org/10.5281/zenodo.24961410"
+  - type: report
+    title: "Gaia DR4 epoch radial velocities at TESS ephemerides: 26 TOI planet candidates with stellar or substellar-mass RV companions, including two at or below the hydrogen-burning limit"
+    authors:
+      - family-names: Badul
+        given-names: Adhir
+    doi: 10.5281/zenodo.24969301
+    date-released: 2026-12-08
+    year: 2026
+    publisher:
+      name: Zenodo
+    url: "https://doi.org/10.5281/zenodo.24969301"
