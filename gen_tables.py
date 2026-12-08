@@ -1157,8 +1157,10 @@ RVEPH = {
     "tier3": "Tier 3 ({n3}): eclipsing low-mass-star binaries, TOI not a planet: {lms}; lower limits (blended or "
              "contaminated): {lmsll}; a diluted stellar eclipsing binary: {fp}; large-amplitude spectroscopic binaries "
              "(EB false positives, no mass quoted): {sb}.",
-    "checks": "rows whose noise cell borrows another cell's model were refitted with the cell's own model (all stay "
-              "above the lead threshold); every row's RV phase agrees with the TESS ephemeris within {max_dphi} cycle, "
+    # the published description as edited on 2026-12-08 (metadata-only edit, same DOI and files)
+    "checks": "rows whose noise cell borrows another cell's model were refitted with the cell's own model where that "
+              "cell has at least 3 stars (all refitted rows stay above the lead threshold; {a_unrefit}, in a "
+              "{a_unrefit_n}-star cell, could not be refitted and is flagged A in the table); every row's RV phase agrees with the TESS ephemeris within {max_dphi} cycle, "
               "and the TOI period ranks within the top {max_rank} peaks of a blind periodogram over 0.3-100 d; m2 sin i "
               "is a lower limit wherever RUWE > 1.4, ipd_frac_multi_peak > 2 or a WDS pair is closer than 2 arcsec",
     "controls": "the fit recovers the published brown dwarf {c_bd} b ({c_bd_k} +- {c_bd_e} km/s against {c_bd_p}), "
@@ -2367,6 +2369,12 @@ def build_rveph(rec, render):
         "n_expfalse": num["Nexpfalseleads"], "b_list": and_list([r["toi"] for r in flagged["B"]]),
         "ctl_list": ", ".join(r["toi"] for r in ctl_rows),
     }
+    unrefit = [(r["toi"], re.search(r"own cell has (\d) stars \(not re-evaluable\)", r["noise_audit"]))
+               for r in flagged["A"]]
+    unrefit = [(t, m.group(1)) for t, m in unrefit if m]
+    if len(unrefit) != 1 or int(unrefit[0][1]) >= 3:
+        die("%s: the audited rows that could not be refitted are %s" % (key, unrefit))
+    vals["a_unrefit"], vals["a_unrefit_n"] = unrefit[0]
     if "(%s)" % vals["t1_bd_radius"] not in t1b["statement"]:
         die("%s: %s: the radius phrase is not in its record statement" % (key, t1b["toi"]))
     for x, label in spec["flags"]:
