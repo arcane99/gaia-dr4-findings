@@ -26,6 +26,7 @@ predictions, not confirmed discoveries**: read each record's caveats before usin
 | 17 | [20 systems (tier A 13, tier B 7)](#eclipse-timing-confirmation-of-gaia-dr4-astrometric-orbits-ii-13-more-eclipsing-binaries-in-hierarchical-triples-and-7-further-candidates) | eclipse-timing confirmation of Gaia DR4 outer orbits (0.4-5.6 yr) of eclipsing binaries in hierarchical triples, II | candidate | [24961410](https://doi.org/10.5281/zenodo.24961410) |
 | 18 | [26 TOIs (tier 1: 2, tier 2: 2, tier 3: 22)](#gaia-dr4-epoch-radial-velocities-at-tess-ephemerides-26-toi-planet-candidates-with-stellar-or-substellar-mass-rv-companions-including-two-at-or-below-the-hydrogen-burning-limit) | TOI planet candidates with stellar or substellar-mass RV companions (Gaia DR4 epoch RVs at TESS ephemerides), including two at or below the hydrogen-burning limit | candidate | [24969301](https://doi.org/10.5281/zenodo.24969301) |
 | 19 | [4 systems (tier A 1, tier B 3)](#eclipse-timing-confirmation-of-gaia-dr4-astrometric-orbits-ii-addendum-1-more-eclipsing-binary-in-a-hierarchical-triple-and-3-further-candidates) | eclipse-timing confirmation of Gaia DR4 outer orbits (1.5-3.9 yr) of eclipsing binaries in hierarchical triples, II (addendum) | candidate | [24972171](https://doi.org/10.5281/zenodo.24972171) |
+| 20 | [6 TOIs (tier 2: 1, tier 3: 5)](#gaia-dr4-epoch-radial-velocities-at-tess-ephemerides-addendum-6-further-toi-planet-candidates-with-rv-signals-at-the-toi-period) | further TOI planet candidates with RV signals at the TOI period (addendum to entry 18; Gaia DR4 epoch RVs at TESS ephemerides) | candidate | [24974694](https://doi.org/10.5281/zenodo.24974694) |
 <!-- END summary -->
 
 Machine-readable list: [`findings.csv`](findings.csv). The numbers, dates, positions and names below are read from
@@ -570,6 +571,42 @@ Values as the note's Table 1 prints them. Route: B1 = timed in Paper I's first b
 
 *Figure 1 of the note: O-C of the 4 systems after subtraction of the fitted linear ephemeris, tier in brackets. Filled circles: TESS sectors; open circles: TESS FFI sectors (our photometry); triangles and squares: ASAS-SN V and g; down and left triangles: ZTF g and r. Solid: the LTT curve of the Gaia DR4 outer orbit (elements fixed) with the fitted amplitude; dashed: the amplitude predicted for a dark third body. No offset between data sets is fitted here. Figure from the Zenodo record (CC BY 4.0).*
 <!-- END etv3-sections -->
+
+## Addendum to the RV-companion record (one record, 6 TOIs)
+
+One Zenodo record, [10.5281/zenodo.24974694](https://doi.org/10.5281/zenodo.24974694), is an addendum to the
+RV-companion record (entry 18, 10.5281/zenodo.24969301), which held back 10 TOI leads. It reports 6 of them, all still
+planet candidates (PC) on ExoFOP on 8 December 2026, after decision rules written before their new data were opened and
+one independent review; the frozen test, thresholds, grades and fitted K values of the parent record are unchanged.
+One TOI (TOI-4831) has an RV companion at the TOI period with a blend-biased lower limit on m2 sin i and no brown-dwarf
+label; the other five show RV signals at the TOI period and are not planets (no masses), one of them (TOI-3490) with a
+post-hoc label. The record's six TOIs are one entry of this
+list, not part of entry 18. In `findings.csv` the entry is one row whose `gaia_dr4_source_id`, `aliases` (the TOIs),
+`tic_ids` and `tiers` list the TOIs, one per TOI in the record's order, separated by `; `; `values.json` holds every
+per-TOI value with its source.
+
+<!-- BEGIN rvephadd-sections -->
+### Gaia DR4 epoch radial velocities at TESS ephemerides (addendum): 6 further TOI planet candidates with RV signals at the TOI period
+
+- **Systems:** 6 of the 10 TOI leads held back by the RV-EPH record (entry 18; Zenodo, doi:10.5281/zenodo.24969301), which fitted the Gaia DR4 epoch radial velocities (RVs) of TESS objects of interest (TOIs) at their transit ephemerides with a pre-registered test and listed 26 TOIs whose RVs show a companion at the TOI period; all 6 are still planet candidates (PC) on ExoFOP on 8 December 2026. The frozen test, thresholds, grades and fitted K values are unchanged, and these rows are not part of the parent record's count. Tier 2 (1): TOI-4831, an RV companion at the TOI period (K = 7.6 ± 1.1 km/s) with m2 sin i ≥ 60 (48-71) MJ, a blend-biased lower limit and no brown-dwarf label. Tier 3 (5): TOI-4661, TOI-3606 and TOI-346: RV signals at the TOI period (|K| = 44.2 ± 1.2, 33.6 ± 1.8 and 16.8 ± 2.0 km/s), anti-phase, eclipsing-binary false positives, no masses; TOI-7895: RV signal at the TOI period (|K| = 9.0 ± 1.4 km/s), anti-phase for a circular fit, TOI not a planet, no masses; TOI-3490: POST HOC, an RV signal at the TOI period (|K| = 8.4 ± 1.3 km/s) that fails the parent record's published rank rule (the TOI period is at rank 7 in a blind periodogram, not in the top 3) and is added only with a post-hoc sampling check designed after the rank was seen (rank 7 or worse in 9 of 100 simulations, p = 0.09); eclipsing-binary false positive, no masses. The anti-phase readings assume circular orbits; for TOI-346 and TOI-7895 an eccentric orbit can shift the apparent RV phase
+- **New:** for each TOI, the RV signal at the TOI period in the Gaia DR4 epoch RVs, the resulting verdict that it is not a planet, and for TOI-4831 the companion's minimum mass; for none of them did a search find a published RV or spectroscopic companion
+- **Not new:** the TOIs and their ephemerides (TESS, ExoFOP); the Gaia DR4 epoch RVs (Gaia DPAC); the method, its rules and checks (the parent record), and the idea of fitting Gaia DR4 epoch RVs at TESS ephemerides (Binnenfeld et al. 2026, arXiv:2612.03385); photometric, statistical and catalogue listings: TOI-3490 is an unvetted eclipsing-binary candidate of Kostov et al. (2025); TOI-3606 is a statistical false positive in arXiv:2611.20785 (photometry, no RVs) and an RS CVn-type variable in VSX and the ZTF catalogue of Chen et al. (2020) (photometric period 8.96 d); ExoFOP comments call the TOI-346 transit V-shaped; ExoFOP logs reconnaissance spectra of TOI-3490 and TOI-3606 without a posted orbit
+- **Caveat:** the TOI-4831 mass is a minimum mass from a circular fit and scales with the primary mass; blended light makes K low; TOI-3490 rests on a post-hoc check; dispositions are those of ExoFOP on 8 December 2026
+- **Flags:** LL, lower limit: TOI-4831; AP, anti-phase RV signal, no mass: TOI-4661, TOI-3606, TOI-346, TOI-7895; EC, TESS ephemeris corrected post hoc: TOI-346; PH, post hoc (fails the parent record's rank rule R2): TOI-3490; K, Kostov et al. 2025 unvetted EB candidate: TOI-3490
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24974694) · RNAAS: -
+
+| Tier | TOI | TIC | Gaia DR4 source_id | P (d) | K (km/s) | m2 sin i (MJ) | Class | Flags |
+|---|---|---|---|---|---|---|---|---|
+| 2 | TOI-4831 | 17896514 | 5628320789028695680 | 2.6376 | 7.62 ± 1.14 | ≥ 60 (48-71) | RV companion (lower limit) | LL |
+| 3 | TOI-4661 | 441135051 | 5132513685684208896 | 8.8086 | -44.25 ± 1.23 | – | anti-phase RV signal, EB false positive | AP |
+| 3 | TOI-3606 | 315907220 | 2179045786414555520 | 9.3122 | -33.61 ± 1.84 | – | anti-phase RV signal, EB false positive | AP |
+| 3 | TOI-346 | 118327533 | 5001039273555456768 | 16.5631 | -16.76 ± 1.98 | – | anti-phase RV signal, EB false positive | AP,EC |
+| 3 | TOI-7895 | 349522456 | 5288359563320080896 | 51.1149 | -9.02 ± 1.35 | – | anti-phase RV signal (circular fit) | AP |
+| 3 | TOI-3490 | 394492339 | 5202366999429322112 | 9.1317 | 8.42 ± 1.28 | – | RV signal, POST HOC (fails R2 rank rule) | PH,K |
+
+TOIs in the record's order; values as the note's Table 1 prints them. Tier: 2 = RV companion at the TOI period with a blend-biased lower limit on m2 sin i; 3 = TOI false positive, no mass. P: the TOI period; K: fitted fixed-phase semi-amplitude at the TOI period (negative: anti-phase); m2 sin i: minimum companion mass (circular orbit), lower limit (≥; median rounded down, 16-84th percentiles rounded outward) or none. Flags: LL lower limit; AP anti-phase RV signal, no mass; EC TESS ephemeris corrected post hoc; PH post hoc (fails the parent record's rank rule R2); K Kostov et al. 2025 unvetted EB candidate. The record's `RVEPHadd_candidates.csv` gives every value at full precision, with the ephemeris, scores, phase and periodogram checks, blend flags, why each row was held, its disclosure and the record statement of each TOI. The record has no figure.
+<!-- END rvephadd-sections -->
 
 ## Status
 

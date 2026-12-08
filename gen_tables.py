@@ -69,6 +69,12 @@ The addendum to the second eclipse-timing record (record 24972171, ETV3 below; f
 (ETVtriplesIIadd_systems.csv, which has no group column); its note PDF prints Table 1 row by row, so each row is
 checked as one phrase of the PDF text.
 
+The addendum to the RV-companion record (record 24974694, RVEPHADD below; six TOIs) also holds loose files
+(FILE_RECORDS, md5 pinned): RVEPHadd_candidates.csv (every per-TOI value, printed as the note's Table 1 prints it),
+RVEPHadd_numbers.csv (its row counts are checked against the candidate table), README.md and the note PDF (Table 1,
+row by row, and the quoted sentences, with pdftotext, with --render-pdf-figures). Online, every quoted description
+phrase is checked against the record's published description. It has no figure.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
@@ -158,6 +164,12 @@ FILE_RECORDS = {
         "ETVtriplesIIadd_oc_figure.png": "cc4be827aaa2baefb8a8122b6908f12b",
         "ETVtriplesIIadd_note.pdf": "66a2f21e857258c44a9b7d79fc515a88",
     }},
+    "rvephadd": {"record": "24974694", "files": {
+        "README.md": "729c651d8a2834bdd1e654305daf62c3",
+        "RVEPHadd_candidates.csv": "f862ff46351b95c24762ed62e70f7e6d",
+        "RVEPHadd_numbers.csv": "ad677c43627b6c185c5e1c21d0df4cf0",
+        "RVEPHadd_note.pdf": "0f6e70c34ba5ed44fd9235633d3d4f34",
+    }},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -185,6 +197,7 @@ STATUS = {
     "etv2": ("candidate", "", "", "none"),
     "rveph": ("candidate", "", "", "none"),
     "etv3": ("candidate", "", "", "none"),
+    "rvephadd": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
@@ -207,7 +220,9 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  # 24969301 went live 2026-12-08 (about 09:16 UTC).
                  "rveph": "2026-12-08",
                  # 24972171 went live 2026-12-08 11:23 UTC.
-                 "etv3": "2026-12-08"}
+                 "etv3": "2026-12-08",
+                 # 24974694 went live 2026-12-08 13:07 UTC.
+                 "rvephadd": "2026-12-08"}
 
 # ---------------------------------------------------------------- dark companions
 # {Macro} is replaced by the value printed in that package's note/numbers.tex.
@@ -1395,6 +1410,135 @@ RVEPH = {
               "The record has no figure.",
 }
 RVEPH_KIND = "TOI planet candidates with stellar or substellar-mass RV companions"
+
+
+# ---------------------------------------------------------------- RV-companion record, addendum
+# Record 24974694 is an addendum to record 24969301 (RVEPH): six of the ten TOI leads that record held back.
+RVEPHADD = {
+    "key": "rvephadd", "block": "rvephadd-sections",
+    "title": "Gaia DR4 epoch radial velocities at TESS ephemerides (addendum): {n} further TOI planet candidates with "
+             "RV signals at the TOI period",
+    "csv": "RVEPHadd_candidates.csv", "numbers_csv": "RVEPHadd_numbers.csv", "pdf": "RVEPHadd_note.pdf",
+    "parent": "24969301", "lead": "TOI-4831", "anti": ["TOI-4661", "TOI-3606", "TOI-346"], "softened": "TOI-7895",
+    "posthoc": "TOI-3490",
+    # |K| and its error as the published description prints them (1 decimal); checked against the CSV to 0.06 km/s
+    "kq": {"TOI-4831": ("7.6", "1.1"), "TOI-4661": ("44.2", "1.2"), "TOI-3606": ("33.6", "1.8"),
+           "TOI-346": ("16.8", "2.0"), "TOI-7895": ("9.0", "1.4"), "TOI-3490": ("8.4", "1.3")},
+    # the note's Table 1 flags
+    "flags": [("LL", "lower limit"), ("AP", "anti-phase RV signal, no mass"),
+              ("EC", "TESS ephemeris corrected post hoc"), ("PH", "post hoc (fails the parent record's rank rule R2)"),
+              ("K", "Kostov et al. 2025 unvetted EB candidate")],
+    "count_keys": ["Nadded", "NaddTierTwo", "NaddTierThree", "NaddAnti", "NaddPostHoc"],
+    "anchors": [
+        "This record is an addendum to the RV-EPH record (Zenodo, doi:10.5281/zenodo.24969301), which fitted the Gaia "
+        "DR4 epoch radial velocities (RVs) of TESS objects of interest (TOIs) at their known transit ephemerides with a "
+        "pre-registered test.",
+        "That record held back 10 TOI leads. This addendum reports 6 of them (TOI-4831, TOI-4661, TOI-3606, TOI-346, "
+        "TOI-7895, TOI-3490), all still planet candidates (PC) on ExoFOP on 8 December 2026,",
+        "tier 2 (1): TOI-4831, an RV companion at the TOI period with a blend-biased lower limit on m2 sin i and no "
+        "brown-dwarf label;",
+        "tier 3 (5): four RV signals at the TOI period in anti-phase with the TESS ephemeris for a circular orbit "
+        "(TOI-4661, TOI-3606, TOI-346, TOI-7895), and TOI-3490, which fails the parent record's published rank rule "
+        "and is added only with a post-hoc label. These TOIs are not planets; no masses are given.",
+        "Fits of Gaia DR4 epoch RVs at TESS ephemerides were first published by Binnenfeld et al. (2026, "
+        "arXiv:2612.03385).",
+    ],
+    "pdf_phrases": [
+        "TOI-4831 has an RV companion at the TOI period with m2 sin i ≥ 60 (48–71) MJ, a blend-biased lower "
+        "limit, with no brown-dwarf label.",
+        "the TOIs are not planets, and no masses are given.",
+        "is added only with a post-hoc label. All six are still planet candidates on ExoFOP.",
+        "It is not labelled a brown dwarf.",
+        "The anti-phase reading of four rows assumes circular orbits.",
+        "TOI-3490 rests on a posthoc check and fails a published rule.",
+        "The TOIs, the Gaia data and the method idea (A. Binnenfeld et al. 2026) are not new.",
+        "Masses (TOI-4831 only) are minimum masses from a circular fit and scale with M1; blending biases K low.",
+    ],
+    "desc_phrases": [
+        "which fitted the Gaia DR4 epoch radial velocities (RVs) of TESS objects of interest (TOIs) at their transit "
+        "ephemerides with a pre-registered test and listed 26 TOIs whose RVs show a companion at the TOI period. That "
+        "record held back 10 further TOI leads.",
+        "{n_words} are reported here, each with the disclosures that review required. The frozen test, thresholds, "
+        "grades and fitted K values are unchanged, and these rows are not part of the parent record's count. All six "
+        "are still planet candidates (PC) on ExoFOP.",
+        "{lead} (tier 2): RV companion at the TOI period (K = {lead_k} +- {lead_e} km/s); m2 sin i {lead_m} MJ, "
+        "blend-biased lower limit; no brown-dwarf label.",
+        "The primary mass is the TIC value on a blended source (RUWE 2.34, TIC contamination ratio 1.24), and a "
+        "low-mass-star companion is likely.",
+        "{anti_list} (tier 3): RV signals at the TOI period (|K| = {anti_k}), anti-phase; eclipsing-binary false "
+        "positives; no masses.",
+        "{soft} (tier 3): RV signal at the TOI period (|K| = {soft_k} +- {soft_e} km/s), anti-phase for a circular fit; "
+        "TOI not a planet; no masses.",
+        "{ph} (tier 3, POST HOC): RV signal at the TOI period (|K| = {ph_k} +- {ph_e} km/s). It fails the parent "
+        "record's published rank rule (the TOI period is at rank 7 in a blind periodogram, not in the top 3) and is "
+        "added only with a post-hoc sampling check designed after the rank was seen: rank 7 or worse in 9 of 100 "
+        "simulations (p = 0.09). Eclipsing-binary false positive; no masses.",
+        "The anti-phase readings assume circular orbits; for TOI-346 and TOI-7895 an eccentric orbit can shift the "
+        "apparent RV phase.",
+        "New: for each TOI, the RV signal at the TOI period in the Gaia DR4 epoch RVs, the resulting verdict that it is "
+        "not a planet, and for TOI-4831 the companion's minimum mass. For none of them did a search find a published RV "
+        "or spectroscopic companion.",
+        "Not new: the TOIs and their ephemerides (TESS, ExoFOP); the Gaia DR4 epoch RVs (Gaia DPAC); the method, its "
+        "rules and checks (the parent record), and the idea of fitting Gaia DR4 epoch RVs at TESS ephemerides "
+        "(Binnenfeld et al. 2026, arXiv:2612.03385); photometric, statistical and catalogue listings: TOI-3490 is an "
+        "unvetted eclipsing-binary candidate of Kostov et al. (2025); TOI-3606 is a statistical false positive in "
+        "arXiv:2611.20785 (photometry, no RVs) and an RS CVn-type variable in VSX and the ZTF catalogue of Chen et al. "
+        "(2020) (photometric period 8.96 d); ExoFOP comments call the TOI-346 transit V-shaped; ExoFOP logs "
+        "reconnaissance spectra of TOI-3490 and TOI-3606 without a posted orbit.",
+        "Caveats: the TOI-4831 mass is a minimum mass from a circular fit and scales with the primary mass; blended "
+        "light makes K low; TOI-3490 rests on a post-hoc check; dispositions are those of ExoFOP on 8 December 2026.",
+        "Gaia values are (c) ESA/Gaia/DPAC under CC BY-NC 3.0 IGO and are not covered by CC BY 4.0. TESS and ExoFOP "
+        "data keep their providers' terms.",
+    ],
+    "pieces": {
+        "tier2": "Tier 2 (1): {lead}, an RV companion at the TOI period (K = {lead_k} +- {lead_e} km/s) with m2 sin i "
+                 "{lead_m} MJ, a blend-biased lower limit and no brown-dwarf label.",
+        "tier3": "Tier 3 (5): {anti_list}: RV signals at the TOI period (|K| = {anti_k}), anti-phase, eclipsing-binary "
+                 "false positives, no masses; {soft}: RV signal at the TOI period (|K| = {soft_k} +- {soft_e} km/s), "
+                 "anti-phase for a circular fit, TOI not a planet, no masses; {ph}: POST HOC, an RV signal at the TOI "
+                 "period (|K| = {ph_k} +- {ph_e} km/s) that fails the parent record's published rank rule (the TOI "
+                 "period is at rank 7 in a blind periodogram, not in the top 3) and is added only with a post-hoc "
+                 "sampling check designed after the rank was seen (rank 7 or worse in 9 of 100 simulations, p = 0.09); "
+                 "eclipsing-binary false positive, no masses.",
+    },
+    "object": "{n} further TOI planet candidates with RV signals at the TOI period (tier 2: 1, tier 3: 5)",
+    "summary": "{n} of the 10 TOI leads held back by the RV-EPH record (entry 18, Zenodo 10.5281/zenodo.24969301), all "
+               "still planet candidates (PC) on ExoFOP on 8 December 2026: {lead}, an RV companion at the TOI period "
+               "with m2 sin i {lead_m} MJ, a blend-biased lower limit, no brown-dwarf label; {anti_list}, "
+               "eclipsing-binary false positives (anti-phase RV signals, no masses); {soft} (anti-phase for a circular "
+               "fit, no masses); {ph} (POST HOC: fails the parent record's rank rule)",
+    "what": "further TOI planet candidates with RV signals at the TOI period (addendum to entry 18; Gaia DR4 epoch RVs "
+            "at TESS ephemerides)",
+    "systems": "{n} of the 10 TOI leads held back by the RV-EPH record (entry 18; Zenodo, "
+               "doi:10.5281/zenodo.24969301), which fitted the Gaia DR4 epoch radial velocities (RVs) of TESS objects "
+               "of interest (TOIs) at their transit ephemerides with a pre-registered test and listed 26 TOIs whose "
+               "RVs show a companion at the TOI period; all {n} are still planet candidates (PC) on ExoFOP on 8 "
+               "December 2026. The frozen test, thresholds, grades and fitted K values are unchanged, and these rows "
+               "are not part of the parent record's count. {tier2} {tier3} The anti-phase readings assume circular "
+               "orbits; for TOI-346 and TOI-7895 an eccentric orbit can shift the apparent RV phase.",
+    "new": "for each TOI, the RV signal at the TOI period in the Gaia DR4 epoch RVs, the resulting verdict that it is "
+           "not a planet, and for TOI-4831 the companion's minimum mass; for none of them did a search find a "
+           "published RV or spectroscopic companion",
+    "not_new": "the TOIs and their ephemerides (TESS, ExoFOP); the Gaia DR4 epoch RVs (Gaia DPAC); the method, its "
+               "rules and checks (the parent record), and the idea of fitting Gaia DR4 epoch RVs at TESS ephemerides "
+               "(Binnenfeld et al. 2026, arXiv:2612.03385); photometric, statistical and catalogue listings: TOI-3490 "
+               "is an unvetted eclipsing-binary candidate of Kostov et al. (2025); TOI-3606 is a statistical false "
+               "positive in arXiv:2611.20785 (photometry, no RVs) and an RS CVn-type variable in VSX and the ZTF "
+               "catalogue of Chen et al. (2020) (photometric period 8.96 d); ExoFOP comments call the TOI-346 transit "
+               "V-shaped; ExoFOP logs reconnaissance spectra of TOI-3490 and TOI-3606 without a posted orbit",
+    "caveat": "the TOI-4831 mass is a minimum mass from a circular fit and scales with the primary mass; blended light "
+              "makes K low; TOI-3490 rests on a post-hoc check; dispositions are those of ExoFOP on 8 December 2026",
+    "legend": "TOIs in the record's order; values as the note's Table 1 prints them. Tier: 2 = RV companion at the TOI "
+              "period with a blend-biased lower limit on m2 sin i; 3 = TOI false positive, no mass. P: the TOI "
+              "period; K: fitted fixed-phase semi-amplitude at the TOI period (negative: anti-phase); m2 sin i: "
+              "minimum companion mass (circular orbit), lower limit (≥; median rounded down, 16-84th "
+              "percentiles rounded outward) or none. Flags: LL lower limit; AP anti-phase RV signal, no mass; EC TESS "
+              "ephemeris corrected post hoc; PH post hoc (fails the parent record's rank rule R2); K Kostov et al. "
+              "2025 unvetted EB candidate. The record's `RVEPHadd_candidates.csv` gives every value at full "
+              "precision, with the ephemeris, scores, phase and periodogram checks, blend flags, why each row was "
+              "held, its disclosure and the record statement of each TOI. The record has no figure.",
+}
+RVEPHADD_KIND = "further TOI planet candidates with RV signals at the TOI period (addendum)"
 # RVEPH_candidates.csv columns kept per TOI in values.json
 RVEPH_COLS = ["tier", "class", "toi", "toi_full", "tic_id", "gaia_dr4_source_id", "gaia_dr3_source_id",
               "tfopwg_disposition", "P_d", "T0_BJD", "best_period", "G_mag", "n_epochs", "noise_cell", "K_kms",
@@ -2045,6 +2189,8 @@ def build(pkgs, write_figures=True, recs=None, render=False):
         entries.append(build_rveph(recs[RVEPH["key"]], render))
     if recs and ETV3["key"] in recs:  # went live after the RV-companion record
         entries.append(build_etv(recs[ETV3["key"]], ETV3, render))
+    if recs and RVEPHADD["key"] in recs:  # went live after the second eclipse-timing addendum
+        entries.append(build_rvephadd(recs[RVEPHADD["key"]], render))
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
@@ -2624,6 +2770,111 @@ def build_rveph(rec, render):
     }
 
 
+def build_rvephadd(rec, render):
+    """The one entry of the addendum to the RV-companion record: its six TOIs, in the record's order."""
+    spec = RVEPHADD
+    key = spec["key"]
+    rows = list(csv.DictReader(io.StringIO(rec.text(spec["csv"]))))
+    num = {r["key"]: r["value"] for r in csv.DictReader(io.StringIO(rec.text(spec["numbers_csv"])))}
+    by_toi = {r["toi"]: r for r in rows}
+    if len(by_toi) != len(rows) or len({r["gaia_dr4_source_id"] for r in rows}) != len(rows):
+        die("%s: the candidate table does not list each TOI once" % key)
+    if set(by_toi) != set(spec["kq"]):
+        die("%s: the TOIs are %s, not %s" % (key, sorted(by_toi), sorted(spec["kq"])))
+    for r in rows:
+        t, ms = r["toi"], r["mass_statement_MJ"]
+        if r["tfopwg_disposition"] != "PC":
+            die("%s: %s: disposition %s, not PC" % (key, t, r["tfopwg_disposition"]))
+        if r["toi_full"].split(".")[0] != t[4:]:
+            die("%s: %s: toi and toi_full disagree" % (key, t))
+        if ms.startswith(">= ") != bool(r["lower_limit_reason"]) or (ms != "") != (t == spec["lead"]):
+            die("%s: %s: a mass or a lower-limit reason where the record gives none, or the reverse" % (key, t))
+        k, e = spec["kq"][t]
+        if abs(abs(float(r["K_kms"])) - float(k)) > 0.06 or abs(float(r["K_err_kms"]) - float(e)) > 0.06:
+            die("%s: %s: K %s +- %s in the table is not the description's %s +- %s" % (
+                key, t, r["K_kms"], r["K_err_kms"], k, e))
+    tests = {"LL": lambda r: bool(r["lower_limit_reason"]), "AP": lambda r: r["class"].startswith("anti-phase"),
+             "EC": lambda r: "ephemeris corrected post hoc" in r["statement"],
+             "PH": lambda r: "POST HOC" in r["class"], "K": lambda r: "Kostov+2025" in r["prior_context"]}
+
+    def flags(r):
+        return [x for x, _label in spec["flags"] if tests[x](r)]
+    tiers = {t: [r for r in rows if r["tier"] == t] for t in "23"}
+    flagged = {x: [r["toi"] for r in rows if tests[x](r)] for x, _label in spec["flags"]}
+    counted = {"Nadded": len(rows), "NaddTierTwo": len(tiers["2"]), "NaddTierThree": len(tiers["3"]),
+               "NaddAnti": len(flagged["AP"]), "NaddPostHoc": len(flagged["PH"])}
+    if sorted(counted) != sorted(spec["count_keys"]) or len(tiers["2"]) + len(tiers["3"]) != len(rows):
+        die("%s: the counted keys are not RVEPHADD count_keys" % key)
+    for k, v in counted.items():
+        if num.get(k) != str(v):
+            die("%s: %s is %s in %s but %s in the candidate table" % (key, k, num.get(k), spec["numbers_csv"], v))
+    if [r["toi"] for r in tiers["2"]] != [spec["lead"]] or flagged["AP"] != spec["anti"] + [spec["softened"]] \
+            or flagged["PH"] != [spec["posthoc"]] or flagged["EC"] != ["TOI-346"]:
+        die("%s: the tiers and flags are not those quoted in the text" % key)
+    kq = spec["kq"]
+    lead = by_toi[spec["lead"]]
+    vals = {"n": str(len(rows)), "n_words": "six", "lead": spec["lead"],
+            "lead_k": kq[spec["lead"]][0], "lead_e": kq[spec["lead"]][1],
+            "lead_m": lead["mass_statement_MJ"], "anti_list": and_list(spec["anti"]),
+            "anti_k": "%s +- %s, %s +- %s and %s +- %s km/s" % tuple(x for t in spec["anti"] for x in kq[t]),
+            "soft": spec["softened"], "soft_k": kq[spec["softened"]][0], "soft_e": kq[spec["softened"]][1],
+            "ph": spec["posthoc"], "ph_k": kq[spec["posthoc"]][0], "ph_e": kq[spec["posthoc"]][1]}
+    if num["Nadded"] != "6" or num["VoneNpost"] != "26" or num["VoneNheldTOI"] != "10":
+        die("%s: the counts quoted in the text (6 of 10 held, 26 in the parent) are not those of %s" % (
+            key, spec["numbers_csv"]))
+
+    def fill(t):
+        return re.sub(r"\{(\w+)\}", lambda mm: vals[mm.group(1)], t)
+    for k, t in spec["pieces"].items():
+        vals[k] = fill(t)
+    title = fill(spec["title"])
+    if rec.title is not None and rec.title != title:
+        die("%s: the record's title is %r, not %r" % (key, rec.title, title))
+    for t in spec["anchors"]:
+        if flat(fill(t)) not in rec.flat["README.md"]:
+            die("%s: phrase not in the published README.md: %r" % (key, fill(t)))
+    if rec.description is not None:
+        for p in spec["desc_phrases"]:
+            if flat(fill(p)) not in rec.description:
+                die("%s: phrase not in the published description: %r" % (key, fill(p)))
+
+    def printed(r):
+        ms = r["mass_statement_MJ"]
+        return {"p_d": "%.4f" % float(r["P_d"]), "k": "%.2f ± %.2f" % (float(r["K_kms"]), float(r["K_err_kms"])),
+                "s": "%.1f" % float(r["S_best"]), "dphi": "%+.3f" % float(r["dphi_free_cycles"]),
+                "m1": "%.2f" % float(r["M1_msun"]), "m2": ("≥ " + ms[3:]) if ms.startswith(">= ") else "–",
+                "flags": ",".join(flags(r))}
+    tois = [{**{c: r[c] for c in RVEPH_COLS}, "flags": flags(r), "printed": printed(r),
+             "source": "%s (row %s)" % (rec.src(spec["csv"]), r["toi"])} for r in rows]
+    # the note's Table 1 as pdftotext reads it, row by row
+    table1 = ["%s %s %s %s %s %s %s %s %s %s %s %s" % (
+        r["tier"], r["toi"][4:], r["tic_id"], p["p_d"], r["n_epochs"], p["k"], p["s"], p["dphi"],
+        r["periodogram_rank"], p["m1"], p["m2"], p["flags"]) for r, p in ((r, printed(r)) for r in rows)]
+    checked = pdf_phrases(rec, spec["pdf"], spec["pdf_phrases"] + table1, {}, render)
+
+    st = STATUS[key]
+    return {
+        "id": key, "kind": RVEPHADD_KIND, "rvephadd": True, "name": title,
+        "object": fill(spec["object"]), "gaia_dr4_source_id": "; ".join(r["gaia_dr4_source_id"] for r in rows),
+        "tic_ids": "; ".join(r["tic_id"] for r in rows), "tiers": "; ".join(r["tier"] for r in rows),
+        "summary": fill(spec["summary"]), "what": spec["what"],
+        "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[key],
+        "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+        "aliases": [r["toi"] for r in rows], "n_tois": len(rows), "n_tiers": [len(tiers[t]) for t in "23"],
+        "systems_text": typo(fill(spec["systems"])).rstrip("."), "new": spec["new"],
+        "earlier_mentions": spec["not_new"], "main_caveat": spec["caveat"],
+        "flags": "; ".join("%s, %s: %s" % (x, label, ", ".join(flagged[x])) for x, label in spec["flags"]),
+        "legend": spec["legend"], "tois": tois,
+        "sources": {"per_toi_values": "%s (printed as the note's Table 1 prints them; %s)" % (
+                        rec.src(spec["csv"]), "checked against the note's text with pdftotext in this run" if checked
+                        else "checked with pdftotext only with --render-pdf-figures"),
+                    "counts": rec.src(spec["numbers_csv"]) + " (the row counts checked against the candidate table)",
+                    "text": "the record's published description (phrases in gen_tables.py RVEPHADD; %s) and %s" % (
+                        "checked against the Zenodo API in this run" if rec.description is not None else
+                        "checked only when run online", rec.src("README.md"))},
+    }
+
+
 # ---------------------------------------------------------------- render
 def papers(e):
     parts = ["[Zenodo](https://doi.org/%s)" % e["zenodo_doi"]]
@@ -2658,7 +2909,7 @@ def slug(heading):
 
 
 def heading(e):
-    if e.get("etv") or e.get("e17") or e.get("rveph"):
+    if e.get("etv") or e.get("e17") or e.get("rveph") or e.get("rvephadd"):
         return e["name"]
     if e.get("dcn") and e["name"]:
         return "%s: Gaia DR4 %s" % (e["name"], e["gaia_dr4_source_id"])
@@ -2698,6 +2949,9 @@ def render_blocks(entries):
         elif e.get("rveph"):
             what = e["what"]
             obj = "[%d TOIs (tier 1: %d, tier 2: %d, tier 3: %d)](#%s)" % (e["n_tois"], *e["n_tiers"], slug(heading(e)))
+        elif e.get("rvephadd"):
+            what = e["what"]
+            obj = "[%d TOIs (tier 2: %d, tier 3: %d)](#%s)" % (e["n_tois"], *e["n_tiers"], slug(heading(e)))
         elif e in dcn:
             what = "dark companion%s, %s Msun, %s d" % (
                 " (secondary list)" if e["note_table"] == DCN_TABLE["new_lower"] else "",
@@ -2949,6 +3203,26 @@ def render_blocks(entries):
             e["legend"],
         ]))
     b[RVEPH["block"]] = (NL + NL).join(out)
+
+    out = []
+    for e in (x for x in entries if x.get("rvephadd")):
+        out.append(NL.join([
+            "### " + heading(e), "",
+            "- **Systems:** %s" % e["systems_text"],
+            "- **New:** %s" % e["new"],
+            "- **Not new:** %s" % e["earlier_mentions"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Flags:** %s" % e["flags"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+            "",
+            table(["Tier", "TOI", "TIC", "Gaia DR4 source_id", "P (d)", "K (km/s)", "m2 sin i (MJ)", "Class", "Flags"],
+                  [[t["tier"], t["toi"], t["tic_id"], t["gaia_dr4_source_id"], t["printed"]["p_d"], t["printed"]["k"],
+                    t["printed"]["m2"], t["class"], t["printed"]["flags"]] for t in e["tois"]]),
+            "",
+            e["legend"],
+        ]))
+    b[RVEPHADD["block"]] = (NL + NL).join(out)
     return b
 
 

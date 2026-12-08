@@ -171,3 +171,14 @@ references:
     publisher:
       name: Zenodo
     url: "https://doi.org/10.5281/zenodo.24972171"
+  - type: report
+    title: "Gaia DR4 epoch radial velocities at TESS ephemerides (addendum): 6 further TOI planet candidates with RV signals at the TOI period"
+    authors:
+      - family-names: Badul
+        given-names: Adhir
+    doi: 10.5281/zenodo.24974694
+    date-released: 2026-12-08
+    year: 2026
+    publisher:
+      name: Zenodo
+    url: "https://doi.org/10.5281/zenodo.24974694"
