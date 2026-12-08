@@ -23,6 +23,7 @@ predictions, not confirmed discoveries**: read each record's caveats before usin
 | 14 | [2035388334469594624](#v2874-cyg-gaia-dr4-2035388334469594624) | W UMa eclipsing binary in a triple, 7.6-yr outer orbit | submitted | [24907339](https://doi.org/10.5281/zenodo.24907339) |
 | 15 | [15 systems (tier A 9, tier B 6)](#eclipse-timing-confirmation-of-gaia-dr4-astrometric-orbits-9-eclipsing-binaries-in-hierarchical-triples-and-6-further-candidates) | eclipse-timing confirmation of Gaia DR4 outer orbits (1.2-5.2 yr) of eclipsing binaries in hierarchical triples | candidate | [24946743](https://doi.org/10.5281/zenodo.24946743) |
 | 16 | [23 systems (24 pairs)](#23-candidate-wide-co-moving-systems-with-a-cool-white-dwarf-or-an-l0-dwarf-in-gaia-dr4-a-dated-list) | candidate wide co-moving companions: cool white-dwarf candidates (photometric) and one L0 dwarf | candidate | [24956918](https://doi.org/10.5281/zenodo.24956918) |
+| 17 | [20 systems (tier A 13, tier B 7)](#eclipse-timing-confirmation-of-gaia-dr4-astrometric-orbits-ii-13-more-eclipsing-binaries-in-hierarchical-triples-and-7-further-candidates) | eclipse-timing confirmation of Gaia DR4 outer orbits (0.4-5.6 yr) of eclipsing binaries in hierarchical triples, II | candidate | [24961410](https://doi.org/10.5281/zenodo.24961410) |
 <!-- END summary -->
 
 Machine-readable list: [`findings.csv`](findings.csv). The numbers, dates, positions and names below are read from
@@ -359,6 +360,61 @@ Values as the note's Tables 1 and 2 print them. P_in: the eclipse period; P_out:
 
 *Figure 1 of the note: O-C of the 16 systems after subtraction of the fitted linear ephemeris, ordered by tier (in brackets) and outer period. Circles: TESS sectors; triangles: ASAS-SN V; squares: ASAS-SN g (120-day segments). Solid: the LTT curve of the Gaia DR4 outer orbit (P, e, ω, T_peri fixed) with the fitted amplitude (DR4 elements fixed); dashed: the same curve with the amplitude predicted for a dark third body. No offset between bands is fitted in this plot, and the ASAS-SN segments of some systems sit off the TESS points. Figure from the Zenodo record (CC BY 4.0).*
 <!-- END etv-sections -->
+
+## Eclipse-timing confirmations of Gaia DR4 outer orbits II (one record, 20 systems)
+
+One Zenodo record, [10.5281/zenodo.24961410](https://doi.org/10.5281/zenodo.24961410), continues the eclipse-timing
+record above (10.5281/zenodo.24946743) with the same rules and code: eclipsing binaries whose Gaia DR4 orbit of a few
+years can only be the outer orbit of a hierarchical triple, so the eclipse times must show a light-travel-time delay
+with the DR4 period, eccentricity and phase. The outer orbits were detected by the Gaia Data Processing and Analysis
+Consortium (DPAC): these are timing confirmations of Gaia DR4 orbits, not independent discoveries of the third bodies.
+The record's tier-A systems and tier-B candidates are one entry of this list; its four near misses are not. In
+`findings.csv` the entry is one row whose `gaia_dr4_source_id` and `aliases` list the tier-A and then the tier-B
+systems, separated by `; `; `values.json` holds every per-system value with its source.
+
+<!-- BEGIN etv2-sections -->
+### Eclipse-timing confirmation of Gaia DR4 astrometric orbits II: 13 more eclipsing binaries in hierarchical triples and 7 further candidates
+
+- **Systems:** 20 eclipsing binaries whose eclipse times follow their Gaia DR4 outer orbit (P_out = 0.4-5.6 yr, LTT semi-amplitudes 124-903 s); one orbit describes both the timing and the Gaia DR4 epoch astrometry. The record applies Paper I's frozen verdict rule (v2) and joint fit (doi:10.5281/zenodo.24946743) to the next 100 systems of the same ranked list (batch 3), to a second look with added data (Gaia DR4 epoch photometry and earlier ASAS-SN seasons) at leads that had missed one gate, to systems timed in ZTF light curves, and to systems without a TESS light-curve product, timed in the author's own photometry of the TESS full-frame images (FFI): seven systems pass from batch 3, four from the second looks (marked as promoted on added data) and nine from the FFI timing
+- **Tier A:** 13: the timing amplitude is also consistent with the amplitude predicted from the DR4 photocentre orbit (within 3 sigma; within 2 sigma for nine). Luminous tertiary dominant (branch L): ATO J353.2465+59.8350 and TIC 306256367; photocentre undetermined: ZTF J222404.63+642623.1, HD 226957, Gaia DR3 5477705533025735936, Gaia DR3 2298221542505028224, Gaia DR3 5302949670311291648, Gaia DR3 5201882836355697408, Gaia DR3 5358482291789322112, HD 111171, Gaia DR3 5488453705865998080, Gaia DR3 571400971591410816 and ZTF J220636.26+664433.7
+- **Tier B:** 7: that ratio is poorly constrained; these are candidates that need more timing: Gaia DR3 5799024921358557568; TYC 3964-1227-1; ZTF J203943.02+613351.4; TYC 8609-1021-1; TIC 361277603; Gaia DR3 5321081991443014528; TIC 384555164
+- **Near misses:** ATO J278.3246+50.1205 (the ZTF route's one PASS), ATO J296.0455+41.8987 and TIC 61010544 (FFI route) and ATO J128.4289+09.6354 (left out of Paper I) pass the timing and joint-fit tests, but their 30-arcsec VizieR all-catalogue cone never completed; they are not in the set and are not entries of this list
+- **New:** for each system, the identification of the eclipsing pair as the inner binary of the DR4 outer orbit, the LTT orbit in its eclipse times, a12 sin i and the LTT mass function, and the joint fit with the Gaia epoch astrometry; for none of them did a literature search find an earlier report of the third body
+- **Not new:** the outer orbits, which were detected by the Gaia Data Processing and Analysis Consortium (Gaia DR4); the eclipsing binaries themselves; Gaia DR3 acceleration solutions for two systems, which implied unseen companions without a period; the method, rules, controls and timing code, which are those of Paper I
+- **Controls:** batch 3 and the second looks come from Paper I's selection chain, whose end-to-end decoy run gave 0.020 false PASS or WATCH leads per real one (0.058 at the v1 stage; pre-stated limit 0.10); the rates were not re-measured for batch 3, and the second looks have no decoy control of their own; the FFI route's own decoy test gave a v1-stage false-lead rate of 0.22, above 0.10, so its systems stand on their own p values and joint fits, and no combined false rate is claimed for the FFI list
+- **Caveat:** these are timing confirmations of Gaia DR4 orbits, not independent discoveries of the third bodies: Gaia DPAC detected the outer orbits; the four second-look systems passed only after data were added to leads that had missed a gate (a second trial for those leads), one with a thin margin (ZTF J220636.26+664433.7: O-C span 2.02 outer periods against 2); the nine FFI systems are timed in the author's own FFI photometry and nothing else, so every timing test re-uses the data that selected them, and their joint fits with the Gaia astrometry are the independent check; the ASAS-SN and Gaia G times alone do not support the DR4 phase in five systems (ATO J353.2465+59.8350, Gaia DR3 5302949670311291648 and Gaia DR3 5358482291789322112 in tier A; TYC 3964-1227-1 and TYC 8609-1021-1 in tier B), for which the confirmation rests on TESS and the astrometry; with the QLP points from sectors with time-stamp offsets dropped, Gaia DR3 5358482291789322112, TYC 3964-1227-1, TYC 8609-1021-1 and ZTF J220636.26+664433.7 fall below PASS (the published O-C points are uncorrected); the amplitude depends on the adopted elements, and dynamical eclipse-timing terms are not modelled
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24961410) · RNAAS: -
+
+| Group | Name | Gaia DR4 source_id | Route | P_in (d) | P_out (d) | A (s) | A/A_pred | Photocentre |
+|---|---|---|---|---|---|---|---|---|
+| A: luminous tertiary dominant | ATO J353.2465+59.8350 | 2012047527979262464 | B3 | 1.67097 | 1091 ± 17 | -664 ± 23 | 0.91 ± 0.20 | lum. (3rd) |
+| A: luminous tertiary dominant | TIC 306256367 | 5340820286772498816 | 2L-a | 0.29955 | 1871 ± 181 | 903 ± 21 | 0.88 ± 0.11 | lum. (3rd) |
+| A: photocentre undetermined | ZTF J222404.63+642623.1 | 2206315564565205504 | FFI | 0.51602 | 403 ± 7 | 124 ± 11 | 0.46 ± 0.23 | undet. |
+| A: photocentre undetermined | HD 226957 | 2059756196544578560 | B3 | 1.38890 | 513 ± 2 | 286 ± 5 | 1.09 ± 0.19 | undet. |
+| A: photocentre undetermined | Gaia DR3 5477705533025735936 | 5477705533025735936 | FFI | 0.28239 | 587 ± 6 | -144 ± 10 | 0.77 ± 0.12 | undet. |
+| A: photocentre undetermined | Gaia DR3 2298221542505028224 | 2298221542505028224 | FFI | 0.33575 | 863 ± 11 | 358 ± 15 | 0.61 ± 0.19 | undet. |
+| A: photocentre undetermined | Gaia DR3 5302949670311291648 | 5302949670311291648 | B3 | 1.10868 | 919 ± 10 | 453 ± 40 | 0.64 ± 0.12 | undet. |
+| A: photocentre undetermined | Gaia DR3 5201882836355697408 | 5201882836355697408 | FFI | 0.43378 | 938 ± 21 | -436 ± 26 | 0.56 ± 0.17 | undet. |
+| A: photocentre undetermined | Gaia DR3 5358482291789322112 | 5358482291789322112 | B3 | 1.68519 | 1115 ± 7 | -393 ± 11 | 0.85 ± 0.12 | undet. |
+| A: photocentre undetermined | HD 111171 | 6060928591106012032 | B3 | 1.06829 | 1119 ± 10 | 264 ± 4 | 0.94 ± 0.13 | undet. |
+| A: photocentre undetermined | Gaia DR3 5488453705865998080 | 5488453705865998080 | FFI | 0.28167 | 1119 ± 15 | 690 ± 25 | 0.74 ± 0.24 | undet. |
+| A: photocentre undetermined | Gaia DR3 571400971591410816 | 571400971591410816 | B3 | 0.59315 | 1287 ± 13 | 448 ± 10 | 1.05 ± 0.20 | undet. |
+| A: photocentre undetermined | ZTF J220636.26+664433.7 | 2219730774655784320 | 2L-a | 0.30759 | 2057 ± 640 | -658 ± 9 | 1.13 ± 0.17 | undet. |
+| B | Gaia DR3 5799024921358557568 | 5799024921358557568 | FFI | 0.99224 | 133 ± 0 | 171 ± 23 | 2.1 ± 29 | undet. |
+| B | TYC 3964-1227-1 | 2190742459827473152 | B3 | 2.94620 | 779 ± 4 | 381 ± 13 | 1.1 ± 11 | undet. |
+| B | ZTF J203943.02+613351.4 | 2195070275032334464 | FFI | 0.62079 | 932 ± 11 | 446 ± 19 | 1.64 ± 5.26 | undet. |
+| B | TYC 8609-1021-1 | 5351720943801163136 | 2L-b | 2.18848 | 1007 ± 5 | -347 ± 26 | 1.17 ± 0.39 | undet. |
+| B | TIC 361277603 | 5821359885167591168 | FFI | 0.24839 | 1052 ± 6 | 774 ± 54 | 0.98 ± 0.53 | undet. |
+| B | Gaia DR3 5321081991443014528 | 5321081991443014528 | FFI | 0.48153 | 1094 ± 27 | 561 ± 79 | 0.26 ± 0.43 | undet. |
+| B | TIC 384555164 | 5311313066853259776 | 2L-a | 1.87392 | 1801 ± 105 | 639 ± 76 | 1.47 ± 2.84 | undet. |
+
+Values as the note's Tables 1 and 2 print them. Route: B3 = batch 3 of Paper I's ranked list; 2L-a, 2L-b = second look with added data at a batch-1/2 or a batch-3 lead; FFI = timed in the author's TESS full-frame-image photometry. P_in: the eclipse period; P_out: the Gaia DR4 outer period; A: the light-travel-time semi-amplitude with the DR4 elements free within ±3 sigma (its sign follows the astrometric ω convention); A/A_pred: the timing amplitude over the amplitude predicted from the DR4 photocentre orbit. Photocentre in eclipse: lum. (3rd) = shift detected, the third star dominates the light; undet. = not determined. The record's `ETVtriplesII_final_set.csv` gives every value at full precision, with the other names of each star.
+
+<img src="figures/fig_etv_triples_ii.png" width="800" alt="O-C diagrams of the 20 systems of the second eclipse-timing record">
+
+*Figure 1 of the note: O-C of the 20 systems after subtraction of the fitted linear ephemeris, ordered by tier (in brackets) and outer period; "2nd look" marks the systems promoted on added data and "FFI" those timed in the author's FFI photometry. Filled circles: TESS sectors; open circles: TESS FFI sectors; triangles: ASAS-SN V; squares: ASAS-SN g (120-day segments; open symbols: one point per sparse season); diamonds: Gaia DR4 G (yearly bins). Solid: the LTT curve of the Gaia DR4 outer orbit (P, e, ω, T_peri fixed) with the fitted amplitude (DR4 elements fixed); dashed: the same curve with the amplitude predicted for a dark third body. No offset between data sets is fitted in this plot. Figure from the Zenodo record (CC BY 4.0).*
+<!-- END etv2-sections -->
 
 ## Candidate wide co-moving systems (one record, 23 systems)
 
