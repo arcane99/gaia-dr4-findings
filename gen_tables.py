@@ -84,6 +84,14 @@ phrase is checked against the record's published description. Its figure is in t
 The two RV-companion records above (24969301, 24974694) carry an erratum of 8 December 2026 in their published
 descriptions (ERRATA below; checked online): their candidates CSV column G_mag holds the Gaia RVS magnitude.
 
+The Wolf-Rayet candidates record (record 25104359, ELSWR below; one entry, 3 primary and 7 secondary unconfirmed
+candidates) holds loose files too (FILE_RECORDS, md5 pinned): ELSWR_candidates.csv (every per-candidate value, printed
+as the note's Table 1 prints it), ELSWR_sidelists.csv (the side-list counts and ids), README.md, the note PDF (Table 1,
+in list order, the Figure 1 caption and the quoted sentences, with pdftotext, with --render-pdf-figures) and
+ELSWR_xp_wc_comparison.png (Figure 1 of the note, copied unchanged). Online, every quoted description phrase, each
+candidate's position, G, label, P_WR and flag as the description prints them, and the side-list ids are checked
+against the record's published description.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
@@ -185,6 +193,13 @@ FILE_RECORDS = {
         "RVEPHadd2_numbers.csv": "4c0c0f909fccf9e69d50418ef8680fde",
         "RVEPHadd2_note.pdf": "2fb32a60a5e16c607da2390ab5338b3f",
     }},
+    "elswr": {"record": "25104359", "files": {
+        "README.md": "2794d09ec3d6d34b689ed56f5d9638b1",
+        "ELSWR_candidates.csv": "b1b85142f98078751e32cd498bc691d6",
+        "ELSWR_sidelists.csv": "eea6244a785e7cc2bbc8b2843e0f1cde",
+        "ELSWR_note.pdf": "bae81c1eb37ad0a7931f5c7f0b693a9e",
+        "ELSWR_xp_wc_comparison.png": "be80056b5bdf6fc3fe1b9c0f705c764f",
+    }},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -214,6 +229,7 @@ STATUS = {
     "etv3": ("candidate", "", "", "none"),
     "rvephadd": ("candidate", "", "", "none"),
     "rvephadd2": ("candidate", "", "", "none"),
+    "elswr": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
@@ -240,7 +256,9 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  # 24974694 went live 2026-12-08 13:07 UTC.
                  "rvephadd": "2026-12-08",
                  # 24988002 went live 2026-12-08 22:07 UTC.
-                 "rvephadd2": "2026-12-08"}
+                 "rvephadd2": "2026-12-08",
+                 # 25104359 went live 2026-12-11 20:07 UTC.
+                 "elswr": "2026-12-11"}
 
 # Errata published in a record's description (Zenodo), quoted on that entry: the note shown, and the phrases of the
 # published description it rests on (checked online).
@@ -1704,6 +1722,219 @@ RVEPHADD2 = {
               "the TESS light curve) is in the record's PDF and is not reproduced here.",
 }
 RVEPHADD2_KIND = "TOI planet candidate with an RV companion at or above the hydrogen-burning boundary (addendum II)"
+
+
+# ---------------------------------------------------------------- Wolf-Rayet candidates (one record, 10 candidates)
+# Record 25104359 lists Gaia DR4 sources that the DPAC emission-line-star classifier (ESP-ELS, table ApEmission) labels
+# as Wolf-Rayet (wC or wN) and that are not known Wolf-Rayet stars or known objects of another class, vetted in two
+# rounds: 3 primary and 7 secondary unconfirmed candidates (an editorial split made after the vetting, not a test). It
+# is ONE entry of this list; its side-list sources (ELSWR_sidelists.csv) are not entries. Candidates are listed in the
+# record's order (the note's Table 1). Every per-candidate value is read from ELSWR_candidates.csv and printed as the
+# note's Table 1 prints it; with --render-pdf-figures that table is checked against the note's text, in list order.
+# The counts are computed from the two CSVs; every phrase is checked against the record's README and, when run online,
+# its published description, as are each candidate's position, G, label, P_WR and flag as the description prints them.
+ELSWR = {
+    "key": "elswr", "block": "elswr-sections",
+    "title": "{Prim_w} primary and {sec_w} secondary unconfirmed Wolf-Rayet star candidates newly labelled by the Gaia "
+             "DR4 emission-line classifier: a vetted, dated list",
+    "csv": "ELSWR_candidates.csv", "side_csv": "ELSWR_sidelists.csv", "pdf": "ELSWR_note.pdf",
+    # the primary list as the record gives it (checked against the CSV's list column)
+    "primary_ids": ["5971899966375062912", "2175530888252945024", "4281546214691615872"],
+    "lists": ("primary", "secondary"),
+    "side_lists": ("not_advanced", "known_listed", "unchecked", "removed_by_rule", "not_vetted"),
+    "max_abs_b_deg": 5.0,
+    "figure": {"name": "fig_elswr.png", "file": "ELSWR_xp_wc_comparison.png", "max_kb": 400},
+    "anchors": [
+        "Of 406 DR4 sources with a Wolf-Rayet label, 22 passed the selection and {n_kept} survived the vetting. "
+        "{n_cand} are listed as unconfirmed candidates: a primary list of {n_prim} (two with Gaia XP spectra showing the "
+        "pattern of early-type WC stars, in a post-hoc comparison; one with Wolf-Rayet-like infrared colours and an "
+        "X-ray source) and a secondary list of {n_sec} (Wolf-Rayet-like infrared colours, which look-alikes also pass).",
+        "The side lists hold those {n_na} sources not advanced, {n_listed} sources already in emission-line catalogues "
+        "(Wolf-Rayet nature untested), {n_unch} unchecked sources, {n_rem} sources removed by rule as probable "
+        "look-alikes (unconfirmed) and {n_nv} sources that were not vetted.",
+        "Purity is not a number: I expect a minority of the {n_cand} to be genuine Wolf-Rayet stars. Only a spectrum can "
+        "confirm one. This is a dated target list for follow-up spectroscopy.",
+        "Not spectroscopically classified Wolf-Rayet stars: no candidate has a spectrum.",
+        "| `ELSWR_xp_wc_comparison.png` | Gaia DR3 XP spectra of the wC candidates against known WC stars and removed "
+        "sources (post hoc, not a test) |",
+        "Column rules: identifiers are Gaia DR4 source_id (int64, as strings in the CSV); RA and Dec in degrees, ICRS, "
+        "epoch J2017.5; missing values are empty cells.",
+    ],
+    # the note's Table 1 header of each list (pdftotext); its rows are added by build_elswr()
+    "list_heads": {
+        "primary": "Primary list ({n}): the Gaia XP pattern of early-type WC stars (post hoc), or Wolf-Rayet-like "
+                   "infrared colours + an X-ray source",
+        "secondary": "Secondary list ({n}): label + Wolf-Rayet-like infrared colours, which look-alikes also pass",
+    },
+    "pdf_phrases": [
+        "Of the {n_kept} sources kept by the vetting, I list {n_cand} as candidates ({n_wc} wC, {n_wn} wN; Table 1): a "
+        "primary list of {n_prim} and a secondary list of {n_sec}.",
+        "Purity. There is no out-of-training recall (Section 2), so the purity of this list is not a number. I expect a "
+        "minority of the {n_cand} to be genuine Wolf-Rayet stars.",
+        "RA, Dec: ICRS, epoch J2017.5 (deg); G: Gaia DR4; label, PWR (pWC/pWN) and flag: DR4 ESP-ELS (flag 0 = "
+        "unambiguous, 4 = ambiguous);",
+        "Table 2 gives the {n_side} sources that are not counted as candidates. All of them are still worth a spectrum.",
+        "Figure 1. {caption}",
+    ],
+    "caption": "Gaia DR3 XP spectra (GaiaXPy 2.2.0), each divided by its median over 600–1000 nm and offset. Left to "
+               "right: the three wC candidates with an XP spectrum (5975143078986892544 is on the secondary list); known "
+               "early-type and late-type WC stars from the GWRC; the three sources removed by the variability rule that "
+               "have an XP spectrum (they have no other spectra). Dotted lines mark 465, 580, 706, 772, 828 and 971 nm. "
+               "This is a post-hoc comparison, not a test.",
+    "desc_phrases": [
+        "{Prim_w} primary and {sec_w} secondary unconfirmed Wolf-Rayet star candidates newly labelled in Gaia DR4 (the "
+        "primary/secondary split is an editorial choice made after vetting): a vetted, dated list for spectroscopic "
+        "follow-up.",
+        "I selected Gaia DR4 sources that the DPAC emission-line-star classifier (ESP-ELS, table ApEmission) labels as "
+        "Wolf-Rayet, and I expect only a minority of the candidates to be genuine Wolf-Rayet stars. Only a spectrum can "
+        "confirm one.",
+        "The selection kept sources labelled wC or wN with P_WR = pWC + pWN >= 0.60 and G < 17.65.",
+        "Of 406 DR4 sources with a Wolf-Rayet label, 22 remained. Two vetting rounds followed; each round's rules were "
+        "committed before that round's new data were read.",
+        "{n_rem} sources were removed by a variability and colour rule as probable look-alikes (unconfirmed: none has a "
+        "spectrum). {n_listed} were set aside because they are already listed in H-alpha or emission-line catalogues; "
+        "one of them is flagged there as not a likely emitter. {n_unch} were set aside because I could not check them "
+        "in the catalogue listings. {n_kept} sources survived the vetting, and I list {n_cand} of them as candidates: a "
+        "primary list of {n_prim}: two wC candidates whose Gaia XP spectra show the emission pattern of known "
+        "early-type WC stars, in a comparison made after the results were known, and one that passes the "
+        "pre-registered infrared cuts and has a hard, variable X-ray source 2.4\" away; a secondary list of {n_sec}: "
+        "the evidence is the DR4 label plus infrared colours that look-alikes also pass. I did not advance the {n_na} "
+        "sources that rest on the DR4 label alone; one of them is too faint at its Gaia parallax to be a massive "
+        "Wolf-Rayet star.",
+        "The split into a primary and a secondary list, and the decision not to advance {n_na_w} sources that rest on "
+        "the DR4 label alone, is an editorial choice I made after the vetting; it is not a pre-registered test.",
+        "In the sources listed below, I found no published spectrum, classification or prior Wolf-Rayet claim for any "
+        "of the {n_kept}. This is a dated target list for follow-up spectroscopy, produced by an independent researcher "
+        "with AI assistance.",
+        "New: the selection of these {n_cand} Gaia DR4 sources as Wolf-Rayet candidates ({n_prim} primary, {n_sec} "
+        "secondary), with the vetting record of each; the side lists: {n_na} sources not advanced (DR4 label only); "
+        "{n_listed} sources already in emission-line catalogues whose Wolf-Rayet nature is untested; {n_unch} unchecked "
+        "sources; and {n_rem} sources removed by rule, with the reasons.",
+        "Not new: the ESP-ELS labels and class probabilities, and all Gaia astrometry, photometry, XP spectra and "
+        "variability classes. These are results of the Gaia Data Processing and Analysis Consortium (DPAC).",
+        "Several are in photometric catalogues (2MASS, AllWISE, IPHAS / VPHAS+, Gaia variability tables) or in "
+        "infrared-colour YSO-candidate lists, and one is in the IRAS Point Source Catalogue. None of those sources "
+        "classifies them spectroscopically.",
+        "the infrared colour cuts (Faherty et al. 2014) and the Wolf-Rayet control sample (Rosslowe & Crowther 2015, "
+        "the Galactic Wolf-Rayet Catalogue).",
+        "Both gates were fixed in advance and passed. They are sanity checks on brighter, well-studied stars and do not "
+        "measure the purity of this list. Recall: on the held-out half of the known Galactic Wolf-Rayet stars (GWRC "
+        "v1.36, G < 17.65), the selection recovers 104 of 136 (0.765). False rate: 2 of 107 held-out SIMBAD-typed "
+        "non-Wolf-Rayet sources with a DR4 label pass (0.019).",
+        "The Faherty et al. (2014) cuts P1-P5 pass 96 of 111 Galactic Wolf-Rayet stars with usable 2MASS + AllWISE "
+        "photometry (0.865). They also pass both of the removed sources that have usable photometry. The same "
+        "photometry was already seen and used in the first vetting round, so this cut is not an independent test.",
+        "The planned line test could not be validated.",
+        "so no threshold was set, and the test neither removed nor supported anything.",
+        "Only 3 of 30 Wolf-Rayet control stars had a usable field locus, so the test was never validated and was not "
+        "applied.",
+        "Local copies of eROSITA-DE DR1, the XMM-Newton serendipitous source catalogue 5XMM-DR15, the Chandra Source "
+        "Catalog 2.2, Swift 2SXPS / LSXPS and ROSAT 2RXS. Matches are reported, and none was used to remove a "
+        "candidate.",
+        "All {n_cand} pass the Faherty infrared cuts.",
+        "Follow-up order within the primary list (my judgement, made after the results were seen): {prio_first} first, "
+        "then {prio_next}.",
+        "No out-of-training recall. The 39 Galactic Wolf-Rayet stars published in 2024-2026 that fall in the validated "
+        "range were checked. 37 already carried a Gaia DR3 ESP-ELS Wolf-Rayet label, 2 could not be checked, and none "
+        "lacked one. So the classifier's success rate on genuinely new Wolf-Rayet stars is unknown, and the purity of "
+        "this list is not a number.",
+        "Look-alikes. The likely ones are dusty red giants and supergiants, carbon stars, young stellar objects, Be and "
+        "other emission-line stars, and planetary-nebula nuclei. Several candidates carry photometric YSO or "
+        "variable-star labels.",
+        "4281546214691615872 and 5876863919361869184 come out at M_G of about -7.1 and -6.1: the bright end for "
+        "Wolf-Rayet stars, and typical of red supergiants.",
+        "Fields. All {n_cand} candidates lie within 5 deg of the Galactic plane, in crowded, heavily reddened fields "
+        "(estimated A_G about 5-13 mag), where blending and nebular light can affect the XP spectra.",
+        "It is a reason to observe the two WC-like candidates first and one basis of the editorial primary list, not a "
+        "test.",
+        "Lists. The primary and secondary lists, and the {n_na} sources not advanced, are an editorial choice made after "
+        "the vetting, not a test; two of the {n_prim} primary rows rest on the post-hoc XP comparison.",
+        "Novelty is claimed only against the named, dated sources below. Gaia DR4 is days old, and its labels are public "
+        "to everyone.",
+        "SIMBAD: CDS Strasbourg returned HTTP 404 at 13:03Z and 15:09Z, so the CfA mirror was used at 13:03Z",
+        "Not vetted: {nv_sel_id} (G {nv_sel_g}, P_WR {nv_sel_p}): unchecked at the selection stage (no DR3 answer); "
+        "{n_nv_faint} sources at 17.65 <= G < 18.25, outside the validated magnitude range.",
+        "Gaia values are (c) ESA/Gaia/DPAC under CC BY-NC 3.0 IGO and are not covered by CC BY 4.0.",
+    ],
+    # The entry's text: the description's sentences above, in the third person.
+    "candidates": "{n_cand} unconfirmed Wolf-Rayet star candidates ({n_wc} wC, {n_wn} wN): Gaia DR4 sources that the "
+                  "DPAC emission-line-star classifier (ESP-ELS, table ApEmission) labels as Wolf-Rayet and that are not "
+                  "known Wolf-Rayet stars or known objects of another class. A primary list of {n_prim}: two wC "
+                  "candidates whose Gaia XP spectra show the emission pattern of known early-type WC stars, in a "
+                  "comparison made after the results were known, and one that passes the pre-registered infrared cuts "
+                  "and has a hard, variable X-ray source 2.4\" away; a secondary list of {n_sec}: the evidence is the "
+                  "DR4 label plus infrared colours that look-alikes also pass. The selection kept sources labelled wC "
+                  "or wN with P_WR = pWC + pWN >= 0.60 and G < 17.65 and removed known Wolf-Rayet stars and known "
+                  "objects of other classes (the Galactic Wolf-Rayet Catalogue v1.36, Gaia DR3 ESP-ELS, SIMBAD): of 406 "
+                  "DR4 sources with a Wolf-Rayet label, 22 remained. Two vetting rounds followed, each round's rules "
+                  "committed before that round's new data were read; {n_kept} sources survived. The split into a "
+                  "primary and a secondary list, and the decision not to advance {n_na_w} sources that rest on the DR4 "
+                  "label alone, is an editorial choice made after the vetting; it is not a pre-registered test. "
+                  "Follow-up order within the primary list (the author's judgement, made after the results were seen): "
+                  "{prio_first} first, then {prio_next}",
+    "new": "the selection of these {n_cand} Gaia DR4 sources as Wolf-Rayet candidates ({n_prim} primary, {n_sec} "
+           "secondary), with the vetting record of each; the side lists ({n_na} sources not advanced, DR4 label only; "
+           "{n_listed} sources already in emission-line catalogues whose Wolf-Rayet nature is untested; {n_unch} "
+           "unchecked sources; {n_rem} sources removed by rule), with the reasons; in the named, dated sources checked, "
+           "no published spectrum, classification or prior Wolf-Rayet claim was found for any of the {n_kept} sources "
+           "kept by the vetting",
+    "not_new": "the ESP-ELS labels and class probabilities, and all Gaia astrometry, photometry, XP spectra and "
+               "variability classes, which are results of the Gaia Data Processing and Analysis Consortium (DPAC); the "
+               "single objects: several are in photometric catalogues (2MASS, AllWISE, IPHAS / VPHAS+, Gaia "
+               "variability tables) or in infrared-colour YSO-candidate lists, and one is in the IRAS Point Source "
+               "Catalogue, none of which classifies them spectroscopically; the infrared colour cuts (Faherty et al. "
+               "2014) and the Wolf-Rayet control sample (Rosslowe & Crowther 2015, the Galactic Wolf-Rayet Catalogue)",
+    "controls": "two selection gates, fixed in advance and passed, which are sanity checks on brighter, well-studied "
+                "stars and do not measure the purity of this list: on the held-out half of the known Galactic "
+                "Wolf-Rayet stars (GWRC v1.36, G < 17.65) the selection recovers 104 of 136 (0.765), and 2 of 107 "
+                "held-out SIMBAD-typed non-Wolf-Rayet sources with a DR4 label pass (0.019); the Faherty et al. (2014) "
+                "infrared cuts P1-P5 pass 96 of 111 Galactic Wolf-Rayet stars with usable 2MASS + AllWISE photometry "
+                "(0.865) and all {n_cand} candidates, but also both removed sources with usable photometry, and they "
+                "reuse photometry seen in the first vetting round, so they are not an independent test; the Gaia XP "
+                "line test could not be validated and neither removed nor supported anything, and the H-alpha test "
+                "was never validated and was not applied; X-ray matches (eROSITA-DE DR1, 5XMM-DR15, Chandra Source "
+                "Catalog 2.2, Swift 2SXPS / LSXPS, ROSAT 2RXS) are reported, and none was used to remove a candidate",
+    "caveat": "unconfirmed candidates, not Wolf-Rayet stars: no candidate has a spectrum, only a spectrum can confirm "
+              "one, and the record expects only a minority of the {n_cand} to be genuine Wolf-Rayet stars; there is no "
+              "out-of-training recall (of the 39 Galactic Wolf-Rayet stars published in 2024-2026 in the validated "
+              "range, 37 already carried a Gaia DR3 ESP-ELS Wolf-Rayet label, 2 could not be checked and none lacked "
+              "one), so the classifier's success rate on genuinely new Wolf-Rayet stars is unknown and the purity of "
+              "the list is not a number; the likely look-alikes are dusty red giants and supergiants, carbon stars, "
+              "young stellar objects, Be and other emission-line stars, and planetary-nebula nuclei, and several "
+              "candidates carry photometric YSO or variable-star labels; 4281546214691615872 and 5876863919361869184 "
+              "come out at M_G of about -7.1 and -6.1 (Gaia parallaxes and a crude extinction estimate): the bright end "
+              "for Wolf-Rayet stars, and typical of red supergiants; all {n_cand} lie within 5 deg of the Galactic "
+              "plane, in crowded, heavily reddened fields where blending and nebular light can affect the XP spectra; "
+              "the XP comparison was made after the results were seen and is a reason to observe the two WC-like "
+              "candidates first, not a test; the primary and secondary lists are an editorial choice made after the "
+              "vetting, not a test; novelty is claimed only against the named, dated sources of the record (11 "
+              "December 2026; CDS SIMBAD returned HTTP 404, so the CfA mirror was used), and the Gaia DR4 labels are "
+              "public to everyone",
+    "side": "not counted as candidates, all still worth a spectrum: {n_na} not advanced (DR4 label only; an editorial "
+            "choice made after the vetting): {ids_na}; {n_listed} in emission-line catalogues, Wolf-Rayet nature "
+            "untested: {ids_listed}; {n_unch} unchecked (the catalogue-listing search failed twice): {ids_unch}; {n_rem} "
+            "removed by the pre-registered variability and colour rule as probable look-alikes (unconfirmed): "
+            "{ids_rem}; {n_nv} not vetted ({nv_sel_id}, unchecked at the selection stage, and {n_nv_faint} at 17.65 ≤ "
+            "G < 18.25, outside the validated magnitude range). The record's `{side_csv}` gives each source's reason",
+    "object": "{n_cand} unconfirmed Wolf-Rayet star candidates ({n_prim} primary, {n_sec} secondary) newly labelled by "
+              "the Gaia DR4 emission-line classifier",
+    "summary": "{n_cand} unconfirmed Wolf-Rayet star candidates labelled wC or wN by the Gaia DR4 emission-line "
+               "classifier (ESP-ELS) and not known Wolf-Rayet stars or known objects of another class: a primary list "
+               "of {n_prim} (two with Gaia XP spectra showing the pattern of early-type WC stars, in a post-hoc "
+               "comparison; one with Wolf-Rayet-like infrared colours and an X-ray source) and a secondary list of "
+               "{n_sec} (Wolf-Rayet-like infrared colours, which look-alikes also pass); no candidate has a spectrum; "
+               "the split is an editorial choice made after the vetting; a dated target list for follow-up spectroscopy",
+    "what": "unconfirmed Wolf-Rayet star candidates newly labelled by the Gaia DR4 emission-line classifier (ESP-ELS); "
+            "no spectra",
+    "legend": "Candidates in the record's order, as the note's Table 1 prints them, in a primary and a secondary list "
+              "(an editorial split made after the vetting, not a test). RA, Dec: ICRS, epoch J2017.5 (deg); G: Gaia "
+              "DR4; label, P_WR (pWC/pWN) and flag: DR4 ESP-ELS (flag 0 = unambiguous, 4 = ambiguous); IR: the "
+              "Faherty et al. (2014) infrared colour cuts; X-ray: matched source (LSXPS: Swift LSXPS); XP: a Gaia DR3 "
+              "XP spectrum exists; WC pattern: the post-hoc XP comparison (n/a = no spectrum, or a wN label); Prio.: "
+              "post-hoc follow-up order within the primary list. The record's `{csv}` gives every value at full "
+              "precision, with the notes of each candidate.",
+}
+ELSWR_KIND = "unconfirmed Wolf-Rayet star candidates"
 # RVEPH_candidates.csv columns kept per TOI in values.json
 RVEPH_COLS = ["tier", "class", "toi", "toi_full", "tic_id", "gaia_dr4_source_id", "gaia_dr3_source_id",
               "tfopwg_disposition", "P_d", "T0_BJD", "best_period", "G_mag", "n_epochs", "noise_cell", "K_kms",
@@ -2358,6 +2589,8 @@ def build(pkgs, write_figures=True, recs=None, render=False):
         entries.append(build_rvephadd(recs[RVEPHADD["key"]], render))
     if recs and RVEPHADD2["key"] in recs:  # went live after the RV-companion addendum
         entries.append(build_rvephadd2(recs[RVEPHADD2["key"]], render))
+    if recs and ELSWR["key"] in recs:  # went live after the second RV-companion addendum
+        entries.append(build_elswr(recs[ELSWR["key"]], render))
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
@@ -3127,6 +3360,165 @@ def build_rvephadd2(rec, render):
     }
 
 
+def galactic_b(ra, dec):
+    """Galactic latitude (deg) of an ICRS position (deg); the north Galactic pole at RA 192.85948, Dec 27.12825."""
+    ra, dec, ra_p, dec_p = (math.radians(x) for x in (ra, dec, 192.85948, 27.12825))
+    return math.degrees(math.asin(math.sin(dec) * math.sin(dec_p)
+                                  + math.cos(dec) * math.cos(dec_p) * math.cos(ra - ra_p)))
+
+
+def build_elswr(rec, render):
+    """The one entry of the Wolf-Rayet candidates record: its primary and secondary lists, in the record's order."""
+    spec = ELSWR
+    key = spec["key"]
+    rows = list(csv.DictReader(io.StringIO(rec.text(spec["csv"]))))
+    side = list(csv.DictReader(io.StringIO(rec.text(spec["side_csv"]))))
+    ids = [r["gaia_dr4_source_id"] for r in rows]
+    if len(set(ids)) != len(ids) or set(ids) & {r["gaia_dr4_source_id"] for r in side}:
+        die("%s: a source_id is repeated in the candidate or side lists" % key)
+    if [r["list"] for r in rows] != sorted((r["list"] for r in rows), key=spec["lists"].index):
+        die("%s: the candidates are not in list order (primary, then secondary)" % key)
+    by_list = {k: [r for r in rows if r["list"] == k] for k in spec["lists"]}
+    if sum(len(v) for v in by_list.values()) != len(rows):
+        die("%s: a candidate is on no list %s" % (key, spec["lists"]))
+    if [r["gaia_dr4_source_id"] for r in by_list["primary"]] != spec["primary_ids"]:
+        die("%s: the primary list is not %s" % (key, spec["primary_ids"]))
+    for r in rows:
+        if r["label"] not in ("wC", "wN") or r["ir_faherty"] != "pass":
+            die("%s: %s has label %s, IR %s" % (key, r["gaia_dr4_source_id"], r["label"], r["ir_faherty"]))
+        if abs(Decimal(r["p_wc"]) + Decimal(r["p_wn"]) - Decimal(r["p_wr"])) > Decimal("0.011"):
+            die("%s: %s: pWC + pWN is not P_WR" % (key, r["gaia_dr4_source_id"]))
+        if Decimal(r["p_wr"]) < Decimal("0.60") or Decimal(r["phot_g_mean_mag"]) >= Decimal("17.65"):
+            die("%s: %s is outside the selection (P_WR >= 0.60, G < 17.65)" % (key, r["gaia_dr4_source_id"]))
+        if bool(r["followup_priority"]) != (r["list"] == "primary"):
+            die("%s: %s: a follow-up priority is given outside the primary list" % (key, r["gaia_dr4_source_id"]))
+        if r["xray_match"] and not r["xray_match"].startswith("Swift LSXPS "):
+            die("%s: %s: unexpected X-ray match %r" % (key, r["gaia_dr4_source_id"], r["xray_match"]))
+        b = galactic_b(float(r["ra_deg"]), float(r["dec_deg"]))
+        if abs(b) >= spec["max_abs_b_deg"]:
+            die("%s: %s lies at b = %.2f deg" % (key, r["gaia_dr4_source_id"], b))
+    sides = {k: [r for r in side if r["list"] == k] for k in spec["side_lists"]}
+    if sum(len(v) for v in sides.values()) != len(side):
+        die("%s: a side-list source is on no list %s" % (key, spec["side_lists"]))
+    nv_sel = [r for r in sides["not_vetted"] if r["reason"].startswith("Unchecked at the selection stage")]
+    nv_faint = [r for r in sides["not_vetted"] if r["reason"].startswith("Outside the validated magnitude range")]
+    if len(nv_sel) != 1 or len(nv_sel) + len(nv_faint) != len(sides["not_vetted"]):
+        die("%s: the not-vetted side list is not 1 unchecked at selection plus faint sources" % key)
+    for r in nv_faint:
+        if not Decimal("17.65") <= Decimal(r["phot_g_mean_mag"]) < Decimal("18.25"):
+            die("%s: %s is not at 17.65 <= G < 18.25" % (key, r["gaia_dr4_source_id"]))
+    prio = sorted({r["followup_priority"] for r in by_list["primary"]})
+    if len(prio) != 2:
+        die("%s: the primary list has %d follow-up priorities, not 2" % (key, len(prio)))
+
+    def ids_of(rs):
+        return and_list([r["gaia_dr4_source_id"] for r in rs])
+    n = {k: len(v) for k, v in by_list.items()}
+    vals = {
+        "n_cand": str(len(rows)), "n_prim": str(n["primary"]), "n_sec": str(n["secondary"]),
+        "Prim_w": WORDS[n["primary"]].capitalize(), "sec_w": WORDS[n["secondary"]],
+        "n_wc": str(sum(r["label"] == "wC" for r in rows)), "n_wn": str(sum(r["label"] == "wN" for r in rows)),
+        "n_kept": str(len(rows) + len(sides["not_advanced"])), "n_na": str(len(sides["not_advanced"])),
+        "n_na_w": WORDS[len(sides["not_advanced"])], "n_listed": str(len(sides["known_listed"])),
+        "n_unch": str(len(sides["unchecked"])), "n_rem": str(len(sides["removed_by_rule"])),
+        "n_nv": str(len(sides["not_vetted"])), "n_nv_faint": str(len(nv_faint)), "n_side": str(len(side)),
+        "nv_sel_id": nv_sel[0]["gaia_dr4_source_id"], "nv_sel_g": rnd(nv_sel[0]["phot_g_mean_mag"], 2),
+        "nv_sel_p": rnd(nv_sel[0]["p_wr"], 2),
+        "ids_na": ids_of(sides["not_advanced"]), "ids_listed": ids_of(sides["known_listed"]),
+        "ids_unch": ids_of(sides["unchecked"]), "ids_rem": ids_of(sides["removed_by_rule"]),
+        "prio_first": ids_of([r for r in by_list["primary"] if r["followup_priority"] == prio[0]]),
+        "prio_next": ids_of([r for r in by_list["primary"] if r["followup_priority"] == prio[1]]),
+        "csv": spec["csv"], "side_csv": spec["side_csv"], "caption": spec["caption"],
+    }
+
+    def fill(t):
+        return re.sub(r"\{(\w+)\}", lambda mm: vals[mm.group(1)], t)
+    title = fill(spec["title"])
+    if rec.title is not None and rec.title != title:
+        die("%s: the record's title is %r, not %r" % (key, rec.title, title))
+    for t in spec["anchors"]:
+        if flat(fill(t)) not in rec.flat["README.md"]:
+            die("%s: phrase not in the published README.md: %r" % (key, fill(t)))
+
+    dash = "–"
+    cands = []
+    for r in rows:
+        printed = {"ra": rnd(r["ra_deg"], 4), "dec": "%s%s" % ("" if r["dec_deg"].startswith("-") else "+",
+                                                                rnd(r["dec_deg"], 4)),
+                   "g": rnd(r["phot_g_mean_mag"], 2),
+                   "p_wr": "%s (%s/%s)" % (rnd(r["p_wr"], 2), rnd(r["p_wc"], 2), rnd(r["p_wn"], 2)),
+                   "xray": r["xray_match"].split()[1] if r["xray_match"] else dash,
+                   "prio": r["followup_priority"] or dash}
+        cands.append({**r, "printed": printed, "source": "%s (row %s)" % (rec.src(spec["csv"]), r["gaia_dr4_source_id"]),
+                      "description_line": "%s | %s | G %s | %s %s f%s" % (
+                          r["gaia_dr4_source_id"],
+                          sexagesimal(float(r["ra_deg"]), float(r["dec_deg"]), 2, 1).replace(":", " "),
+                          printed["g"], r["label"], rnd(r["p_wr"], 2), r["classlabel_flag"])})
+    if rec.description is not None:
+        for p in spec["desc_phrases"]:
+            if flat(fill(p)) not in rec.description:
+                die("%s: phrase not in the published description: %r" % (key, fill(p)))
+        for c in cands:  # each candidate's line of the description (position, G, label, P_WR, flag)
+            if c["description_line"] not in rec.description:
+                die("%s: not in the published description: %r" % (key, c["description_line"]))
+        for k in ("not_advanced", "known_listed", "unchecked"):
+            for r in sides[k]:
+                p = "%s (G %s, %s %s" % (r["gaia_dr4_source_id"], rnd(r["phot_g_mean_mag"], 2), r["label"],
+                                         rnd(r["p_wr"], 2))
+                if p not in rec.description:
+                    die("%s: side-list source not in the published description: %r" % (key, p))
+        for r in sides["removed_by_rule"]:
+            if r["gaia_dr4_source_id"] not in rec.description:
+                die("%s: removed source %s not in the published description" % (key, r["gaia_dr4_source_id"]))
+
+    # the note's Table 1 as pdftotext reads it: each list's header, then its rows
+    def row_text(c):
+        p = c["printed"]
+        return " ".join([c["gaia_dr4_source_id"], p["ra"], p["dec"], p["g"], c["label"], p["p_wr"],
+                         c["classlabel_flag"], c["ir_faherty"], p["xray"], c["dr3_xp"], c["xp_wc_pattern_posthoc"],
+                         p["prio"]])
+    table1 = " ".join(spec["list_heads"][k].format(n=n[k]) + " " + " ".join(row_text(c) for c in cands
+                                                                            if c["list"] == k)
+                      for k in spec["lists"])
+    checked = pdf_phrases(rec, spec["pdf"], [fill(p) for p in spec["pdf_phrases"]] + [table1], {}, render)
+
+    fs = spec["figure"]
+    fig = rec.path(fs["file"]).read_bytes()
+    if len(fig) > fs["max_kb"] * 1024:
+        die("%s: figure over %d KB" % (key, fs["max_kb"]))
+    fig_out = HERE / "figures" / fs["name"]
+    fig_out.parent.mkdir(exist_ok=True)
+    fig_out.write_bytes(fig)
+
+    st = STATUS[key]
+    return {
+        "id": key, "kind": ELSWR_KIND, "elswr": True, "name": title,
+        "object": fill(spec["object"]), "gaia_dr4_source_id": "; ".join(ids),
+        "tiers": "; ".join(r["list"] for r in rows),
+        "summary": fill(spec["summary"]), "what": fill(spec["what"]),
+        "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[key],
+        "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+        "aliases": [], "n_candidates": len(rows), "n_primary": n["primary"], "n_secondary": n["secondary"],
+        "systems_text": typo(fill(spec["candidates"])), "new": fill(spec["new"]),
+        "earlier_mentions": spec["not_new"], "controls": fill(spec["controls"]), "main_caveat": fill(spec["caveat"]),
+        "side_lists": typo(fill(spec["side"])), "legend": fill(spec["legend"]),
+        "figure": "figures/" + fig_out.name, "figure_sha256": sha256(fig), "figure_bytes": len(fig),
+        "figure_source": rec.src(fs["file"]) + " (Figure 1 of the note, copied unchanged)",
+        "caption": spec["caption"],
+        "candidates": cands,
+        "side_list_sources_not_entries": [
+            {"gaia_dr4_source_id": r["gaia_dr4_source_id"], "list": r["list"],
+             "source": "%s (row %s)" % (rec.src(spec["side_csv"]), r["gaia_dr4_source_id"])} for r in side],
+        "sources": {"per_candidate_values": "%s (printed as the note's Table 1 prints them; %s)" % (
+                        rec.src(spec["csv"]), "checked against the note's text with pdftotext in this run" if checked
+                        else "checked with pdftotext only with --render-pdf-figures"),
+                    "side_lists": rec.src(spec["side_csv"]) + " (column list; counts and ids)",
+                    "text": "the record's published description (phrases in gen_tables.py ELSWR; %s) and %s" % (
+                        "checked against the Zenodo API in this run" if rec.description is not None else
+                        "checked only when run online", rec.src("README.md"))},
+    }
+
+
 # ---------------------------------------------------------------- render
 def papers(e):
     parts = ["[Zenodo](https://doi.org/%s)" % e["zenodo_doi"]]
@@ -3161,7 +3553,7 @@ def slug(heading):
 
 
 def heading(e):
-    if e.get("etv") or e.get("e17") or e.get("rveph") or e.get("rvephadd") or e.get("rvephadd2"):
+    if e.get("etv") or e.get("e17") or e.get("rveph") or e.get("rvephadd") or e.get("rvephadd2") or e.get("elswr"):
         return e["name"]
     if e.get("dcn") and e["name"]:
         return "%s: Gaia DR4 %s" % (e["name"], e["gaia_dr4_source_id"])
@@ -3207,6 +3599,10 @@ def render_blocks(entries):
         elif e.get("rvephadd2"):
             what = e["what"]
             obj = "[%s](#%s)" % (e["gaia_dr4_source_id"], slug(heading(e)))
+        elif e.get("elswr"):
+            what = e["what"]
+            obj = "[%d candidates (primary %d, secondary %d)](#%s)" % (
+                e["n_candidates"], e["n_primary"], e["n_secondary"], slug(heading(e)))
         elif e in dcn:
             what = "dark companion%s, %s Msun, %s d" % (
                 " (secondary list)" if e["note_table"] == DCN_TABLE["new_lower"] else "",
@@ -3501,6 +3897,32 @@ def render_blocks(entries):
             e["legend"],
         ]))
     b[RVEPHADD2["block"]] = (NL + NL).join(out)
+
+    out = []
+    for e in (x for x in entries if x.get("elswr")):
+        out.append(NL.join([
+            "### " + heading(e), "",
+            "- **Candidates:** %s" % e["systems_text"],
+            "- **New:** %s" % e["new"],
+            "- **Not new:** %s" % e["earlier_mentions"],
+            "- **Controls:** %s" % e["controls"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Side lists:** %s" % e["side_lists"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+            "",
+            table(["List", "Gaia DR4 source_id", "RA", "Dec", "G", "Label", "P_WR (pWC/pWN)", "Flag", "IR", "X-ray",
+                   "XP", "WC pattern", "Prio."],
+                  [[c["list"], c["gaia_dr4_source_id"], c["printed"]["ra"], c["printed"]["dec"], c["printed"]["g"],
+                    c["label"], c["printed"]["p_wr"], c["classlabel_flag"], c["ir_faherty"], c["printed"]["xray"],
+                    c["dr3_xp"], c["xp_wc_pattern_posthoc"], c["printed"]["prio"]] for c in e["candidates"]]),
+            "",
+            e["legend"], "",
+            '<img src="%s" width="800" alt="Gaia DR3 XP spectra of the wC candidates, known WC stars and removed '
+            'sources">' % e["figure"], "",
+            "*Figure 1 of the note: %s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
+        ]))
+    b[ELSWR["block"]] = (NL + NL).join(out)
     return b
 
 
@@ -3554,6 +3976,8 @@ CSV_COLUMNS = [
     # RV companions of TOIs, one entry of several TOIs (added with record 24969301; appended so earlier columns keep
     # their places). For this entry gaia_dr4_source_id, aliases (the TOIs), tic_ids and tiers list the TOIs, one per
     # TOI in the record's order, separated by "; "; the per-TOI values are in values.json and the README.
+    # The Wolf-Rayet candidates entry (record 25104359) uses gaia_dr4_source_id and tiers too: its candidates and
+    # their list (primary or secondary), one per candidate in the record's order.
     "tic_ids", "tiers",
     # errata published in a record's description (added 9 December 2026 for the two RV-companion records; appended so
     # earlier columns keep their places)

@@ -27,6 +27,8 @@ keywords:
   - TESS objects of interest
   - radial velocity
   - transiting exoplanet candidate
+  - Wolf-Rayet star
+  - emission-line star
 references:
   - type: data
     title: "Gaia DR4 3798169910636154368: data and code for a candidate 1.4 solar-mass dark companion (RNAAS note)"
@@ -193,3 +195,14 @@ references:
     publisher:
       name: Zenodo
     url: "https://doi.org/10.5281/zenodo.24988002"
+  - type: data
+    title: "Three primary and seven secondary unconfirmed Wolf-Rayet star candidates newly labelled by the Gaia DR4 emission-line classifier: a vetted, dated list"
+    authors:
+      - family-names: Badul
+        given-names: Adhir
+    doi: 10.5281/zenodo.25104359
+    date-released: 2026-12-11
+    year: 2026
+    publisher:
+      name: Zenodo
+    url: "https://doi.org/10.5281/zenodo.25104359"

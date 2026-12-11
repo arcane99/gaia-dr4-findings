@@ -156,6 +156,19 @@
    "checked_against_zenodo": true,
    "title": "Gaia DR4 epoch radial velocities at TESS ephemerides (addendum II): TOI-7891.01 has a companion at or above the hydrogen-burning boundary",
    "live_utc": "2026-12-08T22:07:19.813229+00:00"
+  },
+  "elswr": {
+   "doi": "10.5281/zenodo.25104359",
+   "files_md5": {
+    "README.md": "2794d09ec3d6d34b689ed56f5d9638b1",
+    "ELSWR_candidates.csv": "b1b85142f98078751e32cd498bc691d6",
+    "ELSWR_sidelists.csv": "eea6244a785e7cc2bbc8b2843e0f1cde",
+    "ELSWR_note.pdf": "bae81c1eb37ad0a7931f5c7f0b693a9e",
+    "ELSWR_xp_wc_comparison.png": "be80056b5bdf6fc3fe1b9c0f705c764f"
+   },
+   "checked_against_zenodo": true,
+   "title": "Three primary and seven secondary unconfirmed Wolf-Rayet star candidates newly labelled by the Gaia DR4 emission-line classifier: a vetted, dated list",
+   "live_utc": "2026-12-11T20:07:42.598378+00:00"
   }
  },
  "macros_used": {
@@ -335,7 +348,8 @@
   "rveph": {},
   "etv3": {},
   "rvephadd": {},
-  "rvephadd2": {}
+  "rvephadd2": {},
+  "elswr": {}
  },
  "entries": [
   {
@@ -5553,6 +5567,438 @@
    "sources": {
     "values": "doi:10.5281/zenodo.24988002 RVEPHadd2_numbers.csv (as the note prints them; each one checked against doi:10.5281/zenodo.24988002 RVEPHadd2_candidates.csv; the quoted cells checked against the note's text with pdftotext in this run)",
     "text": "the record's published description (phrases in gen_tables.py RVEPHADD2; checked against the Zenodo API in this run) and doi:10.5281/zenodo.24988002 README.md"
+   }
+  },
+  {
+   "id": "elswr",
+   "kind": "unconfirmed Wolf-Rayet star candidates",
+   "elswr": true,
+   "name": "Three primary and seven secondary unconfirmed Wolf-Rayet star candidates newly labelled by the Gaia DR4 emission-line classifier: a vetted, dated list",
+   "object": "10 unconfirmed Wolf-Rayet star candidates (3 primary, 7 secondary) newly labelled by the Gaia DR4 emission-line classifier",
+   "gaia_dr4_source_id": "5971899966375062912; 2175530888252945024; 4281546214691615872; 5876863919361869184; 5975143078986892544; 5932752610828714240; 4145588097246112256; 4258520585809170688; 5940100608308984832; 2172378279184063872",
+   "tiers": "primary; primary; primary; secondary; secondary; secondary; secondary; secondary; secondary; secondary",
+   "summary": "10 unconfirmed Wolf-Rayet star candidates labelled wC or wN by the Gaia DR4 emission-line classifier (ESP-ELS) and not known Wolf-Rayet stars or known objects of another class: a primary list of 3 (two with Gaia XP spectra showing the pattern of early-type WC stars, in a post-hoc comparison; one with Wolf-Rayet-like infrared colours and an X-ray source) and a secondary list of 7 (Wolf-Rayet-like infrared colours, which look-alikes also pass); no candidate has a spectrum; the split is an editorial choice made after the vetting; a dated target list for follow-up spectroscopy",
+   "what": "unconfirmed Wolf-Rayet star candidates newly labelled by the Gaia DR4 emission-line classifier (ESP-ELS); no spectra",
+   "zenodo_doi": "10.5281/zenodo.25104359",
+   "published_utc": "2026-12-11",
+   "status": "candidate",
+   "rnaas_doi": "",
+   "ads_url": "",
+   "rnaas_status": "none",
+   "aliases": [],
+   "n_candidates": 10,
+   "n_primary": 3,
+   "n_secondary": 7,
+   "systems_text": "10 unconfirmed Wolf-Rayet star candidates (6 wC, 4 wN): Gaia DR4 sources that the DPAC emission-line-star classifier (ESP-ELS, table ApEmission) labels as Wolf-Rayet and that are not known Wolf-Rayet stars or known objects of another class. A primary list of 3: two wC candidates whose Gaia XP spectra show the emission pattern of known early-type WC stars, in a comparison made after the results were known, and one that passes the pre-registered infrared cuts and has a hard, variable X-ray source 2.4\" away; a secondary list of 7: the evidence is the DR4 label plus infrared colours that look-alikes also pass. The selection kept sources labelled wC or wN with P_WR = pWC + pWN ≥ 0.60 and G < 17.65 and removed known Wolf-Rayet stars and known objects of other classes (the Galactic Wolf-Rayet Catalogue v1.36, Gaia DR3 ESP-ELS, SIMBAD): of 406 DR4 sources with a Wolf-Rayet label, 22 remained. Two vetting rounds followed, each round's rules committed before that round's new data were read; 13 sources survived. The split into a primary and a secondary list, and the decision not to advance three sources that rest on the DR4 label alone, is an editorial choice made after the vetting; it is not a pre-registered test. Follow-up order within the primary list (the author's judgement, made after the results were seen): 5971899966375062912 and 2175530888252945024 first, then 4281546214691615872",
+   "new": "the selection of these 10 Gaia DR4 sources as Wolf-Rayet candidates (3 primary, 7 secondary), with the vetting record of each; the side lists (3 sources not advanced, DR4 label only; 3 sources already in emission-line catalogues whose Wolf-Rayet nature is untested; 2 unchecked sources; 4 sources removed by rule), with the reasons; in the named, dated sources checked, no published spectrum, classification or prior Wolf-Rayet claim was found for any of the 13 sources kept by the vetting",
+   "earlier_mentions": "the ESP-ELS labels and class probabilities, and all Gaia astrometry, photometry, XP spectra and variability classes, which are results of the Gaia Data Processing and Analysis Consortium (DPAC); the single objects: several are in photometric catalogues (2MASS, AllWISE, IPHAS / VPHAS+, Gaia variability tables) or in infrared-colour YSO-candidate lists, and one is in the IRAS Point Source Catalogue, none of which classifies them spectroscopically; the infrared colour cuts (Faherty et al. 2014) and the Wolf-Rayet control sample (Rosslowe & Crowther 2015, the Galactic Wolf-Rayet Catalogue)",
+   "controls": "two selection gates, fixed in advance and passed, which are sanity checks on brighter, well-studied stars and do not measure the purity of this list: on the held-out half of the known Galactic Wolf-Rayet stars (GWRC v1.36, G < 17.65) the selection recovers 104 of 136 (0.765), and 2 of 107 held-out SIMBAD-typed non-Wolf-Rayet sources with a DR4 label pass (0.019); the Faherty et al. (2014) infrared cuts P1-P5 pass 96 of 111 Galactic Wolf-Rayet stars with usable 2MASS + AllWISE photometry (0.865) and all 10 candidates, but also both removed sources with usable photometry, and they reuse photometry seen in the first vetting round, so they are not an independent test; the Gaia XP line test could not be validated and neither removed nor supported anything, and the H-alpha test was never validated and was not applied; X-ray matches (eROSITA-DE DR1, 5XMM-DR15, Chandra Source Catalog 2.2, Swift 2SXPS / LSXPS, ROSAT 2RXS) are reported, and none was used to remove a candidate",
+   "main_caveat": "unconfirmed candidates, not Wolf-Rayet stars: no candidate has a spectrum, only a spectrum can confirm one, and the record expects only a minority of the 10 to be genuine Wolf-Rayet stars; there is no out-of-training recall (of the 39 Galactic Wolf-Rayet stars published in 2024-2026 in the validated range, 37 already carried a Gaia DR3 ESP-ELS Wolf-Rayet label, 2 could not be checked and none lacked one), so the classifier's success rate on genuinely new Wolf-Rayet stars is unknown and the purity of the list is not a number; the likely look-alikes are dusty red giants and supergiants, carbon stars, young stellar objects, Be and other emission-line stars, and planetary-nebula nuclei, and several candidates carry photometric YSO or variable-star labels; 4281546214691615872 and 5876863919361869184 come out at M_G of about -7.1 and -6.1 (Gaia parallaxes and a crude extinction estimate): the bright end for Wolf-Rayet stars, and typical of red supergiants; all 10 lie within 5 deg of the Galactic plane, in crowded, heavily reddened fields where blending and nebular light can affect the XP spectra; the XP comparison was made after the results were seen and is a reason to observe the two WC-like candidates first, not a test; the primary and secondary lists are an editorial choice made after the vetting, not a test; novelty is claimed only against the named, dated sources of the record (11 December 2026; CDS SIMBAD returned HTTP 404, so the CfA mirror was used), and the Gaia DR4 labels are public to everyone",
+   "side_lists": "not counted as candidates, all still worth a spectrum: 3 not advanced (DR4 label only; an editorial choice made after the vetting): 4153328414268611712, 3054748008424462720 and 4143810324415035904; 3 in emission-line catalogues, Wolf-Rayet nature untested: 4260337872354548992, 4258631803957117056 and 2175367129741203200; 2 unchecked (the catalogue-listing search failed twice): 5940106007100712192 and 4255939344814433792; 4 removed by the pre-registered variability and colour rule as probable look-alikes (unconfirmed): 5934916346589282560, 5973057889537922560, 4306732315241160320 and 4056949111940868992; 10 not vetted (4095106941425872640, unchecked at the selection stage, and 9 at 17.65 ≤ G < 18.25, outside the validated magnitude range). The record's `ELSWR_sidelists.csv` gives each source's reason",
+   "legend": "Candidates in the record's order, as the note's Table 1 prints them, in a primary and a secondary list (an editorial split made after the vetting, not a test). RA, Dec: ICRS, epoch J2017.5 (deg); G: Gaia DR4; label, P_WR (pWC/pWN) and flag: DR4 ESP-ELS (flag 0 = unambiguous, 4 = ambiguous); IR: the Faherty et al. (2014) infrared colour cuts; X-ray: matched source (LSXPS: Swift LSXPS); XP: a Gaia DR3 XP spectrum exists; WC pattern: the post-hoc XP comparison (n/a = no spectrum, or a wN label); Prio.: post-hoc follow-up order within the primary list. The record's `ELSWR_candidates.csv` gives every value at full precision, with the notes of each candidate.",
+   "figure": "figures/fig_elswr.png",
+   "figure_sha256": "a46b32a7ec138783d5d48c2b7bb6ea49fff968c056a529909e6e77b057efda14",
+   "figure_bytes": 283262,
+   "figure_source": "doi:10.5281/zenodo.25104359 ELSWR_xp_wc_comparison.png (Figure 1 of the note, copied unchanged)",
+   "caption": "Gaia DR3 XP spectra (GaiaXPy 2.2.0), each divided by its median over 600–1000 nm and offset. Left to right: the three wC candidates with an XP spectrum (5975143078986892544 is on the secondary list); known early-type and late-type WC stars from the GWRC; the three sources removed by the variability rule that have an XP spectrum (they have no other spectra). Dotted lines mark 465, 580, 706, 772, 828 and 971 nm. This is a post-hoc comparison, not a test.",
+   "candidates": [
+    {
+     "gaia_dr4_source_id": "5971899966375062912",
+     "ra_deg": "258.62392",
+     "dec_deg": "-40.608278",
+     "phot_g_mean_mag": "15.875544",
+     "label": "wC",
+     "p_wr": "0.62",
+     "p_wc": "0.33",
+     "p_wn": "0.29",
+     "classlabel_flag": "4",
+     "list": "primary",
+     "followup_priority": "1",
+     "ir_faherty": "pass",
+     "xray_match": "",
+     "dr3_xp": "yes",
+     "xp_wc_pattern_posthoc": "yes",
+     "notes": "Ambiguous label (flag 4). A SPICY Spitzer YSO candidate (Class III, photometric), which a Wolf-Rayet star's own infrared excess can mimic. XP: strong, isolated peaks near 580 and 770 nm, and peaks near 704, 826 and 970 nm, the pattern of early-type WC stars. Its formal XP equivalent width is meaningless because the blue continuum is near zero.",
+     "printed": {
+      "ra": "258.6239",
+      "dec": "-40.6083",
+      "g": "15.88",
+      "p_wr": "0.62 (0.33/0.29)",
+      "xray": "–",
+      "prio": "1"
+     },
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 5971899966375062912)",
+     "description_line": "5971899966375062912 | 17 14 29.74 -40 36 29.8 | G 15.88 | wC 0.62 f4"
+    },
+    {
+     "gaia_dr4_source_id": "2175530888252945024",
+     "ra_deg": "317.842674",
+     "dec_deg": "52.362912",
+     "phot_g_mean_mag": "16.58831",
+     "label": "wC",
+     "p_wr": "0.8",
+     "p_wc": "0.8",
+     "p_wn": "0.0",
+     "classlabel_flag": "1",
+     "list": "primary",
+     "followup_priority": "1",
+     "ir_faherty": "pass",
+     "xray_match": "",
+     "dr3_xp": "yes",
+     "xp_wc_pattern_posthoc": "yes",
+     "notes": "In photometric YSO lists; CTB 102 field. XP: strong, isolated peaks near 580 and 772 nm, and peaks near 466, 706, 828 and 974 nm, the pattern of early-type WC stars. Its formal XP equivalent width is meaningless because the blue continuum is near zero.",
+     "printed": {
+      "ra": "317.8427",
+      "dec": "+52.3629",
+      "g": "16.59",
+      "p_wr": "0.80 (0.80/0.00)",
+      "xray": "–",
+      "prio": "1"
+     },
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 2175530888252945024)",
+     "description_line": "2175530888252945024 | 21 11 22.24 +52 21 46.5 | G 16.59 | wC 0.80 f1"
+    },
+    {
+     "gaia_dr4_source_id": "4281546214691615872",
+     "ra_deg": "284.854633",
+     "dec_deg": "4.659978",
+     "phot_g_mean_mag": "14.201817",
+     "label": "wC",
+     "p_wr": "0.65",
+     "p_wc": "0.64",
+     "p_wn": "0.01",
+     "classlabel_flag": "3",
+     "list": "primary",
+     "followup_priority": "2",
+     "ir_faherty": "pass",
+     "xray_match": "Swift LSXPS J185925.2+043936",
+     "dr3_xp": "no",
+     "xp_wc_pattern_posthoc": "n/a",
+     "notes": "The Faherty cuts pass. A hard, variable Swift X-ray source (LSXPS J185925.2+043936) lies 2.4\" away, with a chance-match probability of 2e-4; that fits a colliding-wind binary, but also a symbiotic star, an X-ray binary or a young stellar object. It is IRAS 18569+0435; DR4 variability class WR; no Gaia DR3 XP spectrum.",
+     "printed": {
+      "ra": "284.8546",
+      "dec": "+4.6600",
+      "g": "14.20",
+      "p_wr": "0.65 (0.64/0.01)",
+      "xray": "LSXPS",
+      "prio": "2"
+     },
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 4281546214691615872)",
+     "description_line": "4281546214691615872 | 18 59 25.11 +04 39 35.9 | G 14.20 | wC 0.65 f3"
+    },
+    {
+     "gaia_dr4_source_id": "5876863919361869184",
+     "ra_deg": "229.641357",
+     "dec_deg": "-59.020482",
+     "phot_g_mean_mag": "14.854447",
+     "label": "wN",
+     "p_wr": "0.9",
+     "p_wc": "0.0",
+     "p_wn": "0.9",
+     "classlabel_flag": "0",
+     "list": "secondary",
+     "followup_priority": "",
+     "ir_faherty": "pass",
+     "xray_match": "",
+     "dr3_xp": "yes",
+     "xp_wc_pattern_posthoc": "n/a",
+     "notes": "A DR3 long-period-variable candidate; VSX type L; DR4 variability class WR; in photometric YSO-candidate lists.",
+     "printed": {
+      "ra": "229.6414",
+      "dec": "-59.0205",
+      "g": "14.85",
+      "p_wr": "0.90 (0.00/0.90)",
+      "xray": "–",
+      "prio": "–"
+     },
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 5876863919361869184)",
+     "description_line": "5876863919361869184 | 15 18 33.93 -59 01 13.7 | G 14.85 | wN 0.90 f0"
+    },
+    {
+     "gaia_dr4_source_id": "5975143078986892544",
+     "ra_deg": "263.00453",
+     "dec_deg": "-34.467132",
+     "phot_g_mean_mag": "15.312199",
+     "label": "wC",
+     "p_wr": "0.83",
+     "p_wc": "0.8",
+     "p_wn": "0.03",
+     "classlabel_flag": "1",
+     "list": "secondary",
+     "followup_priority": "",
+     "ir_faherty": "pass",
+     "xray_match": "",
+     "dr3_xp": "yes",
+     "xp_wc_pattern_posthoc": "ambiguous",
+     "notes": "In no catalogue beyond the all-sky surveys. XP: its spectrum cannot be told apart from that of one source removed by the variability rule (5973057889537922560); both resemble late-type WC controls with a weak 580 nm feature, and XP cannot say which they are.",
+     "printed": {
+      "ra": "263.0045",
+      "dec": "-34.4671",
+      "g": "15.31",
+      "p_wr": "0.83 (0.80/0.03)",
+      "xray": "–",
+      "prio": "–"
+     },
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 5975143078986892544)",
+     "description_line": "5975143078986892544 | 17 32 01.09 -34 28 01.7 | G 15.31 | wC 0.83 f1"
+    },
+    {
+     "gaia_dr4_source_id": "5932752610828714240",
+     "ra_deg": "240.27614",
+     "dec_deg": "-54.071734",
+     "phot_g_mean_mag": "16.045732",
+     "label": "wN",
+     "p_wr": "0.82",
+     "p_wc": "0.01",
+     "p_wn": "0.81",
+     "classlabel_flag": "1",
+     "list": "secondary",
+     "followup_priority": "",
+     "ir_faherty": "pass",
+     "xray_match": "",
+     "dr3_xp": "yes",
+     "xp_wc_pattern_posthoc": "n/a",
+     "notes": "DR4 variability class \"L\"; in a photometric YSO-candidate list.",
+     "printed": {
+      "ra": "240.2761",
+      "dec": "-54.0717",
+      "g": "16.05",
+      "p_wr": "0.82 (0.01/0.81)",
+      "xray": "–",
+      "prio": "–"
+     },
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 5932752610828714240)",
+     "description_line": "5932752610828714240 | 16 01 06.27 -54 04 18.2 | G 16.05 | wN 0.82 f1"
+    },
+    {
+     "gaia_dr4_source_id": "4145588097246112256",
+     "ra_deg": "272.651348",
+     "dec_deg": "-16.582826",
+     "phot_g_mean_mag": "16.478563",
+     "label": "wN",
+     "p_wr": "0.77",
+     "p_wc": "0.04",
+     "p_wn": "0.73",
+     "classlabel_flag": "2",
+     "list": "secondary",
+     "followup_priority": "",
+     "ir_faherty": "pass",
+     "xray_match": "",
+     "dr3_xp": "yes",
+     "xp_wc_pattern_posthoc": "n/a",
+     "notes": "A DR4 long-period variable, and in the Gaia DR2 large-amplitude-variable catalogue (Mowlavi et al. 2021), which is unusual for a Wolf-Rayet star.",
+     "printed": {
+      "ra": "272.6513",
+      "dec": "-16.5828",
+      "g": "16.48",
+      "p_wr": "0.77 (0.04/0.73)",
+      "xray": "–",
+      "prio": "–"
+     },
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 4145588097246112256)",
+     "description_line": "4145588097246112256 | 18 10 36.32 -16 34 58.2 | G 16.48 | wN 0.77 f2"
+    },
+    {
+     "gaia_dr4_source_id": "4258520585809170688",
+     "ra_deg": "280.296329",
+     "dec_deg": "-3.529164",
+     "phot_g_mean_mag": "16.83355",
+     "label": "wC",
+     "p_wr": "0.79",
+     "p_wc": "0.78",
+     "p_wn": "0.01",
+     "classlabel_flag": "2",
+     "list": "secondary",
+     "followup_priority": "",
+     "ir_faherty": "pass",
+     "xray_match": "",
+     "dr3_xp": "no",
+     "xp_wc_pattern_posthoc": "n/a",
+     "notes": "A DR4 long-period variable and DR2 large-amplitude variable (a dust-forming WC star is possible); a G = 16.73 neighbour lies 2.8\" away; no DR3 XP spectrum.",
+     "printed": {
+      "ra": "280.2963",
+      "dec": "-3.5292",
+      "g": "16.83",
+      "p_wr": "0.79 (0.78/0.01)",
+      "xray": "–",
+      "prio": "–"
+     },
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 4258520585809170688)",
+     "description_line": "4258520585809170688 | 18 41 11.12 -03 31 45.0 | G 16.83 | wC 0.79 f2"
+    },
+    {
+     "gaia_dr4_source_id": "5940100608308984832",
+     "ra_deg": "251.952747",
+     "dec_deg": "-46.044243",
+     "phot_g_mean_mag": "17.315607",
+     "label": "wC",
+     "p_wr": "0.69",
+     "p_wc": "0.68",
+     "p_wn": "0.01",
+     "classlabel_flag": "2",
+     "list": "secondary",
+     "followup_priority": "",
+     "ir_faherty": "pass",
+     "xray_match": "",
+     "dr3_xp": "no",
+     "xp_wc_pattern_posthoc": "n/a",
+     "notes": "In a photometric YSO-candidate list; parallax not measured; no DR3 XP spectrum.",
+     "printed": {
+      "ra": "251.9527",
+      "dec": "-46.0442",
+      "g": "17.32",
+      "p_wr": "0.69 (0.68/0.01)",
+      "xray": "–",
+      "prio": "–"
+     },
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 5940100608308984832)",
+     "description_line": "5940100608308984832 | 16 47 48.66 -46 02 39.3 | G 17.32 | wC 0.69 f2"
+    },
+    {
+     "gaia_dr4_source_id": "2172378279184063872",
+     "ra_deg": "319.702072",
+     "dec_deg": "52.096406",
+     "phot_g_mean_mag": "15.476984",
+     "label": "wN",
+     "p_wr": "0.71",
+     "p_wc": "0.01",
+     "p_wn": "0.7",
+     "classlabel_flag": "2",
+     "list": "secondary",
+     "followup_priority": "",
+     "ir_faherty": "pass",
+     "xray_match": "",
+     "dr3_xp": "yes",
+     "xp_wc_pattern_posthoc": "n/a",
+     "notes": "In photometric YSO lists (including Winston et al. 2020); in the same CTB 102 field as 2175530888252945024 and side-list source 2175367129741203200.",
+     "printed": {
+      "ra": "319.7021",
+      "dec": "+52.0964",
+      "g": "15.48",
+      "p_wr": "0.71 (0.01/0.70)",
+      "xray": "–",
+      "prio": "–"
+     },
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 2172378279184063872)",
+     "description_line": "2172378279184063872 | 21 18 48.50 +52 05 47.1 | G 15.48 | wN 0.71 f2"
+    }
+   ],
+   "side_list_sources_not_entries": [
+    {
+     "gaia_dr4_source_id": "4153328414268611712",
+     "list": "not_advanced",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4153328414268611712)"
+    },
+    {
+     "gaia_dr4_source_id": "3054748008424462720",
+     "list": "not_advanced",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 3054748008424462720)"
+    },
+    {
+     "gaia_dr4_source_id": "4143810324415035904",
+     "list": "not_advanced",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4143810324415035904)"
+    },
+    {
+     "gaia_dr4_source_id": "4260337872354548992",
+     "list": "known_listed",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4260337872354548992)"
+    },
+    {
+     "gaia_dr4_source_id": "4258631803957117056",
+     "list": "known_listed",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4258631803957117056)"
+    },
+    {
+     "gaia_dr4_source_id": "2175367129741203200",
+     "list": "known_listed",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 2175367129741203200)"
+    },
+    {
+     "gaia_dr4_source_id": "5940106007100712192",
+     "list": "unchecked",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 5940106007100712192)"
+    },
+    {
+     "gaia_dr4_source_id": "4255939344814433792",
+     "list": "unchecked",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4255939344814433792)"
+    },
+    {
+     "gaia_dr4_source_id": "5934916346589282560",
+     "list": "removed_by_rule",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 5934916346589282560)"
+    },
+    {
+     "gaia_dr4_source_id": "5973057889537922560",
+     "list": "removed_by_rule",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 5973057889537922560)"
+    },
+    {
+     "gaia_dr4_source_id": "4306732315241160320",
+     "list": "removed_by_rule",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4306732315241160320)"
+    },
+    {
+     "gaia_dr4_source_id": "4056949111940868992",
+     "list": "removed_by_rule",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4056949111940868992)"
+    },
+    {
+     "gaia_dr4_source_id": "4095106941425872640",
+     "list": "not_vetted",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4095106941425872640)"
+    },
+    {
+     "gaia_dr4_source_id": "5974142970080465664",
+     "list": "not_vetted",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 5974142970080465664)"
+    },
+    {
+     "gaia_dr4_source_id": "5258894193588369536",
+     "list": "not_vetted",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 5258894193588369536)"
+    },
+    {
+     "gaia_dr4_source_id": "4057351017791650560",
+     "list": "not_vetted",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4057351017791650560)"
+    },
+    {
+     "gaia_dr4_source_id": "5834809691208997248",
+     "list": "not_vetted",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 5834809691208997248)"
+    },
+    {
+     "gaia_dr4_source_id": "6057491582153102976",
+     "list": "not_vetted",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 6057491582153102976)"
+    },
+    {
+     "gaia_dr4_source_id": "4147629443647233664",
+     "list": "not_vetted",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4147629443647233664)"
+    },
+    {
+     "gaia_dr4_source_id": "5931731198948545408",
+     "list": "not_vetted",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 5931731198948545408)"
+    },
+    {
+     "gaia_dr4_source_id": "5932759478409726592",
+     "list": "not_vetted",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 5932759478409726592)"
+    },
+    {
+     "gaia_dr4_source_id": "5834033028058255104",
+     "list": "not_vetted",
+     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 5834033028058255104)"
+    }
+   ],
+   "sources": {
+    "per_candidate_values": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (printed as the note's Table 1 prints them; checked against the note's text with pdftotext in this run)",
+    "side_lists": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (column list; counts and ids)",
+    "text": "the record's published description (phrases in gen_tables.py ELSWR; checked against the Zenodo API in this run) and doi:10.5281/zenodo.25104359 README.md"
    }
   }
  ],
