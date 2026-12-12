@@ -1,8 +1,8 @@
 # Gaia DR4 findings: public list
 
 Results from an independent search of Gaia Data Release 4 (released 2 December 2026). Every entry has a published
-Zenodo record, with a DOI, that holds the data and code behind its numbers. Entries are **candidates and
-predictions, not confirmed discoveries**: read each record's caveats before using them.
+Zenodo record, with a DOI, that holds the data and code behind its numbers. Entries are **candidates,
+predictions and population results, not confirmed discoveries**: read each record's caveats before using them.
 
 <!-- BEGIN summary -->
 | # | Object (Gaia DR4 id) | What | Status | Zenodo |
@@ -29,6 +29,7 @@ predictions, not confirmed discoveries**: read each record's caveats before usin
 | 20 | [6 TOIs (tier 2: 1, tier 3: 5)](#gaia-dr4-epoch-radial-velocities-at-tess-ephemerides-addendum-6-further-toi-planet-candidates-with-rv-signals-at-the-toi-period) | further TOI planet candidates with RV signals at the TOI period (addendum to entry 18; Gaia DR4 epoch RVs at TESS ephemerides) | candidate | [24974694](https://doi.org/10.5281/zenodo.24974694) |
 | 21 | [3288629868407461888](#gaia-dr4-epoch-radial-velocities-at-tess-ephemerides-addendum-ii-toi-789101-has-a-companion-at-or-above-the-hydrogen-burning-boundary) | TOI-7891.01: RV companion at or above the hydrogen-burning boundary, 19.856 d; TOI not a planet (second addendum to entry 18; Gaia DR4 epoch RVs at TESS ephemerides) | candidate | [24988002](https://doi.org/10.5281/zenodo.24988002) |
 | 22 | [10 candidates (primary 3, secondary 7)](#three-primary-and-seven-secondary-unconfirmed-wolf-rayet-star-candidates-newly-labelled-by-the-gaia-dr4-emission-line-classifier-a-vetted-dated-list) | unconfirmed Wolf-Rayet star candidates newly labelled by the Gaia DR4 emission-line classifier (ESP-ELS); no spectra | candidate | [25104359](https://doi.org/10.5281/zenodo.25104359) |
+| 23 | [population: 99 systems, 223 matched controls](#companion-masses-of-galah-dr4-bafe--1-dwarfs-and-subgiants-with-gaia-dr4-astrometric-orbits-a-matched-control-comparison) | population result: Gaia DR4 companion masses of GALAH DR4 [Ba/Fe] ≥ +1 dwarfs and subgiants against matched controls; not a discovery | candidate | [25115951](https://doi.org/10.5281/zenodo.25115951) |
 <!-- END summary -->
 
 Machine-readable list: [`findings.csv`](findings.csv). The numbers, dates, positions and names below are read from
@@ -685,6 +686,41 @@ Candidates in the record's order, as the note's Table 1 prints them, in a primar
 *Figure 1 of the note: Gaia DR3 XP spectra (GaiaXPy 2.2.0), each divided by its median over 600–1000 nm and offset. Left to right: the three wC candidates with an XP spectrum (5975143078986892544 is on the secondary list); known early-type and late-type WC stars from the GWRC; the three sources removed by the variability rule that have an XP spectrum (they have no other spectra). Dotted lines mark 465, 580, 706, 772, 828 and 971 nm. This is a post-hoc comparison, not a test. Figure from the Zenodo record (CC BY 4.0).*
 <!-- END elswr-sections -->
 
+## Companion masses of [Ba/Fe] ≥ +1 dwarfs and subgiants (one record, a population comparison)
+
+One Zenodo record, [10.5281/zenodo.25115951](https://doi.org/10.5281/zenodo.25115951), compares the Gaia DR4
+companion masses (computed under the assumption of a dark companion) of GALAH DR4 dwarfs and subgiants with catalogue
+[Ba/Fe] ≥ +1.0 with those of a matched control taken through the same pipeline, in a pre-registered test. It is a
+population result, not a list of candidate objects, and not a discovery: a Gaia DR4 extension of published DR3
+results. The selection is not validated against independent spectroscopy, so the sample is "GALAH DR4 dwarfs and
+subgiants with catalogue [Ba/Fe] ≥ +1.0", not a validated set of Ba dwarfs, and no companion is individually
+confirmed. The record is one entry of this list; its 99 [Ba/Fe] ≥ +1 systems and 223 controls are not entries. In
+`findings.csv` the entry is one row with `gaia_dr4_source_id` empty; `values.json` holds the population values with
+their sources, and the record's `BaFe_DR4_systems.csv` holds every system.
+
+<!-- BEGIN bafe-sections -->
+### Companion masses of GALAH DR4 [Ba/Fe] >= +1 dwarfs and subgiants with Gaia DR4 astrometric orbits: a matched-control comparison
+
+- **Sample:** 262 GALAH DR4 dwarfs and subgiants with catalogue [Ba/Fe] ≥ +1.0 and 2,620 controls with [Ba/Fe] ≤ +0.2, matched in Teff, log g, [Fe/H], G and parallax before any orbit was read. Gaia DR4 astrometric orbits pass the quality cuts (significance ≥ 5, goodness of fit ≤ 10, orbit-parallax S/N ≥ 10, period ≤ 2,005 d; no double-lined system) for 99 of the [Ba/Fe] ≥ +1 stars (37.8%; 35 subgiants, log g < 4) and 223 controls (8.5%; 109 subgiants), a factor 4.4. The selection, the control matching, the orbit cuts, the mass model and the test were pre-registered before any orbit or companion mass of these stars was read
+- **Result:** the companion masses, computed under the assumption of a dark companion, differ: two-sample Anderson-Darling permutation p < 1e-4 (0 of 10,000 permutations reached the observed value); medians 0.591 and 0.436 Msun. 88 of the 99 masses lie in 0.45-1.0 Msun, consistent with white dwarfs, but 47% of the control masses also lie there; 11 of the 99 are low-mass companions (0.03-0.42 Msun, AMRF class I, mostly eccentric); none exceeds 1.2 Msun, and no system shows a double-lined orbit. The result holds for log g ≥ 4.0 alone (0.585 against 0.399 Msun) and in three bins of primary mass
+- **New:** dated DR4 companion masses of 99 GALAH DR4 [Ba/Fe] ≥ +1 dwarfs and subgiants and 223 matched controls through the identical pipeline, a pre-registered comparison, and the orbit-fraction excess; the record's checks (NASA ADS full text, arXiv, GitHub and Zenodo, 12 December 2026) found no other Gaia DR4 companion-mass study of GALAH dwarfs or subgiants selected on [Ba/Fe]
+- **Not new:** a Gaia DR4 extension of published DR3 results, not a discovery: no new physics (the 0.6 Msun peak and the low eccentricities of Ba-star companions are known) and no confirmed object; Rekhi et al. (2026) and Yamaguchi et al. (2026) measured white-dwarf companions of Ba dwarfs from Gaia DR3 orbits, and Li & Wang (2026) did so for Ba giants with DR4; 31 of the 99 systems already had a DR3 orbit, 4 are in the tables of Rekhi et al. (2026), and 10 are in the GALAH DR4 s-rich catalogue of Escorza et al. (2026); none is in the 486-star GALAH DR4 Ba-star table of Yang et al. (2026); the Gaia DR4 orbits are results of the Gaia Data Processing and Analysis Consortium (DPAC), and the stellar parameters and [Ba/Fe] values are those of the GALAH DR4 catalogue
+- **Caveat:** the selection is not validated: none of the 11 independently published Ba dwarfs inside the parameter window reaches GALAH DR4 [Ba/Fe] ≥ +1.0, and GALAH DR4 [Ba/Fe] differs from high-resolution values by 0.34 dex rms (10 stars) and from GALAH DR3 by up to 0.51 dex, so the sample is "GALAH DR4 dwarfs and subgiants with catalogue [Ba/Fe] ≥ +1.0", not a validated set of Ba dwarfs; no companion is individually confirmed: every mass assumes a dark companion and the GALAH primary mass, and no light test and no radial-velocity follow-up was done; the 0.45-1.0 Msun window is not a white-dwarf test (47% of the controls fall in it too); the orbit cuts leave the test samples less balanced than their parents (log g SMD +0.42, M1 -0.24), and the log g ≥ 4.0 stratum and three M1 bins give the same direction; the Escorza et al. (2026) catalogue was read through the CfA VizieR mirror because CDS was unavailable
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.25115951) · RNAAS: -
+
+| Group | Parents | With orbit | Subgiants | Median M2 (Msun, 95% interval) | M2 in 0.45–1.0 Msun | Max M2 (Msun) | Median e | Median M2, log g ≥ 4.0 (systems) |
+|---|---|---|---|---|---|---|---|---|
+| [Ba/Fe] ≥ +1 | 262 | 99 (37.8%) | 35 | 0.591 (0.582–0.600) | 88 | 0.751 | 0.09 | 0.585 (64) |
+| control | 2,620 | 223 (8.5%) | 109 | 0.436 (0.407–0.458) | 105 (47%) | 0.965 | 0.32 | 0.399 (114) |
+
+Values as the record prints them (the two groups of the pre-registered test). Parents: the GALAH DR4 stars of each group before any orbit was read; with orbit: those whose Gaia DR4 astrometric orbit passes the cuts; M2: companion mass (posterior median per star, dark-companion assumption, GALAH M1); e: orbital eccentricity. The record's `BaFe_DR4_systems.csv` gives every system's identifiers, GALAH parameters, Gaia DR4 orbit elements, companion masses and flags; its systems are not entries of this list.
+
+<img src="figures/fig_bafe.png" width="600" alt="Companion-mass distributions of the [Ba/Fe] >= +1 systems and the matched controls">
+
+*Figure 1 of the note: Companion masses (posterior medians, dark-companion assumption) of the 99 GALAH DR4 [Ba/Fe] ≥ +1 dwarfs and subgiants (blue) and the 223 matched controls (orange) with Gaia DR4 astrometric orbits, as the fraction of each group per 0.05 M⊙ bin. Shaded: 0.45–1.0 M⊙. Dashed: the group medians. One control lies at 0.965 M⊙. Figure from the Zenodo record (CC BY 4.0).*
+<!-- END bafe-sections -->
+
 ## Status
 
 Each entry has one status: **candidate** (Zenodo record published), **submitted** (note submitted to Research Notes
@@ -724,5 +760,6 @@ temperature (Buder et al. 2025), which keeps its provider's terms. The V2874 Cyg
 values derived in part from ASAS-SN photometry, which keeps its provider's terms. The RV-companion entry quotes TOI
 and TIC identifiers and TOI periods from the ExoFOP TOI table; TESS data (MAST) and ExoFOP values keep their
 providers' terms. The Wolf-Rayet candidates entry quotes infrared flags from 2MASS and AllWISE photometry and a
-Swift LSXPS X-ray match, which keep their providers' terms. Data from other surveys named in the
+Swift LSXPS X-ray match, which keep their providers' terms. The [Ba/Fe] companion-mass entry quotes GALAH DR4
+values (Buder et al. 2025), which keep the GALAH terms. Data from other surveys named in the
 dark-companion re-fit entries (for example the archival spectra in the HD 220798 caveat) keep their providers' terms.

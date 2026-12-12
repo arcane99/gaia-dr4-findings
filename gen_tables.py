@@ -92,6 +92,14 @@ ELSWR_xp_wc_comparison.png (Figure 1 of the note, copied unchanged). Online, eve
 candidate's position, G, label, P_WR and flag as the description prints them, and the side-list ids are checked
 against the record's published description.
 
+The [Ba/Fe] companion-mass record (record 25115951, BAFE below) is a population result: 99 GALAH DR4 dwarfs and
+subgiants with catalogue [Ba/Fe] >= +1.0 against 223 matched controls. It is ONE entry of this list, and its systems
+are not entries. It holds loose files too (FILE_RECORDS, md5 pinned): BaFe_DR4_systems.csv (the group counts, medians,
+mass windows, eccentricities, overlaps and the low-mass rows are computed from it), README.md, the note PDF (the quoted
+sentences, Table 1 row by row and the Figure 1 caption, with pdftotext, with --render-pdf-figures) and
+BaFe_DR4_m2_distributions.png (Figure 1 of the note, copied unchanged). Online, every quoted description phrase is
+checked against the record's published description.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
@@ -110,6 +118,7 @@ import json
 import math
 import re
 import shutil
+import statistics
 import subprocess
 import sys
 import urllib.request
@@ -200,6 +209,12 @@ FILE_RECORDS = {
         "ELSWR_note.pdf": "bae81c1eb37ad0a7931f5c7f0b693a9e",
         "ELSWR_xp_wc_comparison.png": "be80056b5bdf6fc3fe1b9c0f705c764f",
     }},
+    "bafe": {"record": "25115951", "files": {
+        "README.md": "e48f9d0e2b3e556c0e506b62158b77d4",
+        "BaFe_DR4_systems.csv": "54bdca130dbeb99a1135cd9510d56585",
+        "BaFe_DR4_note.pdf": "1818a5642d5ff0303c51dbd62b0d9685",
+        "BaFe_DR4_m2_distributions.png": "1bbca5942758b1bab15350c5093ddd74",
+    }},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -230,6 +245,7 @@ STATUS = {
     "rvephadd": ("candidate", "", "", "none"),
     "rvephadd2": ("candidate", "", "", "none"),
     "elswr": ("candidate", "", "", "none"),
+    "bafe": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
@@ -258,7 +274,9 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  # 24988002 went live 2026-12-08 22:07 UTC.
                  "rvephadd2": "2026-12-08",
                  # 25104359 went live 2026-12-11 20:07 UTC.
-                 "elswr": "2026-12-11"}
+                 "elswr": "2026-12-11",
+                 # 25115951 went live 2026-12-12 07:57 UTC.
+                 "bafe": "2026-12-12"}
 
 # Errata published in a record's description (Zenodo), quoted on that entry: the note shown, and the phrases of the
 # published description it rests on (checked online).
@@ -1935,6 +1953,183 @@ ELSWR = {
               "precision, with the notes of each candidate.",
 }
 ELSWR_KIND = "unconfirmed Wolf-Rayet star candidates"
+
+
+# ---------------------------------------------------------------- [Ba/Fe] companion masses (one record, a population)
+# Record 25115951 compares the Gaia DR4 companion masses (dark-companion assumption) of GALAH DR4 dwarfs and subgiants
+# with catalogue [Ba/Fe] >= +1.0 with those of matched controls, in a pre-registered test. It is a population result,
+# not a list of candidate objects: it is ONE entry of this list, and its 99 + 223 systems (BaFe_DR4_systems.csv) are not
+# entries. The record's wording is kept: "[Ba/Fe] >= +1 stars", not a validated set of Ba dwarfs, and not a discovery.
+# The group counts, medians, mass windows, eccentricities, overlaps and the low-mass rows (the note's Table 1) are
+# computed from the CSV; the parent counts and the 95% intervals of the medians are fixed text below. Every phrase is
+# checked against the record's README and, with --render-pdf-figures, the note's text and, when run online, its
+# published description.
+BAFE = {
+    "key": "bafe", "block": "bafe-sections",
+    "title": "Companion masses of GALAH DR4 [Ba/Fe] >= +1 dwarfs and subgiants with Gaia DR4 astrometric orbits: a "
+             "matched-control comparison",
+    "csv": "BaFe_DR4_systems.csv", "pdf": "BaFe_DR4_note.pdf",
+    "groups": {"b": "bafe_ge_1", "c": "control"},
+    "parents": {"b": "262", "c": "2,620"},
+    "window": "0.45-1.00", "low": "<0.45", "max_m2_msun": "1.2", "max_period_d": "2005",
+    # the 95% intervals of the two medians, as the note prints them
+    "ci": {"b": "0.582–0.600", "c": "0.407–0.458"},
+    "figure": {"name": "fig_bafe.png", "file": "BaFe_DR4_m2_distributions.png", "max_kb": 400},
+    "anchors": [
+        "I selected {par_b} GALAH DR4 dwarfs and subgiants with catalogue [Ba/Fe] >= +1.0 and {par_c} controls with "
+        "[Ba/Fe] <= +0.2, matched in Teff, log g, [Fe/H], G and parallax before any orbit was read. Gaia DR4 astrometric "
+        "orbits pass the quality cuts for {n_b} of the [Ba/Fe] >= +1 stars ({frac_b}%) and {n_c} controls ({frac_c}%).",
+        "the dark-assumption companion masses differ: p < 1e-4 (0 of 10,000 permutations reached the observed value), "
+        "median {med_b} against {med_c} Msun.",
+        "{win_b} of the {n_b} masses lie in 0.45-1.0 Msun, consistent with white dwarfs, but so do {win_c_pct}% of the "
+        "control masses, and {low_b} of the {n_b} are low-mass companions (AMRF class I). None exceeds 1.2 Msun. This "
+        "is a Gaia DR4 extension of the DR3 results of Rekhi et al. (2026) and Yamaguchi et al. (2026).",
+        "Not a validated sample of Ba dwarfs. The selection-truth floor failed: none of the 11 independently published "
+        "Ba dwarfs inside the parameter window reaches GALAH DR4 [Ba/Fe] >= +1.0, and GALAH DR4 [Ba/Fe] differs from "
+        "high-resolution values by 0.34 dex rms (10 stars). The sample is \"GALAH DR4 dwarfs and subgiants with "
+        "catalogue [Ba/Fe] >= +1.0\".",
+        "Not confirmed white-dwarf companions. Every mass assumes a dark companion and the GALAH primary mass; no light "
+        "test and no radial-velocity follow-up was done. The 0.45-1.0 Msun window is not a white-dwarf test: "
+        "{win_c_pct}% of the controls fall in it too.",
+        "Not a discovery. The 0.6 Msun peak and the low eccentricities of Ba-star companions are known; this is a dated "
+        "DR4 table with a matched control.",
+        "| `BaFe_DR4_systems.csv` | the {n_b} [Ba/Fe] >= +1 systems and {n_c} matched controls:",
+        "DR3 and DR4 ids differ for {iddiff_b} [Ba/Fe] >= +1 systems and {iddiff_c} controls",
+        "After the cuts (significance >= 5, goodness of fit <= 10, orbit-parallax S/N >= 10, period <= 2,005 d) and "
+        "the double-lined veto (none vetoed): {n_b} / {n_c}, the test samples.",
+        "The orbit cuts leave the test samples less balanced than their parents (log g SMD +0.42, M1 -0.24). The "
+        "log g >= 4.0 stratum and three M1 bins give the same direction (the note, Section 4).",
+        "{dr3_b} of the {n_b} systems already had a Gaia DR3 orbit; {rekhi_b} are in the tables of Rekhi et al. 2026. "
+        "{esc_b} are in the s-rich catalogue of Escorza et al. 2026 ({esc_c} controls).",
+        "Gaia values (identifiers, orbit elements, parallaxes, photometry): (c) ESA/Gaia/DPAC, CC BY-NC 3.0 IGO; they "
+        "are not covered by CC BY 4.0. GALAH DR4 values keep the GALAH terms.",
+    ],
+    "pdf_phrases": [
+        "Gaia DR4 astrometric orbits pass the quality cuts for {n_b} of the [Ba/Fe] ≥ +1 stars ({frac_b}%) and {n_c} "
+        "controls ({frac_c}%).",
+        "No companion is individually confirmed.",
+        "The selection, the control matching, the orbit cuts, the mass model and the test were pre-registered: "
+        "committed to the author’s version control on 12 December 2026, before any orbit or companion mass of these "
+        "stars was read.",
+        "This leaves {n_b} [Ba/Fe] ≥ +1 systems ({sg_b} subgiants, log g < 4) and {n_c} controls ({sg_c} subgiants).",
+        "The sample is “GALAH DR4 dwarfs and subgiants with catalogue [Ba/Fe] ≥ +1.0”, not a validated set of Ba "
+        "dwarfs;",
+        "Orbit fraction. {n_b} of {par_b} [Ba/Fe] ≥ +1 stars ({frac_b}%) have an orbit passing the cuts, against {n_c} "
+        "of {par_c} controls ({frac_c}%): a factor {fac}",
+        "The medians are {med_b} (95% interval {ci_b}) and {med_c} ({ci_c}) M⊙ (Figure 1).",
+        "maximum {max_b} M⊙). {win_b} of the {n_b} lie in 0.45–1.0 M⊙,",
+        "but {win_c} of the {n_c} controls ({win_c_pct}%) also do, so the window alone is not a white-dwarf test. The "
+        "other {low_b} ({low_min}–{low_max} M⊙; Table 1) are all AMRF class I, most of them eccentric (e = "
+        "{low_e_min}–{low_e_max}): ordinary low-mass companions, or stars whose high [Ba/Fe] is not from mass transfer.",
+        "The [Ba/Fe] ≥ +1 orbits are rounder (median e {e_b} against {e_c}; e < 0.2 for {round_b}% against "
+        "{round_c}%).",
+        "For log g ≥ 4.0 alone the medians are {lg_med_b} ({lg_b} systems) and {lg_med_c} ({lg_c}), p = 5×10-4, the "
+        "floor of 2,000 permutations.",
+        "{dr3_b} of the {n_b} systems already had a DR3 orbit; {rekhi_b} are in the tables of P. Rekhi et al. (2026)",
+        "{esc_b} of the {n_b} [Ba/Fe] ≥ +1 systems are in the 1,059-star “s-rich catalogue” of A. Escorza et al. "
+        "(2026) ({esc_low_b} of them among the {low_b} low-mass systems), and {esc_c} of the controls;",
+        "0 of the {n_b} [Ba/Fe] ≥ +1 systems and 0 of the {n_c} controls are in the 486-star table of G. Yang et al. "
+        "(2026)",
+        "What the note adds: dated DR4 companion masses of {n_b} GALAH DR4 [Ba/Fe] ≥ +1 dwarfs and subgiants and {n_c} "
+        "matched controls through the identical pipeline, a pre-registered comparison, and the orbit-fraction excess.",
+        "It adds no new physics (the 0.6 M⊙ peak and the low eccentricities are known) and no confirmed object.",
+        "Gaia values are © ESA/Gaia/DPAC under CC BY-NC 3.0 IGO and are not covered by CC BY 4.0; GALAH values keep the "
+        "GALAH terms.",
+        "Figure 1. {caption}",
+    ],
+    # the note's Table 1 header (pdftotext); its rows are added by build_bafe()
+    "table1_head": "Table 1. The {low_b} [Ba/Fe] ≥ +1 systems with M2 < 0.45 M⊙, all AMRF class I. M2, M1 in M⊙; P "
+                   "in days; E: in the catalogue of A. Escorza et al. (2026). Gaia DR3 source_id M2 M1 P e log g "
+                   "[Ba/Fe] AMRF E",
+    "caption": "Companion masses (posterior medians, dark-companion assumption) of the {n_b} GALAH DR4 [Ba/Fe] ≥ +1 "
+               "dwarfs and subgiants (blue) and the {n_c} matched controls (orange) with Gaia DR4 astrometric orbits, "
+               "as the fraction of each group per 0.05 M⊙ bin. Shaded: 0.45–1.0 M⊙. Dashed: the group medians. One "
+               "control lies at {max_c} M⊙.",
+    "desc_phrases": [
+        "Companion masses from Gaia DR4 astrometric orbits for GALAH DR4 dwarfs and subgiants with catalogue [Ba/Fe] "
+        ">= +1.0, compared with a matched control through the same pipeline in a pre-registered test: a Gaia DR4 "
+        "extension of published DR3 results, not a discovery.",
+        "Gaia DR4 astrometric orbits pass the quality cuts for {n_b} of the [Ba/Fe] >= +1 stars ({frac_b}%) and {n_c} "
+        "controls ({frac_c}%), a factor {fac}.",
+        "The companion masses, computed under the assumption of a dark companion, differ: two-sample Anderson-Darling "
+        "permutation p < 1e-4 (0 of 10,000 permutations reached the observed value). The medians are {med_b} and "
+        "{med_c} Msun.",
+        "{win_b} of the {n_b} masses lie in 0.45-1.0 Msun, consistent with white dwarfs, but {win_c_pct}% of the "
+        "control masses also lie there.",
+        "{low_b} of the {n_b} are low-mass companions ({low_min}-{low_max} Msun, AMRF class I, mostly eccentric).",
+        "None exceeds 1.2 Msun; no system shows a double-lined orbit.",
+        "The result holds for log g >= 4.0 alone ({lg_med_b} against {lg_med_c} Msun) and in three bins of primary "
+        "mass.",
+        "The selection is not validated. None of the 11 independently published Ba dwarfs inside the parameter window "
+        "reaches GALAH DR4 [Ba/Fe] >= +1.0. GALAH DR4 [Ba/Fe] differs from high-resolution values by 0.34 dex rms (10 "
+        "stars), and from GALAH DR3 by up to 0.51 dex. The sample is \"GALAH DR4 dwarfs and subgiants with catalogue "
+        "[Ba/Fe] >= +1.0\", not a validated set of Ba dwarfs.",
+        "No companion is individually confirmed. Every mass assumes a dark companion and the GALAH primary mass; no "
+        "light test and no radial-velocity follow-up was done.",
+        "Incremental. Rekhi et al. (2026) and Yamaguchi et al. (2026) measured white-dwarf companions of Ba dwarfs from "
+        "Gaia DR3 orbits; Li & Wang (2026) did so for Ba giants with DR4. {dr3_b} of the {n_b} systems already had a "
+        "DR3 orbit, {rekhi_b} are in the tables of Rekhi et al., and {esc_b} are in the GALAH DR4 s-rich catalogue of "
+        "Escorza et al. (2026), read through the CfA VizieR mirror because CDS was unavailable. None is in the "
+        "486-star GALAH DR4 Ba-star table of Yang et al. (2026, arXiv:2602.21014).",
+        "Final re-check, 12 December 2026, 07:31-07:32 UTC (NASA ADS full text, arXiv, GitHub and Zenodo, once each; "
+        "positive controls passed for the first three): no other Gaia DR4 companion-mass study of GALAH dwarfs or "
+        "subgiants selected on [Ba/Fe] found.",
+        "Gaia values are (c) ESA/Gaia/DPAC under CC BY-NC 3.0 IGO and are not covered by CC BY 4.0. GALAH DR4 values "
+        "keep the GALAH terms.",
+    ],
+    # The entry's text: the record's sentences above, in the third person.
+    "sample": "{par_b} GALAH DR4 dwarfs and subgiants with catalogue [Ba/Fe] >= +1.0 and {par_c} controls with [Ba/Fe] "
+              "<= +0.2, matched in Teff, log g, [Fe/H], G and parallax before any orbit was read. Gaia DR4 astrometric "
+              "orbits pass the quality cuts (significance >= 5, goodness of fit <= 10, orbit-parallax S/N >= 10, "
+              "period <= 2,005 d; no double-lined system) for {n_b} of the [Ba/Fe] >= +1 stars ({frac_b}%; {sg_b} "
+              "subgiants, log g < 4) and {n_c} controls ({frac_c}%; {sg_c} subgiants), a factor {fac}. The selection, "
+              "the control matching, the orbit cuts, the mass model and the test were pre-registered before any orbit "
+              "or companion mass of these stars was read",
+    "result": "the companion masses, computed under the assumption of a dark companion, differ: two-sample "
+              "Anderson-Darling permutation p < 1e-4 (0 of 10,000 permutations reached the observed value); medians "
+              "{med_b} and {med_c} Msun. {win_b} of the {n_b} masses lie in 0.45-1.0 Msun, consistent with white "
+              "dwarfs, but {win_c_pct}% of the control masses also lie there; {low_b} of the {n_b} are low-mass "
+              "companions ({low_min}-{low_max} Msun, AMRF class I, mostly eccentric); none exceeds 1.2 Msun, and no "
+              "system shows a double-lined orbit. The result holds for log g >= 4.0 alone ({lg_med_b} against "
+              "{lg_med_c} Msun) and in three bins of primary mass",
+    "new": "dated DR4 companion masses of {n_b} GALAH DR4 [Ba/Fe] >= +1 dwarfs and subgiants and {n_c} matched controls "
+           "through the identical pipeline, a pre-registered comparison, and the orbit-fraction excess; the record's "
+           "checks (NASA ADS full text, arXiv, GitHub and Zenodo, 12 December 2026) found no other Gaia DR4 "
+           "companion-mass study of GALAH dwarfs or subgiants selected on [Ba/Fe]",
+    "not_new": "a Gaia DR4 extension of published DR3 results, not a discovery: no new physics (the 0.6 Msun peak and "
+               "the low eccentricities of Ba-star companions are known) and no confirmed object; Rekhi et al. (2026) "
+               "and Yamaguchi et al. (2026) measured white-dwarf companions of Ba dwarfs from Gaia DR3 orbits, and Li "
+               "& Wang (2026) did so for Ba giants with DR4; {dr3_b} of the {n_b} systems already had a DR3 orbit, "
+               "{rekhi_b} are in the tables of Rekhi et al. (2026), and {esc_b} are in the GALAH DR4 s-rich catalogue "
+               "of Escorza et al. (2026); none is in the 486-star GALAH DR4 Ba-star table of Yang et al. (2026); the "
+               "Gaia DR4 orbits are results of the Gaia Data Processing and Analysis Consortium (DPAC), and the "
+               "stellar parameters and [Ba/Fe] values are those of the GALAH DR4 catalogue",
+    "caveat": "the selection is not validated: none of the 11 independently published Ba dwarfs inside the parameter "
+              "window reaches GALAH DR4 [Ba/Fe] >= +1.0, and GALAH DR4 [Ba/Fe] differs from high-resolution values by "
+              "0.34 dex rms (10 stars) and from GALAH DR3 by up to 0.51 dex, so the sample is \"GALAH DR4 dwarfs and "
+              "subgiants with catalogue [Ba/Fe] >= +1.0\", not a validated set of Ba dwarfs; no companion is "
+              "individually confirmed: every mass assumes a dark companion and the GALAH primary mass, and no light "
+              "test and no radial-velocity follow-up was done; the 0.45-1.0 Msun window is not a white-dwarf test "
+              "({win_c_pct}% of the controls fall in it too); the orbit cuts leave the test samples less balanced than "
+              "their parents (log g SMD +0.42, M1 -0.24), and the log g >= 4.0 stratum and three M1 bins give the "
+              "same direction; the Escorza et al. (2026) catalogue was read through the CfA VizieR mirror because CDS "
+              "was unavailable",
+    "object": "{n_b} GALAH DR4 dwarfs and subgiants with catalogue [Ba/Fe] >= +1.0 and {n_c} matched controls with Gaia "
+              "DR4 astrometric orbits (a population comparison; the systems are not entries)",
+    "summary": "a population result, not a list of candidates: the Gaia DR4 companion masses (dark-companion "
+               "assumption) of {n_b} GALAH DR4 dwarfs and subgiants with catalogue [Ba/Fe] >= +1.0 differ from those "
+               "of {n_c} matched controls in a pre-registered test (Anderson-Darling permutation p < 1e-4; medians "
+               "{med_b} and {med_c} Msun); a Gaia DR4 extension of published DR3 results, not a discovery; the "
+               "selection is not validated, and no companion is individually confirmed",
+    "what": "population result: Gaia DR4 companion masses of GALAH DR4 [Ba/Fe] >= +1 dwarfs and subgiants against "
+            "matched controls; not a discovery",
+    "legend": "Values as the record prints them (the two groups of the pre-registered test). Parents: the GALAH DR4 "
+              "stars of each group before any orbit was read; with orbit: those whose Gaia DR4 astrometric orbit "
+              "passes the cuts; M2: companion mass (posterior median per star, dark-companion assumption, GALAH M1); "
+              "e: orbital eccentricity. The record's `{csv}` gives every system's identifiers, GALAH parameters, Gaia "
+              "DR4 orbit elements, companion masses and flags; its systems are not entries of this list.",
+}
+BAFE_KIND = "population result: companion masses of a selected sample against matched controls"
 # RVEPH_candidates.csv columns kept per TOI in values.json
 RVEPH_COLS = ["tier", "class", "toi", "toi_full", "tic_id", "gaia_dr4_source_id", "gaia_dr3_source_id",
               "tfopwg_disposition", "P_d", "T0_BJD", "best_period", "G_mag", "n_epochs", "noise_cell", "K_kms",
@@ -2591,6 +2786,8 @@ def build(pkgs, write_figures=True, recs=None, render=False):
         entries.append(build_rvephadd2(recs[RVEPHADD2["key"]], render))
     if recs and ELSWR["key"] in recs:  # went live after the second RV-companion addendum
         entries.append(build_elswr(recs[ELSWR["key"]], render))
+    if recs and BAFE["key"] in recs:  # went live after the Wolf-Rayet candidates record
+        entries.append(build_bafe(recs[BAFE["key"]], render))
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
@@ -3519,6 +3716,143 @@ def build_elswr(rec, render):
     }
 
 
+def build_bafe(rec, render):
+    """The one entry of the [Ba/Fe] companion-mass record: a population comparison; its systems are not entries."""
+    spec = BAFE
+    key = spec["key"]
+    rows = list(csv.DictReader(io.StringIO(rec.text(spec["csv"]))))
+    grp = {k: [r for r in rows if r["group"] == g] for k, g in spec["groups"].items()}
+    if sum(len(v) for v in grp.values()) != len(rows):
+        die("%s: a row of %s is in no group %s" % (key, spec["csv"], list(spec["groups"].values())))
+    for k, rs in grp.items():
+        ids = [r["gaia_dr4_source_id"] for r in rs]
+        if len(set(ids)) != len(ids):
+            die("%s: a source_id is repeated in group %s" % (key, spec["groups"][k]))
+        for r in rs:
+            if r["m2_range"] not in (spec["window"], spec["low"]):
+                die("%s: %s has mass range %r" % (key, r["gaia_dr4_source_id"], r["m2_range"]))
+            if (r["m2_range"] == spec["low"]) != (Decimal(r["m2_p50_msun"]) < Decimal("0.45")):
+                die("%s: %s: the mass range does not match M2" % (key, r["gaia_dr4_source_id"]))
+            if Decimal(r["m2_p50_msun"]) >= Decimal(spec["max_m2_msun"]):
+                die("%s: %s has M2 >= %s Msun" % (key, r["gaia_dr4_source_id"], spec["max_m2_msun"]))
+            if Decimal(r["period_d"]) > Decimal(spec["max_period_d"]):
+                die("%s: %s has P > %s d" % (key, r["gaia_dr4_source_id"], spec["max_period_d"]))
+            if (r["subgiant"] == "True") != (Decimal(r["logg"]) < 4):
+                die("%s: %s: the subgiant flag is not log g < 4" % (key, r["gaia_dr4_source_id"]))
+    if set(r["gaia_dr4_source_id"] for r in grp["b"]) & set(r["gaia_dr4_source_id"] for r in grp["c"]):
+        die("%s: a system is in both groups" % key)
+
+    def med(xs, dp):
+        return rnd(str(statistics.median(Decimal(x) for x in xs)), dp)
+
+    def pct(n, d):
+        return rnd(str(Decimal(n) * 100 / Decimal(d)), 0)
+
+    def count(rs, col, val="True"):
+        return sum(r[col] == val for r in rs)
+    par = {k: int(v.replace(",", "")) for k, v in spec["parents"].items()}
+    frac = {k: Decimal(len(grp[k])) * 100 / par[k] for k in grp}
+    low = sorted((r for r in grp["b"] if r["m2_range"] == spec["low"]), key=lambda r: Decimal(r["m2_p50_msun"]))
+    if any(r["amrf_class"] != "I" for r in low):
+        die("%s: a low-mass [Ba/Fe] >= +1 system is not AMRF class I" % key)
+    lg = {k: [r for r in grp[k] if Decimal(r["logg"]) >= 4] for k in grp}
+    vals = {"csv": spec["csv"]}
+    for k in grp:
+        rs = grp[k]
+        vals.update({
+            "n_" + k: str(len(rs)), "par_" + k: spec["parents"][k], "frac_" + k: rnd(str(frac[k]), 1),
+            "sg_" + k: str(count(rs, "subgiant")),
+            "med_" + k: med([r["m2_p50_msun"] for r in rs], 3), "ci_" + k: spec["ci"][k],
+            "max_" + k: rnd(max((r["m2_p50_msun"] for r in rs), key=Decimal), 3),
+            "win_" + k: str(count(rs, "m2_range", spec["window"])),
+            "e_" + k: med([r["eccentricity"] for r in rs], 2),
+            "round_" + k: pct(sum(Decimal(r["eccentricity"]) < Decimal("0.2") for r in rs), len(rs)),
+            "lg_" + k: str(len(lg[k])), "lg_med_" + k: med([r["m2_p50_msun"] for r in lg[k]], 3),
+            "dr3_" + k: str(count(rs, "dr3_nss_orbit")), "rekhi_" + k: str(count(rs, "in_rekhi2026")),
+            "esc_" + k: str(count(rs, "in_escorza2026")), "yang_" + k: str(count(rs, "in_yang2026")),
+            "iddiff_" + k: str(sum(r["gaia_dr3_source_id"] != r["gaia_dr4_source_id"] for r in rs)),
+        })
+    if vals["yang_b"] != "0" or vals["yang_c"] != "0":
+        die("%s: a system is in the table of Yang et al. (2026)" % key)
+    vals.update({
+        "fac": rnd(str(frac["b"] / frac["c"]), 1), "win_c_pct": pct(vals["win_c"], vals["n_c"]),
+        "low_b": str(len(low)), "low_min": rnd(low[0]["m2_p50_msun"], 2), "low_max": rnd(low[-1]["m2_p50_msun"], 2),
+        "low_e_min": rnd(min((r["eccentricity"] for r in low), key=Decimal), 2),
+        "low_e_max": rnd(max((r["eccentricity"] for r in low), key=Decimal), 2),
+        "esc_low_b": str(count(low, "in_escorza2026")),
+    })
+    vals["caption"] = re.sub(r"\{(\w+)\}", lambda mm: vals[mm.group(1)], spec["caption"])
+
+    def fill(t):
+        return re.sub(r"\{(\w+)\}", lambda mm: vals[mm.group(1)], t)
+    title = fill(spec["title"])
+    if rec.title is not None and rec.title != title:
+        die("%s: the record's title is %r, not %r" % (key, rec.title, title))
+    for t in spec["anchors"]:
+        if flat(fill(t)) not in rec.flat["README.md"]:
+            die("%s: phrase not in the published README.md: %r" % (key, fill(t)))
+    if rec.description is not None:
+        for p in spec["desc_phrases"]:
+            if flat(fill(p)) not in rec.description:
+                die("%s: phrase not in the published description: %r" % (key, fill(p)))
+
+    # the note's Table 1 (the low-mass [Ba/Fe] >= +1 systems) as pdftotext reads it: its header, then its rows. The
+    # note's table code formats its cells with binary-float "%.Nf" (M1 0.835 prints as 0.83), so they are formatted
+    # the same way here, not rounded half up.
+    def f(s, dp):
+        return "%.*f" % (dp, float(s))
+    table1 = " ".join([fill(spec["table1_head"])] + [" ".join(
+        [r["gaia_dr3_source_id"], f(r["m2_p50_msun"], 2), f(r["m1_galah_msun"], 2), f(r["period_d"], 0),
+         f(r["eccentricity"], 2), f(r["logg"], 2), f(r["ba_fe"], 2), r["amrf_class"]]
+        + (["yes"] if r["in_escorza2026"] == "True" else [])) for r in low])
+    checked = pdf_phrases(rec, spec["pdf"], [fill(p) for p in spec["pdf_phrases"]] + [table1], {}, render)
+
+    fs = spec["figure"]
+    fig = rec.path(fs["file"]).read_bytes()
+    if len(fig) > fs["max_kb"] * 1024:
+        die("%s: figure over %d KB" % (key, fs["max_kb"]))
+    fig_out = HERE / "figures" / fs["name"]
+    fig_out.parent.mkdir(exist_ok=True)
+    fig_out.write_bytes(fig)
+
+    def readme(t):
+        return typo(fill(t)).replace("<= ", "≤ ")
+    groups = []
+    for k, name in (("b", "[Ba/Fe] ≥ +1"), ("c", "control")):
+        groups.append({
+            "group": name, "csv_group": spec["groups"][k], "parents": vals["par_" + k],
+            "with_orbit": "%s (%s%%)" % (vals["n_" + k], vals["frac_" + k]), "subgiants": vals["sg_" + k],
+            "median_m2_msun": "%s (%s)" % (vals["med_" + k], vals["ci_" + k]),
+            "in_window": vals["win_" + k] + (" (%s%%)" % vals["win_c_pct"] if k == "c" else ""),
+            "max_m2_msun": vals["max_" + k], "median_e": vals["e_" + k],
+            "median_m2_logg_ge_4_msun": "%s (%s)" % (vals["lg_med_" + k], vals["lg_" + k])})
+    st = STATUS[key]
+    return {
+        "id": key, "kind": BAFE_KIND, "bafe": True, "name": title,
+        "object": fill(spec["object"]), "gaia_dr4_source_id": "",
+        "summary": fill(spec["summary"]), "what": readme(spec["what"]),
+        "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[key],
+        "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+        "aliases": [], "n_systems": len(grp["b"]), "n_controls": len(grp["c"]),
+        "systems_text": readme(spec["sample"]), "result": readme(spec["result"]), "new": readme(spec["new"]),
+        "earlier_mentions": readme(spec["not_new"]), "main_caveat": readme(spec["caveat"]),
+        "legend": fill(spec["legend"]), "groups": groups,
+        "figure": "figures/" + fig_out.name, "figure_sha256": sha256(fig), "figure_bytes": len(fig),
+        "figure_source": rec.src(fs["file"]) + " (Figure 1 of the note, copied unchanged)",
+        "caption": vals["caption"],
+        "values": {k: v for k, v in vals.items() if k not in ("csv", "caption")},
+        "sources": {"values": "%s (column group: %s; counts, medians, mass windows, eccentricities and overlaps "
+                              "computed from it; the parent counts and the 95%% intervals of the medians are fixed "
+                              "text in gen_tables.py BAFE; %s)" % (
+                        rec.src(spec["csv"]), " and ".join(spec["groups"].values()),
+                        "all checked against the note's text, and its Table 1 row by row, with pdftotext in this run"
+                        if checked else "checked with pdftotext only with --render-pdf-figures"),
+                    "text": "the record's published description (phrases in gen_tables.py BAFE; %s) and %s" % (
+                        "checked against the Zenodo API in this run" if rec.description is not None else
+                        "checked only when run online", rec.src("README.md"))},
+    }
+
+
 # ---------------------------------------------------------------- render
 def papers(e):
     parts = ["[Zenodo](https://doi.org/%s)" % e["zenodo_doi"]]
@@ -3553,7 +3887,8 @@ def slug(heading):
 
 
 def heading(e):
-    if e.get("etv") or e.get("e17") or e.get("rveph") or e.get("rvephadd") or e.get("rvephadd2") or e.get("elswr"):
+    if e.get("etv") or e.get("e17") or e.get("rveph") or e.get("rvephadd") or e.get("rvephadd2") or e.get("elswr") \
+            or e.get("bafe"):
         return e["name"]
     if e.get("dcn") and e["name"]:
         return "%s: Gaia DR4 %s" % (e["name"], e["gaia_dr4_source_id"])
@@ -3603,6 +3938,10 @@ def render_blocks(entries):
             what = e["what"]
             obj = "[%d candidates (primary %d, secondary %d)](#%s)" % (
                 e["n_candidates"], e["n_primary"], e["n_secondary"], slug(heading(e)))
+        elif e.get("bafe"):
+            what = e["what"]
+            obj = "[population: %d systems, %d matched controls](#%s)" % (
+                e["n_systems"], e["n_controls"], slug(heading(e)))
         elif e in dcn:
             what = "dark companion%s, %s Msun, %s d" % (
                 " (secondary list)" if e["note_table"] == DCN_TABLE["new_lower"] else "",
@@ -3923,6 +4262,30 @@ def render_blocks(entries):
             "*Figure 1 of the note: %s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
         ]))
     b[ELSWR["block"]] = (NL + NL).join(out)
+
+    out = []
+    for e in (x for x in entries if x.get("bafe")):
+        out.append(NL.join([
+            "### " + heading(e), "",
+            "- **Sample:** %s" % e["systems_text"],
+            "- **Result:** %s" % e["result"],
+            "- **New:** %s" % e["new"],
+            "- **Not new:** %s" % e["earlier_mentions"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+            "",
+            table(["Group", "Parents", "With orbit", "Subgiants", "Median M2 (Msun, 95% interval)",
+                   "M2 in 0.45–1.0 Msun", "Max M2 (Msun)", "Median e", "Median M2, log g ≥ 4.0 (systems)"],
+                  [[g["group"], g["parents"], g["with_orbit"], g["subgiants"], g["median_m2_msun"], g["in_window"],
+                    g["max_m2_msun"], g["median_e"], g["median_m2_logg_ge_4_msun"]] for g in e["groups"]]),
+            "",
+            e["legend"], "",
+            '<img src="%s" width="600" alt="Companion-mass distributions of the [Ba/Fe] >= +1 systems and the matched '
+            'controls">' % e["figure"], "",
+            "*Figure 1 of the note: %s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
+        ]))
+    b[BAFE["block"]] = (NL + NL).join(out)
     return b
 
 
@@ -3978,6 +4341,8 @@ CSV_COLUMNS = [
     # TOI in the record's order, separated by "; "; the per-TOI values are in values.json and the README.
     # The Wolf-Rayet candidates entry (record 25104359) uses gaia_dr4_source_id and tiers too: its candidates and
     # their list (primary or secondary), one per candidate in the record's order.
+    # The [Ba/Fe] companion-mass entry (record 25115951) is a population result: one row with gaia_dr4_source_id
+    # empty; its systems are in the record's BaFe_DR4_systems.csv and are not entries.
     "tic_ids", "tiers",
     # errata published in a record's description (added 9 December 2026 for the two RV-companion records; appended so
     # earlier columns keep their places)

@@ -29,6 +29,8 @@ keywords:
   - transiting exoplanet candidate
   - Wolf-Rayet star
   - emission-line star
+  - barium star
+  - GALAH DR4
 references:
   - type: data
     title: "Gaia DR4 3798169910636154368: data and code for a candidate 1.4 solar-mass dark companion (RNAAS note)"
@@ -206,3 +208,14 @@ references:
     publisher:
       name: Zenodo
     url: "https://doi.org/10.5281/zenodo.25104359"
+  - type: data
+    title: "Companion masses of GALAH DR4 [Ba/Fe] >= +1 dwarfs and subgiants with Gaia DR4 astrometric orbits: a matched-control comparison"
+    authors:
+      - family-names: Badul
+        given-names: Adhir
+    doi: 10.5281/zenodo.25115951
+    date-released: 2026-12-12
+    year: 2026
+    publisher:
+      name: Zenodo
+    url: "https://doi.org/10.5281/zenodo.25115951"
