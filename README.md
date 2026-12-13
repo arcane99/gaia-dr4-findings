@@ -30,6 +30,7 @@ predictions and population results, not confirmed discoveries**: read each recor
 | 21 | [3288629868407461888](#gaia-dr4-epoch-radial-velocities-at-tess-ephemerides-addendum-ii-toi-789101-has-a-companion-at-or-above-the-hydrogen-burning-boundary) | TOI-7891.01: RV companion at or above the hydrogen-burning boundary, 19.856 d; TOI not a planet (second addendum to entry 18; Gaia DR4 epoch RVs at TESS ephemerides) | candidate | [24988002](https://doi.org/10.5281/zenodo.24988002) |
 | 22 | [10 candidates (primary 3, secondary 7)](#three-primary-and-seven-secondary-unconfirmed-wolf-rayet-star-candidates-newly-labelled-by-the-gaia-dr4-emission-line-classifier-a-vetted-dated-list) | unconfirmed Wolf-Rayet star candidates newly labelled by the Gaia DR4 emission-line classifier (ESP-ELS); no spectra | candidate | [25104359](https://doi.org/10.5281/zenodo.25104359) |
 | 23 | [population: 99 systems, 223 matched controls](#companion-masses-of-galah-dr4-bafe--1-dwarfs-and-subgiants-with-gaia-dr4-astrometric-orbits-a-matched-control-comparison) | population result: Gaia DR4 companion masses of GALAH DR4 [Ba/Fe] ≥ +1 dwarfs and subgiants against matched controls; not a discovery | candidate | [25115951](https://doi.org/10.5281/zenodo.25115951) |
+| 24 | [population: 129 dropped stars (Test 1), 58 orbits (Test 2)](#gaia-dr3-spectroscopic-binary-orbits-dropped-from-gaia-dr4-a-test-against-apogee-velocities) | population result: Gaia DR3 binary orbits dropped from Gaia DR4, tested against APOGEE DR17 velocities; not evidence that DR4 was wrong for any one star | candidate | [25142658](https://doi.org/10.5281/zenodo.25142658) |
 <!-- END summary -->
 
 Machine-readable list: [`findings.csv`](findings.csv). The numbers, dates, positions and names below are read from
@@ -721,6 +722,40 @@ Values as the record prints them (the two groups of the pre-registered test). Pa
 *Figure 1 of the note: Companion masses (posterior medians, dark-companion assumption) of the 99 GALAH DR4 [Ba/Fe] ≥ +1 dwarfs and subgiants (blue) and the 223 matched controls (orange) with Gaia DR4 astrometric orbits, as the fraction of each group per 0.05 M⊙ bin. Shaded: 0.45–1.0 M⊙. Dashed: the group medians. One control lies at 0.965 M⊙. Figure from the Zenodo record (CC BY 4.0).*
 <!-- END bafe-sections -->
 
+## Gaia DR3 orbits dropped from Gaia DR4, tested against APOGEE velocities (one record, a population test)
+
+One Zenodo record, [10.5281/zenodo.25142658](https://doi.org/10.5281/zenodo.25142658), tests Gaia DR3 binary orbits
+that Gaia DR4 no longer lists against APOGEE DR17 velocities and matched comparison stars, in two tests written down
+and reviewed before they were run. It is a population result, not a list of candidate objects. A missing DR4 orbit
+does not by itself show that the star is not a binary; DR4 may have had valid reasons to leave these orbits out, and
+the record is not evidence that DR4 was wrong for any one star. The record is one entry of this list; its 58 tested
+orbits and the 9 candidates it lists after the result (Table 1 of the note) are not entries. In `findings.csv` the
+entry is one row with `gaia_dr4_source_id` empty; `values.json` holds the values with their sources, and the record's
+`dropped_orbits_apogee.csv` holds every tested orbit.
+
+<!-- BEGIN drop-sections -->
+### Gaia DR3 spectroscopic binary orbits dropped from Gaia DR4: a test against APOGEE velocities
+
+- **Sample:** Gaia DR4 lists no orbit for 16,694 stars that had one in Gaia DR3 (5.0% of the 331,160 DR3 orbits whose source has a single DR4 counterpart). Test 1: APOGEE DR17 visits test 129 of them, each compared with up to 20 matched ordinary stars (no binary or variable listing) and up to 5 kept orbits of the same DR3 type and period class. Test 2: for 58 dropped single-lined orbits with at least three usable visits, the DR3 orbit at its own phase is compared with 2,000 random phases. Both tests were written down and reviewed before they were run
+- **Result:** Test 1: 35.7% of 129 dropped stars change velocity between APOGEE visits, about two-thirds as often as stars whose DR3 orbits DR4 kept (52.5%) and over 100 times as often as matched ordinary stars (0.27%; R = 0.68, 95% interval 0.54-0.83). Test 2: the DR3 orbit, with only an offset fitted, fits the visits better than 95% of random phases in 27.6% of cases (16 of 58; 95% interval 16.7-40.9%), against 5% by chance and 23.2% expected if every orbit were right (binomial p = 1.6e-8); kept orbits do better against the same yardstick (46.3% against 28.8%), so the ratio of the two, 0.72 (about 0.38-1.12), is the fairer summary. A missing DR4 orbit therefore does not by itself show that the star is not a binary, and many dropped DR3 orbits still agree with APOGEE, somewhat less often than kept ones
+- **New:** a test of the Gaia DR3 orbits that Gaia DR4 dropped against APOGEE DR17 visits and matched comparison stars, with both tests written down and reviewed before they were run; the record's final novelty pass (arXiv, GitHub, Zenodo and NASA ADS abstracts and full text, 12 December 2026) found no external test of the DR3 orbits that DR4 dropped; 2 of the 9 candidates listed after the result were found nowhere, with no NASA ADS full-text mention of their Gaia identifiers
+- **Not new:** ground-velocity tests of Gaia DR3 orbits exist for single-lined orbits in general (Bashi et al. 2022) and for compact-object candidates (Simon et al. 2026; El-Badry et al. 2026); Arenou et al. (2026) describe the DR3 orbits that DR4 did not confirm by their catalogue properties only; of the 9 candidates listed after the result, 3 have a published orbit from the APOGEE DR17 Joker catalogue, which uses the same visits (2 agree with DR3; one conflicts, 20.5 against 26.3 d), 2 are named as binaries without an orbit and 2 are listed elsewhere; the Gaia DR3 and DR4 orbits are results of the Gaia Data Processing and Analysis Consortium (DPAC), and the velocities are those of APOGEE DR17 (SDSS DR17)
+- **Caveat:** DR4 may have had valid reasons to leave these orbits out, and this is not evidence that DR4 was wrong for any one star; the two tests are not independent (all 58 stars of Test 2 are also in the sample of Test 1, with the same visits); the 9 candidates were defined after the result (the frozen output of Test 2 was the list at p_pred ≤ 0.01: 4 stars, 0.6 expected by chance): 9 fit better than 95% of random phases (1.7 expected by chance), only 3 fit within the velocity errors, and with 20,000 random phases 1 moves above 0.05; of the 16 hits, 6 are uninformative (the visits cover under 0.25 of the orbit) and 1 more has a period near the Gaia one-year artefact (330-400 d); the 3 published Joker orbits of candidates use the same APOGEE visits, so they confirm the stars rather than test them independently
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.25142658) · RNAAS: -
+
+| Test | Dropped DR3 orbits | Kept DR3 orbits | Matched ordinary stars | Dropped against kept |
+|---|---|---|---|---|
+| 1: share of stars whose velocity changes between APOGEE visits | 35.7% of 129 | 52.5% | 0.27% | R = 0.68 (0.54–0.83) |
+| 2: share of DR3 orbits that fit the visits better than 95% of random phases (observed; expected if every orbit were right) | 27.6% of 58 (16.7–40.9%); 23.2% | 46.3% of 1,509; 28.8% | – | 0.72 (about 0.38–1.12) |
+
+Values as the record prints them. Test 1: R = (f_dropped - f_ordinary) / (f_kept - f_ordinary), with its 95% interval. Test 2: a hit is a DR3 orbit that fits the visits better than 95% of random phases (5% by chance); the expected share is each orbit's rate if it were right within its DR3 errors, and the dropped orbits are compared with the kept ones as a ratio, allowing for chance. The two tests are not independent. The record's `dropped_orbits_apogee.csv` gives every tested orbit with its test values, classes and checks, and `novelty_evidence.csv` the literature status of the 16 stars with p_pred ≤ 0.05; they are not entries of this list.
+
+<img src="figures/fig_dropped.png" width="700" alt="Share of APOGEE stars whose velocity changes, and share of DR3 orbits fitting the APOGEE visits, for dropped and kept DR3 orbits">
+
+*Figure 1 of the note: (a) Share of APOGEE stars whose velocity changes, for dropped DR3 orbits, matched ordinary stars and kept DR3 orbits. (b) Share of DR3 orbits whose phase fits the APOGEE visits better than 95% of random phases, observed (with 95% intervals) and expected if every orbit were right. Figure from the Zenodo record (CC BY 4.0).*
+<!-- END drop-sections -->
+
 ## Status
 
 Each entry has one status: **candidate** (Zenodo record published), **submitted** (note submitted to Research Notes
@@ -761,5 +796,8 @@ values derived in part from ASAS-SN photometry, which keeps its provider's terms
 and TIC identifiers and TOI periods from the ExoFOP TOI table; TESS data (MAST) and ExoFOP values keep their
 providers' terms. The Wolf-Rayet candidates entry quotes infrared flags from 2MASS and AllWISE photometry and a
 Swift LSXPS X-ray match, which keep their providers' terms. The [Ba/Fe] companion-mass entry quotes GALAH DR4
-values (Buder et al. 2025), which keep the GALAH terms. Data from other surveys named in the
-dark-companion re-fit entries (for example the archival spectra in the HD 220798 caveat) keep their providers' terms.
+values (Buder et al. 2025), which keep the GALAH terms. The dropped-orbits entry quotes results derived from APOGEE
+DR17 velocities (SDSS DR17, Abdurro'uf et al. 2022), which keep the SDSS terms; funding for SDSS-IV has been provided
+by the Alfred P. Sloan Foundation, the U.S. Department of Energy Office of Science, and the Participating
+Institutions. Data from other surveys named in the dark-companion re-fit entries (for example the archival spectra in
+the HD 220798 caveat) keep their providers' terms.

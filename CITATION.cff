@@ -31,6 +31,8 @@ keywords:
   - emission-line star
   - barium star
   - GALAH DR4
+  - spectroscopic binary
+  - APOGEE
 references:
   - type: data
     title: "Gaia DR4 3798169910636154368: data and code for a candidate 1.4 solar-mass dark companion (RNAAS note)"
@@ -219,3 +221,14 @@ references:
     publisher:
       name: Zenodo
     url: "https://doi.org/10.5281/zenodo.25115951"
+  - type: data
+    title: "Gaia DR3 spectroscopic binary orbits dropped from Gaia DR4: a test against APOGEE velocities"
+    authors:
+      - family-names: Badul
+        given-names: Adhir
+    doi: 10.5281/zenodo.25142658
+    date-released: 2026-12-13
+    year: 2026
+    publisher:
+      name: Zenodo
+    url: "https://doi.org/10.5281/zenodo.25142658"

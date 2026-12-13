@@ -100,6 +100,16 @@ sentences, Table 1 row by row and the Figure 1 caption, with pdftotext, with --r
 BaFe_DR4_m2_distributions.png (Figure 1 of the note, copied unchanged). Online, every quoted description phrase is
 checked against the record's published description.
 
+The dropped-orbits record (record 25142658, DROP below) is a population result too: Gaia DR3 binary orbits that Gaia
+DR4 dropped, tested against APOGEE DR17 velocities and matched comparison stars. It is ONE entry of this list; its 58
+tested orbits and the 9 candidates it lists after the result are not entries. It holds loose files (FILE_RECORDS, md5
+pinned): dropped_orbits_apogee.csv (the Test 2 counts, rates, interval, binomial p-values, classes, timing groups and
+the candidates' Table 1 values are computed from it), novelty_evidence.csv (the candidates' names and literature
+status), README.md, SHA256SUMS (each pinned file's sha256 is checked against it), the note PDF (the quoted sentences,
+the Test 1 numbers, Table 1 column by column and the Figure 1 caption, with pdftotext, with --render-pdf-figures) and
+fig_dropped.png (Figure 1 of the note, copied unchanged). Online, every quoted description phrase is checked against
+the record's published description.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
@@ -215,6 +225,14 @@ FILE_RECORDS = {
         "BaFe_DR4_note.pdf": "1818a5642d5ff0303c51dbd62b0d9685",
         "BaFe_DR4_m2_distributions.png": "1bbca5942758b1bab15350c5093ddd74",
     }},
+    "drop": {"record": "25142658", "files": {
+        "README.md": "1dcd291d07e21b262682afd7ed011c35",
+        "dropped_orbits_apogee.csv": "fc5124608a984f68ed9ebab360d4ff2d",
+        "novelty_evidence.csv": "5db06c55ce7665ffc9d152f34104e188",
+        "dropped_dr3_orbits_note.pdf": "2822fbb931de93557481bddf14206f92",
+        "fig_dropped.png": "f70c7cbd55920f0ab365469c9af91211",
+        "SHA256SUMS": "e02f3a4074c452e08861b485a643709f",
+    }},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -246,6 +264,7 @@ STATUS = {
     "rvephadd2": ("candidate", "", "", "none"),
     "elswr": ("candidate", "", "", "none"),
     "bafe": ("candidate", "", "", "none"),
+    "drop": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
@@ -276,7 +295,9 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  # 25104359 went live 2026-12-11 20:07 UTC.
                  "elswr": "2026-12-11",
                  # 25115951 went live 2026-12-12 07:57 UTC.
-                 "bafe": "2026-12-12"}
+                 "bafe": "2026-12-12",
+                 # 25142658 went live 2026-12-13 04:15 UTC.
+                 "drop": "2026-12-13"}
 
 # Errata published in a record's description (Zenodo), quoted on that entry: the note shown, and the phrases of the
 # published description it rests on (checked online).
@@ -2130,6 +2151,228 @@ BAFE = {
               "DR4 orbit elements, companion masses and flags; its systems are not entries of this list.",
 }
 BAFE_KIND = "population result: companion masses of a selected sample against matched controls"
+
+
+# ---------------------------------------------------------------- dropped DR3 orbits (one record, a population test)
+# Record 25142658 tests Gaia DR3 binary orbits that Gaia DR4 dropped against APOGEE DR17 velocities and matched
+# comparison stars, in two tests written down and reviewed before they were run. It is a population result, not a list
+# of candidate objects: it is ONE entry of this list, and its 58 tested orbits (dropped_orbits_apogee.csv) and the 9
+# candidates it lists after the result (Table 1 of the note) are not entries. The record's wording is kept: a missing
+# DR4 orbit does not by itself show that the star is not a binary, DR4 may have had valid reasons, and nothing shows
+# that DR4 erred for any one star. The Test 2 counts, rates, interval, binomial p-values, classes, timing groups and
+# Table 1 are computed from the CSVs; the Test 1 numbers and the kept-orbit and ratio values are fixed text below
+# ("fixed"), checked for consistency with each other here and against the note's text and the published description.
+DROP = {
+    "key": "drop", "block": "drop-sections",
+    "title": "Gaia DR3 spectroscopic binary orbits dropped from Gaia DR4: a test against APOGEE velocities",
+    "csv": "dropped_orbits_apogee.csv", "evidence": "novelty_evidence.csv", "pdf": "dropped_dr3_orbits_note.pdf",
+    "sums": "SHA256SUMS",
+    "figure": {"name": "fig_dropped.png", "file": "fig_dropped.png", "max_kb": 400},
+    # the record's class rules (README.md, "class (defined after the result)"), checked row by row
+    "uninformative_below": "0.25", "year_range_d": ("330", "400"), "hit_max": "0.05", "frozen_max": "0.01",
+    "chance": "0.05", "fit_chi2_below": "2",
+    "statuses": {"KNOWN_ORBIT": "Joker", "KNOWN_BINARY": "binary", "MENTIONED": "mentioned", "NOT_FOUND": "none"},
+    "not_checked": "not checked (p_pred > 0.05)",
+    "timing": {"after DR3": "after", "before DR3": "before", "inside DR3": "inside", "straddles DR3": "str"},
+    # a published orbit "agrees" with DR3 when its period is within this fraction of the DR3 period
+    "agree_frac": "0.05",
+    # the numbers the CSVs cannot give: Test 1 and the kept orbits of Test 2, as the note and description print them
+    "fixed": {"n_dropped": "16,694", "pct_dropped": "5.0", "n_dr3": "331,160", "n1": "129", "f_drop": "35.7",
+              "f_kept": "52.5", "f_ord": "0.27", "r1": "0.68", "r1_ci": "0.54-0.83", "n_kept2": "1,509",
+              "kept_hit_pct": "46.3", "kept_exp_pct": "28.8", "r_kept": "1.73", "ratio": "0.72",
+              "ratio_ci": "0.38-1.12", "n_primary": "141", "movers": "8"},
+    # Table 1 of the note: the Literature cell of each candidate (by Gaia DR3 id), as the note prints it; its first
+    # word is checked against the candidate's status, and a Joker period against novelty_evidence.csv
+    "literature": {
+        "4563163062763088640": "Joker, P 43.17 d",
+        "2187456122652138112": "binary (PW+18)",
+        "598878183781818368": "Joker, P 160.47 d",
+        "925624039937709312": "none",
+        "3893903322914999040": "binary (PW+18), eclipsing",
+        "4661356323129995136": "mentioned",
+        "3794842788451115904": "mentioned",
+        "1298416584072531200": "none",
+        "4565911287778792192": "Joker conflicts: P 20.5 d",
+    },
+    "anchors": [
+        "`dropped_orbits_apogee.csv`: the {n2} dropped DR3 single-lined orbits tested against APOGEE (columns below).",
+        "Table 1 of the note lists the {n_cand} candidates; every value in it is read from the two CSV files below.",
+        "`novelty_evidence.csv`: literature and archive status of the {hits} stars with p_pred <= 0.05, with evidence, "
+        "references and the distance to the nearest SB9 system by SB9's own positions.",
+        "p_pred: share of 2,000 random phases that fit the visits at least as well as the DR3 phase (frozen test). It "
+        "is a rank, not a goodness of fit. E: expected hit rate if the orbit were right within its DR3 errors.",
+        "class (defined after the result): `uninformative` (phase_coverage under 0.25), `near 1-yr artefact` (P 330-400 "
+        "d), `lead (p<=0.01)`, `lead (p<=0.05)`, `not supported` (p_pred > 0.05).",
+        "The frozen output of the second test was the list at p_pred <= 0.01 ({frozen} stars); the 0.05 threshold and "
+        "the classes were defined after the result and are labelled so in the note. Both tests were written down, "
+        "reviewed by a separate AI reviewer and run once;",
+        "SIMBAD lists every star as a binary because of Gaia DR3 itself; that does not count.",
+        "Gaia values are (c) ESA/Gaia/DPAC; Gaia data are distributed under CC BY-NC 3.0 IGO "
+        "(https://www.cosmos.esa.int/web/gaia-users/license) and are not covered by CC BY 4.0.",
+    ],
+    "pdf_phrases": [
+        "Gaia DR4 lists no orbit for {n_dropped} ({pct_dropped}%) of {n_dr3} Gaia DR3 binaries with an orbit and a "
+        "single DR4 counterpart.",
+        "APOGEE DR17 visits test {n1} of them against matched comparison stars: {f_drop}% change velocity between "
+        "visits, about two-thirds as often as stars whose DR3 orbits DR4 kept ({f_kept}%) and over 100 times as often "
+        "as matched ordinary stars ({f_ord}%; R = {r1}, 95% interval {r1_ci_pdf}).",
+        "Where the orbit itself can be checked ({n2} stars), the DR3 orbit, with only an offset fitted, matches the "
+        "visits better than 95% of random phases in {hit_pct}% of cases ({ci_lo}–{ci_hi}%), against 5% by chance and "
+        "{exp_pct}% expected if every orbit were right; allowing for chance and for each orbit’s errors, that is "
+        "{ratio} (about {ratio_ci_pdf}) times the rate of kept orbits.",
+        "A missing DR4 orbit therefore does not by itself show that the star is not a binary, and many dropped DR3 "
+        "orbits still agree with APOGEE, somewhat less often than kept ones. DR4 may have had valid reasons to leave "
+        "these orbits out, and this is not evidence that DR4 was wrong for any one star. Both tests were written down "
+        "and reviewed before they were run. After seeing the result we list {n_cand} candidates (Table 1); only "
+        "{n_fit} of them fit within the velocity errors.",
+        "Each dropped star was compared with up to 20 ordinary stars (no binary or variable listing) matched on "
+        "visits, time span, S/N, G, BP - RP and log g, and with up to 5 kept orbits of the same DR3 type and period "
+        "class.",
+        "Results are in Fig. 1a: R = {r1} ({r1_ci_pdf}) for {n1} stars;",
+        "For each dropped single-lined orbit with P ≥ 1 d, log g ≥ 2, no variable-star listing and at least three "
+        "visits whose DR3 phase is known to 0.1 cycle (barycentric times), we compared the χ2 of the DR3 orbit at its "
+        "own phase with that at 2,000 random phases;",
+        "The visits came after the DR3 data span for {t_after} stars ({h_after} hits), before it for {t_before} "
+        "({h_before}), inside it for {t_inside} ({h_inside}) and across its edge for {t_str} ({h_str}), so the test "
+        "measures agreement more than prediction.",
+        "On kept orbits only ({n_kept2} stars) the test hits {kept_hit_pct}% against {kept_exp_pct}% expected (R = "
+        "{r_kept}), and 2.0% with ω flipped: the error model runs low, so R > 1 does not mean better than perfect "
+        "agreement. For the {n2} dropped orbits it hits {hit_pct}% ({hits} stars, {ci_lo}–{ci_hi}%) against "
+        "{exp_pct}% expected (binomial p = {binom_pdf}), R = {r2}",
+        "or {ratio} of the kept-orbit R, the fairer summary.",
+        "All {n2} stars are also in the {n_primary}-star primary sample of Test 1, with the same visits, so the two "
+        "tests are not independent. Each test was run once.",
+        "The frozen output of Test 2 was the list of dropped stars with ppred ≤ 0.01: {frozen} stars, {frozen_exp} "
+        "expected by chance. Everything else in this section was defined after the result. Of the {hits} hits, "
+        "{hits_uninf} are uninformative (visits cover under 0.25 of the orbit) and {hits_yr} more has a period of",
+        "near the Gaia one-year artefact. In that range, {n_yrr} dropped stars give {h_yrr} hits against "
+        "{yrr_exp_pct}% expected,",
+        "On the {n_inf} informative stars alone, {hits_inf} hit ({inf_pct}% against {inf_exp_pct}% expected, R = "
+        "{inf_r}, binomial p = {inf_binom_pdf}). Over all {n2}: {n_uninf} uninformative, {n_yr} more near one year, "
+        "{n_notsup} not supported, and {n_cand} candidates with ppred ≤ 0.05 ({cand_exp} expected by chance), "
+        "{n_lead1} of them at ≤ 0.01. With 20,000 random phases and another seed, {n_moves} candidate moves above "
+        "0.05. Only {n_fit} candidates fit within the errors (χ2 per degree of freedom under 2, errors with a 0.5 km "
+        "s-1 floor); the others fit better than random phases but not well. Table 1 lists them. {movers} of the "
+        "{n_cand} are Test 1 movers.",
+        "Of the {n_cand} candidates, {n_joker} have a published orbit, all from the APOGEE DR17 Joker catalogue",
+        "it uses the same visits, so these confirm the stars rather than test them independently. {n_agree} agree "
+        "with the DR3 period; one conflicts ({conf_pub} against {conf_dr3} d, Gaia DR3 {conf_id}). {n_bin} are named "
+        "as binaries without an orbit (e.g. A. M. Price-Whelan et al. 2018), {n_ment} are listed elsewhere, and "
+        "{n_none} were found nowhere (SIMBAD, SB9, arXiv, GitHub, Zenodo, and no NASA ADS full-text mention of their "
+        "Gaia identifiers).",
+        "Summary. Dropped stars that APOGEE can test change velocity about two-thirds as often as kept ones, and many "
+        "dropped DR3 orbits still agree with the visits, somewhat less often than kept ones. A missing DR4 orbit "
+        "therefore does not by itself show that a star is not a binary; DR4 may have had valid reasons to leave these "
+        "orbits out, and these tests do not show that DR4 erred for a given star.",
+        "F. Arenou et al. (2026) describe the DR3 orbits that DR4 did not confirm by their catalogue properties only. "
+        "We know of no external test of the DR3 orbits that DR4 dropped.",
+        "Table 1. The {n_cand} candidates, sorted by ppred, defined after the result (ppred ≤ 0.05, phase coverage at "
+        "least 0.25, period outside 330–400 d). The {n_lead1} marked ∗ (ppred ≤ 0.01) belong to the frozen output of "
+        "Test 2 ({frozen} stars; the others are uninformative).",
+        "Figure 1. {caption}",
+    ],
+    "caption": "(a) Share of APOGEE stars whose velocity changes, for dropped DR3 orbits, matched ordinary stars and "
+               "kept DR3 orbits. (b) Share of DR3 orbits whose phase fits the APOGEE visits better than 95% of random "
+               "phases, observed (with 95% intervals) and expected if every orbit were right.",
+    "desc_phrases": [
+        "Gaia DR4 lists no orbit for {n_dropped} stars that had one in Gaia DR3 ({pct_dropped}% of the {n_dr3} DR3 "
+        "orbits whose source has a single DR4 counterpart). APOGEE DR17 visits test {n1} of them against matched "
+        "comparison stars: {f_drop}% change velocity between visits, about two-thirds as often as stars whose DR3 "
+        "orbits DR4 kept ({f_kept}%) and over 100 times as often as matched ordinary stars ({f_ord}%).",
+        "Where the orbit itself can be checked ({n2} stars), the DR3 orbits match the visits, allowing for chance and "
+        "for each orbit's errors, {ratio} (about {ratio_ci}) times as often as kept orbits.",
+        "A missing DR4 orbit therefore does not by itself show that the star is not a binary, and many dropped DR3 "
+        "orbits still agree with APOGEE, somewhat less often than kept ones. DR4 may have had valid reasons to leave "
+        "these orbits out, and this is not evidence that DR4 was wrong for any one star. Both tests were written down "
+        "and reviewed before they were run.",
+        "Test 1. {f_drop}% of {n1} dropped stars change velocity between APOGEE visits, against {f_ord}% of matched "
+        "ordinary stars and {f_kept}% of DR3 orbits that DR4 kept (R = {r1}, 95% interval {r1_ci}).",
+        "Test 2. For {n2} dropped single-lined orbits, the DR3 orbit, with only an offset fitted, fits the visits "
+        "better than 95% of random phases in {hit_pct}% of cases ({hits} stars; 95% interval {ci_lo}-{ci_hi}%), "
+        "against 5% by chance and {exp_pct}% expected if every orbit were right (binomial p = {binom_p}). Kept orbits "
+        "do better against the same yardstick ({kept_hit_pct}% against {kept_exp_pct}%), so the ratio of the two, "
+        "{ratio}, is the fairer summary. All {n2} stars are also in the sample of Test 1, with the same visits, so the "
+        "two tests are not independent.",
+        "Defined after the result, and labelled so in the note. The frozen output of Test 2 was the list at p_pred <= "
+        "0.01: {frozen} stars, {frozen_exp} expected by chance. Of the {hits} hits, {hits_uninf} are uninformative "
+        "(the visits cover under 0.25 of the orbit) and {hits_yr} more has a period near the Gaia one-year artefact "
+        "(330-400 d). On the {n_inf} informative stars alone, {hits_inf} hit ({inf_pct}% against {inf_exp_pct}% "
+        "expected, R = {inf_r}, binomial p = {inf_binom_p}). {n_cand} candidates fit better than 95% of random "
+        "phases ({cand_exp} expected by chance); only {n_fit} fit within the velocity errors, and with 20,000 random "
+        "phases {n_moves} moves above 0.05; Table 1 of the note lists them. Of the {n_cand}, {n_joker} have a "
+        "published orbit from the APOGEE DR17 Joker catalogue, which uses the same visits ({n_agree} agree with DR3; "
+        "one conflicts, {conf_pub} against {conf_dr3} d); {n_bin} are named as binaries without an orbit; {n_ment} "
+        "are listed elsewhere; {n_none} were found nowhere, with no NASA ADS full-text mention of their Gaia "
+        "identifiers.",
+        "Prior work. Ground-velocity tests of Gaia DR3 orbits exist for single-lined orbits in general (Bashi et al. "
+        "2022) and for compact-object candidates (Simon et al. 2026; El-Badry et al. 2026); Arenou et al. (2026) "
+        "describe the DR3 orbits that DR4 did not confirm by their catalogue properties only. Final novelty pass, 12 "
+        "December 2026, 15:18-15:26 UTC (arXiv, GitHub, Zenodo and NASA ADS abstracts and full text, once each; "
+        "positive controls passed for all four): no external test of the DR3 orbits that DR4 dropped was found.",
+        "Gaia values are (c) ESA/Gaia/DPAC; Gaia data are distributed under the CC BY-NC 3.0 IGO licence "
+        "(https://www.cosmos.esa.int/web/gaia-users/license, checked 12 December 2026) and are not covered by CC BY "
+        "4.0. APOGEE values are from SDSS DR17 (Abdurro'uf et al. 2022).",
+    ],
+    # The entry's text: the record's sentences above, in the third person.
+    "sample": "Gaia DR4 lists no orbit for {n_dropped} stars that had one in Gaia DR3 ({pct_dropped}% of the {n_dr3} "
+              "DR3 orbits whose source has a single DR4 counterpart). Test 1: APOGEE DR17 visits test {n1} of them, "
+              "each compared with up to 20 matched ordinary stars (no binary or variable listing) and up to 5 kept "
+              "orbits of the same DR3 type and period class. Test 2: for {n2} dropped single-lined orbits with at "
+              "least three usable visits, the DR3 orbit at its own phase is compared with 2,000 random phases. Both "
+              "tests were written down and reviewed before they were run",
+    "result": "Test 1: {f_drop}% of {n1} dropped stars change velocity between APOGEE visits, about two-thirds as "
+              "often as stars whose DR3 orbits DR4 kept ({f_kept}%) and over 100 times as often as matched ordinary "
+              "stars ({f_ord}%; R = {r1}, 95% interval {r1_ci}). Test 2: the DR3 orbit, with only an offset fitted, "
+              "fits the visits better than 95% of random phases in {hit_pct}% of cases ({hits} of {n2}; 95% interval "
+              "{ci_lo}-{ci_hi}%), against 5% by chance and {exp_pct}% expected if every orbit were right (binomial p "
+              "= {binom_p}); kept orbits do better against the same yardstick ({kept_hit_pct}% against "
+              "{kept_exp_pct}%), so the ratio of the two, {ratio} (about {ratio_ci}), is the fairer summary. A "
+              "missing DR4 orbit therefore does not by itself show that the star is not a binary, and many dropped "
+              "DR3 orbits still agree with APOGEE, somewhat less often than kept ones",
+    "new": "a test of the Gaia DR3 orbits that Gaia DR4 dropped against APOGEE DR17 visits and matched comparison "
+           "stars, with both tests written down and reviewed before they were run; the record's final novelty pass "
+           "(arXiv, GitHub, Zenodo and NASA ADS abstracts and full text, 12 December 2026) found no external test of "
+           "the DR3 orbits that DR4 dropped; {n_none} of the {n_cand} candidates listed after the result were found "
+           "nowhere, with no NASA ADS full-text mention of their Gaia identifiers",
+    "not_new": "ground-velocity tests of Gaia DR3 orbits exist for single-lined orbits in general (Bashi et al. 2022) "
+               "and for compact-object candidates (Simon et al. 2026; El-Badry et al. 2026); Arenou et al. (2026) "
+               "describe the DR3 orbits that DR4 did not confirm by their catalogue properties only; of the {n_cand} "
+               "candidates listed after the result, {n_joker} have a published orbit from the APOGEE DR17 Joker "
+               "catalogue, which uses the same visits ({n_agree} agree with DR3; one conflicts, {conf_pub} against "
+               "{conf_dr3} d), {n_bin} are named as binaries without an orbit and {n_ment} are listed elsewhere; the "
+               "Gaia DR3 and DR4 orbits are results of the Gaia Data Processing and Analysis Consortium (DPAC), and "
+               "the velocities are those of APOGEE DR17 (SDSS DR17)",
+    "caveat": "DR4 may have had valid reasons to leave these orbits out, and this is not evidence that DR4 was wrong "
+              "for any one star; the two tests are not independent (all {n2} stars of Test 2 are also in the sample "
+              "of Test 1, with the same visits); the "
+              "{n_cand} candidates were defined after the result (the frozen output of Test 2 was the list at p_pred "
+              "<= 0.01: {frozen} stars, {frozen_exp} expected by chance): {n_cand} fit better than 95% of random "
+              "phases ({cand_exp} expected by chance), only {n_fit} fit within the velocity errors, and with 20,000 "
+              "random phases {n_moves} moves above 0.05; of the {hits} hits, {hits_uninf} are uninformative (the "
+              "visits cover under 0.25 of the orbit) and {hits_yr} more has a period near the Gaia one-year artefact "
+              "(330-400 d); the {n_joker} published Joker orbits of candidates use the same APOGEE visits, so they "
+              "confirm the stars rather than test them independently",
+    "object": "{n1} Gaia DR3 binaries without a Gaia DR4 orbit tested against APOGEE DR17 visits and matched "
+              "comparison stars (Test 1), and {n2} dropped single-lined orbits checked against the visits (Test 2), of "
+              "the {n_dropped} dropped orbits (a population test; the stars are not entries)",
+    "summary": "a population result, not a list of candidates: {f_drop}% of {n1} dropped stars change velocity between "
+               "APOGEE visits, about two-thirds as often as stars whose DR3 orbits DR4 kept ({f_kept}%) and over 100 "
+               "times as often as matched ordinary stars ({f_ord}%); where the orbit itself can be checked ({n2} "
+               "stars), the DR3 orbits match the visits {ratio} (about {ratio_ci}) times as often as kept orbits; a "
+               "missing DR4 orbit does not by itself show that the star is not a binary, and many dropped DR3 orbits "
+               "still agree with APOGEE, somewhat less often than kept ones; this is not evidence that DR4 was wrong "
+               "for any one star",
+    "what": "population result: Gaia DR3 binary orbits dropped from Gaia DR4, tested against APOGEE DR17 velocities; "
+            "not evidence that DR4 was wrong for any one star",
+    "legend": "Values as the record prints them. Test 1: R = (f_dropped - f_ordinary) / (f_kept - f_ordinary), with "
+              "its 95% interval. Test 2: a hit is a DR3 orbit that fits the visits better than 95% of random phases "
+              "(5% by chance); the expected share is each orbit's rate if it were right within its DR3 errors, and "
+              "the dropped orbits are compared with the kept ones as a ratio, allowing for chance. The two tests are "
+              "not independent. The record's `{csv}` gives every tested orbit with its test values, classes and "
+              "checks, and `{evidence}` the literature status of the {hits} stars with p_pred ≤ 0.05; they are not "
+              "entries of this list.",
+}
+DROP_KIND = "population result: Gaia DR3 orbits dropped from Gaia DR4, tested against APOGEE velocities"
 # RVEPH_candidates.csv columns kept per TOI in values.json
 RVEPH_COLS = ["tier", "class", "toi", "toi_full", "tic_id", "gaia_dr4_source_id", "gaia_dr3_source_id",
               "tfopwg_disposition", "P_d", "T0_BJD", "best_period", "G_mag", "n_epochs", "noise_cell", "K_kms",
@@ -2788,6 +3031,8 @@ def build(pkgs, write_figures=True, recs=None, render=False):
         entries.append(build_elswr(recs[ELSWR["key"]], render))
     if recs and BAFE["key"] in recs:  # went live after the Wolf-Rayet candidates record
         entries.append(build_bafe(recs[BAFE["key"]], render))
+    if recs and DROP["key"] in recs:  # went live after the [Ba/Fe] companion-mass record
+        entries.append(build_drop(recs[DROP["key"]], render))
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
@@ -3853,6 +4098,242 @@ def build_bafe(rec, render):
     }
 
 
+def binom_sf(k, n, p):
+    """P(X >= k) for X ~ Binomial(n, p)."""
+    return sum(math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k, n + 1))
+
+
+def clopper_pearson(k, n, a=0.05):
+    """The exact (Clopper-Pearson) two-sided 1 - a interval of the binomial share k / n, by bisection."""
+    def smallest(f):  # the smallest p in [0, 1] with f(p) true, f monotone
+        lo, hi = 0.0, 1.0
+        for _ in range(200):
+            mid = (lo + hi) / 2
+            lo, hi = (lo, mid) if f(mid) else (mid, hi)
+        return hi
+    lo = smallest(lambda p: binom_sf(k, n, p) >= a / 2) if k > 0 else 0.0
+    hi = smallest(lambda p: 1 - binom_sf(k + 1, n, p) <= a / 2) if k < n else 1.0
+    return lo, hi
+
+
+def sci(x):
+    """A p-value as the description prints it ('1.6e-8') and as the note's text layer gives it ('1.6 × 10-8')."""
+    m, ex = ("%.1e" % x).split("e")
+    return "%se%d" % (m, int(ex)), "%s × 10%d" % (m, int(ex))
+
+
+def build_drop(rec, render):
+    """The one entry of the dropped-orbits record: a population test; its tested orbits are not entries."""
+    spec = DROP
+    key = spec["key"]
+    sums = {}  # the record's SHA256SUMS: file name -> sha256
+    for ln in rec.text(spec["sums"]).splitlines():
+        if ln.strip():
+            digest, name = ln.split(None, 1)
+            sums[name.strip().lstrip("*")] = digest.lower()
+    for name in FILE_RECORDS[key]["files"]:
+        if name != spec["sums"] and sums.get(name) != sha256(rec.path(name).read_bytes()):
+            die("%s: %s does not match the record's %s" % (key, name, spec["sums"]))
+
+    rows = list(csv.DictReader(io.StringIO(rec.text(spec["csv"]))))
+    ev = {r["dr4_id"]: r for r in csv.DictReader(io.StringIO(rec.text(spec["evidence"])))}
+    D = Decimal
+    hit_max, frozen_max, chance = D(spec["hit_max"]), D(spec["frozen_max"]), D(spec["chance"])
+    y0, y1 = (D(x) for x in spec["year_range_d"])
+    if len({r["dr4_id"] for r in rows}) != len(rows):
+        die("%s: a dr4_id is repeated in %s" % (key, spec["csv"]))
+    for r in rows:
+        sid = r["dr4_id"]
+        if r["typ"] != "SB1":
+            die("%s: %s is not a single-lined (SB1) orbit" % (key, sid))
+        cov, per, pp = D(r["phase_coverage"]), D(r["p"]), D(r["p_pred"])
+        want = ("uninformative" if cov < D(spec["uninformative_below"]) else "near 1-yr artefact" if y0 <= per <= y1
+                else "lead (p<=0.01)" if pp <= frozen_max else "lead (p<=0.05)" if pp <= hit_max else "not supported")
+        if r["class"] != want:
+            die("%s: %s has class %r, but the record's rules give %r" % (key, sid, r["class"], want))
+        if pp <= hit_max:
+            if r["status"] not in spec["statuses"] or sid not in ev or ev[sid]["status"] != r["status"] \
+                    or ev[sid]["dr3_id"] != r["dr3_id"]:
+                die("%s: %s: status %r does not match %s" % (key, sid, r["status"], spec["evidence"]))
+        elif r["status"] != spec["not_checked"]:
+            die("%s: %s (p_pred > %s) has status %r" % (key, sid, hit_max, r["status"]))
+        if r["timing"] not in spec["timing"]:
+            die("%s: %s has timing %r" % (key, sid, r["timing"]))
+    hits = [r for r in rows if D(r["p_pred"]) <= hit_max]
+    if set(ev) != {r["dr4_id"] for r in hits}:
+        die("%s: %s does not list exactly the stars with p_pred <= %s" % (key, spec["evidence"], hit_max))
+    frozen = [r for r in rows if D(r["p_pred"]) <= frozen_max]
+    if any(r["class"] not in ("lead (p<=0.01)", "uninformative") for r in frozen):
+        die("%s: a frozen (p_pred <= %s) star is neither a candidate nor uninformative" % (key, frozen_max))
+    cand = sorted((r for r in rows if r["class"].startswith("lead")), key=lambda r: D(r["p_pred"]))
+    if len({r["p_pred"] for r in cand}) != len(cand):
+        die("%s: two candidates share p_pred, so the order of Table 1 is not defined" % key)
+    inf = [r for r in rows if r["class"] not in ("uninformative", "near 1-yr artefact")]
+    yrr = [r for r in rows if y0 <= D(r["p"]) <= y1]
+
+    def pct(k, n):
+        return rnd(str(D(k) * 100 / D(n)), 1)
+
+    def mean_e(rs):
+        return sum(D(r["E"]) for r in rs) / len(rs)
+
+    def n_hit(rs):
+        return sum(D(r["p_pred"]) <= hit_max for r in rs)
+
+    def r_ratio(rs):  # (hit share - chance) / (expected share - chance)
+        return (D(n_hit(rs)) / len(rs) - chance) / (mean_e(rs) - chance)
+
+    vals = dict(spec["fixed"])
+    vals.update({"csv": spec["csv"], "evidence": spec["evidence"],
+                 "r1_ci_pdf": spec["fixed"]["r1_ci"].replace("-", "–"),
+                 "ratio_ci_pdf": spec["fixed"]["ratio_ci"].replace("-", "–")})
+    lo, hi = clopper_pearson(len(hits), len(rows))
+    bp, bp_pdf = sci(binom_sf(len(hits), len(rows), float(chance)))
+    ibp, ibp_pdf = sci(binom_sf(n_hit(inf), len(inf), float(chance)))
+    vals.update({
+        "n2": str(len(rows)), "hits": str(len(hits)), "hit_pct": pct(len(hits), len(rows)),
+        "exp_pct": rnd(str(mean_e(rows) * 100), 1), "ci_lo": rnd(repr(lo * 100), 1), "ci_hi": rnd(repr(hi * 100), 1),
+        "binom_p": bp, "binom_pdf": bp_pdf, "r2": rnd(str(r_ratio(rows)), 2),
+        "frozen": str(len(frozen)), "frozen_exp": rnd(str(frozen_max * len(rows)), 1),
+        "hits_uninf": str(sum(r["class"] == "uninformative" for r in hits)),
+        "hits_yr": str(sum(r["class"] == "near 1-yr artefact" for r in hits)),
+        "n_yrr": str(len(yrr)), "h_yrr": str(n_hit(yrr)), "yrr_exp_pct": rnd(str(mean_e(yrr) * 100), 1),
+        "n_inf": str(len(inf)), "hits_inf": str(n_hit(inf)), "inf_pct": pct(n_hit(inf), len(inf)),
+        "inf_exp_pct": rnd(str(mean_e(inf) * 100), 1), "inf_r": rnd(str(r_ratio(inf)), 2),
+        "inf_binom_p": ibp, "inf_binom_pdf": ibp_pdf,
+        "n_uninf": str(sum(r["class"] == "uninformative" for r in rows)),
+        "n_yr": str(sum(r["class"] == "near 1-yr artefact" for r in rows)),
+        "n_notsup": str(sum(r["class"] == "not supported" for r in rows)),
+        "n_cand": str(len(cand)), "n_lead1": str(sum(r["class"] == "lead (p<=0.01)" for r in cand)),
+        "cand_exp": rnd(str(chance * len(inf)), 1),
+        "n_fit": str(sum(D(r["chi2_dof"]) < D(spec["fit_chi2_below"]) for r in cand)),
+        "n_moves": str(sum(D(r["p_pred_check"]) > hit_max for r in cand)),
+    })
+    for t, k in spec["timing"].items():
+        rs = [r for r in rows if r["timing"] == t]
+        vals.update({"t_" + k: str(len(rs)), "h_" + k: str(n_hit(rs))})
+    for st, word in spec["statuses"].items():
+        vals[{"KNOWN_ORBIT": "n_joker", "KNOWN_BINARY": "n_bin", "MENTIONED": "n_ment",
+              "NOT_FOUND": "n_none"}[st]] = str(sum(r["status"] == st for r in cand))
+
+    # the fixed (Test 1 and kept-orbit) numbers, checked against each other and against the computed Test 2 values
+    f = {k: D(v.replace(",", "")) for k, v in spec["fixed"].items() if not k.endswith("_ci")}
+    if rnd(str(f["n_dropped"] * 100 / f["n_dr3"]), 1) != vals["pct_dropped"]:
+        die("%s: %s of %s is not %s%%" % (key, vals["n_dropped"], vals["n_dr3"], vals["pct_dropped"]))
+    if rnd(str((f["f_drop"] - f["f_ord"]) / (f["f_kept"] - f["f_ord"])), 2) != vals["r1"]:
+        die("%s: Test 1 R does not follow from the three shares" % key)
+    if abs(f["f_drop"] / f["f_kept"] - D(2) / 3) > D("0.05") or f["f_drop"] / f["f_ord"] <= 100:
+        die("%s: 'about two-thirds' or 'over 100 times' does not follow from the shares" % key)
+    if abs((f["kept_hit_pct"] - 5) / (f["kept_exp_pct"] - 5) - f["r_kept"]) > D("0.01"):
+        die("%s: the kept-orbit R does not follow from its shares" % key)
+    if rnd(str(r_ratio(rows) / f["r_kept"]), 2) != vals["ratio"]:
+        die("%s: the dropped R over the kept R is not %s" % (key, vals["ratio"]))
+    if int(f["movers"]) > len(cand):
+        die("%s: more Test 1 movers than candidates" % key)
+
+    # Table 1 of the note: the Literature cells (fixed text) against the statuses and published periods
+    if set(spec["literature"]) != {r["dr3_id"] for r in cand}:
+        die("%s: the Literature cells are not the candidates' ids" % key)
+    agree, conflicts = 0, []
+    for r in cand:
+        cell, st = spec["literature"][r["dr3_id"]], r["status"]
+        if cell.split()[0].rstrip(",") != spec["statuses"][st]:
+            die("%s: %s: Literature %r does not match status %s" % (key, r["dr3_id"], cell, st))
+        if st == "KNOWN_ORBIT":
+            pub = ev[r["dr4_id"]]["published_p_d"]
+            if abs(D(pub) / D(r["p"]) - 1) <= D(spec["agree_frac"]):
+                agree += 1
+                want = "Joker, P %s d" % pub
+            else:
+                conflicts.append(r)
+                want = "Joker conflicts: P %s d" % rnd(pub, 1)
+            if cell != want:
+                die("%s: %s: Literature %r, but the evidence gives %r" % (key, r["dr3_id"], cell, want))
+    if len(conflicts) != 1:
+        die("%s: %d published orbits conflict with DR3, not one" % (key, len(conflicts)))
+    c = conflicts[0]
+    vals.update({"n_agree": str(agree), "conf_pub": rnd(ev[c["dr4_id"]]["published_p_d"], 1),
+                 "conf_dr3": rnd(c["p"], 1), "conf_id": c["dr3_id"]})
+
+    def fl(s, dp):  # the note's table code formats its cells with binary-float "%.Nf"
+        return "%.*f" % (dp, float(s))
+    table1 = [
+        " ".join(r["dr3_id"] + ("∗" if D(r["p_pred"]) <= frozen_max else "") for r in cand),
+        " ".join(ev[r["dr4_id"]]["main_id"] for r in cand),
+        " ".join(fl(r["g"], 2) for r in cand),
+        " ".join(fl(r["p"], 2) for r in cand),
+        " ".join("%s %s %s %s %s" % (fl(r["k"], 1), fl(r["e"], 2), r["n_use"], fl(r["phase_coverage"], 2),
+                                     fl(r["p_pred"], 4)) for r in cand),
+        " ".join(fl(r["p_pred_check"], 4) for r in cand),
+        " ".join(fl(r["chi2_dof"], 2) + ("†" if D(r["chi2_dof"]) < D(spec["fit_chi2_below"]) else "") for r in cand),
+        " ".join(spec["literature"][r["dr3_id"]] for r in cand),
+    ]
+    vals["caption"] = spec["caption"]
+
+    def fill(t):
+        return re.sub(r"\{(\w+)\}", lambda mm: vals[mm.group(1)], t)
+    title = fill(spec["title"])
+    if rec.title is not None and rec.title != title:
+        die("%s: the record's title is %r, not %r" % (key, rec.title, title))
+    for t in spec["anchors"]:
+        if flat(fill(t)) not in rec.flat["README.md"]:
+            die("%s: phrase not in the published README.md: %r" % (key, fill(t)))
+    if rec.description is not None:
+        for p in spec["desc_phrases"]:
+            if flat(fill(p)) not in rec.description:
+                die("%s: phrase not in the published description: %r" % (key, fill(p)))
+    checked = pdf_phrases(rec, spec["pdf"], [fill(p) for p in spec["pdf_phrases"]] + table1, {}, render)
+
+    fs = spec["figure"]
+    fig = rec.path(fs["file"]).read_bytes()
+    if len(fig) > fs["max_kb"] * 1024:
+        die("%s: figure over %d KB" % (key, fs["max_kb"]))
+    fig_out = HERE / "figures" / fs["name"]
+    fig_out.parent.mkdir(exist_ok=True)
+    fig_out.write_bytes(fig)
+
+    def readme(t):
+        return typo(fill(t)).replace("<= ", "≤ ")
+    tests = [
+        {"test": "1: share of stars whose velocity changes between APOGEE visits",
+         "dropped": "%s%% of %s" % (vals["f_drop"], vals["n1"]), "kept": vals["f_kept"] + "%",
+         "ordinary": vals["f_ord"] + "%", "ratio": "R = %s (%s)" % (vals["r1"], vals["r1_ci_pdf"])},
+        {"test": "2: share of DR3 orbits that fit the visits better than 95% of random phases (observed; expected if "
+                 "every orbit were right)",
+         "dropped": "%s%% of %s (%s–%s%%); %s%%" % (vals["hit_pct"], vals["n2"], vals["ci_lo"], vals["ci_hi"],
+                                                   vals["exp_pct"]),
+         "kept": "%s%% of %s; %s%%" % (vals["kept_hit_pct"], vals["n_kept2"], vals["kept_exp_pct"]),
+         "ordinary": "–", "ratio": "%s (about %s)" % (vals["ratio"], vals["ratio_ci_pdf"])},
+    ]
+    st = STATUS[key]
+    return {
+        "id": key, "kind": DROP_KIND, "drop": True, "name": title,
+        "object": fill(spec["object"]), "gaia_dr4_source_id": "",
+        "summary": fill(spec["summary"]), "what": readme(spec["what"]),
+        "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[key],
+        "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+        "aliases": [], "n_test1": int(f["n1"]), "n_test2": len(rows),
+        "systems_text": readme(spec["sample"]), "result": readme(spec["result"]), "new": readme(spec["new"]),
+        "earlier_mentions": readme(spec["not_new"]), "main_caveat": readme(spec["caveat"]),
+        "legend": fill(spec["legend"]), "tests": tests,
+        "figure": "figures/" + fig_out.name, "figure_sha256": sha256(fig), "figure_bytes": len(fig),
+        "figure_source": rec.src(fs["file"]) + " (Figure 1 of the note, copied unchanged)",
+        "caption": vals["caption"],
+        "values": {k: v for k, v in vals.items() if k not in ("csv", "evidence", "caption")},
+        "sources": {"values": "%s (Test 2 counts, rates, the Clopper-Pearson interval, binomial p-values against %s "
+                              "chance, classes, timing groups and Table 1 computed from it) and %s (names and "
+                              "literature status); the Test 1, kept-orbit and ratio values and the Literature cells "
+                              "are fixed text in gen_tables.py DROP, checked against each other and the computed "
+                              "values; each file's sha256 checked against the record's %s; %s" % (
+                        rec.src(spec["csv"]), spec["chance"], rec.src(spec["evidence"]), spec["sums"],
+                        "all checked against the note's text, and its Table 1 column by column, with pdftotext in "
+                        "this run" if checked else "checked with pdftotext only with --render-pdf-figures"),
+                    "text": "the record's published description (phrases in gen_tables.py DROP; %s) and %s" % (
+                        "checked against the Zenodo API in this run" if rec.description is not None else
+                        "checked only when run online", rec.src("README.md"))},
+    }
+
+
 # ---------------------------------------------------------------- render
 def papers(e):
     parts = ["[Zenodo](https://doi.org/%s)" % e["zenodo_doi"]]
@@ -3888,7 +4369,7 @@ def slug(heading):
 
 def heading(e):
     if e.get("etv") or e.get("e17") or e.get("rveph") or e.get("rvephadd") or e.get("rvephadd2") or e.get("elswr") \
-            or e.get("bafe"):
+            or e.get("bafe") or e.get("drop"):
         return e["name"]
     if e.get("dcn") and e["name"]:
         return "%s: Gaia DR4 %s" % (e["name"], e["gaia_dr4_source_id"])
@@ -3942,6 +4423,10 @@ def render_blocks(entries):
             what = e["what"]
             obj = "[population: %d systems, %d matched controls](#%s)" % (
                 e["n_systems"], e["n_controls"], slug(heading(e)))
+        elif e.get("drop"):
+            what = e["what"]
+            obj = "[population: %s dropped stars (Test 1), %d orbits (Test 2)](#%s)" % (
+                e["n_test1"], e["n_test2"], slug(heading(e)))
         elif e in dcn:
             what = "dark companion%s, %s Msun, %s d" % (
                 " (secondary list)" if e["note_table"] == DCN_TABLE["new_lower"] else "",
@@ -4286,6 +4771,28 @@ def render_blocks(entries):
             "*Figure 1 of the note: %s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
         ]))
     b[BAFE["block"]] = (NL + NL).join(out)
+
+    out = []
+    for e in (x for x in entries if x.get("drop")):
+        out.append(NL.join([
+            "### " + heading(e), "",
+            "- **Sample:** %s" % e["systems_text"],
+            "- **Result:** %s" % e["result"],
+            "- **New:** %s" % e["new"],
+            "- **Not new:** %s" % e["earlier_mentions"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+            "",
+            table(["Test", "Dropped DR3 orbits", "Kept DR3 orbits", "Matched ordinary stars", "Dropped against kept"],
+                  [[t["test"], t["dropped"], t["kept"], t["ordinary"], t["ratio"]] for t in e["tests"]]),
+            "",
+            e["legend"], "",
+            '<img src="%s" width="700" alt="Share of APOGEE stars whose velocity changes, and share of DR3 orbits '
+            'fitting the APOGEE visits, for dropped and kept DR3 orbits">' % e["figure"], "",
+            "*Figure 1 of the note: %s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
+        ]))
+    b[DROP["block"]] = (NL + NL).join(out)
     return b
 
 
@@ -4343,6 +4850,8 @@ CSV_COLUMNS = [
     # their list (primary or secondary), one per candidate in the record's order.
     # The [Ba/Fe] companion-mass entry (record 25115951) is a population result: one row with gaia_dr4_source_id
     # empty; its systems are in the record's BaFe_DR4_systems.csv and are not entries.
+    # The dropped-orbits entry (record 25142658) is a population result too: one row with gaia_dr4_source_id empty;
+    # its tested orbits are in the record's dropped_orbits_apogee.csv and are not entries.
     "tic_ids", "tiers",
     # errata published in a record's description (added 9 December 2026 for the two RV-companion records; appended so
     # earlier columns keep their places)
