@@ -53,7 +53,7 @@ DR4 reference epoch (`findings.csv` also gives J2000.0); G is as the notes print
 - **Period:** 48.612 ± 0.007 d, joint fit of Gaia epoch astrometry and radial velocities
 - **Host:** metal-poor halo dwarf, [Fe/H] = -1.6 (LAMOST), M1 = 0.60 ± 0.03 Msun
 - **Caveat:** the companion is not detected; K1's precision rests on five LAMOST spectra; a 3 mmag scan-angle signal in G is unexplained
-- **Earlier mentions:** first reported as a dark-companion candidate by Paliwal 2026, Zenodo doi:10.5281/zenodo.24773378 (public 2026-12-03 07:55 UTC, about 22 h before this record), and independently by Kadlec 2026, doi:10.5281/zenodo.24805011 (2026-12-04 06:01 UTC); this record is an independent analysis (epoch-level joint fit, LAMOST/DESI velocities, mass bound) with consistent values and claims no priority
+- **Earlier mentions:** first reported as a dark-companion candidate by Paliwal 2026, Zenodo doi:10.5281/zenodo.24773378 (public 2026-12-03 07:55 UTC, about 22 h before this record), and independently by Kadlec 2026, doi:10.5281/zenodo.24805011 (2026-12-04 06:01 UTC); this record is an independent analysis (epoch-level joint fit, LAMOST/DESI velocities, mass bound) with consistent values and claims no priority; disclosure added to the record's description on 13 December 2026: a public self-lensing search sample (GitHub derek/transit-trials, searches/TTS-0153, committed 2 December 2026) included this source among 679 Gaia DR4 orbits selected as having a dark partner
 - **Status:** submitted
 - **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24812906) · RNAAS: -
 
@@ -70,6 +70,7 @@ DR4 reference epoch (`findings.csv` also gives J2000.0); G is as the notes print
 - **Period:** 7.6 yr (2761 ± 49 d), Gaia DR4 catalogue orbit
 - **Host:** G dwarf at 342 pc, M1 = 0.75-0.92 Msun
 - **Caveat:** no spectrum yet, and M1 is the largest systematic; the Gaia radial-velocity test is only a marginal pass
+- **Earlier mentions:** disclosure added to the record's description on 13 December 2026: before Gaia DR4, a public GitHub repository (danielJAmoils/gaia-dark-companions, file phase2/giant_mass_pre_dr4.csv, committed 27 November 2026) listed this source among about 1,344 Gaia DR3 orbits with an inferred dark-companion mass of at least 1.4 solar masses, to be tested with DR4; the result in this record rests on the Gaia DR4 orbit and mass
 - **Status:** submitted
 - **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24824526) · RNAAS: -
 

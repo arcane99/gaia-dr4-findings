@@ -84,6 +84,11 @@ phrase is checked against the record's published description. Its figure is in t
 The two RV-companion records above (24969301, 24974694) carry an erratum of 8 December 2026 in their published
 descriptions (ERRATA below; checked online): their candidates CSV column G_mag holds the Gaia RVS magnitude.
 
+Two dark-companion records (24812906, 24824526) carry a disclosure of earlier public lists, appended to their published
+descriptions on 13 December 2026 (a wording-only edit: same DOI and publication date). Each is quoted in DARK below
+("disclosure"), checked online against the published description, and added to the entry's earlier mentions in the
+record's own words.
+
 The Wolf-Rayet candidates record (record 25104359, ELSWR below; one entry, 3 primary and 7 secondary unconfirmed
 candidates) holds loose files too (FILE_RECORDS, md5 pinned): ELSWR_candidates.csv (every per-candidate value, printed
 as the note's Table 1 prints it), ELSWR_sidelists.csv (the side-list counts and ids), README.md, the note PDF (Table 1,
@@ -336,6 +341,11 @@ DARK = [
                    "doi:10.5281/zenodo.24805011 (2026-12-04 06:01 UTC); this record is an independent analysis "
                    "(epoch-level joint fit, LAMOST/DESI velocities, mass bound) with consistent values and claims no "
                    "priority",
+        # The disclosure appended to the record's published description on 13 December 2026 (wording-only edit; same
+        # DOI and publication date), checked online and added to the earlier mentions in the record's own words.
+        "disclosure": "Disclosure (added 13 December 2026): a public self-lensing search sample (GitHub "
+                      "derek/transit-trials, searches/TTS-0153, committed 2 December 2026) included this source among "
+                      "679 Gaia DR4 orbits selected as having a dark partner.",
         "caption": "The Gaia DR4 single-lined spectroscopic orbit with the LAMOST and DESI DR1 radial velocities.",
     },
     {
@@ -351,6 +361,13 @@ DARK = [
         "caveat": "no spectrum yet, and M1 is the largest systematic; the Gaia radial-velocity test is only a marginal pass",
         "anchors": ["M1 is the largest systematic", "The velocity check is marginal", "no spectrum yet",
                     "is a G dwarf at {QbDist} pc"],
+        # The disclosure appended to the record's published description on 13 December 2026 (wording-only edit; same
+        # DOI and publication date), checked online and given as the earlier mentions in the record's own words.
+        "disclosure": "Disclosure (added 13 December 2026): before Gaia DR4, a public GitHub repository "
+                      "(danielJAmoils/gaia-dark-companions, file phase2/giant_mass_pre_dr4.csv, committed 27 November "
+                      "2026) listed this source among about 1,344 Gaia DR3 orbits with an inferred dark-companion mass "
+                      "of at least 1.4 solar masses, to be tested with DR4. The result in this record rests on the Gaia "
+                      "DR4 orbit and mass.",
         "caption": "Left: the photocentre orbit from the Gaia DR4 epoch astrometry (DPAC's orbit dashed). "
                    "Right: the Gaia epoch radial velocities, the joint fit and the dark-companion model.",
     },
@@ -2417,6 +2434,7 @@ class Package:
                 digest, name = line.split(None, 1)
                 self.checksums[name.strip().lstrip("*")] = digest.lower()
         self.used = {}
+        self.description = None  # the record's published description (Zenodo API), when run online
 
     def read(self, rel):
         return self.z.read(self.root + rel)
@@ -2480,6 +2498,8 @@ def get_packages(pkgdir, offline):
         elif not path.exists():
             die("%s missing and --offline given" % path)
         pkgs[key] = Package(key, path)
+        if api:
+            pkgs[key].description = desc_text(api)
         meta[key] = {"doi": pkgs[key].doi, "zip": rec["zip"], "zip_md5": md5(path),
                      "checked_against_zenodo": not offline,
                      "title": api["metadata"]["title"] if api else None}
@@ -2627,6 +2647,18 @@ class FileRecord:
 def desc_text(api):
     """A record's published description (Zenodo API, HTML) as plain, whitespace-flattened text."""
     return flat(html.unescape(re.sub(r"<[^>]+>", " ", api["metadata"].get("description") or "")))
+
+
+def disclosure_text(pkg, d):
+    """A disclosure paragraph of a record's published description (checked against it when online), as an earlier
+    mentions phrase in the record's own words: 'disclosure added to the record's description on <date>: <text>'."""
+    if pkg.description is not None and flat(d) not in pkg.description:
+        die("%s: disclosure not in the published description: %r" % (pkg.key, d))
+    m = re.fullmatch(r"Disclosure \(added (\d{1,2} [A-Z][a-z]+ \d{4})\): (.+)\.", d)
+    if not m:
+        die("%s: cannot read the disclosure %r" % (pkg.key, d))
+    text = re.sub(r"\. ([A-Z])", lambda mm: "; " + mm.group(1).lower(), m.group(2))
+    return "disclosure added to the record's description on %s: %s" % (m.group(1), text)
 
 
 def get_file_records(pkgdir, offline):
@@ -2789,6 +2821,14 @@ def build(pkgs, write_figures=True, recs=None, render=False):
         if len(fig) > 400 * 1024:
             die("%s: figure over 400 KB" % pkg.key)
         st = STATUS[spec["key"]]
+        earlier = [spec["earlier"]] if spec.get("earlier") else []
+        sources = {"numbers": pkg.src("note/numbers.tex"), "coordinates": pkg.src("data/coordinates.csv"),
+                   "aliases": pkg.src("README.md")}
+        if spec.get("disclosure"):
+            earlier.append(disclosure_text(pkg, spec["disclosure"]))
+            sources["disclosure"] = "the record's published description (gen_tables.py DARK; %s)" % (
+                "checked against the Zenodo API in this run" if pkg.description is not None else
+                "not checked: run offline")
         entries.append({
             "id": spec["key"], "kind": "candidate dark companion",
             "object": "Gaia DR4 " + sid, "gaia_dr4_source_id": sid,
@@ -2803,11 +2843,10 @@ def build(pkgs, write_figures=True, recs=None, render=False):
             "companion_mass_2sigma_lower": b2, "companion_mass_note": pkg.fill(spec["mass_note"]),
             "period_days": pd, "period_days_err": pde, "period_yr": pyr, "period_basis": spec["period_basis"],
             "host": pkg.fill(spec["host"]), "main_caveat": pkg.fill(spec["caveat"]),
-            **({"earlier_mentions": spec["earlier"]} if spec.get("earlier") else {}),
+            **({"earlier_mentions": "; ".join(earlier)} if earlier else {}),
             "figure": "figures/" + fig_out.name, "figure_sha256": sha256(fig), "figure_bytes": len(fig),
             "figure_source": pkg.src(fig_rel), "caption": spec["caption"],
-            "sources": {"numbers": pkg.src("note/numbers.tex"), "coordinates": pkg.src("data/coordinates.csv"),
-                        "aliases": pkg.src("README.md")},
+            "sources": sources,
         })
 
     pkg = pkgs["trackb"]
