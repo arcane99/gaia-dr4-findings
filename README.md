@@ -31,6 +31,7 @@ predictions and population results, not confirmed discoveries**: read each recor
 | 22 | [10 candidates (primary 3, secondary 7)](#three-primary-and-seven-secondary-unconfirmed-wolf-rayet-star-candidates-newly-labelled-by-the-gaia-dr4-emission-line-classifier-a-vetted-dated-list) | unconfirmed Wolf-Rayet star candidates newly labelled by the Gaia DR4 emission-line classifier (ESP-ELS); no spectra | candidate | [25104359](https://doi.org/10.5281/zenodo.25104359) |
 | 23 | [population: 99 systems, 223 matched controls](#companion-masses-of-galah-dr4-bafe--1-dwarfs-and-subgiants-with-gaia-dr4-astrometric-orbits-a-matched-control-comparison) | population result: Gaia DR4 companion masses of GALAH DR4 [Ba/Fe] ≥ +1 dwarfs and subgiants against matched controls; not a discovery | candidate | [25115951](https://doi.org/10.5281/zenodo.25115951) |
 | 24 | [population: 129 dropped stars (Test 1), 58 orbits (Test 2)](#gaia-dr3-spectroscopic-binary-orbits-dropped-from-gaia-dr4-a-test-against-apogee-velocities) | population result: Gaia DR3 binary orbits dropped from Gaia DR4, tested against APOGEE DR17 velocities; not evidence that DR4 was wrong for any one star | candidate | [25142658](https://doi.org/10.5281/zenodo.25142658) |
+| 25 | [population: 2,700 stars, held-out half 1,279](#out-of-sample-test-of-gaia-dr4-acceleration-solutions-with-roman-displacements-detected-but-about-14-times-smaller-than-the-extrapolated-polynomial) | population result: Gaia DR4 acceleration polynomials tested out of sample with Roman; displacements detected, but about 14 times smaller than the extrapolated polynomial | candidate | [25178891](https://doi.org/10.5281/zenodo.25178891) |
 <!-- END summary -->
 
 Machine-readable list: [`findings.csv`](findings.csv). The numbers, dates, positions and names below are read from
@@ -756,6 +757,42 @@ Values as the record prints them. Test 1: R = (f_dropped - f_ordinary) / (f_kept
 
 *Figure 1 of the note: (a) Share of APOGEE stars whose velocity changes, for dropped DR3 orbits, matched ordinary stars and kept DR3 orbits. (b) Share of DR3 orbits whose phase fits the APOGEE visits better than 95% of random phases, observed (with 95% intervals) and expected if every orbit were right. Figure from the Zenodo record (CC BY 4.0).*
 <!-- END drop-sections -->
+
+## Gaia DR4 acceleration solutions tested out of sample with Roman (one record, a population test)
+
+One Zenodo record, [10.5281/zenodo.25178891](https://doi.org/10.5281/zenodo.25178891), tests the Gaia DR4
+acceleration polynomial against Roman Wide Field Instrument positions taken about 9 years after Gaia's reference
+epoch, in a test written down and frozen before it was run. It is a population result, not a list of candidate
+objects: there is no per-star claim. Positions are relative to the local Gaia frame, because Roman's archive astrometry
+is itself calibrated on Gaia, and the held-out half is a replication, not independent evidence. The record is one
+entry of this list; its 2,700 tested stars are not entries. In `findings.csv` the entry is one row with
+`gaia_dr4_source_id` empty; `values.json` holds the values with their sources, and the record's
+`data/acc_oos_hosts_primary.csv` holds every tested star.
+
+<!-- BEGIN acc-sections -->
+### Out-of-sample Test of Gaia DR4 Acceleration Solutions with Roman: Displacements Detected, but about 14 Times Smaller than the Extrapolated Polynomial
+
+- **Sample:** Gaia DR4 gives 2,995,624 stars an acceleration (JerkColour) solution fitted to Gaia data from 2014-2020. The test takes those at G = 16-19 in the Kepler field with no DR4 neighbour brighter than G + 3 within 1 arcsec and clean Roman WFI F146 positions from commissioning (activity CAR-916.4, program 1087; 2026.7-2026.8), about 9 years after Gaia's reference epoch: 2,700 stars. Roman's archive astrometry is itself calibrated on Gaia, so positions are relative to a local frame: per exposure, an affine registration onto DR4 single stars, never the tested stars. Rules, code and orbit simulations were frozen on 13 Dec 2026, before any star's Roman position was compared with a DR4 prediction
+- **Result:** The residuals lean along the DR4 acceleration-model displacement d at Z = 7.0 (self-normalised); matched single stars give Z = 1.1. The pre-registered verdict is CONFIRMED, graded below expectation. The offset is small: f = 0.053 (95% interval 0.040-0.066), against 0.73 for a perfect model (computed post hoc), so over about 9 years the polynomial over-extrapolates by about 14 times (11-19). The signal is 0.71 (0.54-0.88) of the expectation for a Kepler-law orbit population with companion light, and 0.19-0.38 for the free-amplitude priors. Held-out check, a second test frozen before scoring: on 1,279 stars, extrapolating the published polynomial gives 5.2 times the straight line's mean loss, and a shrunk polynomial, 0.037 d, beats the straight line by 0.7% of its mean loss. For stars like these, the DR4 acceleration polynomial should not be extrapolated years ahead
+- **New:** a pre-registered out-of-sample test of Gaia DR4 acceleration solutions with Roman positions taken about 9 years after Gaia's reference epoch; the external checks the note found stay inside the Gaia window or test direction only
+- **Not new:** DPAC verified the acceleration solutions internally and documents them as an approximation, unphysical by construction but good for long-period binaries (Arenou et al. 2026; DR4 documentation, Sect. 4.1.6); external checks stay inside the Gaia window or test direction only (Nagarajan & El-Badry 2024; An et al. 2025; An & Brandt 2026); the shortfall measures how far that approximation reaches over about 9 years, it is not an error in the published terms, and it differs from the underestimated DR3 errors; the Gaia DR4 solutions are results of the Gaia Data Processing and Analysis Consortium (DPAC)
+- **Caveat:** positions are relative to the local Gaia frame (an affine registration onto DR4 single stars, never the tested stars), since Roman's archive astrometry is itself calibrated on Gaia; the held-out half is a replication, not independent evidence: all held-out stars entered the first test; one field, one epoch window, G = 16-19; commissioning data products; a population average, no per-star claim (only 135 stars could be tested individually; none was flagged, with little power); orbit amplitude and the fraction of spurious or diluted solutions are not separated; two pre-registered diagnostics were unexplained in the frozen test, so the Kepler-law population is not claimed to explain the result; post-hoc items follow the frozen test
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.25178891) · RNAAS: -
+
+| Model | ρ, observed over expected (95% interval) |
+|---|---|
+| Single-star null, matched single stars (against the Kepler-law expectation) | 0.00 (-0.01 to 0.02) |
+| Kepler-law orbits, companion light | 0.71 (0.54 to 0.88) |
+| 7 free-amplitude orbit priors (orbit size not tied to period and masses) | 0.19 to 0.38 |
+| DR4 polynomial exact (post hoc) | 0.072 (0.054 to 0.091) |
+
+ρ = the observed along-d signal over each model's expectation, with its 95% host-bootstrap interval (2,700 stars), as `note/fig_acc_oos_data.csv` gives them. The free-amplitude priors leave orbit size free; the Kepler-law prior ties it to period and main-sequence masses, with companion light. "DR4 polynomial exact" (post hoc) takes the residual to be exactly d. The record's `data/acc_oos_hosts_primary.csv` gives every tested star; they are not entries of this list.
+
+<img src="figures/fig_acc_oos.png" width="700" alt="rho, the observed along-d signal over each model's expectation, for the single-star null, the Kepler-law prior, seven free-amplitude priors and the exact DR4 polynomial">
+
+*Figure 1 of the note: ρ, the observed along-d signal over each model's expectation, with 95% host-bootstrap intervals (2,700 stars). Triangles: free-amplitude priors. Dashed line: observed = expected. "DR4 polynomial exact" (post hoc) takes the residual to be exactly d. Figure code: Claude Opus 5.5 (Claude Code). Figure from the Zenodo record (CC BY 4.0).*
+<!-- END acc-sections -->
 
 ## Status
 

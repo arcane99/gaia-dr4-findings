@@ -195,6 +195,15 @@
    "checked_against_zenodo": true,
    "title": "Gaia DR3 spectroscopic binary orbits dropped from Gaia DR4: a test against APOGEE velocities",
    "live_utc": "2026-12-13T04:15:24.358690+00:00"
+  },
+  "acc": {
+   "doi": "10.5281/zenodo.25178891",
+   "files_md5": {
+    "ACC_OOS_zenodo_v1.zip": "14a256e18efcddeb64bfa04d5b33f493"
+   },
+   "checked_against_zenodo": true,
+   "title": "Out-of-sample Test of Gaia DR4 Acceleration Solutions with Roman: Displacements Detected, but about 14 Times Smaller than the Extrapolated Polynomial",
+   "live_utc": "2026-12-14T06:17:37.419224+00:00"
   }
  },
  "macros_used": {
@@ -377,7 +386,8 @@
   "rvephadd2": {},
   "elswr": {},
   "bafe": {},
-  "drop": {}
+  "drop": {},
+  "acc": {}
  },
  "entries": [
   {
@@ -1095,7 +1105,7 @@
    "timing": "42 eclipse times from TESS, ASAS-SN and Gaia DR4 epoch photometry (2015-2026) follow a light-travel-time orbit: P3 = 7.6 ± 0.4 yr, e = 0.52 ± 0.05, semi-amplitude 710 ± 30 s (a12 sin i = 1.42 ± 0.06 AU), periastron passages 2014.96 and 2022.53",
    "third_body": "in a joint fit the Gaia DR4 epoch astrometry (99 transits) shares this orbit: photocentre semi-major axis 3.5 mas, outer inclination 70.6 ± 1.0 deg, and a measured timing amplitude of 0.91 ± 0.05 times the astrometric prediction; an eclipse-locked photocentre shift (0.30 ± 0.02 of the orbital offset) shows the third body is luminous; mass function 0.050 Msun, so m3 is about 0.65 ± 0.02 Msun (at least 0.6) for a 1.5 Msun inner binary",
    "new": "the identification as a triple, its light-travel-time orbit, and the agreement of that orbit with the Gaia DR4 epoch astrometry and the eclipse-locked photocentre shift",
-   "earlier_mentions": "the eclipsing binary itself (HATNet, ASAS-SN, GCVS); a companion implied by the Gaia DR3 astrometric acceleration solution (Gaia DR4 lists no astrometric solution for it); a fitted third-light ratio l3 = 0.38 ± 0.12 in a 2025 neural-network light-curve catalogue (ApJS 277, 51), which does not interpret it as a companion",
+   "earlier_mentions": "the eclipsing binary itself (HATNet, ASAS-SN, GCVS); a companion implied by the Gaia DR3 astrometric acceleration solution (Gaia DR4 lists no astrometric solution for it); a fitted third-light ratio l3 = 0.38 ± 0.12 in a 2025 neural-network light-curve catalogue (ApJS 277, 51), which does not interpret it as a companion; a fitted companion (P = 47 d, about 2 solar masses; not the 7.6-yr orbit) in the Gaia DR3 search for dormant compact objects of Mueller-Horn et al. 2026 (A&A 709, A62), disclosed in the record's description on 13 December 2026",
    "main_caveat": "picked after the fact from a search whose registered outcome was inconclusive; the timing covers 1.4 outer cycles and the second O-C minimum has not yet been observed; the quoted errors are widened over analysis choices; m3 assumes the inner-binary mass; no spectrum or high-resolution image exists",
    "figure": "figures/fig_v2874.png",
    "figure_sha256": "4e03b5d7368185f78911b0b8391bd25a3c6d80d378081006282927b1d293e86d",
@@ -5625,7 +5635,7 @@
    "earlier_mentions": "the ESP-ELS labels and class probabilities, and all Gaia astrometry, photometry, XP spectra and variability classes, which are results of the Gaia Data Processing and Analysis Consortium (DPAC); the single objects: several are in photometric catalogues (2MASS, AllWISE, IPHAS / VPHAS+, Gaia variability tables) or in infrared-colour YSO-candidate lists, and one is in the IRAS Point Source Catalogue, none of which classifies them spectroscopically; the infrared colour cuts (Faherty et al. 2014) and the Wolf-Rayet control sample (Rosslowe & Crowther 2015, the Galactic Wolf-Rayet Catalogue)",
    "controls": "two selection gates, fixed in advance and passed, which are sanity checks on brighter, well-studied stars and do not measure the purity of this list: on the held-out half of the known Galactic Wolf-Rayet stars (GWRC v1.36, G < 17.65) the selection recovers 104 of 136 (0.765), and 2 of 107 held-out SIMBAD-typed non-Wolf-Rayet sources with a DR4 label pass (0.019); the Faherty et al. (2014) infrared cuts P1-P5 pass 96 of 111 Galactic Wolf-Rayet stars with usable 2MASS + AllWISE photometry (0.865) and all 10 candidates, but also both removed sources with usable photometry, and they reuse photometry seen in the first vetting round, so they are not an independent test; the Gaia XP line test could not be validated and neither removed nor supported anything, and the H-alpha test was never validated and was not applied; X-ray matches (eROSITA-DE DR1, 5XMM-DR15, Chandra Source Catalog 2.2, Swift 2SXPS / LSXPS, ROSAT 2RXS) are reported, and none was used to remove a candidate",
    "main_caveat": "unconfirmed candidates, not Wolf-Rayet stars: no candidate has a spectrum, only a spectrum can confirm one, and the record expects only a minority of the 10 to be genuine Wolf-Rayet stars; there is no out-of-training recall (of the 39 Galactic Wolf-Rayet stars published in 2024-2026 in the validated range, 37 already carried a Gaia DR3 ESP-ELS Wolf-Rayet label, 2 could not be checked and none lacked one), so the classifier's success rate on genuinely new Wolf-Rayet stars is unknown and the purity of the list is not a number; the likely look-alikes are dusty red giants and supergiants, carbon stars, young stellar objects, Be and other emission-line stars, and planetary-nebula nuclei, and several candidates carry photometric YSO or variable-star labels; 4281546214691615872 and 5876863919361869184 come out at M_G of about -7.1 and -6.1 (Gaia parallaxes and a crude extinction estimate): the bright end for Wolf-Rayet stars, and typical of red supergiants; all 10 lie within 5 deg of the Galactic plane, in crowded, heavily reddened fields where blending and nebular light can affect the XP spectra; the XP comparison was made after the results were seen and is a reason to observe the two WC-like candidates first, not a test; the primary and secondary lists are an editorial choice made after the vetting, not a test; novelty is claimed only against the named, dated sources of the record (11 December 2026; CDS SIMBAD returned HTTP 404, so the CfA mirror was used), and the Gaia DR4 labels are public to everyone",
-   "side_lists": "not counted as candidates, all still worth a spectrum: 3 not advanced (DR4 label only; an editorial choice made after the vetting): 4153328414268611712, 3054748008424462720 and 4143810324415035904; 3 in emission-line catalogues, Wolf-Rayet nature untested: 4260337872354548992, 4258631803957117056 and 2175367129741203200; 2 unchecked (the catalogue-listing search failed twice): 5940106007100712192 and 4255939344814433792; 4 removed by the pre-registered variability and colour rule as probable look-alikes (unconfirmed): 5934916346589282560, 5973057889537922560, 4306732315241160320 and 4056949111940868992; 10 not vetted (4095106941425872640, unchecked at the selection stage, and 9 at 17.65 ≤ G < 18.25, outside the validated magnitude range). The record's `ELSWR_sidelists.csv` gives each source's reason",
+   "side_lists": "not counted as candidates, all still worth a spectrum: 3 not advanced (DR4 label only; an editorial choice made after the vetting): 4153328414268611712, 3054748008424462720 and 4143810324415035904; 3 in emission-line catalogues, Wolf-Rayet nature untested: 4260337872354548992, 4258631803957117056 and 2175367129741203200; 2 unchecked (the catalogue-listing search failed twice): 5940106007100712192 and 4255939344814433792; 4 removed by the pre-registered variability and colour rule as probable look-alikes (unconfirmed): 5934916346589282560, 5973057889537922560, 4306732315241160320 and 4056949111940868992; 10 not vetted (4095106941425872640, unchecked at the selection stage, which already carries a Gaia DR3 emission-line WC label and so is not new in DR4 (correction added to the record on 13 December 2026), and 9 at 17.65 ≤ G < 18.25, outside the validated magnitude range). The record's `ELSWR_sidelists.csv` gives each source's reason",
    "legend": "Candidates in the record's order, as the note's Table 1 prints them, in a primary and a secondary list (an editorial split made after the vetting, not a test). RA, Dec: ICRS, epoch J2017.5 (deg); G: Gaia DR4; label, P_WR (pWC/pWN) and flag: DR4 ESP-ELS (flag 0 = unambiguous, 4 = ambiguous); IR: the Faherty et al. (2014) infrared colour cuts; X-ray: matched source (LSXPS: Swift LSXPS); XP: a Gaia DR3 XP spectrum exists; WC pattern: the post-hoc XP comparison (n/a = no spectrum, or a wN label); Prio.: post-hoc follow-up order within the primary list. The record's `ELSWR_candidates.csv` gives every value at full precision, with the notes of each candidate.",
    "figure": "figures/fig_elswr.png",
    "figure_sha256": "a46b32a7ec138783d5d48c2b7bb6ea49fff968c056a529909e6e77b057efda14",
@@ -6252,6 +6262,86 @@
    "sources": {
     "values": "doi:10.5281/zenodo.25142658 dropped_orbits_apogee.csv (Test 2 counts, rates, the Clopper-Pearson interval, binomial p-values against 0.05 chance, classes, timing groups and Table 1 computed from it) and doi:10.5281/zenodo.25142658 novelty_evidence.csv (names and literature status); the Test 1, kept-orbit and ratio values and the Literature cells are fixed text in gen_tables.py DROP, checked against each other and the computed values; each file's sha256 checked against the record's SHA256SUMS; all checked against the note's text, and its Table 1 column by column, with pdftotext in this run",
     "text": "the record's published description (phrases in gen_tables.py DROP; checked against the Zenodo API in this run) and doi:10.5281/zenodo.25142658 README.md"
+   }
+  },
+  {
+   "id": "acc",
+   "kind": "population result: Gaia DR4 acceleration solutions tested out of sample with Roman positions",
+   "acc": true,
+   "name": "Out-of-sample Test of Gaia DR4 Acceleration Solutions with Roman: Displacements Detected, but about 14 Times Smaller than the Extrapolated Polynomial",
+   "object": "2,700 Gaia DR4 acceleration-solution stars at G = 16-19 in the Kepler field with Roman WFI positions from 2026.7-2026.8, tested against the DR4 prediction, and a held-out half of 1,279 of them scored in a second test; a population test, the stars are not entries",
+   "gaia_dr4_source_id": "",
+   "summary": "a population result, not a list of candidates: Roman positions of 2,700 Gaia DR4 acceleration-solution stars lean along the DR4 acceleration-model displacement d at Z = 7.0 (self-normalised; matched single stars give Z = 1.1), but the offset is f = 0.053 (95% interval 0.040-0.066) of d, against 0.73 for a perfect model (computed post hoc), so over about 9 years the polynomial over-extrapolates by about 14 times (11-19); positions are relative to the local Gaia frame; on a held-out half of the same stars (a replication, not independent evidence), extrapolating the polynomial gives 5.2 times the straight line's prediction loss; for stars like these, the DR4 acceleration polynomial should not be extrapolated years ahead",
+   "what": "population result: Gaia DR4 acceleration polynomials tested out of sample with Roman; displacements detected, but about 14 times smaller than the extrapolated polynomial",
+   "zenodo_doi": "10.5281/zenodo.25178891",
+   "published_utc": "2026-12-14",
+   "status": "candidate",
+   "rnaas_doi": "",
+   "ads_url": "",
+   "rnaas_status": "none",
+   "aliases": [],
+   "n_stars": 2700,
+   "n_heldout": 1279,
+   "systems_text": "Gaia DR4 gives 2,995,624 stars an acceleration (JerkColour) solution fitted to Gaia data from 2014-2020. The test takes those at G = 16-19 in the Kepler field with no DR4 neighbour brighter than G + 3 within 1 arcsec and clean Roman WFI F146 positions from commissioning (activity CAR-916.4, program 1087; 2026.7-2026.8), about 9 years after Gaia's reference epoch: 2,700 stars. Roman's archive astrometry is itself calibrated on Gaia, so positions are relative to a local frame: per exposure, an affine registration onto DR4 single stars, never the tested stars. Rules, code and orbit simulations were frozen on 13 Dec 2026, before any star's Roman position was compared with a DR4 prediction",
+   "result": "The residuals lean along the DR4 acceleration-model displacement d at Z = 7.0 (self-normalised); matched single stars give Z = 1.1. The pre-registered verdict is CONFIRMED, graded below expectation. The offset is small: f = 0.053 (95% interval 0.040-0.066), against 0.73 for a perfect model (computed post hoc), so over about 9 years the polynomial over-extrapolates by about 14 times (11-19). The signal is 0.71 (0.54-0.88) of the expectation for a Kepler-law orbit population with companion light, and 0.19-0.38 for the free-amplitude priors. Held-out check, a second test frozen before scoring: on 1,279 stars, extrapolating the published polynomial gives 5.2 times the straight line's mean loss, and a shrunk polynomial, 0.037 d, beats the straight line by 0.7% of its mean loss. For stars like these, the DR4 acceleration polynomial should not be extrapolated years ahead",
+   "new": "a pre-registered out-of-sample test of Gaia DR4 acceleration solutions with Roman positions taken about 9 years after Gaia's reference epoch; the external checks the note found stay inside the Gaia window or test direction only",
+   "earlier_mentions": "DPAC verified the acceleration solutions internally and documents them as an approximation, unphysical by construction but good for long-period binaries (Arenou et al. 2026; DR4 documentation, Sect. 4.1.6); external checks stay inside the Gaia window or test direction only (Nagarajan & El-Badry 2024; An et al. 2025; An & Brandt 2026); the shortfall measures how far that approximation reaches over about 9 years, it is not an error in the published terms, and it differs from the underestimated DR3 errors; the Gaia DR4 solutions are results of the Gaia Data Processing and Analysis Consortium (DPAC)",
+   "main_caveat": "positions are relative to the local Gaia frame (an affine registration onto DR4 single stars, never the tested stars), since Roman's archive astrometry is itself calibrated on Gaia; the held-out half is a replication, not independent evidence: all held-out stars entered the first test; one field, one epoch window, G = 16-19; commissioning data products; a population average, no per-star claim (only 135 stars could be tested individually; none was flagged, with little power); orbit amplitude and the fraction of spurious or diluted solutions are not separated; two pre-registered diagnostics were unexplained in the frozen test, so the Kepler-law population is not claimed to explain the result; post-hoc items follow the frozen test",
+   "legend": "ρ = the observed along-d signal over each model's expectation, with its 95% host-bootstrap interval (2,700 stars), as `note/fig_acc_oos_data.csv` gives them. The free-amplitude priors leave orbit size free; the Kepler-law prior ties it to period and main-sequence masses, with companion light. \"DR4 polynomial exact\" (post hoc) takes the residual to be exactly d. The record's `data/acc_oos_hosts_primary.csv` gives every tested star; they are not entries of this list.",
+   "models": [
+    {
+     "model": "Single-star null, matched single stars (against the Kepler-law expectation)",
+     "rho": "0.00 (-0.01 to 0.02)"
+    },
+    {
+     "model": "Kepler-law orbits, companion light",
+     "rho": "0.71 (0.54 to 0.88)"
+    },
+    {
+     "model": "7 free-amplitude orbit priors (orbit size not tied to period and masses)",
+     "rho": "0.19 to 0.38"
+    },
+    {
+     "model": "DR4 polynomial exact (post hoc)",
+     "rho": "0.072 (0.054 to 0.091)"
+    }
+   ],
+   "figure": "figures/fig_acc_oos.png",
+   "figure_sha256": "6593e7e0c4a95d5fe623be39b8bbaaa3837cdc507f5af349ad52ed0cada253de",
+   "figure_bytes": 127495,
+   "figure_source": "doi:10.5281/zenodo.25178891 ACC_OOS_zenodo_v1.zip note/fig_acc_oos.png (Figure 1 of the note, copied unchanged)",
+   "caption": "ρ, the observed along-d signal over each model's expectation, with 95% host-bootstrap intervals (2,700 stars). Triangles: free-amplitude priors. Dashed line: observed = expected. \"DR4 polynomial exact\" (post hoc) takes the residual to be exactly d. Figure code: Claude Opus 5.5 (Claude Code).",
+   "values": {
+    "n": "2,700",
+    "n_dr4": "2,995,624",
+    "verdict": "CONFIRMED",
+    "Z": "7.0",
+    "Z0": "1.1",
+    "f": "0.053",
+    "f_lo": "0.040",
+    "f_hi": "0.066",
+    "perfect": "0.73",
+    "rp": "0.072",
+    "rp_lo": "0.054",
+    "rp_hi": "0.091",
+    "over": "14",
+    "over_lo": "11",
+    "over_hi": "19",
+    "rho": "0.71",
+    "rho_lo": "0.54",
+    "rho_hi": "0.88",
+    "free_lo": "0.19",
+    "free_hi": "0.38",
+    "n_tested": "135",
+    "n_hold": "1,279",
+    "n_train": "1,421",
+    "ratio": "5.2",
+    "k": "0.037",
+    "pct": "0.7"
+   },
+   "sources": {
+    "values": "doi:10.5281/zenodo.25178891 ACC_OOS_zenodo_v1.zip members results/acc_oos_results.json, results/posthoc_sensitivity.json, heldout/heldout_summary.json and note/fig_acc_oos_data.csv, each checked against the zip's SHA256SUMS.txt; the number of DR4 acceleration solutions is fixed text in gen_tables.py ACC; all checked against the note's text with pdftotext in this run",
+    "text": "the record's published description (phrases in gen_tables.py ACC; checked against the Zenodo API in this run) and the zip's README.md"
    }
   }
  ],

@@ -115,6 +115,14 @@ the Test 1 numbers, Table 1 column by column and the Figure 1 caption, with pdft
 fig_dropped.png (Figure 1 of the note, copied unchanged). Online, every quoted description phrase is checked against
 the record's published description.
 
+The Roman out-of-sample record (record 25178891, ACC below) is a population result too: Gaia DR4 acceleration
+solutions tested against later Roman WFI positions of 2,700 stars. It is ONE entry of this list; its stars are not
+entries. The record is one zip, pinned by md5 (FILE_RECORDS) and kept whole in ./_zenodo/25178891/; each member used
+is checked against the zip's own SHA256SUMS.txt. The numbers are computed from results/acc_oos_results.json,
+results/posthoc_sensitivity.json, heldout/heldout_summary.json and note/fig_acc_oos_data.csv; the zip's README.md and
+note PDF (pdftotext, with --render-pdf-figures) must print them, and note/fig_acc_oos.png (Figure 1) is copied
+unchanged. Online, the quoted description phrases are checked against the record's published description.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
@@ -238,6 +246,10 @@ FILE_RECORDS = {
         "fig_dropped.png": "f70c7cbd55920f0ab365469c9af91211",
         "SHA256SUMS": "e02f3a4074c452e08861b485a643709f",
     }},
+    # one zip; its members are read in build_acc and checked against the zip's SHA256SUMS.txt
+    "acc": {"record": "25178891", "files": {
+        "ACC_OOS_zenodo_v1.zip": "14a256e18efcddeb64bfa04d5b33f493",
+    }},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -270,6 +282,7 @@ STATUS = {
     "elswr": ("candidate", "", "", "none"),
     "bafe": ("candidate", "", "", "none"),
     "drop": ("candidate", "", "", "none"),
+    "acc": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
@@ -302,7 +315,9 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  # 25115951 went live 2026-12-12 07:57 UTC.
                  "bafe": "2026-12-12",
                  # 25142658 went live 2026-12-13 04:15 UTC.
-                 "drop": "2026-12-13"}
+                 "drop": "2026-12-13",
+                 # 25178891 went live 2026-12-14 about 06:17 UTC.
+                 "acc": "2026-12-14"}
 
 # Errata published in a record's description (Zenodo), quoted on that entry: the note shown, and the phrases of the
 # published description it rests on (checked online).
@@ -642,7 +657,9 @@ TRIPLES = [
         "earlier": "the eclipsing binary itself (HATNet, ASAS-SN, GCVS); a companion implied by the Gaia DR3 "
                    "astrometric acceleration solution (Gaia DR4 lists no astrometric solution for it); a fitted "
                    "third-light ratio l3 = 0.38 ± 0.12 in a 2025 neural-network light-curve catalogue (ApJS 277, 51), "
-                   "which does not interpret it as a companion",
+                   "which does not interpret it as a companion; a fitted companion (P = 47 d, about 2 solar masses; "
+                   "not the 7.6-yr orbit) in the Gaia DR3 search for dormant compact objects of Mueller-Horn et al. "
+                   "2026 (A&A 709, A62), disclosed in the record's description on 13 December 2026",
         "caveat": "picked after the fact from a search whose registered outcome was inconclusive; the timing covers "
                   "1.4 outer cycles and the second O-C minimum has not yet been observed; the quoted errors are "
                   "widened over analysis choices; m3 assumes the inner-binary mass; no spectrum or high-resolution "
@@ -1970,8 +1987,10 @@ ELSWR = {
             "choice made after the vetting): {ids_na}; {n_listed} in emission-line catalogues, Wolf-Rayet nature "
             "untested: {ids_listed}; {n_unch} unchecked (the catalogue-listing search failed twice): {ids_unch}; {n_rem} "
             "removed by the pre-registered variability and colour rule as probable look-alikes (unconfirmed): "
-            "{ids_rem}; {n_nv} not vetted ({nv_sel_id}, unchecked at the selection stage, and {n_nv_faint} at 17.65 ≤ "
-            "G < 18.25, outside the validated magnitude range). The record's `{side_csv}` gives each source's reason",
+            "{ids_rem}; {n_nv} not vetted ({nv_sel_id}, unchecked at the selection stage, which already carries a Gaia "
+            "DR3 emission-line WC label and so is not new in DR4 (correction added to the record on 13 December "
+            "2026), and {n_nv_faint} at 17.65 ≤ G < 18.25, outside the validated magnitude range). The record's "
+            "`{side_csv}` gives each source's reason",
     "object": "{n_cand} unconfirmed Wolf-Rayet star candidates ({n_prim} primary, {n_sec} secondary) newly labelled by "
               "the Gaia DR4 emission-line classifier",
     "summary": "{n_cand} unconfirmed Wolf-Rayet star candidates labelled wC or wN by the Gaia DR4 emission-line "
@@ -2390,6 +2409,122 @@ DROP = {
               "entries of this list.",
 }
 DROP_KIND = "population result: Gaia DR3 orbits dropped from Gaia DR4, tested against APOGEE velocities"
+
+# Record 25178891 tests the Gaia DR4 acceleration polynomial (JerkColour solutions) out of sample: Roman WFI positions
+# of 2,700 stars in the Kepler field, about 9 years after Gaia's reference epoch, against the DR4 prediction, in a test
+# frozen before it was run, and a held-out half scored in a second frozen test. It is a population result: ONE entry of
+# this list; its stars (data/acc_oos_hosts_primary.csv) are not entries. The text keeps the note's wording: positions
+# are relative to a local frame of DR4 single stars, and the held-out half is a replication, not independent evidence.
+# The numbers are computed from the zip's result files ({name} below); the rest is fixed text.
+ACC = {
+    "key": "acc", "block": "acc-sections",
+    "title": "Out-of-sample Test of Gaia DR4 Acceleration Solutions with Roman: Displacements Detected, but about 14 "
+             "Times Smaller than the Extrapolated Polynomial",
+    "zip": "ACC_OOS_zenodo_v1.zip", "sums": "SHA256SUMS.txt",
+    "results": "results/acc_oos_results.json", "posthoc": "results/posthoc_sensitivity.json",
+    "heldout": "heldout/heldout_summary.json", "figdata": "note/fig_acc_oos_data.csv",
+    "pdf": "note/ACC_OOS_note.pdf",
+    "figure": {"name": "fig_acc_oos.png", "file": "note/fig_acc_oos.png", "max_kb": 400},
+    # the seven free-amplitude orbit priors (figure rows of group "free")
+    "n_free": 7,
+    "object": "{n} Gaia DR4 acceleration-solution stars at G = 16-19 in the Kepler field with Roman WFI positions "
+              "from 2026.7-2026.8, tested against the DR4 prediction, and a held-out half of {n_hold} of them scored "
+              "in a second test; a population test, the stars are not entries",
+    "what": "population result: Gaia DR4 acceleration polynomials tested out of sample with Roman; displacements "
+            "detected, but about {over} times smaller than the extrapolated polynomial",
+    "summary": "a population result, not a list of candidates: Roman positions of {n} Gaia DR4 acceleration-solution "
+               "stars lean along the DR4 acceleration-model displacement d at Z = {Z} (self-normalised; matched "
+               "single stars give Z = {Z0}), but the offset is f = {f} (95% interval {f_lo}-{f_hi}) of d, against "
+               "{perfect} for a perfect model (computed post hoc), so over about 9 years the polynomial "
+               "over-extrapolates by about {over} times ({over_lo}-{over_hi}); positions are relative to the local "
+               "Gaia frame; on a held-out half of the same stars (a replication, not independent evidence), "
+               "extrapolating the polynomial gives {ratio} times the straight line's prediction loss; for stars like "
+               "these, the DR4 acceleration polynomial should not be extrapolated years ahead",
+    "sample": "Gaia DR4 gives {n_dr4} stars an acceleration (JerkColour) solution fitted to Gaia data from 2014-2020. "
+              "The test takes those at G = 16-19 in the Kepler field with no DR4 neighbour brighter than G + 3 within "
+              "1 arcsec and clean Roman WFI F146 positions from commissioning (activity CAR-916.4, program 1087; "
+              "2026.7-2026.8), about 9 years after Gaia's reference epoch: {n} stars. Roman's archive astrometry is "
+              "itself calibrated on Gaia, so positions are relative to a local frame: per exposure, an affine "
+              "registration onto DR4 single stars, never the tested stars. Rules, code and orbit simulations were "
+              "frozen on 13 Dec 2026, before any star's Roman position was compared with a DR4 prediction",
+    "result": "The residuals lean along the DR4 acceleration-model displacement d at Z = {Z} (self-normalised); "
+              "matched single stars give Z = {Z0}. The pre-registered verdict is {verdict}, graded below "
+              "expectation. The offset is small: f = {f} (95% interval {f_lo}-{f_hi}), against {perfect} for a "
+              "perfect model (computed post hoc), so over about 9 years the polynomial over-extrapolates by about "
+              "{over} times ({over_lo}-{over_hi}). The signal is {rho} ({rho_lo}-{rho_hi}) of the expectation for a "
+              "Kepler-law orbit population with companion light, and {free_lo}-{free_hi} for the free-amplitude "
+              "priors. Held-out check, a second test frozen before scoring: on {n_hold} stars, extrapolating the "
+              "published polynomial gives {ratio} times the straight line's mean loss, and a shrunk polynomial, "
+              "{k} d, beats the straight line by {pct}% of its mean loss. For stars like these, the DR4 acceleration "
+              "polynomial should not be extrapolated years ahead",
+    "new": "a pre-registered out-of-sample test of Gaia DR4 acceleration solutions with Roman positions taken about 9 "
+           "years after Gaia's reference epoch; the external checks the note found stay inside the Gaia window or "
+           "test direction only",
+    "not_new": "DPAC verified the acceleration solutions internally and documents them as an approximation, "
+               "unphysical by construction but good for long-period binaries (Arenou et al. 2026; DR4 documentation, "
+               "Sect. 4.1.6); external checks stay inside the Gaia window or test direction only (Nagarajan & "
+               "El-Badry 2024; An et al. 2025; An & Brandt 2026); the shortfall measures how far that approximation "
+               "reaches over about 9 years, it is not an error in the published terms, and it differs from the "
+               "underestimated DR3 errors; the Gaia DR4 solutions are results of the Gaia Data Processing and "
+               "Analysis Consortium (DPAC)",
+    "caveat": "positions are relative to the local Gaia frame (an affine registration onto DR4 single stars, never "
+              "the tested stars), since Roman's archive astrometry is itself calibrated on Gaia; the held-out half "
+              "is a replication, not independent evidence: all held-out stars entered the first test; one field, one "
+              "epoch window, G = 16-19; commissioning data products; a population average, no per-star claim (only "
+              "{n_tested} stars could be tested individually; none was flagged, with little power); orbit amplitude "
+              "and the fraction of spurious or diluted solutions are not separated; two pre-registered diagnostics "
+              "were unexplained in the frozen test, so the Kepler-law population is not claimed to explain the "
+              "result; post-hoc items follow the frozen test",
+    "legend": "ρ = the observed along-d signal over each model's expectation, with its 95% host-bootstrap interval "
+              "({n} stars), as `{figdata}` gives them. The free-amplitude priors leave orbit size free; the "
+              "Kepler-law prior ties it to period and main-sequence masses, with companion light. \"DR4 polynomial "
+              "exact\" (post hoc) takes the residual to be exactly d. The record's `data/acc_oos_hosts_primary.csv` "
+              "gives every tested star; they are not entries of this list.",
+    # the description (Zenodo) and the zip's README.md print these; {name} values are filled, "-" between numbers
+    "desc_phrases": [
+        "Gaia DR4 fits about 3 million stars with an acceleration polynomial",
+        "of {n} such stars (G = 16-19, Kepler field) with the DR4 linear prediction",
+        "The residuals lean along the DR4 acceleration-model displacement d at Z = {Z} (self-normalised); matched "
+        "single stars give Z = {Z0}.",
+        "The offset is much smaller than d: f = {f} (95% interval {f_lo}-{f_hi}), against {perfect} for a perfect "
+        "model (computed post hoc), so over about 9 years the polynomial over-extrapolates by about {over} times "
+        "({over_lo}-{over_hi}).",
+        "The signal is {rho} ({rho_lo}-{rho_hi}) of the expectation for a Kepler-law orbit population with companion "
+        "light.",
+        "On a held-out half of the same stars (a replication, not independent evidence), extrapolating the polynomial "
+        "gives {ratio} times the straight line's prediction loss.",
+        "For stars like these, the DR4 acceleration polynomial should not be extrapolated years ahead.",
+    ],
+    # only in the published description (added there at publication), not in the zip's README.md
+    "desc_only": ["Positions are relative to a local frame of DR4 single stars (never the tested stars), since "
+                  "Roman's archive astrometry is itself calibrated on Gaia."],
+    # the note's text layer (pdftotext): "–" is the note's en dash, "’" its apostrophe, and "affine" is set with an
+    # "ff" ligature, so it is left out
+    "pdf_phrases": [
+        "DR4 gives {n_dr4} stars a JerkColour solution",
+        "positions here are relative to a local frame: per exposure, an", "registration onto DR4 single stars (never "
+        "the tested stars), a third kept out as controls.",
+        "The residuals lean along d at Z = {Z} (sign-flip p at its",
+        "the single-star null gives Z = {Z0}, every gate passes",
+        "The pre-registered verdict is {verdict}, graded below expectation",
+        "The offset is small: f = {f} ({f_lo}–{f_hi})",
+        "Post hoc, a perfect model scores {perfect} on this winsorised estimator: the realised fraction of d is "
+        "{rp} ({rp_lo}–{rp_hi}), an overshoot of about {over} times ({over_lo}–{over_hi}).",
+        "= {rho} ({rho_lo}–{rho_hi}) for the Kepler-law prior and {free_lo}–{free_hi} for the free-amplitude priors.",
+        "Only {n_tested} stars could be tested individually; none was flagged, with little power.",
+        "any scale factor was fitted on {n_train} stars, and predictions were scored on the other {n_hold}",
+        "Extrapolating the published polynomial gives {ratio} times the straight line’s mean loss",
+        "A shrunk polynomial, {k} d, beats the straight line by {pct}% of its mean loss",
+        "so this is a replication on a held-out half, not independent evidence.",
+        "the DR4 polynomial should not be extrapolated years ahead",
+    ],
+    "caption": "ρ, the observed along-d signal over each model's expectation, with 95% host-bootstrap intervals "
+               "({n} stars). Triangles: free-amplitude priors. Dashed line: observed = expected. \"DR4 polynomial "
+               "exact\" (post hoc) takes the residual to be exactly d. Figure code: Claude Opus 5.5 (Claude Code).",
+    # the number of stars with a DR4 acceleration solution, as the note prints it (not in the zip's result files)
+    "fixed": {"n_dr4": "2,995,624"},
+}
+ACC_KIND = "population result: Gaia DR4 acceleration solutions tested out of sample with Roman positions"
 # RVEPH_candidates.csv columns kept per TOI in values.json
 RVEPH_COLS = ["tier", "class", "toi", "toi_full", "tic_id", "gaia_dr4_source_id", "gaia_dr3_source_id",
               "tfopwg_disposition", "P_d", "T0_BJD", "best_period", "G_mag", "n_epochs", "noise_cell", "K_kms",
@@ -3072,6 +3207,8 @@ def build(pkgs, write_figures=True, recs=None, render=False):
         entries.append(build_bafe(recs[BAFE["key"]], render))
     if recs and DROP["key"] in recs:  # went live after the [Ba/Fe] companion-mass record
         entries.append(build_drop(recs[DROP["key"]], render))
+    if recs and ACC["key"] in recs:  # went live after the dropped-orbits record
+        entries.append(build_acc(recs[ACC["key"]], render))
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
@@ -4373,6 +4510,140 @@ def build_drop(rec, render):
     }
 
 
+def build_acc(rec, render):
+    """The one entry of the Roman out-of-sample record: a population result; its stars are not entries."""
+    spec = ACC
+    key = spec["key"]
+    zpath = rec.path(spec["zip"])
+    z = zipfile.ZipFile(zpath)
+    sums = {}
+    for line in z.read(spec["sums"]).decode("utf-8").splitlines():
+        if line.strip():
+            h, name = line.split(None, 1)
+            sums[name.strip().lstrip("*")] = h
+
+    def member(name):
+        b = z.read(name)
+        if sums.get(name) != sha256(b):
+            die("%s: %s does not match the zip's %s" % (key, name, spec["sums"]))
+        return b
+
+    res = json.loads(member(spec["results"]))
+    post = json.loads(member(spec["posthoc"]))
+    held = json.loads(member(spec["heldout"]))
+    fig_rows = list(csv.DictReader(io.StringIO(member(spec["figdata"]).decode("utf-8"))))
+    readme_flat = flat(z.read("README.md").decode("utf-8"))  # README.md is not listed in its own SHA256SUMS
+    main, null = res["S1_S2_primary_full_model"], res["S4_controls_null"]
+    pm = post["perfect_model"]
+
+    def r(x, dp):
+        return rnd(repr(float(x)), dp)
+    free = [x for x in fig_rows if x["group"] == "free"]
+    if len(free) != spec["n_free"]:
+        die("%s: %d free-amplitude rows in %s, not %d" % (key, len(free), spec["figdata"], spec["n_free"]))
+    for x in fig_rows:  # each plotted value must be the result file's value
+        src = x["source"].split()
+        if src[0] == "acc_oos_results.json":
+            want = res[src[1]][src[2]]
+            if float(x["rho"]) != want or [float(x["lo"]), float(x["hi"])] != res[src[1]][src[2] + "_ci95"]:
+                die("%s: figure row %r is not %s" % (key, x["label"], x["source"]))
+        elif src[0] == "posthoc_sensitivity.json":
+            if float(x["rho"]) != post[src[1]][src[2]]:
+                die("%s: figure row %r is not %s" % (key, x["label"], x["source"]))
+        else:
+            die("%s: figure row %r has an unknown source" % (key, x["label"]))
+    h10 = held["H10_mean"]
+    n_hold, n_train = held["split"]["n_holdout"], held["split"]["n_train"]
+    if n_hold + n_train != main["n"]:
+        die("%s: the held-out split does not add up to the %d stars" % (key, main["n"]))
+    if res["per_star"]["n_candidates"] != 0:
+        die("%s: the per-star rule flagged stars; the text says none" % key)
+    vals = {
+        "n": "{:,}".format(main["n"]), "n_dr4": spec["fixed"]["n_dr4"], "verdict": res["verdict"],
+        "Z": r(main["Z"], 1), "Z0": r(null["Z"], 1),
+        "f": r(main["f_conf"], 3), "f_lo": r(main["f_conf_ci95"][0], 3), "f_hi": r(main["f_conf_ci95"][1], 3),
+        "perfect": r(pm["f_sim_perfect_model"], 2),
+        "rp": r(pm["rho_perfect_model"], 3), "rp_lo": r(pm["rho_perfect_model_ci95"][0], 3),
+        "rp_hi": r(pm["rho_perfect_model_ci95"][1], 3),
+        "over": r(post["overshoot_factor_like_for_like"], 0), "over_lo": r(post["overshoot_factor_ci95"][0], 0),
+        "over_hi": r(post["overshoot_factor_ci95"][1], 0),
+        "rho": r(main["rho_kepler"], 2), "rho_lo": r(main["rho_kepler_ci95"][0], 2),
+        "rho_hi": r(main["rho_kepler_ci95"][1], 2),
+        "free_lo": r(min(float(x["rho"]) for x in free), 2), "free_hi": r(max(float(x["rho"]) for x in free), 2),
+        "n_tested": str(res["per_star"]["N_tested"]),
+        "n_hold": "{:,}".format(n_hold), "n_train": "{:,}".format(n_train),
+        "ratio": r(h10["P1"] / h10["P0"], 1), "k": r(held["k"], 3), "pct": r(abs(held["pct_of_P0_H10"]["P2"]), 1),
+        "figdata": spec["figdata"],
+    }
+    if not (held["P2_vs_P0"]["H10"]["ci95"][1] < 0 < held["P1_vs_P0"]["H10"]["ci95"][0]):
+        die("%s: the held-out intervals no longer support the text" % key)
+
+    def fill(t):
+        return re.sub(r"\{(\w+)\}", lambda mm: vals[mm.group(1)], t)
+    title = spec["title"]
+    if rec.title is not None and rec.title != title:
+        die("%s: the record's title is %r, not %r" % (key, rec.title, title))
+    if flat("# " + title) not in readme_flat:
+        die("%s: the zip's README.md does not carry the title" % key)
+    for t in spec["desc_phrases"]:
+        if flat(fill(t)) not in readme_flat:
+            die("%s: phrase not in the zip's README.md: %r" % (key, fill(t)))
+    if rec.description is not None:
+        for t in spec["desc_phrases"] + spec["desc_only"]:
+            if flat(fill(t)) not in rec.description:
+                die("%s: phrase not in the published description: %r" % (key, fill(t)))
+    pdf_out = rec.folder / Path(spec["pdf"]).name  # the note PDF, extracted from the zip for pdftotext
+    pdf_out.write_bytes(member(spec["pdf"]))
+    pdf_caption = fill(spec["caption"]).replace("'", "’").replace('"DR4', "“DR4").replace('exact"', "exact”")
+    checked = pdf_phrases(rec, pdf_out.name, [fill(t) for t in spec["pdf_phrases"]] + [pdf_caption], {}, render)
+
+    fs = spec["figure"]
+    fig = member(fs["file"])
+    if len(fig) > fs["max_kb"] * 1024:
+        die("%s: figure over %d KB" % (key, fs["max_kb"]))
+    fig_out = HERE / "figures" / fs["name"]
+    fig_out.parent.mkdir(exist_ok=True)
+    fig_out.write_bytes(fig)
+
+    def readme(t):
+        return typo(fill(t))
+
+    def row(label, x):
+        return {"model": label, "rho": "%s (%s to %s)" % (r(x["rho"], 2 if x["group"] != "perfect" else 3),
+                                                        r(x["lo"], 2 if x["group"] != "perfect" else 3),
+                                                        r(x["hi"], 2 if x["group"] != "perfect" else 3))}
+    by = {x["group"]: x for x in fig_rows if x["group"] != "free"}
+    models = [row("Single-star null, matched single stars (against the Kepler-law expectation)", by["control"]),
+              row("Kepler-law orbits, companion light", by["kepler"]),
+              {"model": "%d free-amplitude orbit priors (orbit size not tied to period and masses)" % len(free),
+               "rho": "%s to %s" % (vals["free_lo"], vals["free_hi"])},
+              row("DR4 polynomial exact (post hoc)", by["perfect"])]
+    st = STATUS[key]
+    return {
+        "id": key, "kind": ACC_KIND, "acc": True, "name": title,
+        "object": fill(spec["object"]), "gaia_dr4_source_id": "",
+        "summary": fill(spec["summary"]), "what": readme(spec["what"]),
+        "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[key],
+        "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+        "aliases": [], "n_stars": main["n"], "n_heldout": n_hold,
+        "systems_text": readme(spec["sample"]), "result": readme(spec["result"]), "new": readme(spec["new"]),
+        "earlier_mentions": readme(spec["not_new"]), "main_caveat": readme(spec["caveat"]),
+        "legend": fill(spec["legend"]), "models": models,
+        "figure": "figures/" + fig_out.name, "figure_sha256": sha256(fig), "figure_bytes": len(fig),
+        "figure_source": rec.src(spec["zip"]) + " " + fs["file"] + " (Figure 1 of the note, copied unchanged)",
+        "caption": fill(spec["caption"]),
+        "values": {k: v for k, v in vals.items() if k != "figdata"},
+        "sources": {"values": "%s members %s, %s, %s and %s, each checked against the zip's %s; the number of DR4 "
+                              "acceleration solutions is fixed text in gen_tables.py ACC; %s" % (
+                        rec.src(spec["zip"]), spec["results"], spec["posthoc"], spec["heldout"], spec["figdata"],
+                        spec["sums"], "all checked against the note's text with pdftotext in this run" if checked
+                        else "checked with pdftotext only with --render-pdf-figures"),
+                    "text": "the record's published description (phrases in gen_tables.py ACC; %s) and the zip's "
+                            "README.md" % ("checked against the Zenodo API in this run" if rec.description is not None
+                                           else "checked only when run online")},
+    }
+
+
 # ---------------------------------------------------------------- render
 def papers(e):
     parts = ["[Zenodo](https://doi.org/%s)" % e["zenodo_doi"]]
@@ -4408,7 +4679,7 @@ def slug(heading):
 
 def heading(e):
     if e.get("etv") or e.get("e17") or e.get("rveph") or e.get("rvephadd") or e.get("rvephadd2") or e.get("elswr") \
-            or e.get("bafe") or e.get("drop"):
+            or e.get("bafe") or e.get("drop") or e.get("acc"):
         return e["name"]
     if e.get("dcn") and e["name"]:
         return "%s: Gaia DR4 %s" % (e["name"], e["gaia_dr4_source_id"])
@@ -4466,6 +4737,10 @@ def render_blocks(entries):
             what = e["what"]
             obj = "[population: %s dropped stars (Test 1), %d orbits (Test 2)](#%s)" % (
                 e["n_test1"], e["n_test2"], slug(heading(e)))
+        elif e.get("acc"):
+            what = e["what"]
+            obj = "[population: {:,} stars, held-out half {:,}](#{})".format(
+                e["n_stars"], e["n_heldout"], slug(heading(e)))
         elif e in dcn:
             what = "dark companion%s, %s Msun, %s d" % (
                 " (secondary list)" if e["note_table"] == DCN_TABLE["new_lower"] else "",
@@ -4832,6 +5107,28 @@ def render_blocks(entries):
             "*Figure 1 of the note: %s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
         ]))
     b[DROP["block"]] = (NL + NL).join(out)
+
+    out = []
+    for e in (x for x in entries if x.get("acc")):
+        out.append(NL.join([
+            "### " + heading(e), "",
+            "- **Sample:** %s" % e["systems_text"],
+            "- **Result:** %s" % e["result"],
+            "- **New:** %s" % e["new"],
+            "- **Not new:** %s" % e["earlier_mentions"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+            "",
+            table(["Model", "ρ, observed over expected (95% interval)"], [[m["model"], m["rho"]] for m in e["models"]]),
+            "",
+            e["legend"], "",
+            '<img src="%s" width="700" alt="rho, the observed along-d signal over each model\'s expectation, for the '
+            'single-star null, the Kepler-law prior, seven free-amplitude priors and the exact DR4 polynomial">'
+            % e["figure"], "",
+            "*Figure 1 of the note: %s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
+        ]))
+    b[ACC["block"]] = (NL + NL).join(out)
     return b
 
 
@@ -4891,6 +5188,8 @@ CSV_COLUMNS = [
     # empty; its systems are in the record's BaFe_DR4_systems.csv and are not entries.
     # The dropped-orbits entry (record 25142658) is a population result too: one row with gaia_dr4_source_id empty;
     # its tested orbits are in the record's dropped_orbits_apogee.csv and are not entries.
+    # The Roman out-of-sample entry (record 25178891) is a population result too: one row with gaia_dr4_source_id
+    # empty; its stars are in the record's data/acc_oos_hosts_primary.csv and are not entries.
     "tic_ids", "tiers",
     # errata published in a record's description (added 9 December 2026 for the two RV-companion records; appended so
     # earlier columns keep their places)
