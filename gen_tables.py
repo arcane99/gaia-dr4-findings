@@ -131,6 +131,15 @@ results/rvt_oos_results.json and note/fig_rvt_oos_data.csv; the zip's README.md 
 --render-pdf-figures) must print them, and note/fig_rvt_oos.png (Figure 1) is copied unchanged. Online, the quoted
 description phrases are checked against the record's published description.
 
+The eclipsing-binary ephemeris out-of-sample record (record 25210453, EPH below) is a population result too: Gaia DR4
+eclipsing-binary ephemerides tested against primary-eclipse times in TESS full-frame images of 9,116 systems. It is
+ONE entry of this list; its systems are not entries. The record is one zip, pinned by md5 (FILE_RECORDS) and kept whole
+in ./_zenodo/25210453/; each member used is checked against the zip's own SHA256SUMS.txt. The numbers are computed
+from results/eph_oos_results.json, results/truth_gating.json, results/posthoc_diagnostics.txt and
+note/fig_eph_oos_data.csv; the zip's README.md and note PDF (pdftotext, with --render-pdf-figures) must print them,
+and note/fig_eph_oos.png (Figure 1) is copied unchanged. Online, the quoted description phrases are checked against
+the record's published description.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
@@ -262,6 +271,10 @@ FILE_RECORDS = {
     "rvt": {"record": "25192410", "files": {
         "RVT_OOS_zenodo_v1.zip": "f9d507fceda822a3a499313decf33342",
     }},
+    # one zip; its members are read in build_eph and checked against the zip's SHA256SUMS.txt
+    "eph": {"record": "25210453", "files": {
+        "EPH_OOS_zenodo_v1.zip": "70263df2097ddf2a718012379ce06911",
+    }},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -296,6 +309,7 @@ STATUS = {
     "drop": ("candidate", "", "", "none"),
     "acc": ("candidate", "", "", "none"),
     "rvt": ("candidate", "", "", "none"),
+    "eph": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
@@ -332,7 +346,9 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  # 25178891 went live 2026-12-14 about 06:17 UTC.
                  "acc": "2026-12-14",
                  # 25192410 went live 2026-12-14 12:45 UTC.
-                 "rvt": "2026-12-14"}
+                 "rvt": "2026-12-14",
+                 # 25210453 went live 2026-12-14 20:16 UTC.
+                 "eph": "2026-12-14"}
 
 # Errata published in a record's description (Zenodo), quoted on that entry: the note shown, and the phrases of the
 # published description it rests on (checked online).
@@ -2663,6 +2679,150 @@ RVT = {
                "observed = expected.",
 }
 RVT_KIND = "population result: Gaia DR4 radial-velocity trends tested out of sample with later ground-based velocities"
+
+# Record 25210453 tests the Gaia DR4 eclipsing-binary ephemerides (vari_eclipsing_binary) out of sample: primary-eclipse
+# times measured in 2020-2024 TESS-SPOC full-frame-image light curves (sectors 21-81) of DR4 EBs with G < 15 and
+# P <= 13 d, against the DR4-predicted times 4-5 yr past the DR4 reference epochs, in a test frozen before any
+# DR4-predicted epoch was compared with a TESS time; a seeded second half is scored once as the replication. It is a
+# population result: ONE entry of this list; its systems (data/eph_oos_systems.csv) are not entries. The text keeps
+# the note's wording: the fractions are for systems with a valid timing, the scale factors are what an observer must
+# apply (not a measurement of the DR4 error model), the period split is subgroup values without intervals, and the
+# common offset is of open origin. The numbers are computed from the zip's result files ({name} below); the rest is
+# fixed text.
+EPH = {
+    "key": "eph", "block": "eph-sections",
+    "title": "Out-of-sample Test of Gaia DR4 Eclipsing-binary Ephemerides with TESS: Most Eclipses Fall within 0.05 "
+             "Cycle; Period Errors Need about Twofold Inflation, Driven by Periods below One Day",
+    "zip": "EPH_OOS_zenodo_v1.zip", "sums": "SHA256SUMS.txt",
+    "results": "results/eph_oos_results.json", "truth": "results/truth_gating.json",
+    "posthoc": "results/posthoc_diagnostics.txt", "figdata": "note/fig_eph_oos_data.csv",
+    "pdf": "note/EPH_OOS_note.pdf",
+    "figure": {"name": "fig_eph_oos.png", "file": "note/fig_eph_oos.png", "max_kb": 400},
+    # panel (a) rows of the figure: label -> period class of the post-run diagnostics (None: the whole primary half)
+    "classes": {"All, P $\\leq$ 13 d": None, "P < 1 d": "P<1", "P 1-5 d": "P1-5", "P 5-13 d": "P5-13"},
+    "outcomes": ["within_0.01", "within_0.01-0.05", "timed_off_gt_0.05", "no_valid_timing"],
+    "object": "{n_obs} Gaia DR4 eclipsing binaries (G < 15, P ≤ 13 d) observed in 2020-2024 TESS full-frame images, "
+              "{n_timed} of them with a valid primary-eclipse timing, tested against the DR4-predicted eclipse times; "
+              "a second half ({n_rep} timed systems) scored once as the replication; a population test, the systems "
+              "are not entries",
+    "what": "population result: Gaia DR4 eclipsing-binary ephemerides tested out of sample with TESS; most eclipses "
+            "fall within 0.05 cycle, period errors need about twofold inflation, driven by periods below one day",
+    "summary": "a population result, not a list of candidates: of {n_obs} Gaia DR4 eclipsing binaries (G < 15, "
+               "P ≤ 13 d) observed in 2020-2024 TESS full-frame images, {n_timed} gave a valid primary-eclipse "
+               "timing; of these, {f05}% fall within 0.05 cycle of the DR4 prediction, 4-5 yr ahead, and {f01}% "
+               "within 0.01 cycle (a time-shifted null gives {null05}% and {null01}%); the scale an observer must "
+               "apply to the DR4 frequency errors is {kf1} (95% interval {kf1_lo}-{kf1_hi}), carried by P < 1 d, "
+               "about 1 at longer periods; no valid timing was found for {f_untimed}% of systems, {untimed_513}% at "
+               "P = 5-13 d; whether the propagated errors are calibrated overall is inconclusive; a common +{off0} s "
+               "offset is of open origin (DR4 or TESS); the second half of the sample replicates the fractions and "
+               "the scale",
+    "sample": "Gaia DR4 fits each eclipsing binary's 2014-2020 G-band light curve and publishes a frequency, a "
+              "reference time and the primary-eclipse phase, with errors (vari_eclipsing_binary); extrapolated, they "
+              "predict later eclipse times. The test takes DR4 EBs with G < 15, a published primary phase and "
+              "P ≤ 13 d with TESS-SPOC full-frame-image light curves (sectors 21-81, 2020-2024), typically 4-5 yr past "
+              "the DR4 reference times; systems whose DR4 epochs this project had already compared with timing data "
+              "were excluded. A seeded split gave a primary half of {n_obs} observed systems and a second half, "
+              "scored once as the replication. Eclipse times come from simple aperture flux folded at the DR4 "
+              "period, the only DR4 input. Rules, code and calibration were frozen on 14 Dec 2026, before any "
+              "DR4-predicted epoch was compared with a TESS time",
+    "result": "Of the {n_obs} systems, {n_timed} ({f_timed}%) gave a valid timing; of these, {f05}% fall within 0.05 "
+              "cycle of the DR4 prediction and {f01}% within 0.01 cycle (a time-shifted null gives {null05}% and "
+              "{null01}%), and {gross}% are gross failures. The pre-registered verdict is {verdict}, for systems with "
+              "a valid timing. No valid timing was found for {n_untimed} systems ({f_untimed}%), far more than the "
+              "{exp_untimed} that injections predict (computed after the run), and for {untimed_513}% at "
+              "P = 5-13 d. The frequency-error "
+              "scale is k_f = {kf} (95% interval {kf_lo}-{kf_hi}), carried by P < 1 d: the frequency-pull width is "
+              "{szf_p1} there, {szf_p15} at 1-5 d and {szf_p513} at 5-13 d (subgroup values without intervals). "
+              "Whether the propagated errors are calibrated is inconclusive: the robust pull width is {sz} but the "
+              "Gaussian core is {score} (the pulls are a mixture of widths). The median O - C is +{off} s "
+              "({off_lo}-{off_hi}); the Kepler truths show a TESS-minus-Kepler offset of +{clock} s "
+              "({clock_lo}-{clock_hi}), so by the pre-stated check it cannot be attributed to DR4; its origin is "
+              "open. The second half "
+              "({n_rep} timed systems) replicates the fractions and the scale (k_f = {kf_rep}). For a sample like "
+              "this, DR4 alone places an eclipse 4-5 yr ahead to within 0.05 cycle; at P < 1 d, inflate the DR4 "
+              "frequency (hence period) errors by about three before propagating (a subgroup value without an "
+              "interval); at P = 5-13 d, check the ephemeris before use",
+    "new": "a pre-registered out-of-sample test of Gaia DR4 eclipsing-binary ephemerides (eclipse times, not only "
+           "periods) with TESS eclipse timings 4-5 yr later; the note's literature search (14 Dec 2026) found no "
+           "earlier test of this kind; a calibration of published predictions, not a discovery",
+    "not_new": "the DPAC validation the note found is period agreement for DR3 (Mowlavi et al. 2023) and for DR4 "
+               "(with ASAS-SN periods; DR4 online documentation, section 15.9.5), and internal checks for DR4 "
+               "(Fabricius et al. 2026); the DR4 eclipsing-binary model is Holl et al.'s (2026); the Gaia DR4 "
+               "solutions are results of the Gaia Data Processing and Analysis Consortium (DPAC)",
+    "caveat": "the fractions are for systems with a valid TESS timing ({f_timed}% of observed systems; at P = 5-13 d "
+              "{untimed_513}% gave none, for reasons not tested); the scale factors are what an observer must apply, "
+              "not a measurement of the DR4 error model: O - C contains real timing variation (spots, light-travel "
+              "time, period changes) and a definition difference; the period split is subgroup values without "
+              "intervals, and the replication's k_f interval ({kf_rep_lo}-{kf_rep_hi}) is wide; the truth gate's "
+              "procedure was chosen on second-half truths (an amendment filed before the run), and its strict "
+              "23-system sensitivity line failed (over-recall); the validity ratio was corrected after the run "
+              "({validity_frozen} to {validity}, still above 0.85); the +{off0} s offset is of open origin (DR4 or "
+              "TESS); G < 15, P ≤ 13 d and 4-5 yr extrapolations only; a population result, no per-star claim",
+    "legend": "Figure 1 of the note as `{figdata}` gives it. Panel (a): every observed system of the primary half by "
+              "DR4 period, as counts and fractions of observed systems (the percentages in the text are of timed "
+              "systems). Panel (b): scale factors on the DR4-propagated errors (1 = the DR4 error matches the TESS "
+              "scatter), with 95% bootstrap intervals where the record saved one; the period subgroups have none. "
+              "The record's `data/eph_oos_systems.csv` gives every in-scope system of both halves; they are not "
+              "entries of this list.",
+    # the description (Zenodo) and the zip's README.md print these; {name} values are filled, "-" between numbers
+    "desc_phrases": [
+        "Gaia DR4 eclipsing-binary (EB) ephemerides predict most eclipse times to within 0.05 cycle 4-5 yr ahead, "
+        "but below one day their period errors understate the scatter an observer sees.",
+        "In a pre-registered test, I timed primary eclipses of DR4 EBs (G < 15, P ≤ 13 d) in 2020-2024 TESS "
+        "full-frame images.",
+        "Of {n_obs} observed systems, {n_timed} gave a valid timing; of these, {f05}% fall within 0.05 cycle of the "
+        "prediction and {f01}% within 0.01 cycle (a time-shifted null gives {null05}% and {null01}%).",
+        "The scale an observer must apply to the frequency errors is {kf1} (95% interval {kf1_lo}-{kf1_hi}), carried "
+        "by P < 1 d; at longer periods it is about 1.",
+        "No valid timing was found for {f_untimed}% of systems, {untimed_513}% at P = 5-13 d.",
+        "Whether the propagated errors are calibrated overall is inconclusive (the pulls are not one Gaussian).",
+        "A common +{off0} s offset is of open origin: this test cannot assign it to DR4 or to TESS.",
+        "The second half of the sample replicates the fractions and the scale.",
+        "A population result only: no per-star claim.",
+    ],
+    "desc_only": [],
+    # the note's text layer (pdftotext, TeX minus read as "-"): "–" is the note's en dash, "’" its apostrophe;
+    # subscripts are flattened (k_f prints as "kf", s_z as "sz")
+    "pdf_phrases": [
+        "Of {n_obs} observed systems, {n_timed} gave a valid timing; of these, {f05}% fall within 0.05 cycle of the "
+        "prediction and {f01}% within 0.01 cycle (a time-shifted null gives {null05}% and {null01}%).",
+        "The scale an observer must apply to the frequency errors is {kf1} (95% interval {kf1_lo}–{kf1_hi}), carried "
+        "by P < 1 d; at longer periods it is about 1.",
+        "It passed on the 49: {gate_obs} recalled against {gate_pred} predicted, and {deg_obs} against {deg_pred} "
+        "with added noise.",
+        "The strict 23 failed its tail test by over-recall",
+        "Of the {n_obs} systems, {n_timed} ({f_timed}%) gave a valid timing.",
+        "{gross}% are gross failures",
+        "The {n_untimed} untimed systems far exceed the {exp_untimed} that injections predict; at P = 5–13 d they "
+        "are {untimed_513}%, and only {within_513}% of systems are timed within 0.05 cycle",
+        "The validity ratio, corrected after the run (Section 4), is {validity} ({validity_513} at 5–13 d), above "
+        "0.85. Verdict: {verdict}, for systems with a valid timing.",
+        "The robust pull width is sz = {sz} ({sz_lo}–{sz_hi})",
+        "so by the pre-stated rule calibration is INCONCLUSIVE.",
+        "The frequency-error scale is kf = {kf} ({kf_lo}–{kf_hi})",
+        "Both are carried by P < 1 d ({p1_share}% of the timed systems): the frequency-pull width is {szf_p1} there, "
+        "{szf_p15} at 1–5 d and {szf_p513} at 5–13 d",
+        "= {kphi} ({kphi_lo}–{kphi_hi}), is unconstrained.",
+        "The median O - C is +{off} s ({off_lo}–{off_hi}).",
+        "The Kepler truths show a TESS-minus-Kepler offset of +{clock} s ({clock_lo}–{clock_hi})",
+        "The second half ({n_rep} timed systems) gives sz = {sz_rep} and kf = {kf_rep}, ratios {rat_sz} and "
+        "{rat_kf} to the primary half: REPLICATED.",
+        "over all observed systems it falls from {validity_frozen} to {validity}, still above 0.85.",
+        "The replication’s kf interval ({kf_rep_lo}–{kf_rep_hi}) is wide.",
+        "the {n_never} never examined give the same result ({f05_never}% within 0.05 cycle; kf = {kf_never}, "
+        "{kf_never_lo}–{kf_never_hi}).",
+        "a search on 14 Dec 2026 found no earlier test of this kind.",
+        "No per-star claim is made.",
+        "(arranged after the run from saved counts)",
+    ],
+    "caption": "(a) Every observed system of the primary half, by DR4 period: TESS primary eclipse within 0.01 cycle "
+               "of the prediction, 0.01-0.05 cycle, more than 0.05 cycle off, or no valid timing (arranged after the "
+               "run from saved counts). (b) Scale factors on the DR4-propagated errors, with 95% bootstrap "
+               "intervals: k_f (primary and replication halves), the frequency-pull width s_zf, and the eclipse-time "
+               "pull widths s_z (robust) and s_core (Gaussian core). Open markers: pre-registered period subgroups "
+               "(no interval saved). Shaded: the pre-registered calibrated band 0.8-1.25; dashed: 1.",
+}
+EPH_KIND = "population result: Gaia DR4 eclipsing-binary ephemerides tested out of sample with TESS eclipse timings"
 # RVEPH_candidates.csv columns kept per TOI in values.json
 RVEPH_COLS = ["tier", "class", "toi", "toi_full", "tic_id", "gaia_dr4_source_id", "gaia_dr3_source_id",
               "tfopwg_disposition", "P_d", "T0_BJD", "best_period", "G_mag", "n_epochs", "noise_cell", "K_kms",
@@ -3349,6 +3509,8 @@ def build(pkgs, write_figures=True, recs=None, render=False):
         entries.append(build_acc(recs[ACC["key"]], render))
     if recs and RVT["key"] in recs:  # went live after the Roman out-of-sample record
         entries.append(build_rvt(recs[RVT["key"]], render))
+    if recs and EPH["key"] in recs:  # went live after the RV-trend out-of-sample record
+        entries.append(build_eph(recs[EPH["key"]], render))
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
@@ -4926,6 +5088,215 @@ def build_rvt(rec, render):
     }
 
 
+def build_eph(rec, render):
+    """The one entry of the eclipsing-binary ephemeris out-of-sample record: a population result; its systems are
+    not entries."""
+    spec = EPH
+    key = spec["key"]
+    z = zipfile.ZipFile(rec.path(spec["zip"]))
+    sums = {}
+    for line in z.read(spec["sums"]).decode("utf-8").splitlines():
+        if line.strip():
+            h, name = line.split(None, 1)
+            sums[name.strip().lstrip("*")] = h
+
+    def member(name):
+        b = z.read(name)
+        if sums.get(name) != sha256(b):
+            die("%s: %s does not match the zip's %s" % (key, name, spec["sums"]))
+        return b
+
+    res = json.loads(member(spec["results"]))
+    truth = json.loads(member(spec["truth"]))
+    post = member(spec["posthoc"]).decode("utf-8")
+    fig_rows = list(csv.DictReader(io.StringIO(member(spec["figdata"]).decode("utf-8"))))
+    readme_flat = flat(member("README.md").decode("utf-8"))  # README.md is listed in this zip's SHA256SUMS.txt
+    subs = res["subsets"]
+    prim, rep, never = subs["primary_gating"], subs["replication_dev"], subs["never_looked_gating"]
+
+    def r(x, dp):
+        return rnd(repr(float(x)), dp)
+
+    def pct(x, dp=1):
+        return rnd(repr(100.0 * float(x)), dp)
+
+    def node(path):
+        v = res
+        for k in path.split("."):
+            v = v[k]
+        return v
+
+    def post_find(pattern, what):
+        m = re.search(pattern, post)
+        if not m:
+            die("%s: %s not in %s" % (key, what, spec["posthoc"]))
+        return m.groups()
+
+    # the post-run diagnostics (not pre-registered): in-scope and untimed counts, the corrected validity ratio
+    exp_untimed, n_obs = post_find(r"expected hosts with no valid unit \(model\): ([\d.]+) of (\d+)", "the model count")
+    n_obs = int(n_obs)
+    classes = {c: (int(a), int(b), int(w)) for c, a, b, w in re.findall(
+        r"hosts in scope (\S+) (\d+) with no valid unit (\d+) \| timed within 0\.05: (\d+)", post)}
+    if sorted(classes) != sorted(c for c in spec["classes"].values() if c):
+        die("%s: the period classes of %s are %s" % (key, spec["posthoc"], sorted(classes)))
+    validity = post_find(r"D3 UNCONDITIONED [^\n]*'ratio_obs_pred': ([\d.]+)\}", "the corrected validity ratio")[0]
+    validity_513 = post_find(r"P5-13 \{[^}\n]*\} ratio ([\d.]+)", "the P5-13 validity ratio")[0]
+
+    # panel (a): each count must follow from the result file and the diagnostics
+    panel_a = {}
+    for x in (x for x in fig_rows if x["panel"] == "a"):
+        if x["label"] not in spec["classes"]:
+            die("%s: unknown panel (a) row %r" % (key, x["label"]))
+        cls = spec["classes"][x["label"]]
+        m = re.fullmatch(r"subsets\.([^ ]+)\.n_eb x f_oc_lt_0p01 / f_oc_lt_0p05; posthoc_diagnostics\.txt in-scope "
+                         r"(\d+)", x["source"])
+        if not m or m.group(1) != ("primary_gating" if cls is None else "gating|" + cls):
+            die("%s: panel (a) row %r has source %r" % (key, x["label"], x["source"]))
+        s = subs[m.group(1)]
+        n_in = int(m.group(2))
+        n_t = s["n_eb"]
+        w01, w05 = round(n_t * s["f_oc_lt_0p01"]), round(n_t * s["f_oc_lt_0p05"])
+        want = {"within_0.01": w01, "within_0.01-0.05": w05 - w01, "timed_off_gt_0.05": n_t - w05,
+                "no_valid_timing": n_in - n_t}
+        if n_in != (n_obs if cls is None else classes[cls][0]) or float(x["n"]) != n_in:
+            die("%s: panel (a) row %r: %s systems in scope" % (key, x["label"], x["n"]))
+        if cls is not None and (classes[cls][1] != n_in - n_t or classes[cls][2] != w05):
+            die("%s: panel (a) row %r does not match %s" % (key, x["label"], spec["posthoc"]))
+        if float(x["count"]) != want[x["group"]] or float(x["value"]) != want[x["group"]] / n_in:
+            die("%s: panel (a) row %r %s is not the result file's" % (key, x["label"], x["group"]))
+        panel_a.setdefault(x["label"], {"n": n_in})[x["group"]] = want[x["group"]]
+    if list(panel_a) != list(spec["classes"]) or any(sorted(v) != sorted(spec["outcomes"] + ["n"])
+                                                     for v in panel_a.values()):
+        die("%s: panel (a) of %s is not the four period rows by four outcomes" % (key, spec["figdata"]))
+    # panel (b): each plotted value (and interval, where saved) must be the result file's value
+    panel_b = [x for x in fig_rows if x["panel"] == "b"]
+    for x in panel_b:
+        if float(x["value"]) != node(x["source"]):
+            die("%s: figure row %r is not %s" % (key, x["label"], x["source"]))
+        if x["lo"] and [float(x["lo"]), float(x["hi"])] != node(x["source"] + "_ci"):
+            die("%s: figure row %r interval is not %s_ci" % (key, x["label"], x["source"]))
+    if len(fig_rows) != len(panel_b) + 16:
+        die("%s: %s has rows outside panels (a) and (b)" % (key, spec["figdata"]))
+
+    # the verdicts the text states
+    vp = res["verdicts_primary"]
+    if res["headline"]["verdict"] != "SUPPORTED" or res["headline"]["f_oc_lt_0p05"] != prim["f_oc_lt_0p05"]:
+        die("%s: the headline verdict is not SUPPORTED on the primary half" % key)
+    if not vp["V1_calibration"].startswith("INCONCLUSIVE") or vp["V2_frequency_errors"] != "UNDERESTIMATED" \
+            or not vp["V3_time_offset"].startswith("FLAGGED"):
+        die("%s: the primary verdicts are not INCONCLUSIVE / UNDERESTIMATED / FLAGGED" % key)
+    if res["replication"]["REPLICATED"] is not True or res["P2_PASS"] is not True \
+            or res["P2_strict_sensitivity_PASS"] is not False or truth["P2_PASS"] is not True:
+        die("%s: replication, truth gate or strict-23 line is not as the text says" % key)
+    if truth["n_p2_units"] != 49 or truth["n_p2_strict"] != 23:
+        die("%s: the truth gate is not on 49 systems with a strict 23" % key)
+    if prim["n_eb"] != n_obs - panel_a[next(iter(spec["classes"]))]["no_valid_timing"]:
+        die("%s: timed systems do not add up" % key)
+
+    n_untimed = n_obs - prim["n_eb"]
+    c513 = classes["P5-13"]
+    t1, t5 = truth["P2_item1"], truth["P2_item5_degraded"]
+    clock = res["truth_clock_check"]
+    vals = {
+        "n_obs": "{:,}".format(n_obs), "n_timed": "{:,}".format(prim["n_eb"]), "n_untimed": "{:,}".format(n_untimed),
+        "n_rep": "{:,}".format(rep["n_eb"]), "n_never": "{:,}".format(never["n_eb"]),
+        "f_timed": pct(prim["n_eb"] / n_obs), "f_untimed": pct(n_untimed / n_obs),
+        "untimed_513": pct(c513[1] / c513[0], 0), "within_513": pct(c513[2] / c513[0], 0),
+        "exp_untimed": exp_untimed,
+        "f05": pct(prim["f_oc_lt_0p05"]), "f01": pct(prim["f_oc_lt_0p01"]),
+        "null05": pct(res["null_primary"]["f_oc_lt_0p05"]["mean"]),
+        "null01": pct(res["null_primary"]["f_oc_lt_0p01"]["mean"]),
+        "gross": pct(prim["f_abs_zs_gt5_all"]), "verdict": res["headline"]["verdict"],
+        "kf": r(prim["k_f"], 2), "kf_lo": r(prim["k_f_ci"][0], 2), "kf_hi": r(prim["k_f_ci"][1], 2),
+        "kf1": r(prim["k_f"], 1), "kf1_lo": r(prim["k_f_ci"][0], 1), "kf1_hi": r(prim["k_f_ci"][1], 1),
+        "szf_p1": r(subs["gating|P<1"]["s_zf"], 2), "szf_p15": r(subs["gating|P1-5"]["s_zf"], 2),
+        "szf_p513": r(subs["gating|P5-13"]["s_zf"], 2),
+        "p1_share": pct(subs["gating|P<1"]["n_eb"] / prim["n_eb"], 0),
+        "sz": r(prim["s_z"], 2), "sz_lo": r(prim["s_z_ci"][0], 2), "sz_hi": r(prim["s_z_ci"][1], 2),
+        "score": r(prim["s_core"], 2),
+        "kphi": r(prim["k_phi"], 2), "kphi_lo": r(prim["k_phi_ci"][0], 2), "kphi_hi": r(prim["k_phi_ci"][1], 2),
+        "off": r(prim["median_oc_s"], 1), "off_lo": r(prim["median_oc_s_ci"][0], 1),
+        "off_hi": r(prim["median_oc_s_ci"][1], 1), "off0": r(prim["median_oc_s"], 0),
+        "clock": r(clock["median_s"], 0), "clock_lo": r(clock["ci_s"][0], 0), "clock_hi": r(clock["ci_s"][1], 0),
+        "sz_rep": r(rep["s_z"], 3), "kf_rep": r(rep["k_f"], 2),
+        "kf_rep_lo": r(rep["k_f_ci"][0], 2), "kf_rep_hi": r(rep["k_f_ci"][1], 2),
+        "rat_sz": r(res["replication"]["s_z_ratio"], 3), "rat_kf": r(res["replication"]["k_f_ratio"], 3),
+        "f05_never": pct(never["f_oc_lt_0p05"]), "kf_never": r(never["k_f"], 2),
+        "kf_never_lo": r(never["k_f_ci"][0], 2), "kf_never_hi": r(never["k_f_ci"][1], 2),
+        "gate_obs": r(t1["observed"], 3), "gate_pred": r(t1["predicted"], 3),
+        "deg_obs": r(t5["observed"], 3), "deg_pred": r(t5["predicted"], 3),
+        "validity": r(validity, 3), "validity_513": r(validity_513, 3),
+        "validity_frozen": r(res["D3_validity"]["ratio_obs_pred"], 3),
+        "figdata": spec["figdata"],
+    }
+
+    def fill(t):
+        return re.sub(r"\{(\w+)\}", lambda mm: vals[mm.group(1)], t)
+    title = spec["title"]
+    if rec.title is not None and rec.title != title:
+        die("%s: the record's title is %r, not %r" % (key, rec.title, title))
+    if flat("# " + title) not in readme_flat:
+        die("%s: the zip's README.md does not carry the title" % key)
+    for t in spec["desc_phrases"]:
+        if flat(fill(t)) not in readme_flat:
+            die("%s: phrase not in the zip's README.md: %r" % (key, fill(t)))
+    if rec.description is not None:
+        for t in spec["desc_phrases"] + spec["desc_only"]:
+            if flat(fill(t)) not in rec.description:
+                die("%s: phrase not in the published description: %r" % (key, fill(t)))
+    pdf_out = rec.folder / Path(spec["pdf"]).name  # the note PDF, extracted from the zip for pdftotext
+    pdf_out.write_bytes(member(spec["pdf"]))
+    checked = pdf_phrases(rec, pdf_out.name, [fill(t) for t in spec["pdf_phrases"]], {}, render)
+
+    fs = spec["figure"]
+    fig = member(fs["file"])
+    if len(fig) > fs["max_kb"] * 1024:
+        die("%s: figure over %d KB" % (key, fs["max_kb"]))
+    fig_out = HERE / "figures" / fs["name"]
+    fig_out.parent.mkdir(exist_ok=True)
+    fig_out.write_bytes(fig)
+
+    def readme(t):
+        return typo(fill(t))
+
+    def plain(label):
+        """A figure label without its TeX: '$k_f$' -> 'k_f', '$\\leq$' -> '≤'."""
+        label = label.replace("$\\leq$", "≤")
+        return re.sub(r"\$([^$]*)\$", lambda mm: re.sub(r"\\rm |[{}]", "", mm.group(1)), label)
+
+    def count(c, n):
+        return "{:,} ({}%)".format(c, pct(c / n))
+    outcomes = [[plain(lab), "{:,}".format(v["n"])] + [count(v[o], v["n"]) for o in spec["outcomes"]]
+                for lab, v in panel_a.items()]
+    scales = [{"scale": plain(x["label"]),
+               "value": ("%s (%s to %s)" % (r(x["value"], 2), r(x["lo"], 2), r(x["hi"], 2))) if x["lo"]
+               else "%s (subgroup, no interval)" % r(x["value"], 2)} for x in panel_b]
+    st = STATUS[key]
+    return {
+        "id": key, "kind": EPH_KIND, "eph": True, "name": title,
+        "object": fill(spec["object"]), "gaia_dr4_source_id": "",
+        "summary": fill(spec["summary"]), "what": readme(spec["what"]),
+        "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[key],
+        "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+        "aliases": [], "n_systems": n_obs, "n_timed": prim["n_eb"],
+        "systems_text": readme(spec["sample"]), "result": readme(spec["result"]), "new": readme(spec["new"]),
+        "earlier_mentions": readme(spec["not_new"]), "main_caveat": readme(spec["caveat"]),
+        "legend": fill(spec["legend"]), "outcomes": outcomes, "scales": scales,
+        "figure": "figures/" + fig_out.name, "figure_sha256": sha256(fig), "figure_bytes": len(fig),
+        "figure_source": rec.src(spec["zip"]) + " " + fs["file"] + " (Figure 1 of the note, copied unchanged)",
+        "caption": fill(spec["caption"]),
+        "values": {k: v for k, v in vals.items() if k != "figdata"},
+        "sources": {"values": "%s members %s, %s, %s and %s, each checked against the zip's %s; %s" % (
+                        rec.src(spec["zip"]), spec["results"], spec["truth"], spec["posthoc"], spec["figdata"],
+                        spec["sums"],
+                        "key sentences checked against the note's text with pdftotext in this run" if checked
+                        else "checked with pdftotext only with --render-pdf-figures"),
+                    "text": "the record's published description (phrases in gen_tables.py EPH; %s) and the zip's "
+                            "README.md" % ("checked against the Zenodo API in this run" if rec.description is not None
+                                           else "checked only when run online")},
+    }
+
+
 # ---------------------------------------------------------------- render
 def papers(e):
     parts = ["[Zenodo](https://doi.org/%s)" % e["zenodo_doi"]]
@@ -4961,7 +5332,7 @@ def slug(heading):
 
 def heading(e):
     if e.get("etv") or e.get("e17") or e.get("rveph") or e.get("rvephadd") or e.get("rvephadd2") or e.get("elswr") \
-            or e.get("bafe") or e.get("drop") or e.get("acc") or e.get("rvt"):
+            or e.get("bafe") or e.get("drop") or e.get("acc") or e.get("rvt") or e.get("eph"):
         return e["name"]
     if e.get("dcn") and e["name"]:
         return "%s: Gaia DR4 %s" % (e["name"], e["gaia_dr4_source_id"])
@@ -5027,6 +5398,10 @@ def render_blocks(entries):
             what = e["what"]
             obj = "[population: {:,} stars, {:,} from APOGEE DR20](#{})".format(
                 e["n_stars"], e["n_apogee"], slug(heading(e)))
+        elif e.get("eph"):
+            what = e["what"]
+            obj = "[population: {:,} systems, {:,} timed by TESS](#{})".format(
+                e["n_systems"], e["n_timed"], slug(heading(e)))
         elif e in dcn:
             what = "dark companion%s, %s Msun, %s d" % (
                 " (secondary list)" if e["note_table"] == DCN_TABLE["new_lower"] else "",
@@ -5438,6 +5813,31 @@ def render_blocks(entries):
             "*Figure 1 of the note: %s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
         ]))
     b[RVT["block"]] = (NL + NL).join(out)
+
+    out = []
+    for e in (x for x in entries if x.get("eph")):
+        out.append(NL.join([
+            "### " + heading(e), "",
+            "- **Sample:** %s" % e["systems_text"],
+            "- **Result:** %s" % e["result"],
+            "- **New:** %s" % e["new"],
+            "- **Not new:** %s" % e["earlier_mentions"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+            "",
+            table(["DR4 period (primary half)", "Observed systems", "Within 0.01 cycle", "0.01-0.05 cycle",
+                   "Timed, more than 0.05 cycle off", "No valid TESS timing"], e["outcomes"]),
+            "",
+            table(["Scale factor on the DR4-propagated error", "Value (95% interval)"],
+                  [[s["scale"], s["value"]] for s in e["scales"]]),
+            "",
+            e["legend"], "",
+            '<img src="%s" width="700" alt="Outcome of every observed system of the primary half by DR4 period (a), '
+            'and the scale factors on the DR4-propagated frequency and eclipse-time errors (b)">' % e["figure"], "",
+            "*Figure 1 of the note: %s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
+        ]))
+    b[EPH["block"]] = (NL + NL).join(out)
     return b
 
 
@@ -5507,6 +5907,8 @@ CSV_COLUMNS = [
     # empty; its stars are in the record's data/acc_oos_hosts_primary.csv and are not entries.
     # The RV-trend out-of-sample entry (record 25192410) is a population result too: one row with gaia_dr4_source_id
     # empty; its stars are in the record's data/rvt_oos_units_apogee_boss.csv and are not entries.
+    # The eclipsing-binary ephemeris out-of-sample entry (record 25210453) is a population result too: one row with
+    # gaia_dr4_source_id empty; its systems are in the record's data/eph_oos_systems.csv and are not entries.
     "tic_ids", "tiers",
     # errata published in a record's description (added 9 December 2026 for the two RV-companion records; appended so
     # earlier columns keep their places)

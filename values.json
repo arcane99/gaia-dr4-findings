@@ -213,6 +213,15 @@
    "checked_against_zenodo": true,
    "title": "Out-of-sample Test of Gaia DR4 Radial-velocity Trends with Later Ground-based Spectroscopy: Changes Detected, Several Times Smaller than the Extrapolated Polynomial, Consistent with Kepler-law Orbits",
    "live_utc": "2026-12-14T12:45:07.717667+00:00"
+  },
+  "eph": {
+   "doi": "10.5281/zenodo.25210453",
+   "files_md5": {
+    "EPH_OOS_zenodo_v1.zip": "70263df2097ddf2a718012379ce06911"
+   },
+   "checked_against_zenodo": true,
+   "title": "Out-of-sample Test of Gaia DR4 Eclipsing-binary Ephemerides with TESS: Most Eclipses Fall within 0.05 Cycle; Period Errors Need about Twofold Inflation, Driven by Periods below One Day",
+   "live_utc": "2026-12-14T20:16:40.391727+00:00"
   }
  },
  "macros_used": {
@@ -397,7 +406,8 @@
   "bafe": {},
   "drop": {},
   "acc": {},
-  "rvt": {}
+  "rvt": {},
+  "eph": {}
  },
  "entries": [
   {
@@ -6440,6 +6450,179 @@
    "sources": {
     "values": "doi:10.5281/zenodo.25192410 RVT_OOS_zenodo_v1.zip members results/rvt_oos_results.json and note/fig_rvt_oos_data.csv, each checked against the zip's SHA256SUMS.txt; key sentences checked against the note's text with pdftotext in this run",
     "text": "the record's published description (phrases in gen_tables.py RVT; checked against the Zenodo API in this run) and the zip's README.md"
+   }
+  },
+  {
+   "id": "eph",
+   "kind": "population result: Gaia DR4 eclipsing-binary ephemerides tested out of sample with TESS eclipse timings",
+   "eph": true,
+   "name": "Out-of-sample Test of Gaia DR4 Eclipsing-binary Ephemerides with TESS: Most Eclipses Fall within 0.05 Cycle; Period Errors Need about Twofold Inflation, Driven by Periods below One Day",
+   "object": "9,116 Gaia DR4 eclipsing binaries (G < 15, P ≤ 13 d) observed in 2020-2024 TESS full-frame images, 8,538 of them with a valid primary-eclipse timing, tested against the DR4-predicted eclipse times; a second half (8,477 timed systems) scored once as the replication; a population test, the systems are not entries",
+   "gaia_dr4_source_id": "",
+   "summary": "a population result, not a list of candidates: of 9,116 Gaia DR4 eclipsing binaries (G < 15, P ≤ 13 d) observed in 2020-2024 TESS full-frame images, 8,538 gave a valid primary-eclipse timing; of these, 96.8% fall within 0.05 cycle of the DR4 prediction, 4-5 yr ahead, and 73.4% within 0.01 cycle (a time-shifted null gives 19.7% and 4.0%); the scale an observer must apply to the DR4 frequency errors is 2.1 (95% interval 1.6-2.2), carried by P < 1 d, about 1 at longer periods; no valid timing was found for 6.3% of systems, 26% at P = 5-13 d; whether the propagated errors are calibrated overall is inconclusive; a common +20 s offset is of open origin (DR4 or TESS); the second half of the sample replicates the fractions and the scale",
+   "what": "population result: Gaia DR4 eclipsing-binary ephemerides tested out of sample with TESS; most eclipses fall within 0.05 cycle, period errors need about twofold inflation, driven by periods below one day",
+   "zenodo_doi": "10.5281/zenodo.25210453",
+   "published_utc": "2026-12-14",
+   "status": "candidate",
+   "rnaas_doi": "",
+   "ads_url": "",
+   "rnaas_status": "none",
+   "aliases": [],
+   "n_systems": 9116,
+   "n_timed": 8538,
+   "systems_text": "Gaia DR4 fits each eclipsing binary's 2014-2020 G-band light curve and publishes a frequency, a reference time and the primary-eclipse phase, with errors (vari_eclipsing_binary); extrapolated, they predict later eclipse times. The test takes DR4 EBs with G < 15, a published primary phase and P ≤ 13 d with TESS-SPOC full-frame-image light curves (sectors 21-81, 2020-2024), typically 4-5 yr past the DR4 reference times; systems whose DR4 epochs this project had already compared with timing data were excluded. A seeded split gave a primary half of 9,116 observed systems and a second half, scored once as the replication. Eclipse times come from simple aperture flux folded at the DR4 period, the only DR4 input. Rules, code and calibration were frozen on 14 Dec 2026, before any DR4-predicted epoch was compared with a TESS time",
+   "result": "Of the 9,116 systems, 8,538 (93.7%) gave a valid timing; of these, 96.8% fall within 0.05 cycle of the DR4 prediction and 73.4% within 0.01 cycle (a time-shifted null gives 19.7% and 4.0%), and 4.1% are gross failures. The pre-registered verdict is SUPPORTED, for systems with a valid timing. No valid timing was found for 578 systems (6.3%), far more than the 23.5 that injections predict (computed after the run), and for 26% at P = 5-13 d. The frequency-error scale is k_f = 2.10 (95% interval 1.60-2.19), carried by P < 1 d: the frequency-pull width is 3.23 there, 1.07 at 1-5 d and 0.67 at 5-13 d (subgroup values without intervals). Whether the propagated errors are calibrated is inconclusive: the robust pull width is 1.34 but the Gaussian core is 1.88 (the pulls are a mixture of widths). The median O - C is +20.2 s (11.6-30.0); the Kepler truths show a TESS-minus-Kepler offset of +25 s (3-55), so by the pre-stated check it cannot be attributed to DR4; its origin is open. The second half (8,477 timed systems) replicates the fractions and the scale (k_f = 2.02). For a sample like this, DR4 alone places an eclipse 4-5 yr ahead to within 0.05 cycle; at P < 1 d, inflate the DR4 frequency (hence period) errors by about three before propagating (a subgroup value without an interval); at P = 5-13 d, check the ephemeris before use",
+   "new": "a pre-registered out-of-sample test of Gaia DR4 eclipsing-binary ephemerides (eclipse times, not only periods) with TESS eclipse timings 4-5 yr later; the note's literature search (14 Dec 2026) found no earlier test of this kind; a calibration of published predictions, not a discovery",
+   "earlier_mentions": "the DPAC validation the note found is period agreement for DR3 (Mowlavi et al. 2023) and for DR4 (with ASAS-SN periods; DR4 online documentation, section 15.9.5), and internal checks for DR4 (Fabricius et al. 2026); the DR4 eclipsing-binary model is Holl et al.'s (2026); the Gaia DR4 solutions are results of the Gaia Data Processing and Analysis Consortium (DPAC)",
+   "main_caveat": "the fractions are for systems with a valid TESS timing (93.7% of observed systems; at P = 5-13 d 26% gave none, for reasons not tested); the scale factors are what an observer must apply, not a measurement of the DR4 error model: O - C contains real timing variation (spots, light-travel time, period changes) and a definition difference; the period split is subgroup values without intervals, and the replication's k_f interval (1.15-2.12) is wide; the truth gate's procedure was chosen on second-half truths (an amendment filed before the run), and its strict 23-system sensitivity line failed (over-recall); the validity ratio was corrected after the run (0.989 to 0.931, still above 0.85); the +20 s offset is of open origin (DR4 or TESS); G < 15, P ≤ 13 d and 4-5 yr extrapolations only; a population result, no per-star claim",
+   "legend": "Figure 1 of the note as `note/fig_eph_oos_data.csv` gives it. Panel (a): every observed system of the primary half by DR4 period, as counts and fractions of observed systems (the percentages in the text are of timed systems). Panel (b): scale factors on the DR4-propagated errors (1 = the DR4 error matches the TESS scatter), with 95% bootstrap intervals where the record saved one; the period subgroups have none. The record's `data/eph_oos_systems.csv` gives every in-scope system of both halves; they are not entries of this list.",
+   "outcomes": [
+    [
+     "All, P ≤ 13 d",
+     "9,116",
+     "6,266 (68.7%)",
+     "2,002 (22.0%)",
+     "270 (3.0%)",
+     "578 (6.3%)"
+    ],
+    [
+     "P < 1 d",
+     "4,780",
+     "3,014 (63.1%)",
+     "1,458 (30.5%)",
+     "159 (3.3%)",
+     "149 (3.1%)"
+    ],
+    [
+     "P 1-5 d",
+     "3,603",
+     "2,839 (78.8%)",
+     "475 (13.2%)",
+     "48 (1.3%)",
+     "241 (6.7%)"
+    ],
+    [
+     "P 5-13 d",
+     "733",
+     "413 (56.3%)",
+     "69 (9.4%)",
+     "63 (8.6%)",
+     "188 (25.6%)"
+    ]
+   ],
+   "scales": [
+    {
+     "scale": "k_f, mixture fit, all",
+     "value": "2.10 (1.60 to 2.19)"
+    },
+    {
+     "scale": "k_f, replication half",
+     "value": "2.02 (1.15 to 2.12)"
+    },
+    {
+     "scale": "s_zf, frequency pulls, all",
+     "value": "1.95 (1.85 to 2.07)"
+    },
+    {
+     "scale": "s_zf, P < 1 d",
+     "value": "3.23 (subgroup, no interval)"
+    },
+    {
+     "scale": "s_zf, P 1-5 d",
+     "value": "1.07 (subgroup, no interval)"
+    },
+    {
+     "scale": "s_zf, P 5-13 d",
+     "value": "0.67 (subgroup, no interval)"
+    },
+    {
+     "scale": "s_z, eclipse-time pulls (MAD), all",
+     "value": "1.34 (1.30 to 1.37)"
+    },
+    {
+     "scale": "s_core, Gaussian core, all",
+     "value": "1.88 (1.80 to 1.97)"
+    },
+    {
+     "scale": "s_z, P < 1 d",
+     "value": "1.98 (subgroup, no interval)"
+    },
+    {
+     "scale": "s_z, P 1-5 d",
+     "value": "0.87 (subgroup, no interval)"
+    },
+    {
+     "scale": "s_z, P 5-13 d",
+     "value": "0.79 (subgroup, no interval)"
+    }
+   ],
+   "figure": "figures/fig_eph_oos.png",
+   "figure_sha256": "daa131c2f38001447de1555d3aa64aebecc6cf2bfd69a845d33a67c8451c54cd",
+   "figure_bytes": 230301,
+   "figure_source": "doi:10.5281/zenodo.25210453 EPH_OOS_zenodo_v1.zip note/fig_eph_oos.png (Figure 1 of the note, copied unchanged)",
+   "caption": "(a) Every observed system of the primary half, by DR4 period: TESS primary eclipse within 0.01 cycle of the prediction, 0.01-0.05 cycle, more than 0.05 cycle off, or no valid timing (arranged after the run from saved counts). (b) Scale factors on the DR4-propagated errors, with 95% bootstrap intervals: k_f (primary and replication halves), the frequency-pull width s_zf, and the eclipse-time pull widths s_z (robust) and s_core (Gaussian core). Open markers: pre-registered period subgroups (no interval saved). Shaded: the pre-registered calibrated band 0.8-1.25; dashed: 1.",
+   "values": {
+    "n_obs": "9,116",
+    "n_timed": "8,538",
+    "n_untimed": "578",
+    "n_rep": "8,477",
+    "n_never": "6,446",
+    "f_timed": "93.7",
+    "f_untimed": "6.3",
+    "untimed_513": "26",
+    "within_513": "66",
+    "exp_untimed": "23.5",
+    "f05": "96.8",
+    "f01": "73.4",
+    "null05": "19.7",
+    "null01": "4.0",
+    "gross": "4.1",
+    "verdict": "SUPPORTED",
+    "kf": "2.10",
+    "kf_lo": "1.60",
+    "kf_hi": "2.19",
+    "kf1": "2.1",
+    "kf1_lo": "1.6",
+    "kf1_hi": "2.2",
+    "szf_p1": "3.23",
+    "szf_p15": "1.07",
+    "szf_p513": "0.67",
+    "p1_share": "54",
+    "sz": "1.34",
+    "sz_lo": "1.30",
+    "sz_hi": "1.37",
+    "score": "1.88",
+    "kphi": "0.23",
+    "kphi_lo": "0.00",
+    "kphi_hi": "3.07",
+    "off": "20.2",
+    "off_lo": "11.6",
+    "off_hi": "30.0",
+    "off0": "20",
+    "clock": "25",
+    "clock_lo": "3",
+    "clock_hi": "55",
+    "sz_rep": "1.336",
+    "kf_rep": "2.02",
+    "kf_rep_lo": "1.15",
+    "kf_rep_hi": "2.12",
+    "rat_sz": "0.999",
+    "rat_kf": "0.966",
+    "f05_never": "97.1",
+    "kf_never": "2.00",
+    "kf_never_lo": "1.87",
+    "kf_never_hi": "2.10",
+    "gate_obs": "0.980",
+    "gate_pred": "0.955",
+    "deg_obs": "0.587",
+    "deg_pred": "0.627",
+    "validity": "0.931",
+    "validity_513": "0.706",
+    "validity_frozen": "0.989"
+   },
+   "sources": {
+    "values": "doi:10.5281/zenodo.25210453 EPH_OOS_zenodo_v1.zip members results/eph_oos_results.json, results/truth_gating.json, results/posthoc_diagnostics.txt and note/fig_eph_oos_data.csv, each checked against the zip's SHA256SUMS.txt; key sentences checked against the note's text with pdftotext in this run",
+    "text": "the record's published description (phrases in gen_tables.py EPH; checked against the Zenodo API in this run) and the zip's README.md"
    }
   }
  ],
