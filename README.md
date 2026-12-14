@@ -32,6 +32,7 @@ predictions and population results, not confirmed discoveries**: read each recor
 | 23 | [population: 99 systems, 223 matched controls](#companion-masses-of-galah-dr4-bafe--1-dwarfs-and-subgiants-with-gaia-dr4-astrometric-orbits-a-matched-control-comparison) | population result: Gaia DR4 companion masses of GALAH DR4 [Ba/Fe] ≥ +1 dwarfs and subgiants against matched controls; not a discovery | candidate | [25115951](https://doi.org/10.5281/zenodo.25115951) |
 | 24 | [population: 129 dropped stars (Test 1), 58 orbits (Test 2)](#gaia-dr3-spectroscopic-binary-orbits-dropped-from-gaia-dr4-a-test-against-apogee-velocities) | population result: Gaia DR3 binary orbits dropped from Gaia DR4, tested against APOGEE DR17 velocities; not evidence that DR4 was wrong for any one star | candidate | [25142658](https://doi.org/10.5281/zenodo.25142658) |
 | 25 | [population: 2,700 stars, held-out half 1,279](#out-of-sample-test-of-gaia-dr4-acceleration-solutions-with-roman-displacements-detected-but-about-14-times-smaller-than-the-extrapolated-polynomial) | population result: Gaia DR4 acceleration polynomials tested out of sample with Roman; displacements detected, but about 14 times smaller than the extrapolated polynomial | candidate | [25178891](https://doi.org/10.5281/zenodo.25178891) |
+| 26 | [population: 1,568 stars, 1,440 from APOGEE DR20](#out-of-sample-test-of-gaia-dr4-radial-velocity-trends-with-later-ground-based-spectroscopy-changes-detected-several-times-smaller-than-the-extrapolated-polynomial-consistent-with-kepler-law-orbits) | population result: Gaia DR4 radial-velocity trends tested out of sample with later ground-based spectroscopy; changes detected, about five times smaller than the extrapolated polynomial, consistent with Kepler-law orbits | candidate | [25192410](https://doi.org/10.5281/zenodo.25192410) |
 <!-- END summary -->
 
 Machine-readable list: [`findings.csv`](findings.csv). The numbers, dates, positions and names below are read from
@@ -503,7 +504,6 @@ values with its source.
 - **Caveat:** these are RV companions of TOIs, not confirmed brown dwarfs; TOI-3276 is a candidate at the hydrogen-burning limit, not a confirmed brown dwarf; for TOI-7728 (a brown-dwarf-mass RV companion) the transit depth implies a grazing or diluted eclipse (depth-implied radius 0.46 RJ, below the BD radius range); TOI-2946 and TOI-3232 are on blended Gaia sources (close WDS pairs, multi-peak images), so only lower limits and no brown-dwarf label; masses are minimum masses from circular fits and scale with the primary mass; eccentric orbits and blended light make K low; below about 10 km/s recall rests on injections and a few controls; depth-implied radii assume an undiluted, non-grazing transit; dispositions are those of ExoFOP on 8 December 2026; rows with an occultation phase, shallow-eclipse rows from the Gaia eclipsing-binary table and TOIs with a discrepant period or phase were held back and are not in this record
 - **Flags:** LL, lower limit (R3 or review): TOI-3232 (IPD 18; WDS 0.5"), TOI-2946 (IPD 20; WDS 0.8"), TOI-7134 (low S (5.4) and TESS contamination ratio 2.7), TOI-4922 (RUWE 15.21; WDS 0.1"), TOI-1653 (RUWE 21.97; IPD 31) and TOI-305 (RUWE 1.60); A, noise-cell audit (R1): TOI-5348 (noise cell v2|vb40_70 borrows v2|vb20_40; own-cell model (59 stars): S 9.28, FAP_L 0.0005), TOI-4949 (noise cell v2|vb40_70 borrows v2|vb20_40; own-cell model (59 stars): S 12.78, FAP_L 0.0005), TOI-7134 (noise cell v2|vb40_70 borrows v2|vb20_40; own-cell model (59 stars): S 5.22, FAP_L 0.0005) and TOI-1653 (noise cell b1|vb70_up borrows b2|unk_cool; own cell has 2 stars (not re-evaluable); S 29.86 with errors x1.5); B, Binnenfeld et al. 2026 Table 2: TOI-6475, TOI-5861 and TOI-3400 (Binnenfeld et al. (2026) list them without an RV flag: their RV screening folded the epoch RVs on the Gaia photometric-pipeline ephemerides, which for these three stars are not the TESS periods, and at those ephemerides the record's frozen test detects nothing either; the two analyses agree); K, Kostov et al. 2025 unvetted EB candidate: TOI-3276, TOI-2946, TOI-5827, TOI-5348, TOI-5861, TOI-4196, TOI-3876, TOI-7731, TOI-4922, TOI-305 and TOI-860
 - **Erratum 8 Dec 2026:** the G_mag column holds the Gaia RVS magnitude (grvs_mag), not G; no result affected (Zenodo description updated)
-- **Note added 14 Dec 2026:** TOI-3606.01 was independently classed as a likely false positive by statistical validation in Piccinini et al. (2026, arXiv:2611.20785), posted before this record; the anti-phase Gaia DR4 RVs give a dynamical reason, an eclipsing binary (Zenodo description updated)
 - **Status:** submitted
 - **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24969301) · RNAAS: -
 
@@ -602,6 +602,7 @@ per-TOI value with its source.
 - **Caveat:** the TOI-4831 mass is a minimum mass from a circular fit and scales with the primary mass; blended light makes K low; TOI-3490 rests on a post-hoc check; dispositions are those of ExoFOP on 8 December 2026
 - **Flags:** LL, lower limit: TOI-4831; AP, anti-phase RV signal, no mass: TOI-4661, TOI-3606, TOI-346, TOI-7895; EC, TESS ephemeris corrected post hoc: TOI-346; PH, post hoc (fails the parent record's rank rule R2): TOI-3490; K, Kostov et al. 2025 unvetted EB candidate: TOI-3490
 - **Erratum 8 Dec 2026:** the G_mag column holds the Gaia RVS magnitude (grvs_mag), not G; no result affected (Zenodo description updated)
+- **Note added 14 Dec 2026:** TOI-3606.01 was independently classed as a likely false positive by statistical validation in Piccinini et al. (2026, arXiv:2611.20785), posted before this record; the anti-phase Gaia DR4 RVs give a dynamical reason, an eclipsing binary (Zenodo description updated)
 - **Status:** candidate
 - **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24974694) · RNAAS: -
 
@@ -794,6 +795,42 @@ entry of this list; its 2,700 tested stars are not entries. In `findings.csv` th
 
 *Figure 1 of the note: ρ, the observed along-d signal over each model's expectation, with 95% host-bootstrap intervals (2,700 stars). Triangles: free-amplitude priors. Dashed line: observed = expected. "DR4 polynomial exact" (post hoc) takes the residual to be exactly d. Figure code: Claude Opus 5.5 (Claude Code). Figure from the Zenodo record (CC BY 4.0).*
 <!-- END acc-sections -->
+
+## Gaia DR4 radial-velocity trends tested out of sample with later ground-based spectroscopy (one record, a population test)
+
+One Zenodo record, [10.5281/zenodo.25192410](https://doi.org/10.5281/zenodo.25192410), tests the Gaia DR4
+radial-velocity trends (TrendSB1) against later APOGEE DR20 and BOSS velocities (2020-2025), in a test written down
+and frozen before any trend star's ground velocity was read. It is a population result, not a list of candidate
+objects: there is no per-star claim. It is validated by injection only and rests mainly on APOGEE DR20; the ground
+zero points are tied to Gaia, and the backward RAVE result is an open puzzle. The record is one entry of this list;
+its 1,568 tested stars are not entries. In `findings.csv` the entry is one row with `gaia_dr4_source_id` empty;
+`values.json` holds the values with their sources, and the record's `data/rvt_oos_units_apogee_boss.csv` holds every
+tested star.
+
+<!-- BEGIN rvt-sections -->
+### Out-of-sample Test of Gaia DR4 Radial-velocity Trends with Later Ground-based Spectroscopy: Changes Detected, Several Times Smaller than the Extrapolated Polynomial, Consistent with Kepler-law Orbits
+
+- **Sample:** Gaia DR4 fits a polynomial trend (TrendSB1) to the radial velocities of about 78,000 stars measured in 2014-2020. The test takes the degree 1-2 trends with visits after the DR4 window in APOGEE DR20 or BOSS (SDSS-V; 2020-2025), one unit per star: 1,568 stars, 1,440 from APOGEE and 128 from BOSS; 81% are giants. APOGEE DR17 was not used, because DR4 velocities are calibrated partly on it, and no survey's zero point here is independent of Gaia: the test measures changes on Gaia's velocity scale. Rules, code and orbit simulations were frozen on 14 Dec 2026, before any trend star's ground velocity was read
+- **Result:** The velocities moved in the predicted direction at Z = 13.6 (self-normalised), against 11.7 expected for Kepler-law orbits; matched control stars give Z = 0.8. The pre-registered verdict is CONFIRMED, graded FULL relative to the Kepler-law yardstick. The realised fraction of the extrapolated change is 0.20 (95% interval 0.18-0.23; Kepler-weighted, median 5.5 yr after J2017.5), so the polynomial over-predicts about five-fold; rising and falling trends give consistent fractions (0.19 and 0.21). This is 1.03 (0.92-1.15) times the Kepler-law expectation, inside the pre-registered band 0.67-1.5; six free-amplitude orbit priors over-predict (0.24-0.33 with the formal DR4 errors, 0.60-0.74 with the published ones). GALAH DR4 replicates on other stars (1.07, 0.96-1.18); a backward extrapolation to RAVE DR6 gives 0.82 (0.75-0.90): inside the band, but not overlapping the forward APOGEE interval, an open puzzle. For trend stars like these, the average later change is consistent with Kepler-law orbit populations conditioned on the trend, and about five times smaller than the extrapolated polynomial
+- **New:** a pre-registered out-of-sample test of Gaia DR4 radial-velocity trends with later ground-based spectroscopy; the note's literature search (14 Dec 2026) found no earlier population-level test
+- **Not new:** the trend model and its centred basis (the Hipparcos formalism) are DPAC's (Damerdji et al. 2026, Sect. 4.3); that the published TrendSB1 errors exceed the formal errors of the epoch velocities was reported by Miroshnikov 2026 (doi:10.5281/zenodo.24860653; see also Russell 2026, doi:10.5281/zenodo.25082096); the shortfall does not indicate an error in the published trends; the Gaia DR4 solutions are results of the Gaia Data Processing and Analysis Consortium (DPAC)
+- **Caveat:** validated by injection only: 13 stars with published Gaia-independent orbits match the population, fewer than the 20 the rules require, so that check is reported, not gated; effectively one survey (BOSS alone has little power); ground zero points are tied to Gaia, and GALAH and RAVE may have entered DR4's velocity calibration, so they support but do not verify; the Kepler-law yardstick is known to about a factor 1.5, so the grade means consistent with Kepler-law orbits, not a 10% measurement; 81% giants; a population average, no per-star claim
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.25192410) · RNAAS: -
+
+| Model | ρ, observed over expected (95% interval) |
+|---|---|
+| Matched control stars, null (against the Kepler-law expectation) | 0.012 (-0.001 to 0.025) |
+| Kepler-law orbits (the yardstick) | 1.03 (0.92 to 1.15) |
+| 6 free-amplitude orbit priors (orbit size not tied to period and masses) | 0.24 to 0.33 |
+| Extrapolated DR4 polynomial (a perfect model): the realised fraction | 0.20 (0.18 to 0.23) |
+
+ρ = the observed signal over each model's expectation, with its 95% bootstrap interval (1,568 stars; sampling error only), as `note/fig_rvt_oos_data.csv` gives them. The free-amplitude priors leave orbit size free; the Kepler-law prior (the yardstick) ties it to period, masses and companion light. "Extrapolated DR4 polynomial" (a perfect model) gives the realised fraction. The record's `data/rvt_oos_units_apogee_boss.csv` gives every tested star; they are not entries of this list.
+
+<img src="figures/fig_rvt_oos.png" width="700" alt="rho, the observed signal over each model's expectation, for the control null, the Kepler-law yardstick, six free-amplitude priors and the extrapolated DR4 polynomial (a), and the Kepler-law ratio by survey and set (b)">
+
+*Figure 1 of the note: (a) ρ_V, the observed signal over each model's expectation, with 95% bootstrap intervals over the 1,568 stars (sampling error only). Triangles: free-amplitude priors, labelled by period range or eccentricity prior. "Extrapolated DR4 polynomial" (a perfect model) gives the realised fraction. (b) ρ_kepler by survey and set; "BOSS only" includes the 10 stars also observed by APOGEE; GALAH and degree 3-4 are secondary, and RAVE is a backward extrapolation. Shaded: the yardstick band [0.67, 1.5]. Open diamonds: the realised fraction (a) and the backward set (b). Dashed: observed = expected. Figure from the Zenodo record (CC BY 4.0).*
+<!-- END rvt-sections -->
 
 ## Status
 

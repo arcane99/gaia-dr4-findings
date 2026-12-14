@@ -123,6 +123,14 @@ results/posthoc_sensitivity.json, heldout/heldout_summary.json and note/fig_acc_
 note PDF (pdftotext, with --render-pdf-figures) must print them, and note/fig_acc_oos.png (Figure 1) is copied
 unchanged. Online, the quoted description phrases are checked against the record's published description.
 
+The RV-trend out-of-sample record (record 25192410, RVT below) is a population result too: Gaia DR4 radial-velocity
+trends (TrendSB1) tested against later APOGEE DR20 and BOSS velocities of 1,568 stars. It is ONE entry of this list;
+its stars are not entries. The record is one zip, pinned by md5 (FILE_RECORDS) and kept whole in ./_zenodo/25192410/;
+each member used is checked against the zip's own SHA256SUMS.txt. The numbers are computed from
+results/rvt_oos_results.json and note/fig_rvt_oos_data.csv; the zip's README.md and note PDF (pdftotext, with
+--render-pdf-figures) must print them, and note/fig_rvt_oos.png (Figure 1) is copied unchanged. Online, the quoted
+description phrases are checked against the record's published description.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
@@ -250,6 +258,10 @@ FILE_RECORDS = {
     "acc": {"record": "25178891", "files": {
         "ACC_OOS_zenodo_v1.zip": "14a256e18efcddeb64bfa04d5b33f493",
     }},
+    # one zip; its members are read in build_rvt and checked against the zip's SHA256SUMS.txt
+    "rvt": {"record": "25192410", "files": {
+        "RVT_OOS_zenodo_v1.zip": "f9d507fceda822a3a499313decf33342",
+    }},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -283,6 +295,7 @@ STATUS = {
     "bafe": ("candidate", "", "", "none"),
     "drop": ("candidate", "", "", "none"),
     "acc": ("candidate", "", "", "none"),
+    "rvt": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
@@ -317,7 +330,9 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  # 25142658 went live 2026-12-13 04:15 UTC.
                  "drop": "2026-12-13",
                  # 25178891 went live 2026-12-14 about 06:17 UTC.
-                 "acc": "2026-12-14"}
+                 "acc": "2026-12-14",
+                 # 25192410 went live 2026-12-14 12:45 UTC.
+                 "rvt": "2026-12-14"}
 
 # Errata published in a record's description (Zenodo), quoted on that entry: the note shown, and the phrases of the
 # published description it rests on (checked online).
@@ -328,6 +343,20 @@ ERRATA = {
                          "magnitude ( grvs_mag ; external_apparent_grvs where grvs_mag is missing), not the Gaia G "
                          "magnitude as the columns file states. No result is affected."]}
     for k in ("rveph", "rvephadd")}
+
+# Notes added to a record's published description after publication (Zenodo), quoted on that entry after any
+# erratum: the note shown, and the phrases of the published description it rests on (checked online).
+NOTES_ADDED = {
+    "rvephadd": {"note": "Note added 14 Dec 2026: %s" % (
+                     "TOI-3606.01 was independently classed as a likely false positive by statistical validation in "
+                     "Piccinini et al. (2026, arXiv:2611.20785), posted before this record; the anti-phase Gaia DR4 "
+                     "RVs give a dynamical reason, an eclipsing binary (Zenodo description updated)"),
+                 "desc_phrases": ["Note added (14 December 2026): TOI-3606.01 was independently classed as a likely "
+                                  "false positive by statistical validation in Piccinini et al. (2026, "
+                                  "arXiv:2611.20785), posted before this record. The Gaia DR4 epoch radial velocities "
+                                  "reported here, which vary in anti-phase at the TOI period, give a dynamical reason: "
+                                  "an eclipsing binary."]},
+}
 
 # ---------------------------------------------------------------- dark companions
 # {Macro} is replaced by the value printed in that package's note/numbers.tex.
@@ -2525,6 +2554,115 @@ ACC = {
     "fixed": {"n_dr4": "2,995,624"},
 }
 ACC_KIND = "population result: Gaia DR4 acceleration solutions tested out of sample with Roman positions"
+
+# Record 25192410 tests the Gaia DR4 radial-velocity trends (TrendSB1, nss_non_linear_spectro) out of sample: later
+# ground-based velocities (APOGEE DR20 and BOSS, 2020-2025) of 1,568 stars with degree 1-2 trends against the
+# extrapolated DR4 trend, in a test frozen before any trend star's ground velocity was read. It is a population result:
+# ONE entry of this list; its stars (data/rvt_oos_units_apogee_boss.csv) are not entries. The text keeps the note's
+# wording: injection-validated only, effectively an APOGEE DR20 result, ground zero points tied to Gaia, and the
+# backward RAVE result an open puzzle. The numbers are computed from the zip's result files ({name} below); the rest
+# is fixed text.
+RVT = {
+    "key": "rvt", "block": "rvt-sections",
+    "title": "Out-of-sample Test of Gaia DR4 Radial-velocity Trends with Later Ground-based Spectroscopy: Changes "
+             "Detected, Several Times Smaller than the Extrapolated Polynomial, Consistent with Kepler-law Orbits",
+    "zip": "RVT_OOS_zenodo_v1.zip", "sums": "SHA256SUMS.txt",
+    "results": "results/rvt_oos_results.json", "figdata": "note/fig_rvt_oos_data.csv",
+    "pdf": "note/RVT_OOS_note.pdf",
+    "figure": {"name": "fig_rvt_oos.png", "file": "note/fig_rvt_oos.png", "max_kb": 400},
+    # the six free-amplitude orbit priors (figure rows of group "free"; result-file keys)
+    "free": ["base", "pmin4", "pmin15", "pmax100", "pmax1e4", "ethermal"],
+    "object": "{n} Gaia DR4 stars with degree 1-2 radial-velocity trends (TrendSB1) and later APOGEE DR20 or BOSS "
+              "velocities (2020-2025; {n_apogee} from APOGEE), tested against the extrapolated DR4 trend; a "
+              "population test, the stars are not entries",
+    "what": "population result: Gaia DR4 radial-velocity trends tested out of sample with later ground-based "
+            "spectroscopy; changes detected, about five times smaller than the extrapolated polynomial, consistent "
+            "with Kepler-law orbits",
+    "summary": "a population result, not a list of candidates: later ground-based velocities of {n} Gaia DR4 trend "
+               "stars ({n_apogee} from APOGEE DR20) moved in the predicted direction at Z = {Z} (self-normalised; "
+               "matched control stars give Z = {Z0}), but the realised fraction of the extrapolated change is {f} "
+               "(95% interval {f_lo}-{f_hi}; Kepler-weighted, median 5.5 yr after J2017.5), so the polynomial "
+               "over-predicts about five-fold; this is {rho} ({rho_lo}-{rho_hi}) times the expectation for a "
+               "Kepler-law orbit population, inside the pre-registered band {band_lo}-{band_hi}, and {free_lo}-"
+               "{free_pub_hi} times that of six free-amplitude orbit priors, depending on the DR4 error scale; GALAH "
+               "DR4 replicates on other stars ({galah}); a backward extrapolation to RAVE DR6 gives {rave} "
+               "({rave_lo}-{rave_hi}), an open puzzle; validated by injection only, it rests mainly on APOGEE",
+    "sample": "Gaia DR4 fits a polynomial trend (TrendSB1) to the radial velocities of about 78,000 stars measured in "
+              "2014-2020. The test takes the degree 1-2 trends with visits after the DR4 window in APOGEE DR20 or "
+              "BOSS (SDSS-V; 2020-2025), one unit per star: {n} stars, {n_apogee} from APOGEE and {n_boss} from "
+              "BOSS; {giants}% are giants. APOGEE DR17 was not used, because DR4 velocities are calibrated partly on "
+              "it, and no survey's zero point here is independent of Gaia: the test measures changes on Gaia's "
+              "velocity scale. Rules, code and orbit simulations were frozen on 14 Dec 2026, before any trend "
+              "star's ground velocity was read",
+    "result": "The velocities moved in the predicted direction at Z = {Z} (self-normalised), against {E_Z} expected "
+              "for Kepler-law orbits; matched control stars give Z = {Z0}. The pre-registered verdict is {verdict}, "
+              "graded {grade} relative to the Kepler-law yardstick. The realised fraction of the extrapolated change "
+              "is {f} (95% interval {f_lo}-{f_hi}; Kepler-weighted, median 5.5 yr after J2017.5), so the polynomial "
+              "over-predicts about five-fold; rising and falling trends give consistent fractions ({f_up} and "
+              "{f_down}). This is {rho} ({rho_lo}-{rho_hi}) times the Kepler-law expectation, inside the "
+              "pre-registered band {band_lo}-{band_hi}; six free-amplitude orbit priors over-predict ({free_lo}-"
+              "{free_hi} with the formal DR4 errors, {free_pub_lo}-{free_pub_hi} with the published ones). GALAH "
+              "DR4 replicates on other stars ({galah}, {galah_lo}-{galah_hi}); a backward extrapolation to RAVE DR6 "
+              "gives {rave} ({rave_lo}-{rave_hi}): inside the band, but not overlapping the forward APOGEE interval, "
+              "an open puzzle. For trend stars like these, the average later change is consistent with Kepler-law "
+              "orbit populations conditioned on the trend, and about five times smaller than the extrapolated "
+              "polynomial",
+    "new": "a pre-registered out-of-sample test of Gaia DR4 radial-velocity trends with later ground-based "
+           "spectroscopy; the note's literature search (14 Dec 2026) found no earlier population-level test",
+    "not_new": "the trend model and its centred basis (the Hipparcos formalism) are DPAC's (Damerdji et al. 2026, "
+               "Sect. 4.3); that the published TrendSB1 errors exceed the formal errors of the epoch velocities was "
+               "reported by Miroshnikov 2026 (doi:10.5281/zenodo.24860653; see also Russell 2026, "
+               "doi:10.5281/zenodo.25082096); the shortfall does not indicate an error in the published trends; "
+               "the Gaia DR4 solutions are results of the Gaia Data Processing and Analysis Consortium (DPAC)",
+    "caveat": "validated by injection only: {n_matched} stars with published Gaia-independent orbits match the "
+              "population, fewer than the 20 the rules require, so that check is reported, not gated; effectively "
+              "one survey (BOSS alone has little power); ground zero points are tied to Gaia, and GALAH and RAVE "
+              "may have entered DR4's velocity calibration, so they support but do not verify; the Kepler-law "
+              "yardstick is known to about a factor 1.5, so the grade means consistent with Kepler-law orbits, not "
+              "a 10% measurement; {giants}% giants; a population average, no per-star claim",
+    "legend": "ρ = the observed signal over each model's expectation, with its 95% bootstrap interval ({n} stars; "
+              "sampling error only), as `{figdata}` gives them. The free-amplitude priors leave orbit size free; "
+              "the Kepler-law prior (the yardstick) ties it to period, masses and companion light. \"Extrapolated "
+              "DR4 polynomial\" (a perfect model) gives the realised fraction. The record's "
+              "`data/rvt_oos_units_apogee_boss.csv` gives every tested star; they are not entries of this list.",
+    # the description (Zenodo) and the zip's README.md print these; {name} values are filled, "-" between numbers
+    "desc_phrases": [
+        "Gaia DR4 fits a polynomial trend to the radial velocities (RVs) of about 78,000 stars measured in "
+        "2014-2020.",
+        "I compared later ground-based RVs (2020-2025) of {n} stars with degree 1-2 trends, {n_apogee} of them from "
+        "APOGEE DR20, with the extrapolated DR4 trends.",
+        "The RVs moved in the predicted direction at Z = {Z} (self-normalised); matched control stars give Z = {Z0}.",
+        "The realised fraction of the extrapolated change is {f} (95% interval {f_lo}-{f_hi}; Kepler-weighted, median "
+        "5.5 yr after J2017.5): the polynomial over-predicts about five-fold.",
+        "This is {rho} ({rho_lo}-{rho_hi}) times the expectation for a Kepler-law orbit population, inside the "
+        "pre-registered band {band_lo}-{band_hi}, and {free_lo}-{free_pub_hi} times that of six free-amplitude orbit "
+        "priors, depending on the DR4 error scale.",
+        "GALAH DR4 replicates on other stars ({galah}); a backward extrapolation to RAVE DR6 gives {rave} "
+        "({rave_lo}-{rave_hi}), an open puzzle.",
+        "The test is validated by injection only, rests mainly on APOGEE, and makes no per-star claim.",
+    ],
+    "desc_only": [],
+    # the note's text layer (pdftotext): "–" is the note's en dash, "’" its apostrophe
+    "pdf_phrases": [
+        "Every gate passed, and the verdict is {verdict}, graded {grade} relative to the Kepler-law yardstick.",
+        "Z = {Z}, against {E_Z} expected for Kepler-law orbits",
+        "The realised fraction is {f} ({f_lo}–{f_hi})",
+        "Rising and falling trends give consistent fractions ({f_up} and {f_down}; descriptive split).",
+        "BOSS alone has little power ({boss_lo}–{boss_hi}), so this is effectively an APOGEE DR20 result.",
+        "The result is INJECTION-ONLY.",
+        "A search on 14 Dec 2026 found no earlier population-level test.",
+        "For trend stars like these, the average later RV change is consistent with Kepler-law orbit populations "
+        "conditioned on the trend, and about five times smaller than the extrapolated polynomial.",
+    ],
+    "caption": "(a) ρ_V, the observed signal over each model's expectation, with 95% bootstrap intervals over the {n} "
+               "stars (sampling error only). Triangles: free-amplitude priors, labelled by period range or "
+               "eccentricity prior. \"Extrapolated DR4 polynomial\" (a perfect model) gives the realised fraction. "
+               "(b) ρ_kepler by survey and set; \"BOSS only\" includes the {n_both} stars also observed by APOGEE; "
+               "GALAH and degree 3-4 are secondary, and RAVE is a backward extrapolation. Shaded: the yardstick band "
+               "[{band_lo}, {band_hi}]. Open diamonds: the realised fraction (a) and the backward set (b). Dashed: "
+               "observed = expected.",
+}
+RVT_KIND = "population result: Gaia DR4 radial-velocity trends tested out of sample with later ground-based velocities"
 # RVEPH_candidates.csv columns kept per TOI in values.json
 RVEPH_COLS = ["tier", "class", "toi", "toi_full", "tic_id", "gaia_dr4_source_id", "gaia_dr3_source_id",
               "tfopwg_disposition", "P_d", "T0_BJD", "best_period", "G_mag", "n_epochs", "noise_cell", "K_kms",
@@ -3209,6 +3347,8 @@ def build(pkgs, write_figures=True, recs=None, render=False):
         entries.append(build_drop(recs[DROP["key"]], render))
     if recs and ACC["key"] in recs:  # went live after the dropped-orbits record
         entries.append(build_acc(recs[ACC["key"]], render))
+    if recs and RVT["key"] in recs:  # went live after the Roman out-of-sample record
+        entries.append(build_rvt(recs[RVT["key"]], render))
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
@@ -3882,7 +4022,7 @@ def build_rvephadd(rec, render):
         "systems_text": typo(fill(spec["systems"])).rstrip("."), "new": spec["new"],
         "earlier_mentions": spec["not_new"], "main_caveat": spec["caveat"],
         "flags": "; ".join("%s, %s: %s" % (x, label, ", ".join(flagged[x])) for x, label in spec["flags"]),
-        "legend": spec["legend"], "erratum": erratum(rec), "tois": tois,
+        "legend": spec["legend"], "erratum": erratum(rec), "note_added": note_added(rec), "tois": tois,
         "sources": {"per_toi_values": "%s (printed as the note's Table 1 prints them; %s)" % (
                         rec.src(spec["csv"]), "checked against the note's text with pdftotext in this run" if checked
                         else "checked with pdftotext only with --render-pdf-figures"),
@@ -3901,6 +4041,16 @@ def erratum(rec):
             if flat(p) not in rec.description:
                 die("%s: erratum phrase not in the published description: %r" % (rec.key, p))
     return er["note"]
+
+
+def note_added(rec):
+    """A note added to a record's published description (NOTES_ADDED), its phrases checked when online."""
+    na = NOTES_ADDED[rec.key]
+    if rec.description is not None:
+        for p in na["desc_phrases"]:
+            if flat(p) not in rec.description:
+                die("%s: added-note phrase not in the published description: %r" % (rec.key, p))
+    return na["note"]
 
 
 def build_rvephadd2(rec, render):
@@ -4644,6 +4794,138 @@ def build_acc(rec, render):
     }
 
 
+def build_rvt(rec, render):
+    """The one entry of the RV-trend out-of-sample record: a population result; its stars are not entries."""
+    spec = RVT
+    key = spec["key"]
+    z = zipfile.ZipFile(rec.path(spec["zip"]))
+    sums = {}
+    for line in z.read(spec["sums"]).decode("utf-8").splitlines():
+        if line.strip():
+            h, name = line.split(None, 1)
+            sums[name.strip().lstrip("*")] = h
+
+    def member(name):
+        b = z.read(name)
+        if sums.get(name) != sha256(b):
+            die("%s: %s does not match the zip's %s" % (key, name, spec["sums"]))
+        return b
+
+    res = json.loads(member(spec["results"]))
+    fig_rows = list(csv.DictReader(io.StringIO(member(spec["figdata"]).decode("utf-8"))))
+    readme_flat = flat(member("README.md").decode("utf-8"))  # README.md is listed in this zip's SHA256SUMS.txt
+    sets, prim = res["sets"], res["sets"]["primary"]
+    kep, perf, null = prim["kepler"], prim["perf"], res["control_checks"]["S4"]
+
+    def r(x, dp):
+        return rnd(repr(float(x)), dp)
+
+    def node(path):
+        v = res
+        for k in path.split("."):
+            v = v[k]
+        return v
+    free = [x for x in fig_rows if x["group"] == "free"]
+    if sorted(x["source"].rsplit(".", 1)[1] for x in free) != sorted(spec["free"]):
+        die("%s: the figure's free-amplitude rows are not the six priors" % key)
+    for x in fig_rows:  # each plotted value must be the result file's value
+        v = node(x["source"])
+        if float(x["rho"]) != v["rho"] or [float(x["lo"]), float(x["hi"])] != v["rho_q"][:2]:
+            die("%s: figure row %r is not %s" % (key, x["label"], x["source"]))
+    if res["verdict"]["verdict"] != "CONFIRMED" or res["verdict"]["grade"] != "FULL":
+        die("%s: the verdict is not CONFIRMED / FULL" % key)
+    if res["cross_survey"]["rave12 rho_kepler 95 % overlaps APOGEE's"] is not False:
+        die("%s: the RAVE interval now overlaps APOGEE's; the text says it does not" % key)
+    n, n_apo = prim["n"], sets["apogee12"]["n"]
+    band = res["verdict"]["grade_band"]
+    free_c = [prim[k]["rho"] for k in spec["free"]]
+    free_p = [res["variants"]["V3_cpub"][k]["rho"] for k in spec["free"]]
+    up, down = res["primary_splits"]["d>0"]["perf"]["rho"], res["primary_splits"]["d<0"]["perf"]["rho"]
+    vals = {
+        "n": "{:,}".format(n), "n_apogee": "{:,}".format(n_apo), "n_boss": "{:,}".format(n - n_apo),
+        "n_both": str(sets["boss12"]["n"] - (n - n_apo)),
+        "giants": r(100.0 * res["primary_splits"]["giant"]["n"] / n, 0),
+        "verdict": res["verdict"]["verdict"], "grade": res["verdict"]["grade"],
+        "Z": r(prim["Z"], 1), "Z0": r(null["Z"], 1), "E_Z": r(kep["E_Z"], 1),
+        "f": r(perf["rho"], 2), "f_lo": r(perf["rho_q"][0], 2), "f_hi": r(perf["rho_q"][1], 2),
+        "f_up": r(up, 2), "f_down": r(down, 2),
+        "rho": r(kep["rho"], 2), "rho_lo": r(kep["rho_q"][0], 2), "rho_hi": r(kep["rho_q"][1], 2),
+        "band_lo": r(band[0], 2), "band_hi": r(band[1], 1),
+        "free_lo": r(min(free_c), 2), "free_hi": r(max(free_c), 2),
+        "free_pub_lo": r(min(free_p), 2), "free_pub_hi": r(max(free_p), 2),
+        "galah": r(sets["galah12"]["kepler"]["rho"], 2), "galah_lo": r(sets["galah12"]["kepler"]["rho_q"][0], 2),
+        "galah_hi": r(sets["galah12"]["kepler"]["rho_q"][1], 2),
+        "rave": r(sets["rave12"]["kepler"]["rho"], 2), "rave_lo": r(sets["rave12"]["kepler"]["rho_q"][0], 2),
+        "rave_hi": r(sets["rave12"]["kepler"]["rho_q"][1], 2),
+        "boss_lo": r(sets["boss12"]["kepler"]["rho_q"][0], 2), "boss_hi": r(sets["boss12"]["kepler"]["rho_q"][1], 2),
+        "n_matched": str(res["analogue"]["population_matched_P_ge_4yr"]),
+        "figdata": spec["figdata"],
+    }
+    if "fewer than 20" not in res["analogue"]["rule"]:
+        die("%s: the analogue rule no longer says fewer than 20" % key)
+
+    def fill(t):
+        return re.sub(r"\{(\w+)\}", lambda mm: vals[mm.group(1)], t)
+    title = spec["title"]
+    if rec.title is not None and rec.title != title:
+        die("%s: the record's title is %r, not %r" % (key, rec.title, title))
+    if flat("# " + title) not in readme_flat:
+        die("%s: the zip's README.md does not carry the title" % key)
+    for t in spec["desc_phrases"]:
+        if flat(fill(t)) not in readme_flat:
+            die("%s: phrase not in the zip's README.md: %r" % (key, fill(t)))
+    if rec.description is not None:
+        for t in spec["desc_phrases"] + spec["desc_only"]:
+            if flat(fill(t)) not in rec.description:
+                die("%s: phrase not in the published description: %r" % (key, fill(t)))
+    pdf_out = rec.folder / Path(spec["pdf"]).name  # the note PDF, extracted from the zip for pdftotext
+    pdf_out.write_bytes(member(spec["pdf"]))
+    checked = pdf_phrases(rec, pdf_out.name, [fill(t) for t in spec["pdf_phrases"]], {}, render)
+
+    fs = spec["figure"]
+    fig = member(fs["file"])
+    if len(fig) > fs["max_kb"] * 1024:
+        die("%s: figure over %d KB" % (key, fs["max_kb"]))
+    fig_out = HERE / "figures" / fs["name"]
+    fig_out.parent.mkdir(exist_ok=True)
+    fig_out.write_bytes(fig)
+
+    def readme(t):
+        return typo(fill(t))
+
+    def row(label, x, dp=2):
+        return {"model": label, "rho": "%s (%s to %s)" % (r(x["rho"], dp), r(x["lo"], dp), r(x["hi"], dp))}
+    by = {x["group"]: x for x in fig_rows if x["panel"] == "a" and x["group"] != "free"}
+    models = [row("Matched control stars, null (against the Kepler-law expectation)", by["control"], 3),
+              row("Kepler-law orbits (the yardstick)", by["kepler"]),
+              {"model": "%d free-amplitude orbit priors (orbit size not tied to period and masses)" % len(free),
+               "rho": "%s to %s" % (vals["free_lo"], vals["free_hi"])},
+              row("Extrapolated DR4 polynomial (a perfect model): the realised fraction", by["perfect"])]
+    st = STATUS[key]
+    return {
+        "id": key, "kind": RVT_KIND, "rvt": True, "name": title,
+        "object": fill(spec["object"]), "gaia_dr4_source_id": "",
+        "summary": fill(spec["summary"]), "what": readme(spec["what"]),
+        "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[key],
+        "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+        "aliases": [], "n_stars": n, "n_apogee": n_apo,
+        "systems_text": readme(spec["sample"]), "result": readme(spec["result"]), "new": readme(spec["new"]),
+        "earlier_mentions": readme(spec["not_new"]), "main_caveat": readme(spec["caveat"]),
+        "legend": fill(spec["legend"]), "models": models,
+        "figure": "figures/" + fig_out.name, "figure_sha256": sha256(fig), "figure_bytes": len(fig),
+        "figure_source": rec.src(spec["zip"]) + " " + fs["file"] + " (Figure 1 of the note, copied unchanged)",
+        "caption": fill(spec["caption"]),
+        "values": {k: v for k, v in vals.items() if k != "figdata"},
+        "sources": {"values": "%s members %s and %s, each checked against the zip's %s; %s" % (
+                        rec.src(spec["zip"]), spec["results"], spec["figdata"], spec["sums"],
+                        "key sentences checked against the note's text with pdftotext in this run" if checked
+                        else "checked with pdftotext only with --render-pdf-figures"),
+                    "text": "the record's published description (phrases in gen_tables.py RVT; %s) and the zip's "
+                            "README.md" % ("checked against the Zenodo API in this run" if rec.description is not None
+                                           else "checked only when run online")},
+    }
+
+
 # ---------------------------------------------------------------- render
 def papers(e):
     parts = ["[Zenodo](https://doi.org/%s)" % e["zenodo_doi"]]
@@ -4679,7 +4961,7 @@ def slug(heading):
 
 def heading(e):
     if e.get("etv") or e.get("e17") or e.get("rveph") or e.get("rvephadd") or e.get("rvephadd2") or e.get("elswr") \
-            or e.get("bafe") or e.get("drop") or e.get("acc"):
+            or e.get("bafe") or e.get("drop") or e.get("acc") or e.get("rvt"):
         return e["name"]
     if e.get("dcn") and e["name"]:
         return "%s: Gaia DR4 %s" % (e["name"], e["gaia_dr4_source_id"])
@@ -4741,6 +5023,10 @@ def render_blocks(entries):
             what = e["what"]
             obj = "[population: {:,} stars, held-out half {:,}](#{})".format(
                 e["n_stars"], e["n_heldout"], slug(heading(e)))
+        elif e.get("rvt"):
+            what = e["what"]
+            obj = "[population: {:,} stars, {:,} from APOGEE DR20](#{})".format(
+                e["n_stars"], e["n_apogee"], slug(heading(e)))
         elif e in dcn:
             what = "dark companion%s, %s Msun, %s d" % (
                 " (secondary list)" if e["note_table"] == DCN_TABLE["new_lower"] else "",
@@ -5004,6 +5290,7 @@ def render_blocks(entries):
             "- **Caveat:** %s" % e["main_caveat"],
             "- **Flags:** %s" % e["flags"],
             erratum_line(e),
+            note_line(e),
             "- **Status:** %s" % status_cell(e),
             "- **Papers:** %s" % papers(e),
             "",
@@ -5129,7 +5416,35 @@ def render_blocks(entries):
             "*Figure 1 of the note: %s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
         ]))
     b[ACC["block"]] = (NL + NL).join(out)
+
+    out = []
+    for e in (x for x in entries if x.get("rvt")):
+        out.append(NL.join([
+            "### " + heading(e), "",
+            "- **Sample:** %s" % e["systems_text"],
+            "- **Result:** %s" % e["result"],
+            "- **New:** %s" % e["new"],
+            "- **Not new:** %s" % e["earlier_mentions"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+            "",
+            table(["Model", "ρ, observed over expected (95% interval)"], [[m["model"], m["rho"]] for m in e["models"]]),
+            "",
+            e["legend"], "",
+            '<img src="%s" width="700" alt="rho, the observed signal over each model\'s expectation, for the control '
+            'null, the Kepler-law yardstick, six free-amplitude priors and the extrapolated DR4 polynomial (a), and the '
+            'Kepler-law ratio by survey and set (b)">' % e["figure"], "",
+            "*Figure 1 of the note: %s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
+        ]))
+    b[RVT["block"]] = (NL + NL).join(out)
     return b
+
+
+def note_line(e):
+    """An entry's added note as one README line: '- **Note added <date>:** <text>'."""
+    head, text = e["note_added"].split(": ", 1)
+    return "- **%s:** %s" % (head, text)
 
 
 def erratum_line(e):
@@ -5190,6 +5505,8 @@ CSV_COLUMNS = [
     # its tested orbits are in the record's dropped_orbits_apogee.csv and are not entries.
     # The Roman out-of-sample entry (record 25178891) is a population result too: one row with gaia_dr4_source_id
     # empty; its stars are in the record's data/acc_oos_hosts_primary.csv and are not entries.
+    # The RV-trend out-of-sample entry (record 25192410) is a population result too: one row with gaia_dr4_source_id
+    # empty; its stars are in the record's data/rvt_oos_units_apogee_boss.csv and are not entries.
     "tic_ids", "tiers",
     # errata published in a record's description (added 9 December 2026 for the two RV-companion records; appended so
     # earlier columns keep their places)
