@@ -97,16 +97,21 @@
    "live_utc": "2026-12-07T22:38:13.400297+00:00"
   },
   "etv2": {
-   "doi": "10.5281/zenodo.24961410",
+   "doi": "10.5281/zenodo.25244484",
    "files_md5": {
     "README.md": "aaa15b84b777e02f24628ef9af7b14c3",
     "ETVtriplesII_final_set.csv": "466d7dc2c1e258530337b91140d9f58c",
     "ETVtriplesII_oc_figure.png": "418f342d5aabe8a7c32c7d973466374b",
-    "ETVtriplesII_note.pdf": "02db9e1d592ded443199d7155f77d628"
+    "ETVtriplesII_note.pdf": "02db9e1d592ded443199d7155f77d628",
+    "regrade_ETV-T_II.csv": "11cd7a478c01c07378ca7136e663ce9a"
    },
    "checked_against_zenodo": true,
-   "title": "Eclipse-timing confirmation of Gaia DR4 astrometric orbits II: 13 more eclipsing binaries in hierarchical triples and 7 further candidates",
-   "live_utc": "2026-12-08T02:32:18.901429+00:00"
+   "title": "Eclipse-timing confirmation of Gaia DR4 astrometric orbits II: 7 more eclipsing binaries in hierarchical triples and 4 further candidates",
+   "live_utc": "2026-12-15T15:22:37.454888+00:00",
+   "version": "2",
+   "earlier_versions": [
+    "10.5281/zenodo.24961410"
+   ]
   },
   "rveph": {
    "doi": "10.5281/zenodo.24969301",
@@ -2745,12 +2750,12 @@
    "id": "etv2",
    "kind": "eclipse-timing confirmations of Gaia DR4 outer orbits",
    "etv": true,
-   "name": "Eclipse-timing confirmation of Gaia DR4 astrometric orbits II: 13 more eclipsing binaries in hierarchical triples and 7 further candidates",
-   "object": "13 more eclipsing binaries in hierarchical triples (tier A) and 7 further candidates (tier B)",
+   "name": "Eclipse-timing confirmation of Gaia DR4 astrometric orbits II: 7 more eclipsing binaries in hierarchical triples and 4 further candidates",
+   "object": "7 more eclipsing binaries in hierarchical triples (tier A) and 4 further candidates (tier B)",
    "gaia_dr4_source_id": "2012047527979262464; 5340820286772498816; 2206315564565205504; 2059756196544578560; 5477705533025735936; 2298221542505028224; 5302949670311291648; 5201882836355697408; 5358482291789322112; 6060928591106012032; 5488453705865998080; 571400971591410816; 2219730774655784320; 5799024921358557568; 2190742459827473152; 2195070275032334464; 5351720943801163136; 5821359885167591168; 5321081991443014528; 5311313066853259776",
-   "summary": "eclipse times of 20 eclipsing binaries follow their Gaia DR4 outer orbits (P_out = 0.4-5.6 yr), with a joint fit of the Gaia DR4 epoch astrometry: 13 in hierarchical triples (tier A) and 7 further candidates (tier B); timing confirmations of orbits detected by Gaia DPAC; continues doi:10.5281/zenodo.24946743",
+   "summary": "eclipse times of 20 eclipsing binaries follow their Gaia DR4 outer orbits (P_out = 0.4-5.6 yr), with a joint fit of the Gaia DR4 epoch astrometry: 13 in hierarchical triples (tier A) and 7 further candidates (tier B); timing confirmations of orbits detected by Gaia DPAC; continues doi:10.5281/zenodo.24946743; corrected in version 2 (doi:10.5281/zenodo.25244484, 15 December 2026): on Gaia-independent data 7 of the 13 tier-A and 4 of the 7 tier-B systems keep the timing confirmation, and the other 9 are candidates, not confirmed triples",
    "what": "eclipse-timing confirmation of Gaia DR4 outer orbits (0.4-5.6 yr) of eclipsing binaries in hierarchical triples, II",
-   "zenodo_doi": "10.5281/zenodo.24961410",
+   "zenodo_doi": "10.5281/zenodo.25244484",
    "published_utc": "2026-12-08",
    "status": "submitted",
    "rnaas_doi": "",
@@ -2778,11 +2783,28 @@
     "Gaia DR3 5321081991443014528",
     "TIC 384555164"
    ],
-   "tier_a_source_ids": "2012047527979262464; 5340820286772498816; 2206315564565205504; 2059756196544578560; 5477705533025735936; 2298221542505028224; 5302949670311291648; 5201882836355697408; 5358482291789322112; 6060928591106012032; 5488453705865998080; 571400971591410816; 2219730774655784320",
-   "tier_b_source_ids": "5799024921358557568; 2190742459827473152; 2195070275032334464; 5351720943801163136; 5821359885167591168; 5321081991443014528; 5311313066853259776",
+   "tier_a_source_ids": "2206315564565205504; 2059756196544578560; 5477705533025735936; 2298221542505028224; 5201882836355697408; 5358482291789322112; 5488453705865998080",
+   "tier_b_source_ids": "5799024921358557568; 2195070275032334464; 5821359885167591168; 5321081991443014528",
    "previously_reported_source_ids": "",
-   "n_tier_a": 13,
-   "n_tier_b": 7,
+   "n_tier_a": 7,
+   "n_tier_b": 4,
+   "zenodo_version": "2",
+   "earlier_versions": [
+    "10.5281/zenodo.24961410"
+   ],
+   "not_kept_source_ids": "2012047527979262464; 5340820286772498816; 5302949670311291648; 6060928591106012032; 571400971591410816; 2219730774655784320; 2190742459827473152; 5351720943801163136; 5311313066853259776",
+   "n_not_kept": 9,
+   "regrade_bullets": [
+    [
+     "Kept (version 2)",
+     "7 of the 13 tier-A systems keep an independent timing confirmation: ZTF J222404.63+642623.1, HD 226957, Gaia DR3 5477705533025735936, Gaia DR3 2298221542505028224, Gaia DR3 5201882836355697408, Gaia DR3 5358482291789322112 and Gaia DR3 5488453705865998080; 4 of the 7 tier-B systems keep it: Gaia DR3 5799024921358557568, ZTF J203943.02+613351.4, TIC 361277603 and Gaia DR3 5321081991443014528. The 9 systems timed only in the author's FFI photometry are not affected; the joint fits with the Gaia DR4 astrometry and the tiers were not re-run"
+    ],
+    [
+     "Not kept (version 2)",
+     "9 systems are candidates, not confirmed triples: for them the eclipse-timing confirmation stated in the record does not hold on Gaia-independent data. Tier A: ATO J353.2465+59.8350, TIC 306256367, Gaia DR3 5302949670311291648, HD 111171, Gaia DR3 571400971591410816 and ZTF J220636.26+664433.7; tier B: TYC 3964-1227-1, TYC 8609-1021-1 and TIC 384555164"
+    ]
+   ],
+   "erratum": "2026-12-15 independence re-check: 11 of 20 systems were timed on Gaia-calibrated photometry (TESS PDCSAP / QLP; ASAS-SN zero points from Refcat2, built in part on Gaia DR2), and 4 second looks used Gaia DR4 epoch times. Re-measured without them, 2 keep their grade (Gaia DR3 5358482291789322112, HD 226957). The lead ATO J353.2465+59.8350 drops to MARGINAL. ZTF J220636.26+664433.7 and TIC 306256367 lose PASS only when the Gaia DR4 times are removed, and 6 others grade FAIL. A power check finds 2 of the 9 in tension with the published orbit and 7 inconclusive. The 9 own-FFI systems are unaffected. For 9 of the 20 systems the timing confirmation is not independent of Gaia.",
    "systems_text": "20 eclipsing binaries whose eclipse times follow their Gaia DR4 outer orbit (P_out = 0.4-5.6 yr, LTT semi-amplitudes 124-903 s); one orbit describes both the timing and the Gaia DR4 epoch astrometry. The record applies Paper I's frozen verdict rule (v2) and joint fit (doi:10.5281/zenodo.24946743) to the next 100 systems of the same ranked list (batch 3), to a second look with added data (Gaia DR4 epoch photometry and earlier ASAS-SN seasons) at leads that had missed one gate, to systems timed in ZTF light curves, and to systems without a TESS light-curve product, timed in the author's own photometry of the TESS full-frame images (FFI): seven systems pass from batch 3, four from the second looks (marked as promoted on added data) and nine from the FFI timing",
    "tier_a_text": "13: the timing amplitude is also consistent with the amplitude predicted from the DR4 photocentre orbit (within 3 sigma; within 2 sigma for nine). Luminous tertiary dominant (branch L): ATO J353.2465+59.8350 and TIC 306256367; photocentre undetermined: ZTF J222404.63+642623.1, HD 226957, Gaia DR3 5477705533025735936, Gaia DR3 2298221542505028224, Gaia DR3 5302949670311291648, Gaia DR3 5201882836355697408, Gaia DR3 5358482291789322112, HD 111171, Gaia DR3 5488453705865998080, Gaia DR3 571400971591410816 and ZTF J220636.26+664433.7",
    "tier_b_text": "7: that ratio is poorly constrained; these are candidates that need more timing: Gaia DR3 5799024921358557568; TYC 3964-1227-1; ZTF J203943.02+613351.4; TYC 8609-1021-1; TIC 361277603; Gaia DR3 5321081991443014528; TIC 384555164",
@@ -2794,7 +2816,7 @@
    "figure": "figures/fig_etv_triples_ii.png",
    "figure_sha256": "2a8c4abc11b9a64a4871a0e83f823cac237dc54df5b4337186d8689f2f989853",
    "figure_bytes": 592016,
-   "figure_source": "doi:10.5281/zenodo.24961410 ETVtriplesII_oc_figure.png (Figure 1 of the note, copied unchanged)",
+   "figure_source": "doi:10.5281/zenodo.25244484 ETVtriplesII_oc_figure.png (Figure 1 of the note, copied unchanged)",
    "caption": "Figure 1 of the note: O-C of the 20 systems after subtraction of the fitted linear ephemeris, ordered by tier (in brackets) and outer period; \"2nd look\" marks the systems promoted on added data and \"FFI\" those timed in the author's FFI photometry. Filled circles: TESS sectors; open circles: TESS FFI sectors; triangles: ASAS-SN V; squares: ASAS-SN g (120-day segments; open symbols: one point per sparse season); diamonds: Gaia DR4 G (yearly bins). Solid: the LTT curve of the Gaia DR4 outer orbit (P, e, ω, T_peri fixed) with the fitted amplitude (DR4 elements fixed); dashed: the same curve with the amplitude predicted for a dark third body. No offset between data sets is fitted in this plot.",
    "systems": [
     {
@@ -2825,9 +2847,12 @@
       "a_over_a_pred": "0.91 ± 0.20",
       "photocentre": "lum. (3rd)",
       "sol": "Orb",
-      "route": "B3"
+      "route": "B3",
+      "recheck": "not kept (MARGINAL)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 2012047527979262464)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 2012047527979262464) and doi:10.5281/zenodo.25244484 regrade_ETV-T_II.csv (row 2012047527979262464)",
+     "gaia_free_grade": "MARGINAL",
+     "gaia_free_result": "not kept"
     },
     {
      "group": "A: luminous tertiary dominant",
@@ -2855,9 +2880,12 @@
       "a_over_a_pred": "0.88 ± 0.11",
       "photocentre": "lum. (3rd)",
       "sol": "Orb",
-      "route": "2L-a"
+      "route": "2L-a",
+      "recheck": "not kept (FAIL)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 5340820286772498816)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 5340820286772498816) and doi:10.5281/zenodo.25244484 regrade_ETV-T_II.csv (row 5340820286772498816)",
+     "gaia_free_grade": "FAIL",
+     "gaia_free_result": "not kept"
     },
     {
      "group": "A: photocentre undetermined",
@@ -2888,9 +2916,11 @@
       "a_over_a_pred": "0.46 ± 0.23",
       "photocentre": "undet.",
       "sol": "Orb",
-      "route": "FFI"
+      "route": "FFI",
+      "recheck": "not affected (FFI)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 2206315564565205504)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 2206315564565205504)",
+     "gaia_free_result": "not affected"
     },
     {
      "group": "A: photocentre undetermined",
@@ -2925,9 +2955,12 @@
       "a_over_a_pred": "1.09 ± 0.19",
       "photocentre": "undet.",
       "sol": "Orb",
-      "route": "B3"
+      "route": "B3",
+      "recheck": "kept (PASS)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 2059756196544578560)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 2059756196544578560) and doi:10.5281/zenodo.25244484 regrade_ETV-T_II.csv (row 2059756196544578560)",
+     "gaia_free_grade": "PASS",
+     "gaia_free_result": "kept"
     },
     {
      "group": "A: photocentre undetermined",
@@ -2958,9 +2991,11 @@
       "a_over_a_pred": "0.77 ± 0.12",
       "photocentre": "undet.",
       "sol": "Orb",
-      "route": "FFI"
+      "route": "FFI",
+      "recheck": "not affected (FFI)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 5477705533025735936)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 5477705533025735936)",
+     "gaia_free_result": "not affected"
     },
     {
      "group": "A: photocentre undetermined",
@@ -2991,9 +3026,11 @@
       "a_over_a_pred": "0.61 ± 0.19",
       "photocentre": "undet.",
       "sol": "Orb",
-      "route": "FFI"
+      "route": "FFI",
+      "recheck": "not affected (FFI)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 2298221542505028224)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 2298221542505028224)",
+     "gaia_free_result": "not affected"
     },
     {
      "group": "A: photocentre undetermined",
@@ -3023,9 +3060,12 @@
       "a_over_a_pred": "0.64 ± 0.12",
       "photocentre": "undet.",
       "sol": "Orb",
-      "route": "B3"
+      "route": "B3",
+      "recheck": "not kept (FAIL)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 5302949670311291648)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 5302949670311291648) and doi:10.5281/zenodo.25244484 regrade_ETV-T_II.csv (row 5302949670311291648)",
+     "gaia_free_grade": "FAIL",
+     "gaia_free_result": "not kept"
     },
     {
      "group": "A: photocentre undetermined",
@@ -3056,9 +3096,11 @@
       "a_over_a_pred": "0.56 ± 0.17",
       "photocentre": "undet.",
       "sol": "Orb",
-      "route": "FFI"
+      "route": "FFI",
+      "recheck": "not affected (FFI)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 5201882836355697408)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 5201882836355697408)",
+     "gaia_free_result": "not affected"
     },
     {
      "group": "A: photocentre undetermined",
@@ -3088,9 +3130,12 @@
       "a_over_a_pred": "0.85 ± 0.12",
       "photocentre": "undet.",
       "sol": "Orb",
-      "route": "B3"
+      "route": "B3",
+      "recheck": "kept (PASS)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 5358482291789322112)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 5358482291789322112) and doi:10.5281/zenodo.25244484 regrade_ETV-T_II.csv (row 5358482291789322112)",
+     "gaia_free_grade": "PASS",
+     "gaia_free_result": "kept"
     },
     {
      "group": "A: photocentre undetermined",
@@ -3124,9 +3169,12 @@
       "a_over_a_pred": "0.94 ± 0.13",
       "photocentre": "undet.",
       "sol": "Orb",
-      "route": "B3"
+      "route": "B3",
+      "recheck": "not kept (FAIL)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 6060928591106012032)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 6060928591106012032) and doi:10.5281/zenodo.25244484 regrade_ETV-T_II.csv (row 6060928591106012032)",
+     "gaia_free_grade": "FAIL",
+     "gaia_free_result": "not kept"
     },
     {
      "group": "A: photocentre undetermined",
@@ -3157,9 +3205,11 @@
       "a_over_a_pred": "0.74 ± 0.24",
       "photocentre": "undet.",
       "sol": "Orb",
-      "route": "FFI"
+      "route": "FFI",
+      "recheck": "not affected (FFI)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 5488453705865998080)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 5488453705865998080)",
+     "gaia_free_result": "not affected"
     },
     {
      "group": "A: photocentre undetermined",
@@ -3189,9 +3239,12 @@
       "a_over_a_pred": "1.05 ± 0.20",
       "photocentre": "undet.",
       "sol": "Orb",
-      "route": "B3"
+      "route": "B3",
+      "recheck": "not kept (FAIL)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 571400971591410816)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 571400971591410816) and doi:10.5281/zenodo.25244484 regrade_ETV-T_II.csv (row 571400971591410816)",
+     "gaia_free_grade": "FAIL",
+     "gaia_free_result": "not kept"
     },
     {
      "group": "A: photocentre undetermined",
@@ -3221,9 +3274,12 @@
       "a_over_a_pred": "1.13 ± 0.17",
       "photocentre": "undet.",
       "sol": "OrbPC",
-      "route": "2L-a"
+      "route": "2L-a",
+      "recheck": "not kept (WATCH)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 2219730774655784320)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 2219730774655784320) and doi:10.5281/zenodo.25244484 regrade_ETV-T_II.csv (row 2219730774655784320)",
+     "gaia_free_grade": "WATCH",
+     "gaia_free_result": "not kept"
     },
     {
      "group": "B",
@@ -3254,9 +3310,11 @@
       "a_over_a_pred": "2.1 ± 29",
       "photocentre": "undet.",
       "sol": "Orb",
-      "route": "FFI"
+      "route": "FFI",
+      "recheck": "not affected (FFI)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 5799024921358557568)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 5799024921358557568)",
+     "gaia_free_result": "not affected"
     },
     {
      "group": "B",
@@ -3287,9 +3345,12 @@
       "a_over_a_pred": "1.1 ± 11",
       "photocentre": "undet.",
       "sol": "Orb",
-      "route": "B3"
+      "route": "B3",
+      "recheck": "not kept (FAIL)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 2190742459827473152)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 2190742459827473152) and doi:10.5281/zenodo.25244484 regrade_ETV-T_II.csv (row 2190742459827473152)",
+     "gaia_free_grade": "FAIL",
+     "gaia_free_result": "not kept"
     },
     {
      "group": "B",
@@ -3320,9 +3381,11 @@
       "a_over_a_pred": "1.64 ± 5.26",
       "photocentre": "undet.",
       "sol": "Orb",
-      "route": "FFI"
+      "route": "FFI",
+      "recheck": "not affected (FFI)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 2195070275032334464)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 2195070275032334464)",
+     "gaia_free_result": "not affected"
     },
     {
      "group": "B",
@@ -3353,9 +3416,12 @@
       "a_over_a_pred": "1.17 ± 0.39",
       "photocentre": "undet.",
       "sol": "Orb",
-      "route": "2L-b"
+      "route": "2L-b",
+      "recheck": "not kept (FAIL)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 5351720943801163136)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 5351720943801163136) and doi:10.5281/zenodo.25244484 regrade_ETV-T_II.csv (row 5351720943801163136)",
+     "gaia_free_grade": "FAIL",
+     "gaia_free_result": "not kept"
     },
     {
      "group": "B",
@@ -3385,9 +3451,11 @@
       "a_over_a_pred": "0.98 ± 0.53",
       "photocentre": "undet.",
       "sol": "Orb",
-      "route": "FFI"
+      "route": "FFI",
+      "recheck": "not affected (FFI)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 5821359885167591168)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 5821359885167591168)",
+     "gaia_free_result": "not affected"
     },
     {
      "group": "B",
@@ -3418,9 +3486,11 @@
       "a_over_a_pred": "0.26 ± 0.43",
       "photocentre": "undet.",
       "sol": "Orb",
-      "route": "FFI"
+      "route": "FFI",
+      "recheck": "not affected (FFI)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 5321081991443014528)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 5321081991443014528)",
+     "gaia_free_result": "not affected"
     },
     {
      "group": "B",
@@ -3448,15 +3518,19 @@
       "a_over_a_pred": "1.47 ± 2.84",
       "photocentre": "undet.",
       "sol": "Orb",
-      "route": "2L-a"
+      "route": "2L-a",
+      "recheck": "not kept (FAIL)"
      },
-     "source": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (row 5311313066853259776)"
+     "source": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (row 5311313066853259776) and doi:10.5281/zenodo.25244484 regrade_ETV-T_II.csv (row 5311313066853259776)",
+     "gaia_free_grade": "FAIL",
+     "gaia_free_result": "not kept"
     }
    ],
    "sources": {
-    "per_system_values": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (printed as the note's Tables 1 and 2 print them; checked against the note's text with pdftotext in this run)",
-    "groups": "doi:10.5281/zenodo.24961410 ETVtriplesII_final_set.csv (column tier; photocentre groups, names and order as the note's tables)",
-    "text": "the record's published description (phrases in gen_tables.py ETV2; checked against the Zenodo API in this run) and doi:10.5281/zenodo.24961410 README.md"
+    "per_system_values": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (printed as the note's Tables 1 and 2 print them; checked against the note's text with pdftotext in this run)",
+    "groups": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (column tier; photocentre groups, names and order as the note's tables)",
+    "text": "the record's published description (phrases in gen_tables.py ETV2; checked against the Zenodo API in this run) and doi:10.5281/zenodo.25244484 README.md",
+    "regrade": "doi:10.5281/zenodo.25244484 regrade_ETV-T_II.csv (columns gaia_free_grade, gaia_free_result; counts checked against the record's published description, online in this run)"
    }
   },
   {

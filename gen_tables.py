@@ -84,6 +84,15 @@ phrase is checked against the record's published description. Its figure is in t
 The two RV-companion records above (24969301, 24974694) carry an erratum of 8 December 2026 in their published
 descriptions (ERRATA below; checked online): their candidates CSV column G_mag holds the Gaia RVS magnitude.
 
+The second eclipse-timing record was corrected on 15 December 2026 in a new Zenodo version: version 2, record 25244484
+(version 1 is 24961410). Version 2 keeps the files of version 1 unchanged (the pinned md5s are the same) and adds
+ERRATUM_ETV-T_II.txt and regrade_ETV-T_II.csv. The entry keeps its first publication date (PUBLISHED_UTC), links
+version 2 and names version 1 (FILE_RECORDS "version", "earlier_versions"); its erratum (ERRATA) is the findings.csv
+note, its phrases checked online against the version-2 description. regrade_ETV-T_II.csv re-grades the 11 systems not
+timed only in the author's FFI photometry (ETV2 "regrade"): the systems it marks "not kept" leave tier_a_source_ids,
+tier_b_source_ids and the counts of the title, but stay in the entry (gaia_dr4_source_id, aliases, the README table)
+as candidates. The tiers were not re-run.
+
 Two dark-companion records (24812906, 24824526) carry a disclosure of earlier public lists, appended to their published
 descriptions on 13 December 2026 (a wording-only edit: same DOI and publication date). Each is quoted in DARK below
 ("disclosure"), checked online against the published description, and added to the entry's earlier mentions in the
@@ -219,11 +228,15 @@ FILE_RECORDS = {
         "E17_subset.csv": "0647be8cdd26be2da74b7b622664f329",
         "E17_note.pdf": "993207ab53cc46fc969a30c2a8015112",
     }},
-    "etv2": {"record": "24961410", "files": {
+    # version 2 (live 15 December 2026) of record 24961410: the files of version 1 unchanged, plus the re-grade table;
+    # the entry keeps its first publication date (PUBLISHED_UTC) and links this version
+    "etv2": {"record": "25244484", "version": "2", "live_utc": "2026-12-15", "earlier_versions": ["24961410"],
+             "files": {
         "README.md": "aaa15b84b777e02f24628ef9af7b14c3",
         "ETVtriplesII_final_set.csv": "466d7dc2c1e258530337b91140d9f58c",
         "ETVtriplesII_oc_figure.png": "418f342d5aabe8a7c32c7d973466374b",
         "ETVtriplesII_note.pdf": "02db9e1d592ded443199d7155f77d628",
+        "regrade_ETV-T_II.csv": "11cd7a478c01c07378ca7136e663ce9a",
     }},
     "rveph": {"record": "24969301", "files": {
         "README.md": "d9a7ef724ffd1214436bc0bca51e1a6e",
@@ -340,7 +353,7 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  "etv": "2026-12-07",
                  # 24956918 went live 2026-12-07 22:38 UTC.
                  "e17": "2026-12-07",
-                 # 24961410 went live 2026-12-08 02:32 UTC.
+                 # 24961410 went live 2026-12-08 02:32 UTC (its version 2, 25244484, on 2026-12-15: FILE_RECORDS).
                  "etv2": "2026-12-08",
                  # 24969301 went live 2026-12-08 (about 09:16 UTC).
                  "rveph": "2026-12-08",
@@ -374,6 +387,29 @@ ERRATA = {
                          "magnitude ( grvs_mag ; external_apparent_grvs where grvs_mag is missing), not the Gaia G "
                          "magnitude as the columns file states. No result is affected."]}
     for k in ("rveph", "rvephadd")}
+# The second eclipse-timing record, corrected in version 2 (15 December 2026): the findings.csv erratum as approved, and
+# the phrases of the version-2 description it rests on.
+ERRATA["etv2"] = {
+    "note": "2026-12-15 independence re-check: 11 of 20 systems were timed on Gaia-calibrated photometry (TESS PDCSAP / "
+            "QLP; ASAS-SN zero points from Refcat2, built in part on Gaia DR2), and 4 second looks used Gaia DR4 epoch "
+            "times. Re-measured without them, 2 keep their grade (Gaia DR3 5358482291789322112, HD 226957). The lead "
+            "ATO J353.2465+59.8350 drops to MARGINAL. ZTF J220636.26+664433.7 and TIC 306256367 lose PASS only when "
+            "the Gaia DR4 times are removed, and 6 others grade FAIL. A power check finds 2 of the 9 in tension with "
+            "the published orbit and 7 inconclusive. The 9 own-FFI systems are unaffected. For 9 of the 20 systems the "
+            "timing confirmation is not independent of Gaia.",
+    "desc_phrases": [
+        "Note added 15 December 2026 (independence of the timing evidence). For 11 of the 20 systems, the eclipse "
+        "times were measured on photometry calibrated with Gaia.",
+        "whose zero points are set with the ATLAS Refcat2 catalogue, built in part on Gaia DR2 photometry. Four second "
+        "looks also used eclipse times measured in Gaia DR4 epoch photometry, the same mission as the orbits tested",
+        "The other 9 systems use only my own photometry of the TESS full-frame images and are not affected.",
+        "ATO J353.2465+59.8350, the lead system, drops to MARGINAL (scramble p 0.0135).",
+        "Without those times they drop to WATCH and FAIL",
+        "so this is tension with the published orbits.",
+        "so their failures are inconclusive.",
+        "For these nine systems, the eclipse-timing confirmation stated in this record does not hold on "
+        "Gaia-independent data.",
+    ]}
 
 # Notes added to a record's published description after publication (Zenodo), quoted on that entry after any
 # erratum: the note shown, and the phrases of the published description it rests on (checked online).
@@ -970,8 +1006,9 @@ ETV_KIND = "eclipse-timing confirmations of Gaia DR4 outer orbits"
 # route (batch 3, second look, FFI timing) is read from the route, batch and promoted_on_added_data columns.
 ETV2 = {
     "key": "etv2", "name": "ETV2", "block": "etv2-sections",
-    "title": "Eclipse-timing confirmation of Gaia DR4 astrometric orbits II: {n_a} more eclipsing binaries in "
-             "hierarchical triples and {n_b} further candidates",
+    # the title of version 2 counts the systems that keep their confirmation ("regrade" below)
+    "title": "Eclipse-timing confirmation of Gaia DR4 astrometric orbits II: {n_a_kept} more eclipsing binaries in "
+             "hierarchical triples and {n_b_kept} further candidates",
     "csv": "ETVtriplesII_final_set.csv",
     "groups_csv": None,
     "pdf": "ETVtriplesII_note.pdf",
@@ -1067,11 +1104,40 @@ ETV2 = {
         "The amplitude depends on the adopted elements (largest change: Gaia DR3 5321081991443014528, 352 s fixed, "
         "561 s free). Dynamical eclipse-timing terms are not modelled",
     ],
-    "object": "{n_a} more eclipsing binaries in hierarchical triples (tier A) and {n_b} further candidates (tier B)",
+    "object": "{n_a_kept} more eclipsing binaries in hierarchical triples (tier A) and {n_b_kept} further candidates "
+              "(tier B)",
     "summary": "eclipse times of {n_ab} eclipsing binaries follow their Gaia DR4 outer orbits (P_out = {p_lo}-{p_hi} "
                "yr), with a joint fit of the Gaia DR4 epoch astrometry: {n_a} in hierarchical triples (tier A) and "
                "{n_b} further candidates (tier B); timing confirmations of orbits detected by Gaia DPAC; continues "
                "doi:10.5281/zenodo.24946743",
+    # Version 2 (15 December 2026): the record's regrade_ETV-T_II.csv re-grades, with the unchanged rule v2, the 11
+    # systems timed on Gaia-calibrated photometry or with Gaia DR4 times; the FFI systems are not affected. A system
+    # that does not keep its grade ("not kept") leaves the tier lists and the counts but stays in the entry as a
+    # candidate. desc_phrases: checked against the version-2 description.
+    "regrade": {
+        "csv": "regrade_ETV-T_II.csv", "unaffected_route": "FFI",
+        "desc_phrases": [
+            "{kept_remeasured} keep their grade. The other {w_not_kept} do not.",
+            "The other {n_unaffected} systems use only my own photometry of the TESS full-frame images and are not "
+            "affected.",
+            "They are candidates, not confirmed triples. The headline counts change accordingly. Of the {n_a} tier-A "
+            "systems, {n_a_kept} keep an independent timing confirmation:",
+            "Of the {n_b} tier-B systems, {n_b_kept} keep it, all timed on full-frame-image photometry. The joint fits "
+            "with the Gaia DR4 astrometry and the tiers were not re-run.",
+        ],
+        "summary": "; corrected in version 2 (doi:10.5281/zenodo.{record}, 15 December 2026): on Gaia-independent "
+                   "data {n_a_kept} of the {n_a} tier-A and {n_b_kept} of the {n_b} tier-B systems keep the timing "
+                   "confirmation, and the other {n_not_kept} are candidates, not confirmed triples",
+        "bullets": [
+            ("Kept (version 2)", "{n_a_kept} of the {n_a} tier-A systems keep an independent timing confirmation: "
+                                 "{kept_a}; {n_b_kept} of the {n_b} tier-B systems keep it: {kept_b}. The "
+                                 "{n_unaffected} systems timed only in the author's FFI photometry are not affected; "
+                                 "the joint fits with the Gaia DR4 astrometry and the tiers were not re-run"),
+            ("Not kept (version 2)", "{n_not_kept} systems are candidates, not confirmed triples: for them the "
+                                     "eclipse-timing confirmation stated in the record does not hold on "
+                                     "Gaia-independent data. Tier A: {not_kept_a}; tier B: {not_kept_b}"),
+        ],
+    },
     "what": "eclipse-timing confirmation of Gaia DR4 outer orbits ({p_lo}-{p_hi} yr) of eclipsing binaries in "
             "hierarchical triples, II",
     "systems": "{n_all} eclipsing binaries whose eclipse times follow their Gaia DR4 outer orbit (P_out = "
@@ -1121,13 +1187,14 @@ ETV2 = {
                "orbit (P, e, ω, T_peri fixed) with the fitted amplitude (DR4 elements fixed); dashed: the same curve "
                "with the amplitude predicted for a dark third body. No offset between data sets is fitted in this "
                "plot.",
-    "bullets": [("Systems", "systems_text", "systems"), ("Tier A", "tier_a_text", "tier_a"),
-                ("Tier B", "tier_b_text", "tier_b"), ("Near misses", "near_misses_text", "near"),
+    "bullets": [("Systems", "systems_text", "systems"), ("Tier A (version 1)", "tier_a_text", "tier_a"),
+                ("Tier B (version 1)", "tier_b_text", "tier_b"), ("Near misses", "near_misses_text", "near"),
                 ("New", "new", "new"), ("Not new", "earlier_mentions", "not_new"),
                 ("Controls", "controls", "controls"), ("Caveat", "main_caveat", "caveat")],
     "readme_cols": [("Group", "group"), ("Name", "name"), ("Gaia DR4 source_id", "gaia_dr4_source_id"),
                     ("Route", "route"), ("P_in (d)", "p_in_d"), ("P_out (d)", "p_out_d"), ("A (s)", "a_s"),
-                    ("A/A_pred", "a_over_a_pred"), ("Photocentre", "photocentre")],
+                    ("A/A_pred", "a_over_a_pred"), ("Photocentre", "photocentre"),
+                    ("Gaia-free re-check (v2)", "recheck")],
     "alt": "O-C diagrams of the %d systems of the second eclipse-timing record",
     "legend": "Values as the note's Tables 1 and 2 print them. Route: B3 = batch 3 of Paper I's ranked list; 2L-a, "
               "2L-b = second look with added data at a batch-1/2 or a batch-3 lead; FFI = timed in the author's TESS "
@@ -1136,7 +1203,11 @@ ETV2 = {
               "astrometric ω convention); A/A_pred: the timing amplitude over the amplitude predicted from the DR4 "
               "photocentre orbit. Photocentre in eclipse: lum. (3rd) = shift detected, the third star dominates the "
               "light; undet. = not determined. The record's `ETVtriplesII_final_set.csv` gives every value at full "
-              "precision, with the other names of each star.",
+              "precision, with the other names of each star. Gaia-free re-check (version 2, the record's "
+              "`regrade_ETV-T_II.csv`): the grade under the unchanged rule v2 on photometry without Gaia-based "
+              "calibration and without the Gaia DR4 times; kept / not kept = the published PASS is kept / not kept; "
+              "not affected = timed only in the author's FFI photometry. Groups and tiers are those of version 1 "
+              "(not re-run).",
 }
 # Record 24972171 is an addendum to record 24961410 (Paper II, which continues Paper I, 24946743): the four systems that
 # passed every timing gate of those papers but were held out only because a 30-arcsec VizieR cone had not completed.
@@ -3200,6 +3271,8 @@ class FileRecord:
         self.key = key
         self.folder = folder
         self.doi = "10.5281/zenodo." + FILE_RECORDS[key]["record"]
+        self.version = FILE_RECORDS[key].get("version")  # set for a record read in a later version
+        self.earlier_dois = ["10.5281/zenodo." + r for r in FILE_RECORDS[key].get("earlier_versions", [])]
         self.flat = {n: flat(self.text(n)) for n in FILE_RECORDS[key]["files"] if n.endswith(".md")}
         self.captured = {}
         self.title = None        # the record's title and description (Zenodo API), when run online
@@ -3266,8 +3339,12 @@ def get_file_records(pkgdir, offline):
             req = urllib.request.Request(ZENODO_API.format(rec=rec["record"]), headers=UA)
             with urllib.request.urlopen(req, timeout=120) as r:
                 api = json.load(r)
-            if api["created"][:10] != PUBLISHED_UTC[key]:
-                die("%s: Zenodo record went live on %s, not %s" % (key, api["created"], PUBLISHED_UTC[key]))
+            live = rec.get("live_utc", PUBLISHED_UTC[key])  # a later version went live after the entry's first one
+            if api["created"][:10] != live:
+                die("%s: Zenodo record went live on %s, not %s" % (key, api["created"], live))
+            if "version" in rec and api["metadata"].get("version") != rec["version"]:
+                die("%s: Zenodo record %s is version %s, not %s" % (
+                    key, rec["record"], api["metadata"].get("version"), rec["version"]))
             files = {f["key"]: f for f in api["files"]}
         for name, want in rec["files"].items():
             path = folder / name
@@ -3293,6 +3370,8 @@ def get_file_records(pkgdir, offline):
         meta[key] = {"doi": recs[key].doi, "files_md5": dict(rec["files"]), "checked_against_zenodo": not offline,
                      "title": api["metadata"]["title"] if api else None,
                      "live_utc": api["created"] if api else None}
+        if "version" in rec:
+            meta[key].update({"version": rec["version"], "earlier_versions": recs[key].earlier_dois})
     return recs, meta
 
 
@@ -4017,13 +4096,49 @@ def build_etv(rec, spec, render):
         vals.update({"w_b3": WORDS.get(routes.count("B3"), "none"), "w_ffi": WORDS.get(routes.count("FFI"), "none"),
                      "w_2l": WORDS.get(sum(x.startswith("2L") for x in routes), "none")})
 
+    # a later version's re-grade (ETV2 "regrade"): which systems keep their published grade on Gaia-independent data
+    rg = spec.get("regrade")
+    kept_a, kept_b, not_kept = tier_a, tier_b, []
+    if rg:
+        by_sid = {s["gaia_dr4_source_id"]: s for s in systems}
+        regraded = []
+        for r in csv.DictReader(io.StringIO(rec.text(rg["csv"]))):
+            s = by_sid.get(r["gaia_dr4_source_id"])
+            if s is None or s["name"] != r["system"] or s["tier"] != r["tier"] or s in regraded:
+                die("%s: %s: the re-grade table does not match the final set" % (key, r["system"]))
+            if r["gaia_free_result"] not in ("kept", "not kept") \
+                    or (r["gaia_free_result"] == "kept") != (r["gaia_free_grade"] == r["published_grade"]):
+                die("%s: %s: unexpected re-grade %s / %s" % (key, r["system"], r["gaia_free_grade"],
+                                                             r["gaia_free_result"]))
+            s.update({"gaia_free_grade": r["gaia_free_grade"], "gaia_free_result": r["gaia_free_result"]})
+            s["printed"]["recheck"] = "%s (%s)" % (r["gaia_free_result"], r["gaia_free_grade"])
+            s["source"] += " and %s (row %s)" % (rec.src(rg["csv"]), s["gaia_dr4_source_id"])
+            regraded.append(s)
+        unaffected = [s for s in systems if s not in regraded]
+        if any(s.get("route") != rg["unaffected_route"] for s in unaffected):
+            die("%s: a system missing from the re-grade table is not an %s system" % (key, rg["unaffected_route"]))
+        for s in unaffected:
+            s["gaia_free_result"] = "not affected"
+            s["printed"]["recheck"] = "not affected (%s)" % rg["unaffected_route"]
+        kept_a = [s for s in tier_a if s["gaia_free_result"] != "not kept"]
+        kept_b = [s for s in tier_b if s["gaia_free_result"] != "not kept"]
+        not_kept = [s for s in systems if s["gaia_free_result"] == "not kept"]
+        vals.update({
+            "record": FILE_RECORDS[key]["record"],
+            "n_a_kept": str(len(kept_a)), "n_b_kept": str(len(kept_b)), "n_not_kept": str(len(not_kept)),
+            "w_not_kept": WORDS.get(len(not_kept), "none"), "n_unaffected": str(len(unaffected)),
+            "kept_remeasured": and_list([s["name"] for s in regraded if s["gaia_free_result"] == "kept"]),
+            "kept_a": and_list([s["name"] for s in kept_a]), "kept_b": and_list([s["name"] for s in kept_b]),
+            "not_kept_a": and_list([s["name"] for s in not_kept if s["tier"] == "A"]),
+            "not_kept_b": and_list([s["name"] for s in not_kept if s["tier"] == "B"])})
+
     def fill(t):
         return re.sub(r"\{(\w+)\}", lambda mm: vals[mm.group(1)], t)
     title = fill(spec["title"])
     if rec.title is not None and rec.title != title:
         die("%s: the record's title is %r, not %r" % (key, rec.title, title))
     if rec.description is not None:
-        for p in spec["desc_phrases"]:
+        for p in spec["desc_phrases"] + (rg["desc_phrases"] if rg else []):
             if flat(fill(p)) not in rec.description:
                 die("%s: phrase not in the published description: %r" % (key, fill(p)))
 
@@ -4059,15 +4174,24 @@ def build_etv(rec, spec, render):
     e = {
         "id": key, "kind": ETV_KIND, "etv": True, "name": title,
         "object": fill(spec["object"]), "gaia_dr4_source_id": "; ".join(s["gaia_dr4_source_id"] for s in ab),
-        "summary": fill(spec["summary"]), "what": fill(spec["what"]),
+        "summary": fill(spec["summary"]) + (fill(rg["summary"]) if rg else ""), "what": fill(spec["what"]),
         "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[key],
         "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
         "aliases": [s["name"] for s in ab],
-        "tier_a_source_ids": "; ".join(s["gaia_dr4_source_id"] for s in tier_a),
-        "tier_b_source_ids": "; ".join(s["gaia_dr4_source_id"] for s in tier_b),
+        # after a re-grade: the systems that keep their confirmation (the others stay in gaia_dr4_source_id)
+        "tier_a_source_ids": "; ".join(s["gaia_dr4_source_id"] for s in kept_a),
+        "tier_b_source_ids": "; ".join(s["gaia_dr4_source_id"] for s in kept_b),
         "previously_reported_source_ids": "; ".join(s["gaia_dr4_source_id"] for s in prev),
-        "n_tier_a": len(tier_a), "n_tier_b": len(tier_b),
+        "n_tier_a": len(kept_a), "n_tier_b": len(kept_b),
     }
+    if rec.version:
+        e.update({"zenodo_version": rec.version, "earlier_versions": rec.earlier_dois})
+    if rg:
+        e.update({"not_kept_source_ids": "; ".join(s["gaia_dr4_source_id"] for s in not_kept),
+                  "n_not_kept": len(not_kept),
+                  "regrade_bullets": [[label, fill(t)] for label, t in rg["bullets"]]})
+    if key in ERRATA:
+        e["erratum"] = erratum(rec)
     for _label, ekey, tkey in spec["bullets"]:
         e[ekey] = (typo if spec.get("typo") else str)(fill(spec[tkey]))
     e.update({
@@ -4085,6 +4209,10 @@ def build_etv(rec, spec, render):
                         spec["name"], "checked against the Zenodo API in this run" if rec.description is not None
                         else "checked only when run online", rec.src("README.md"))},
     })
+    if rg:
+        e["sources"]["regrade"] = "%s (columns gaia_free_grade, gaia_free_result; counts checked against the record's " \
+            "published description, %s)" % (rec.src(rg["csv"]), "online in this run" if rec.description is not None
+                                             else "only when run online")
     return e
 
 
@@ -5606,6 +5734,9 @@ def build_pf(rec, render):
 # ---------------------------------------------------------------- render
 def papers(e):
     parts = ["[Zenodo](https://doi.org/%s)" % e["zenodo_doi"]]
+    if e.get("zenodo_version"):  # a record read in a later version: name the earlier ones
+        parts[0] += " (version %s; %s)" % (e["zenodo_version"], ", ".join(
+            "version %d: [%s](https://doi.org/%s)" % (i, d, d) for i, d in enumerate(e["earlier_versions"], 1)))
     if e["rnaas_doi"]:
         parts.append("[RNAAS](https://doi.org/%s)" % e["rnaas_doi"])
     else:
@@ -5668,7 +5799,12 @@ def render_blocks(entries):
     b = {}
     rows = []
     for i, e in enumerate(entries, 1):
-        if e.get("etv"):
+        if e.get("etv") and e.get("n_not_kept"):
+            what = e["what"]
+            obj = "[%d systems (tier A %d, tier B %d, not kept %d)](#%s)" % (
+                e["n_tier_a"] + e["n_tier_b"] + e["n_not_kept"], e["n_tier_a"], e["n_tier_b"], e["n_not_kept"],
+                slug(heading(e)))
+        elif e.get("etv"):
             what = e["what"]
             obj = "[%d systems (tier A %d, tier B %d)](#%s)" % (
                 e["n_tier_a"] + e["n_tier_b"], e["n_tier_a"], e["n_tier_b"], slug(heading(e)))
@@ -5903,6 +6039,8 @@ def render_blocks(entries):
             out.append(NL.join(
                 ["### " + heading(e), ""]
                 + ["- **%s:** %s" % (label, e[ekey]) for label, ekey, _t in spec["bullets"]]
+                + ([erratum_line(e)] if e.get("erratum") else [])
+                + ["- **%s:** %s" % (label, text) for label, text in e.get("regrade_bullets", [])]
                 + ["- **Status:** %s" % status_cell(e), "- **Papers:** %s" % papers(e), "",
                    table([h for h, _k in spec["readme_cols"]],
                          [[s[k] if k in ("group", "name", "gaia_dr4_source_id") else s["printed"][k]
@@ -6220,6 +6358,9 @@ CSV_COLUMNS = [
     # eclipse-timing confirmations, one entry of several systems (added with record 24946743; appended so earlier
     # columns keep their places). For this entry gaia_dr4_source_id and aliases list its tier-A then tier-B systems,
     # separated by "; ", in the same order; the per-system values are in values.json and the README.
+    # For record 24961410, read in its version 2 (25244484), tier_a_source_ids and tier_b_source_ids list only the
+    # systems that keep their confirmation in the version-2 re-grade; gaia_dr4_source_id and aliases still list all
+    # 20 systems (tier A then tier B, as in version 1).
     "tier_a_source_ids", "tier_b_source_ids", "previously_reported_source_ids",
     # wide co-moving pairs, one entry of several pairs (added with record 24956918; appended so earlier columns keep
     # their places). For this entry gaia_dr4_source_id lists the companions, primary_source_ids the primaries and

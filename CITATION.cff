@@ -145,16 +145,17 @@ references:
       name: Zenodo
     url: "https://doi.org/10.5281/zenodo.24956918"
   - type: report
-    title: "Eclipse-timing confirmation of Gaia DR4 astrometric orbits II: 13 more eclipsing binaries in hierarchical triples and 7 further candidates"
+    title: "Eclipse-timing confirmation of Gaia DR4 astrometric orbits II: 7 more eclipsing binaries in hierarchical triples and 4 further candidates"
     authors:
       - family-names: Badul
         given-names: Adhir
-    doi: 10.5281/zenodo.24961410
-    date-released: 2026-12-08
+    doi: 10.5281/zenodo.25244484
+    version: "2"
+    date-released: 2026-12-15
     year: 2026
     publisher:
       name: Zenodo
-    url: "https://doi.org/10.5281/zenodo.24961410"
+    url: "https://doi.org/10.5281/zenodo.25244484"
   - type: report
     title: "Gaia DR4 epoch radial velocities at TESS ephemerides: 26 TOI planet candidates with stellar or substellar-mass RV companions, including two at or below the hydrogen-burning limit"
     authors:
