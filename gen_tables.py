@@ -140,6 +140,14 @@ note/fig_eph_oos_data.csv; the zip's README.md and note PDF (pdftotext, with --r
 and note/fig_eph_oos.png (Figure 1) is copied unchanged. Online, the quoted description phrases are checked against
 the record's published description.
 
+The PF-DR4 record (record 25228243, PF below) is a pre-registered, gated list of 725 predicted Gaia DR4 astrometric
+microlensing events with closest approach in 2027-2045. It is ONE entry of this list; its lens-source pairs are not
+entries (the earlier record 24843133's events A-D stay entries of their own, unchanged). The record is one zip, pinned
+by md5 (FILE_RECORDS) and kept whole in ./_zenodo/25228243/; each member used is checked against the zip's own
+SHA256SUMS.txt. The counts are computed from data/PF_DR4_LIST.csv and results/GATE_ADDON.json; the zip's README.md
+must print them. The record has no note PDF and no figure. Online, the quoted description phrases are checked against
+the record's published description.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
@@ -275,6 +283,10 @@ FILE_RECORDS = {
     "eph": {"record": "25210453", "files": {
         "EPH_OOS_zenodo_v1.zip": "70263df2097ddf2a718012379ce06911",
     }},
+    # one zip; its members are read in build_pf and checked against the zip's SHA256SUMS.txt
+    "pf": {"record": "25228243", "files": {
+        "PF_DR4_zenodo_v1.zip": "1bfa2cfae1c50ee580fe96e1092c95c5",
+    }},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -310,6 +322,7 @@ STATUS = {
     "acc": ("candidate", "", "", "none"),
     "rvt": ("candidate", "", "", "none"),
     "eph": ("candidate", "", "", "none"),
+    "pf": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
@@ -348,7 +361,9 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  # 25192410 went live 2026-12-14 12:45 UTC.
                  "rvt": "2026-12-14",
                  # 25210453 went live 2026-12-14 20:16 UTC.
-                 "eph": "2026-12-14"}
+                 "eph": "2026-12-14",
+                 # 25228243 went live 2026-12-15 08:08 UTC.
+                 "pf": "2026-12-15"}
 
 # Errata published in a record's description (Zenodo), quoted on that entry: the note shown, and the phrases of the
 # published description it rests on (checked online).
@@ -2823,6 +2838,153 @@ EPH = {
                "(no interval saved). Shaded: the pre-registered calibrated band 0.8-1.25; dashed: 1.",
 }
 EPH_KIND = "population result: Gaia DR4 eclipsing-binary ephemerides tested out of sample with TESS eclipse timings"
+
+# Record 25228243 (PF-DR4) is a pre-registered, gated list of Gaia DR4 astrometric-microlensing predictions with
+# closest approach in 2027.0-2045.0: 725 lens-source pairs (data/PF_DR4_LIST.csv), 165 of them in none of the 17
+# published prediction lists the record compared (109 with p >= 0.9, 56 low-probability candidates). It is ONE entry
+# of this list; its pairs are not entries, and the earlier record 24843133 (events A-D) keeps its own entries,
+# unchanged. The text keeps the record's wording: the 56 are low-probability candidates, the ten lens-binarity pairs
+# are conditional predictions, and no robust tier was certified (a completeness result, not evidence against any
+# listed event). The counts are computed from the zip's data/PF_DR4_LIST.csv and results/GATE_ADDON.json ({name}
+# below); the rest is fixed text. The record has no figure.
+PF = {
+    "key": "pf", "block": "pf-sections",
+    "title": "PF-DR4: a pre-registered, gated list of Gaia DR4 astrometric-microlensing predictions (2027-2045)",
+    "zip": "PF_DR4_zenodo_v1.zip", "sums": "SHA256SUMS.txt",
+    "list": "data/PF_DR4_LIST.csv", "addon": "results/GATE_ADDON.json", "addon_list": "results/LIST_ADDON_ROBUST.csv",
+    "window": ("2027.0", "2045.0"),
+    # data/PF_DR4_LIST.csv column new_status of the new pairs
+    "status_hl": "new, p >= 0.9 (headline)",
+    "status_lp": "new, low-probability candidate (0.5 <= p < 0.9)",
+    "status_sep": "new pair, named separately: ",
+    "earlier": "earlier record 10.5281/zenodo.24843133 (event %s)", "earlier_events": ["A", "C", "D"],
+    "robust_label": "robust (2 Dec criteria; gates at rank_ok)",
+    # the record writes these two counts as words
+    "words": {3: "Three", 10: "Ten"},
+    "object": "{n_all} Gaia DR4 lens-source pairs with predicted closest approach in 2027-2045 (pre-registered, gated "
+              "search); {n_new} new pairs: {n_hl} with p ≥ 0.9 and {n_lp} low-probability candidates; the pairs are "
+              "not entries",
+    "what": "prediction list: {n_all} predicted astrometric microlensing events in 2027-2045, pre-registered and gated; "
+            "{n_new} pairs in none of 17 published lists: {n_hl} with p ≥ 0.9 (about {ef_hl} expected false from "
+            "noise), {n_lp} low-probability candidates",
+    "summary": "a prediction list, not detections: {n_all} predicted Gaia DR4 astrometric-microlensing events with "
+               "closest approach in 2027-2045 from a pre-registered, gated search; {n_new} pairs are in none of the 17 "
+               "published prediction lists compared: {n_hl} with p ≥ 0.9 (about {ef_hl} expected false from noise) "
+               "and {n_lp} low-probability candidates (0.5 ≤ p < 0.9; about {ef_lp} expected false from noise alone); "
+               "no robust tier could be certified, so the record calls no new pair robust (a completeness result, "
+               "not evidence against any listed event); none of these events has been observed",
+    "sample": "a pre-registered search of Gaia DR4 (epoch J2017.5): the protocol was frozen before the run and every "
+              "test is logged. The record lists {n_all} predicted astrometric microlensing events with closest "
+              "approach between 2027.0 and 2045.0, one row per lens-source pair: in each event a nearby lens star "
+              "passes a background source star. For each event it gives p, the probability under the Gaia errors "
+              "that the source's major-image shift reaches 0.1 mas, and the median predicted peak shift with its "
+              "16-84 % range",
+    "new": "{n_new} pairs are in none of the 17 published prediction lists the record compared. {n_hl} pairs with "
+           "p ≥ 0.9 (about {ef_hl} expected false from noise); against the source-fidelity criterion of the earlier "
+           "record 10.5281/zenodo.24843133 (GAVO fidelity_v2 ≥ 0.5, values re-fetched on 14 Dec), {fid_pass} pass it "
+           "({obs_pass} of these have an observable shift), {fid_fail} fail it and {fid_none} have no value. A further "
+           "{n_lp} pairs with 0.5 ≤ p < 0.9 are low-probability candidates: about {ef_lp} expected false from noise "
+           "alone; the source reliability of {lp_none} of them was not checked, and the other {lp_pass} pass. The "
+           "posting-day search for newly published prediction lists (15 Dec 2026) found none that holds any of the "
+           "{n_new} pairs: {n_elig} meet all eight criteria of the record's prediction grade, and {n_inc} ({inc_hl} "
+           "with p ≥ 0.9, {inc_lp} low-probability) are INCOMPLETE because the Bioverse catalogue, part of their "
+           "catalogue check, never answered on the CfA VizieR mirror; one Bioverse query completes them",
+    "conditional": "{n_bin} new pairs ({bin_hl} with p ≥ 0.9, {bin_lp} low-probability) have a lens with a Gaia DR4 "
+                   "companion, orbit or acceleration whose effect is at least 25 % of the shift or of the closest "
+                   "approach; read them as conditional, not as clean predictions (the record names them, column "
+                   "binarity_caution)",
+    "not_new": "the other {n_old} pairs are in published lists or in the earlier record 10.5281/zenodo.24843133 "
+               "(events A, C and D, listed above, unchanged); {n_sep} further new pairs are listed separately in the "
+               "record: one near an unrelated OGLE event, and two new sources for lenses already in published lists; "
+               "the Gaia DR4 astrometry and photometry are results of the Gaia Data Processing and Analysis "
+               "Consortium (DPAC)",
+    "robust": "'robust' has two meanings. In 10.5281/zenodo.24843133 it is a per-event label: the event passes that "
+              "record's eight criteria. Separately, the record tried to certify a robust tier with injected events "
+              "and source-reliability values re-fetched from GAVO; it failed in all {n_cells} cells: the criteria "
+              "reject too many injected true events ({rec_lo}-{rec_hi} % recovered; the bars are 50 % and 90 %). So "
+              "this record has no certified robust tier and calls no new pair robust. This is a completeness result. "
+              "It is not evidence against any listed event, including A-D of the earlier record, and false events "
+              "from unreliable source astrometry stay unbounded. The {n_robust} rows labelled \"robust (2 Dec "
+              "criteria; gates at rank_ok)\" carry the per-event label of the earlier record's 2 Dec run; no gate in "
+              "this search certifies it",
+    "caveat": "the expected false count from measurement noise, sum(1 - p) = {ef_all} for the whole list, was checked "
+              "with injected events; false events from catastrophic lens or source astrometry are not bounded; the "
+              "test for spurious-parallax lenses gives only an upper bound; lenses brighter than G = 12 are excluded; "
+              "nine of 24 brightness cells failed the completeness test and contribute no events; completeness was "
+              "measured with 35,633 injected events (of 72,000 planned), only where injections could be built, and "
+              "not for sources moving faster than 30 mas/yr into the search corridor; the lens-class, Poisson and "
+              "hindcast checks (G3b, Poisson, T-PAST) were not run; some checks were changed after a stage stopped, "
+              "each disclosed and reviewed; lens classes are photometric and source astrometry is not independently "
+              "verified; some pairs are close (< 1\") or have high RUWE, each flagged in the record's table; none of "
+              "these events has been observed",
+    "roman": "no event lies in the Galactic Bulge Time Domain Survey footprint (proxy from the published field centres "
+             "and commissioning pointings); about {n_gps} lie in the Galactic Plane Survey wide field",
+    "legend": "Counts as the record's `{list}` gives them (columns `new_status`, `p_event`, `source_fidelity_class`, "
+              "`binarity_caution`, `grade_status`). Expected false from noise: the sum of 1 - p over the group. "
+              "Source fidelity: the criterion of 10.5281/zenodo.24843133 (GAVO fidelity_v2 ≥ 0.5, re-fetched on "
+              "14 Dec; most rows with p < 0.9 were not looked up). INCOMPLETE: the Bioverse catalogue never answered; "
+              "one Bioverse query completes the grade. The record's table gives every pair with its closest "
+              "approach, d_min, predicted shift and its range, lens class and mass, positions, quality flags and the "
+              "P1-P8 grade of the new pairs; the pairs are not entries of this list. The record has no figure.",
+    # the description (Zenodo) and the zip's README.md print these (README read without its ** bold markers);
+    # {name} values are filled
+    "desc_phrases": [
+        "We list {n_all} predicted astrometric microlensing events with closest approach between {win_lo} and "
+        "{win_hi}, found in Gaia DR4 (epoch J2017.5) by a pre-registered search: the protocol was frozen before the "
+        "run and every test is logged.",
+        "For each event we give p, the probability under the Gaia errors that the source's major-image shift reaches "
+        "0.1 mas, and the median predicted peak shift with its 16-84 % range.",
+        "{n_new} pairs are in none of the 17 published prediction lists we compared.",
+        "New here: {n_hl} pairs with p >= 0.9 (about {ef_hl} expected false from noise).",
+        "{fid_pass} pass it ({obs_pass} of these have an observable shift);",
+        "{fid_fail} fail it;",
+        "{fid_none} have no value.",
+        "A further {n_lp} pairs with 0.5 <= p < 0.9 are given as",
+        "about {ef_lp} expected false from noise alone. The source reliability of {lp_none} of them was not checked; "
+        "the other {lp_pass} have values, and both pass.",
+        "{n_bin_word} new pairs ({bin_hl} with p >= 0.9, {bin_lp} low-probability) have a lens with a Gaia DR4 "
+        "companion, orbit or acceleration whose effect is at least 25 % of the shift or of the closest approach. "
+        "Read them as conditional, not as clean predictions",
+        "{n_inc} of the {n_new} new pairs ({inc_hl} with p >= 0.9, {inc_lp} low-probability) are INCOMPLETE on our "
+        "prediction grade.",
+        "It can be completed later with one Bioverse query, with no other change.",
+        "{n_sep_word} further pairs are listed separately: one new pair near an unrelated OGLE event, and two new "
+        "sources for lenses already in published lists. The other {n_old} pairs are in published lists or in our "
+        "earlier record (10.5281/zenodo.24843133, events A, C and D).",
+        "The expected false count from measurement noise, sum(1 - p) = {ef_all} for the whole list, was checked with "
+        "injected events.",
+        "False events from catastrophic lens or source astrometry are not bounded.",
+        "The test for spurious-parallax lenses gives only an upper bound.",
+        "In 10.5281/zenodo.24843133 it is a per-event label: the event passes that record's eight criteria.",
+        "Separately, we tried to certify a robust tier with injected events and source-reliability values re-fetched "
+        "from GAVO. It failed in all {n_cells} cells: the criteria reject too many injected true events "
+        "({rec_lo}-{rec_hi} % recovered; the bars are 50 % and 90 %). So this record has no certified robust tier and "
+        "calls no new pair robust. This is a completeness result. It is not evidence against any listed event, "
+        "including A-D of the earlier record, and false events from unreliable source astrometry stay unbounded.",
+        "The table's tier column: {n_robust} rows carry",
+        "This is the per-event label carried over from the 2 Dec run of 10.5281/zenodo.24843133. No gate in this "
+        "search certifies it.",
+        "Lenses brighter than G = 12 are excluded: the 26-year error model failed its test there.",
+        "Nine of 24 brightness cells failed the completeness test and contribute no events.",
+        "Completeness was measured with 35,633 injected events (of 72,000 planned), only where injections could be "
+        "built, and not for sources moving faster than 30 mas/yr into the search corridor.",
+        "Some checks and the add-on's route were changed after a stage stopped, each disclosed and reviewed",
+        "The lens-class, Poisson and hindcast checks (G3b, Poisson, T-PAST) were not run.",
+        "Lens classes are photometric. Source astrometry is not independently verified.",
+        "Some pairs are close (< 1\") or have high RUWE. Each is flagged in the table.",
+        "Roman: no event lies in the Galactic Bulge Time Domain Survey footprint (proxy from the published field "
+        "centres and commissioning pointings). About {n_gps} lie in the Galactic Plane Survey wide field.",
+        "None of these events has been observed.",
+    ],
+    "desc_only": [],
+    # the zip's README.md prints these outside the description section (its prediction-grade section)
+    "readme_only": [
+        "The posting-day P5 search (2026-12-15T07:48:48Z: the fixed NASA ADS queries and an arXiv sweep) found no "
+        "published prediction list that holds any of the {n_new} pairs. {n_elig} pairs meet all eight criteria",
+        "{n_inc} are `INCOMPLETE`: a star of the pair lies within 120 pc, so the Bioverse catalogue",
+    ],
+}
+PF_KIND = "prediction list: Gaia DR4 astrometric-microlensing events with closest approach in 2027-2045"
 # RVEPH_candidates.csv columns kept per TOI in values.json
 RVEPH_COLS = ["tier", "class", "toi", "toi_full", "tic_id", "gaia_dr4_source_id", "gaia_dr3_source_id",
               "tfopwg_disposition", "P_d", "T0_BJD", "best_period", "G_mag", "n_epochs", "noise_cell", "K_kms",
@@ -3511,6 +3673,8 @@ def build(pkgs, write_figures=True, recs=None, render=False):
         entries.append(build_rvt(recs[RVT["key"]], render))
     if recs and EPH["key"] in recs:  # went live after the RV-trend out-of-sample record
         entries.append(build_eph(recs[EPH["key"]], render))
+    if recs and PF["key"] in recs:  # went live after the eclipsing-binary ephemeris out-of-sample record
+        entries.append(build_pf(recs[PF["key"]], render))
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
@@ -5297,6 +5461,148 @@ def build_eph(rec, render):
     }
 
 
+def build_pf(rec, render):
+    """The one entry of the PF-DR4 prediction list: its lens-source pairs are not entries. The record has no PDF and no
+    figure, so render is not used."""
+    spec = PF
+    key = spec["key"]
+    z = zipfile.ZipFile(rec.path(spec["zip"]))
+    sums = {}
+    for line in z.read(spec["sums"]).decode("utf-8").splitlines():
+        if line.strip():
+            h, name = line.split(None, 1)
+            sums[name.strip().lstrip("*")] = h
+
+    def member(name):
+        b = z.read(name)
+        if sums.get(name) != sha256(b):
+            die("%s: %s does not match the zip's %s" % (key, name, spec["sums"]))
+        return b
+
+    rows = list(csv.DictReader(io.StringIO(member(spec["list"]).decode("utf-8"))))
+    addon = json.loads(member(spec["addon"]))
+    addon_list = [x for x in member(spec["addon_list"]).decode("utf-8").splitlines() if x.strip()]
+    # README.md is listed in this zip's SHA256SUMS.txt; read without its ** bold markers, as the description shows it
+    readme_flat = flat(member("README.md").decode("utf-8").replace("**", ""))
+
+    # every closest approach inside the record's window
+    lo, hi = (Decimal(x) for x in spec["window"])
+    if not all(lo <= Decimal(x["t0_jyr"]) < hi for x in rows):
+        die("%s: a closest approach lies outside %s-%s" % (key, *spec["window"]))
+    # the novelty groups
+    earlier = {spec["earlier"] % ev for ev in spec["earlier_events"]}
+    for x in rows:
+        if x["novelty"] not in {"new", "in published list(s)"} | earlier:
+            die("%s: unknown novelty %r" % (key, x["novelty"]))
+    if {x["novelty"] for x in rows} & earlier != earlier or sum(x["novelty"] in earlier for x in rows) != 3:
+        die("%s: the earlier record's events in the list are not A, C and D" % key)
+    new = [x for x in rows if x["novelty"] == "new"]
+    hl = [x for x in new if x["new_status"] == spec["status_hl"]]
+    lp = [x for x in new if x["new_status"] == spec["status_lp"]]
+    sep = [x for x in new if x["new_status"].startswith(spec["status_sep"])]
+    if len(hl) + len(lp) + len(sep) != len(new) or any(x["new_status"] for x in rows if x["novelty"] != "new"):
+        die("%s: new_status does not split the new pairs into headline, low-probability and named separately" % key)
+    if any(Decimal(x["p_event"]) < Decimal("0.9") for x in hl) \
+            or any(not Decimal("0.5") <= Decimal(x["p_event"]) < Decimal("0.9") for x in lp):
+        die("%s: a headline or low-probability pair is outside its p range" % key)
+
+    def ef(group, dp):
+        """The expected false count from noise, sum(1 - p), rounded half up."""
+        return rnd(str(sum(1 - Decimal(x["p_event"]) for x in group)), dp)
+
+    def n_fid(group, cls):
+        return sum(x["source_fidelity_class"] == cls for x in group)
+    if any(x["source_fidelity_class"] not in ("pass", "fail", "") for x in rows) or n_fid(lp, "fail"):
+        die("%s: source_fidelity_class is not pass / fail / empty, or a low-probability pair fails" % key)
+    if any(x["observable"] not in ("True", "False") for x in rows):
+        die("%s: observable is not True / False" % key)
+    graded = hl + lp
+    if any(x["grade_status"] not in ("ELIGIBLE", "INCOMPLETE") for x in graded) \
+            or any(x["grade_status"] for x in rows if x not in graded):
+        die("%s: the grade is not ELIGIBLE / INCOMPLETE on exactly the headline and low-probability pairs" % key)
+
+    def n_bin(group):
+        return sum(bool(x["binarity_caution"]) for x in group)
+    if n_bin(rows) != n_bin(graded):
+        die("%s: a binarity caution outside the new pairs" % key)
+    # the robust add-on: every cell failed, nothing kept
+    cells = addon["G2a_R"]
+    if any(v["verdict"] != "FAIL" for v in cells.values()) or addon["n_claims"] != 0 or len(addon_list) != 1:
+        die("%s: the robust add-on did not fail in every cell with an empty list" % key)
+    recall = [100.0 * v["recall_uncond_w"] for v in cells.values()]
+    n_sep = len(sep)
+    if n_sep not in spec["words"] or n_bin(graded) not in spec["words"]:
+        die("%s: no word for %d or %d" % (key, n_sep, n_bin(graded)))
+
+    def inc(group):
+        return sum(x["grade_status"] == "INCOMPLETE" for x in group)
+    vals = {
+        "n_all": str(len(rows)), "n_new": str(len(graded)), "n_hl": str(len(hl)), "n_lp": str(len(lp)),
+        "n_sep": str(n_sep), "n_sep_word": spec["words"][n_sep], "n_old": str(len(rows) - len(new)),
+        "win_lo": spec["window"][0], "win_hi": spec["window"][1],
+        "ef_hl": ef(hl, 1), "ef_lp": ef(lp, 0), "ef_all": ef(rows, 0),
+        "fid_pass": str(n_fid(hl, "pass")), "fid_fail": str(n_fid(hl, "fail")), "fid_none": str(n_fid(hl, "")),
+        "obs_pass": str(sum(x["source_fidelity_class"] == "pass" and x["observable"] == "True" for x in hl)),
+        "lp_pass": str(n_fid(lp, "pass")), "lp_none": str(n_fid(lp, "")),
+        "n_bin": str(n_bin(graded)), "n_bin_word": spec["words"][n_bin(graded)],
+        "bin_hl": str(n_bin(hl)), "bin_lp": str(n_bin(lp)),
+        "n_elig": str(sum(x["grade_status"] == "ELIGIBLE" for x in graded)),
+        "n_inc": str(inc(graded)), "inc_hl": str(inc(hl)), "inc_lp": str(inc(lp)),
+        "n_robust": str(sum(x["list_tier_label"] == spec["robust_label"] for x in rows)),
+        "n_cells": str(len(cells)), "rec_lo": rnd(repr(min(recall)), 0), "rec_hi": rnd(repr(max(recall)), 0),
+        "n_gps": str(sum(x["roman_gps_wide_proxy"] == "True" for x in rows)),
+        "list": spec["list"],
+    }
+
+    def fill(t):
+        return re.sub(r"\{(\w+)\}", lambda mm: vals[mm.group(1)], t)
+    title = spec["title"]
+    if rec.title is not None and rec.title != title:
+        die("%s: the record's title is %r, not %r" % (key, rec.title, title))
+    if flat("# " + title) not in readme_flat:
+        die("%s: the zip's README.md does not carry the title" % key)
+    for t in spec["desc_phrases"] + spec["readme_only"]:
+        if flat(fill(t)) not in readme_flat:
+            die("%s: phrase not in the zip's README.md: %r" % (key, fill(t)))
+    if rec.description is not None:
+        for t in spec["desc_phrases"] + spec["desc_only"]:
+            if flat(fill(t)) not in rec.description:
+                die("%s: phrase not in the published description: %r" % (key, fill(t)))
+
+    def readme(t):
+        return typo(fill(t))
+    dash = "–"
+    groups = [
+        ["New, p ≥ 0.9 (headline)", vals["n_hl"], "about " + vals["ef_hl"],
+         "%s / %s / %s" % (vals["fid_pass"], vals["fid_fail"], vals["fid_none"]), vals["bin_hl"], vals["inc_hl"]],
+        ["New, low-probability candidates (0.5 ≤ p < 0.9)", vals["n_lp"], "about " + vals["ef_lp"],
+         "%s / 0 / %s" % (vals["lp_pass"], vals["lp_none"]), vals["bin_lp"], vals["inc_lp"]],
+        ["New, listed separately (near an unrelated OGLE event; new sources for listed lenses)", vals["n_sep"],
+         dash, dash, dash, dash],
+        ["In published lists or the earlier record (events A, C and D)", vals["n_old"], dash, dash, dash, dash],
+        ["All", vals["n_all"], vals["ef_all"], dash, vals["n_bin"], vals["n_inc"]],
+    ]
+    st = STATUS[key]
+    return {
+        "id": key, "kind": PF_KIND, "pf": True, "name": title,
+        "object": fill(spec["object"]), "gaia_dr4_source_id": "",
+        "summary": fill(spec["summary"]), "what": readme(spec["what"]),
+        "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[key],
+        "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+        "aliases": [], "n_pairs": len(rows), "n_new": len(graded),
+        "systems_text": readme(spec["sample"]), "new": readme(spec["new"]),
+        "conditional": readme(spec["conditional"]), "earlier_mentions": readme(spec["not_new"]),
+        "robust": readme(spec["robust"]), "main_caveat": readme(spec["caveat"]), "roman": readme(spec["roman"]),
+        "legend": fill(spec["legend"]), "groups": groups,
+        "values": {k: v for k, v in vals.items() if k != "list"},
+        "sources": {"values": "%s members %s, %s and %s, each checked against the zip's %s" % (
+                        rec.src(spec["zip"]), spec["list"], spec["addon"], spec["addon_list"], spec["sums"]),
+                    "text": "the record's published description (phrases in gen_tables.py PF; %s) and the zip's "
+                            "README.md" % ("checked against the Zenodo API in this run" if rec.description is not None
+                                           else "checked only when run online")},
+    }
+
+
 # ---------------------------------------------------------------- render
 def papers(e):
     parts = ["[Zenodo](https://doi.org/%s)" % e["zenodo_doi"]]
@@ -5332,7 +5638,7 @@ def slug(heading):
 
 def heading(e):
     if e.get("etv") or e.get("e17") or e.get("rveph") or e.get("rvephadd") or e.get("rvephadd2") or e.get("elswr") \
-            or e.get("bafe") or e.get("drop") or e.get("acc") or e.get("rvt") or e.get("eph"):
+            or e.get("bafe") or e.get("drop") or e.get("acc") or e.get("rvt") or e.get("eph") or e.get("pf"):
         return e["name"]
     if e.get("dcn") and e["name"]:
         return "%s: Gaia DR4 %s" % (e["name"], e["gaia_dr4_source_id"])
@@ -5402,6 +5708,10 @@ def render_blocks(entries):
             what = e["what"]
             obj = "[population: {:,} systems, {:,} timed by TESS](#{})".format(
                 e["n_systems"], e["n_timed"], slug(heading(e)))
+        elif e.get("pf"):
+            what = e["what"]
+            obj = "[prediction list: {:,} events, {:,} new pairs](#{})".format(
+                e["n_pairs"], e["n_new"], slug(heading(e)))
         elif e in dcn:
             what = "dark companion%s, %s Msun, %s d" % (
                 " (secondary list)" if e["note_table"] == DCN_TABLE["new_lower"] else "",
@@ -5838,6 +6148,28 @@ def render_blocks(entries):
             "*Figure 1 of the note: %s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
         ]))
     b[EPH["block"]] = (NL + NL).join(out)
+
+    out = []
+    for e in (x for x in entries if x.get("pf")):
+        out.append(NL.join([
+            "### " + heading(e), "",
+            "- **Search:** %s" % e["systems_text"],
+            "- **New:** %s" % e["new"],
+            "- **Conditional:** %s" % e["conditional"],
+            "- **Not new:** %s" % e["earlier_mentions"],
+            "- **Robust tier:** %s" % e["robust"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Roman:** %s" % e["roman"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+            "",
+            table(["Group (the record's novelty status)", "Pairs", "Expected false from noise, sum(1 - p)",
+                   "Source fidelity ≥ 0.5: pass / fail / no value", "Lens-binarity caution",
+                   "Grade INCOMPLETE (Bioverse)"], e["groups"]),
+            "",
+            e["legend"],
+        ]))
+    b[PF["block"]] = (NL + NL).join(out)
     return b
 
 
@@ -5909,6 +6241,8 @@ CSV_COLUMNS = [
     # empty; its stars are in the record's data/rvt_oos_units_apogee_boss.csv and are not entries.
     # The eclipsing-binary ephemeris out-of-sample entry (record 25210453) is a population result too: one row with
     # gaia_dr4_source_id empty; its systems are in the record's data/eph_oos_systems.csv and are not entries.
+    # The PF-DR4 prediction-list entry (record 25228243) is one row with gaia_dr4_source_id empty too; its lens-source
+    # pairs are in the record's data/PF_DR4_LIST.csv and are not entries.
     "tic_ids", "tiers",
     # errata published in a record's description (added 9 December 2026 for the two RV-companion records; appended so
     # earlier columns keep their places)

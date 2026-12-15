@@ -34,6 +34,7 @@ predictions and population results, not confirmed discoveries**: read each recor
 | 25 | [population: 2,700 stars, held-out half 1,279](#out-of-sample-test-of-gaia-dr4-acceleration-solutions-with-roman-displacements-detected-but-about-14-times-smaller-than-the-extrapolated-polynomial) | population result: Gaia DR4 acceleration polynomials tested out of sample with Roman; displacements detected, but about 14 times smaller than the extrapolated polynomial | candidate | [25178891](https://doi.org/10.5281/zenodo.25178891) |
 | 26 | [population: 1,568 stars, 1,440 from APOGEE DR20](#out-of-sample-test-of-gaia-dr4-radial-velocity-trends-with-later-ground-based-spectroscopy-changes-detected-several-times-smaller-than-the-extrapolated-polynomial-consistent-with-kepler-law-orbits) | population result: Gaia DR4 radial-velocity trends tested out of sample with later ground-based spectroscopy; changes detected, about five times smaller than the extrapolated polynomial, consistent with Kepler-law orbits | candidate | [25192410](https://doi.org/10.5281/zenodo.25192410) |
 | 27 | [population: 9,116 systems, 8,538 timed by TESS](#out-of-sample-test-of-gaia-dr4-eclipsing-binary-ephemerides-with-tess-most-eclipses-fall-within-005-cycle-period-errors-need-about-twofold-inflation-driven-by-periods-below-one-day) | population result: Gaia DR4 eclipsing-binary ephemerides tested out of sample with TESS; most eclipses fall within 0.05 cycle, period errors need about twofold inflation, driven by periods below one day | candidate | [25210453](https://doi.org/10.5281/zenodo.25210453) |
+| 28 | [prediction list: 725 events, 165 new pairs](#pf-dr4-a-pre-registered-gated-list-of-gaia-dr4-astrometric-microlensing-predictions-2027-2045) | prediction list: 725 predicted astrometric microlensing events in 2027-2045, pre-registered and gated; 165 pairs in none of 17 published lists: 109 with p ≥ 0.9 (about 1.5 expected false from noise), 56 low-probability candidates | candidate | [25228243](https://doi.org/10.5281/zenodo.25228243) |
 <!-- END summary -->
 
 Machine-readable list: [`findings.csv`](findings.csv). The numbers, dates, positions and names below are read from
@@ -883,6 +884,40 @@ Figure 1 of the note as `note/fig_eph_oos_data.csv` gives it. Panel (a): every o
 *Figure 1 of the note: (a) Every observed system of the primary half, by DR4 period: TESS primary eclipse within 0.01 cycle of the prediction, 0.01-0.05 cycle, more than 0.05 cycle off, or no valid timing (arranged after the run from saved counts). (b) Scale factors on the DR4-propagated errors, with 95% bootstrap intervals: k_f (primary and replication halves), the frequency-pull width s_zf, and the eclipse-time pull widths s_z (robust) and s_core (Gaussian core). Open markers: pre-registered period subgroups (no interval saved). Shaded: the pre-registered calibrated band 0.8-1.25; dashed: 1. Figure from the Zenodo record (CC BY 4.0).*
 <!-- END eph-sections -->
 
+## PF-DR4: a pre-registered, gated list of predicted microlensing events, 2027-2045 (one record, 725 pairs)
+
+One Zenodo record, [10.5281/zenodo.25228243](https://doi.org/10.5281/zenodo.25228243), lists 725 predicted
+astrometric microlensing events with closest approach in 2027-2045, from a search of Gaia DR4 whose protocol was
+frozen before the run. They are predictions of future events, not detections. The record is one entry of this list;
+its lens-source pairs, including the 165 that are in none of the 17 published prediction lists it compared, are not
+entries. The earlier record of events A-D (above) stands unchanged. In `findings.csv` the entry is one row with
+`gaia_dr4_source_id` empty; `values.json` holds the counts with their sources, and the record's
+`data/PF_DR4_LIST.csv` holds every pair with its positions, closest approach, predicted shift and grade.
+
+<!-- BEGIN pf-sections -->
+### PF-DR4: a pre-registered, gated list of Gaia DR4 astrometric-microlensing predictions (2027-2045)
+
+- **Search:** a pre-registered search of Gaia DR4 (epoch J2017.5): the protocol was frozen before the run and every test is logged. The record lists 725 predicted astrometric microlensing events with closest approach between 2027.0 and 2045.0, one row per lens-source pair: in each event a nearby lens star passes a background source star. For each event it gives p, the probability under the Gaia errors that the source's major-image shift reaches 0.1 mas, and the median predicted peak shift with its 16-84 % range
+- **New:** 165 pairs are in none of the 17 published prediction lists the record compared. 109 pairs with p ≥ 0.9 (about 1.5 expected false from noise); against the source-fidelity criterion of the earlier record 10.5281/zenodo.24843133 (GAVO fidelity_v2 ≥ 0.5, values re-fetched on 14 Dec), 34 pass it (26 of these have an observable shift), 60 fail it and 15 have no value. A further 56 pairs with 0.5 ≤ p < 0.9 are low-probability candidates: about 17 expected false from noise alone; the source reliability of 54 of them was not checked, and the other 2 pass. The posting-day search for newly published prediction lists (15 Dec 2026) found none that holds any of the 165 pairs: 127 meet all eight criteria of the record's prediction grade, and 38 (20 with p ≥ 0.9, 18 low-probability) are INCOMPLETE because the Bioverse catalogue, part of their catalogue check, never answered on the CfA VizieR mirror; one Bioverse query completes them
+- **Conditional:** 10 new pairs (8 with p ≥ 0.9, 2 low-probability) have a lens with a Gaia DR4 companion, orbit or acceleration whose effect is at least 25 % of the shift or of the closest approach; read them as conditional, not as clean predictions (the record names them, column binarity_caution)
+- **Not new:** the other 557 pairs are in published lists or in the earlier record 10.5281/zenodo.24843133 (events A, C and D, listed above, unchanged); 3 further new pairs are listed separately in the record: one near an unrelated OGLE event, and two new sources for lenses already in published lists; the Gaia DR4 astrometry and photometry are results of the Gaia Data Processing and Analysis Consortium (DPAC)
+- **Robust tier:** 'robust' has two meanings. In 10.5281/zenodo.24843133 it is a per-event label: the event passes that record's eight criteria. Separately, the record tried to certify a robust tier with injected events and source-reliability values re-fetched from GAVO; it failed in all 15 cells: the criteria reject too many injected true events (1-53 % recovered; the bars are 50 % and 90 %). So this record has no certified robust tier and calls no new pair robust. This is a completeness result. It is not evidence against any listed event, including A-D of the earlier record, and false events from unreliable source astrometry stay unbounded. The 180 rows labelled "robust (2 Dec criteria; gates at rank_ok)" carry the per-event label of the earlier record's 2 Dec run; no gate in this search certifies it
+- **Caveat:** the expected false count from measurement noise, sum(1 - p) = 44 for the whole list, was checked with injected events; false events from catastrophic lens or source astrometry are not bounded; the test for spurious-parallax lenses gives only an upper bound; lenses brighter than G = 12 are excluded; nine of 24 brightness cells failed the completeness test and contribute no events; completeness was measured with 35,633 injected events (of 72,000 planned), only where injections could be built, and not for sources moving faster than 30 mas/yr into the search corridor; the lens-class, Poisson and hindcast checks (G3b, Poisson, T-PAST) were not run; some checks were changed after a stage stopped, each disclosed and reviewed; lens classes are photometric and source astrometry is not independently verified; some pairs are close (< 1") or have high RUWE, each flagged in the record's table; none of these events has been observed
+- **Roman:** no event lies in the Galactic Bulge Time Domain Survey footprint (proxy from the published field centres and commissioning pointings); about 99 lie in the Galactic Plane Survey wide field
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.25228243) · RNAAS: -
+
+| Group (the record's novelty status) | Pairs | Expected false from noise, sum(1 - p) | Source fidelity ≥ 0.5: pass / fail / no value | Lens-binarity caution | Grade INCOMPLETE (Bioverse) |
+|---|---|---|---|---|---|
+| New, p ≥ 0.9 (headline) | 109 | about 1.5 | 34 / 60 / 15 | 8 | 20 |
+| New, low-probability candidates (0.5 ≤ p < 0.9) | 56 | about 17 | 2 / 0 / 54 | 2 | 18 |
+| New, listed separately (near an unrelated OGLE event; new sources for listed lenses) | 3 | – | – | – | – |
+| In published lists or the earlier record (events A, C and D) | 557 | – | – | – | – |
+| All | 725 | 44 | – | 10 | 38 |
+
+Counts as the record's `data/PF_DR4_LIST.csv` gives them (columns `new_status`, `p_event`, `source_fidelity_class`, `binarity_caution`, `grade_status`). Expected false from noise: the sum of 1 - p over the group. Source fidelity: the criterion of 10.5281/zenodo.24843133 (GAVO fidelity_v2 ≥ 0.5, re-fetched on 14 Dec; most rows with p < 0.9 were not looked up). INCOMPLETE: the Bioverse catalogue never answered; one Bioverse query completes the grade. The record's table gives every pair with its closest approach, d_min, predicted shift and its range, lens class and mass, positions, quality flags and the P1-P8 grade of the new pairs; the pairs are not entries of this list. The record has no figure.
+<!-- END pf-sections -->
+
 ## Status
 
 Each entry has one status: **candidate** (Zenodo record published), **submitted** (note submitted to Research Notes
@@ -926,5 +961,6 @@ Swift LSXPS X-ray match, which keep their providers' terms. The [Ba/Fe] companio
 values (Buder et al. 2025), which keep the GALAH terms. The dropped-orbits entry quotes results derived from APOGEE
 DR17 velocities (SDSS DR17, Abdurro'uf et al. 2022), which keep the SDSS terms; funding for SDSS-IV has been provided
 by the Alfred P. Sloan Foundation, the U.S. Department of Energy Office of Science, and the Participating
-Institutions. Data from other surveys named in the dark-companion re-fit entries (for example the archival spectra in
-the HD 220798 caveat) keep their providers' terms.
+Institutions. The PF-DR4 entry quotes counts that rest on source-fidelity values (Rybizki et al. 2022) served by the
+GAVO Data Center, which keep their provider's terms. Data from other surveys named in the dark-companion re-fit
+entries (for example the archival spectra in the HD 220798 caveat) keep their providers' terms.
