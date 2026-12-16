@@ -342,7 +342,7 @@ STATUS = {
     "etv3": ("candidate", "", "", "none"),
     "rvephadd": ("candidate", "", "", "none"),
     "rvephadd2": ("candidate", "", "", "none"),
-    "elswr": ("candidate", "", "", "none"),
+    "elswr": ("submitted", "", "", "submitted (AAS85356)"),
     "bafe": ("candidate", "", "", "none"),
     "drop": ("candidate", "", "", "none"),
     "acc": ("candidate", "", "", "none"),
