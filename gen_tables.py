@@ -157,6 +157,11 @@ SHA256SUMS.txt. The counts are computed from data/PF_DR4_LIST.csv and results/GA
 must print them. The record has no note PDF and no figure. Online, the quoted description phrases are checked against
 the record's published description.
 
+The ACC and EPH records each carry a note added to their published descriptions on 16 December 2026 (a metadata-only
+edit: same DOI, files, title and dates): ACC a correction of the sign of a small bias correction, EPH a longer-horizon
+check. Each entry's erratum (ERRATA below) is the findings.csv note as approved, its phrases and numbers checked
+online against the published description; the record's files and the values read from them are unchanged.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
@@ -409,6 +414,46 @@ ERRATA["etv2"] = {
         "so their failures are inconclusive.",
         "For these nine systems, the eclipse-timing confirmation stated in this record does not hold on "
         "Gaia-independent data.",
+    ]}
+# The Roman and TESS out-of-sample records, each with a note added to its published description on 16 December 2026
+# (metadata only: same DOI, files, title and dates): the findings.csv erratum as approved, and the phrases of the
+# published description it rests on.
+ERRATA["acc"] = {
+    "note": "2026-12-16 correction: the code subtracted a small bias correction where it should have added it; re-run "
+            "with only that sign changed: Z 7.0 -> 7.2, f 0.053 (0.040-0.066) -> 0.054 (0.041-0.068), perfect-model "
+            "score 0.73 -> 0.74, over-extrapolation about 14 times (11-19) -> (11-18), Kepler-law rho 0.71 (0.54-0.88) "
+            "-> 0.72 (0.55-0.89); shifts of 0.2 standard errors or less; verdict, gates and claims unchanged; the "
+            "published files reproduce as they are (Zenodo description updated)",
+    "desc_phrases": [
+        "Correction (16 December 2026). The code subtracted a small bias correction where it should have added it.",
+        "I re-ran the frozen analysis with only that sign changed. The verdict, every gate and every claim stay the "
+        "same.",
+        "The numbers move by 0.2 standard errors or less; the published Z and f were slightly conservative.",
+        "The original files reproduce byte for byte from the code in this record, so I have left them as they are.",
+        "Z (residuals along d) 7.0 7.2",
+        "f, fraction of d along d (95% interval) 0.053 (0.040-0.066) 0.054 (0.041-0.068)",
+        "perfect-model score (post hoc) 0.73 0.74",
+        "over-extrapolation about 14 times (11-19) about 14 times (11-18)",
+        "ρ, Kepler-law prior 0.71 (0.54-0.88) 0.72 (0.55-0.89)",
+    ]}
+ERRATA["eph"] = {
+    "note": "2026-12-16 longer-horizon check (pre-registered): on 155 Gaia DR4 EBs not used here, in TESS data "
+            "(Aug-Dec 2024), 6.3-8.4 yr after the DR4 epochs, 131 of 147 timed systems fell within 0.05 cycle (89.1%, "
+            "exact 95% interval 82.9-93.6%) and 14 of 147 were gross misses (9.5%), below this record's 96.8% and "
+            "4.1%; the loss is at P < 1 d; the DR4 periods still fold these systems; the 4-5 yr result is not "
+            "re-tested or contradicted; post hoc, \"pull widths do not grow\" holds only to about 1,900 d; no file "
+            "changes (Zenodo description updated)",
+    "desc_phrases": [
+        "Longer-horizon check (16 December 2026). After posting, I tested this record's predictions further ahead "
+        "than it did: on 155 Gaia DR4 eclipsing binaries it never used, in TESS data from August–December 2024, "
+        "6.3–8.4 years after the DR4 reference dates (this record tested 4–5 years).",
+        "131 of 147 timed systems fell within 0.05 cycle of the prediction (89.1 %, 95 % interval 82.9–93.6 %), and "
+        "14 of 147 (9.5 %) missed badly, against 96.8 % and 4.1 % here, so the check's pre-registered thresholds "
+        "were not met.",
+        "The shortfall is in binaries with periods under 1 day; the Gaia periods still fit these systems.",
+        "Looking back at this record's own data (post hoc), the same short-period systems also drift after about 5 "
+        "years, so the statement that errors do not grow with time holds only up to about 1,900 days.",
+        "The 4–5 year result itself is not contradicted, and no file in this record changes.",
     ]}
 
 # Notes added to a record's published description after publication (Zenodo), quoted on that entry after any
@@ -5223,7 +5268,7 @@ def build_acc(rec, render):
                "rho": "%s to %s" % (vals["free_lo"], vals["free_hi"])},
               row("DR4 polynomial exact (post hoc)", by["perfect"])]
     st = STATUS[key]
-    return {
+    e = {
         "id": key, "kind": ACC_KIND, "acc": True, "name": title,
         "object": fill(spec["object"]), "gaia_dr4_source_id": "",
         "summary": fill(spec["summary"]), "what": readme(spec["what"]),
@@ -5246,6 +5291,9 @@ def build_acc(rec, render):
                             "README.md" % ("checked against the Zenodo API in this run" if rec.description is not None
                                            else "checked only when run online")},
     }
+    if key in ERRATA:
+        e["erratum"] = erratum(rec)
+    return e
 
 
 def build_rvt(rec, render):
@@ -5564,7 +5612,7 @@ def build_eph(rec, render):
                "value": ("%s (%s to %s)" % (r(x["value"], 2), r(x["lo"], 2), r(x["hi"], 2))) if x["lo"]
                else "%s (subgroup, no interval)" % r(x["value"], 2)} for x in panel_b]
     st = STATUS[key]
-    return {
+    e = {
         "id": key, "kind": EPH_KIND, "eph": True, "name": title,
         "object": fill(spec["object"]), "gaia_dr4_source_id": "",
         "summary": fill(spec["summary"]), "what": readme(spec["what"]),
@@ -5587,6 +5635,9 @@ def build_eph(rec, render):
                             "README.md" % ("checked against the Zenodo API in this run" if rec.description is not None
                                            else "checked only when run online")},
     }
+    if key in ERRATA:
+        e["erratum"] = erratum(rec)
+    return e
 
 
 def build_pf(rec, render):
@@ -6227,6 +6278,7 @@ def render_blocks(entries):
             "- **New:** %s" % e["new"],
             "- **Not new:** %s" % e["earlier_mentions"],
             "- **Caveat:** %s" % e["main_caveat"],
+            *([erratum_line(e)] if e.get("erratum") else []),
             "- **Status:** %s" % status_cell(e),
             "- **Papers:** %s" % papers(e),
             "",
@@ -6271,6 +6323,7 @@ def render_blocks(entries):
             "- **New:** %s" % e["new"],
             "- **Not new:** %s" % e["earlier_mentions"],
             "- **Caveat:** %s" % e["main_caveat"],
+            *([erratum_line(e)] if e.get("erratum") else []),
             "- **Status:** %s" % status_cell(e),
             "- **Papers:** %s" % papers(e),
             "",

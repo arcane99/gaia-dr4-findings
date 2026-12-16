@@ -6447,7 +6447,8 @@
    "sources": {
     "values": "doi:10.5281/zenodo.25178891 ACC_OOS_zenodo_v1.zip members results/acc_oos_results.json, results/posthoc_sensitivity.json, heldout/heldout_summary.json and note/fig_acc_oos_data.csv, each checked against the zip's SHA256SUMS.txt; the number of DR4 acceleration solutions is fixed text in gen_tables.py ACC; all checked against the note's text with pdftotext in this run",
     "text": "the record's published description (phrases in gen_tables.py ACC; checked against the Zenodo API in this run) and the zip's README.md"
-   }
+   },
+   "erratum": "2026-12-16 correction: the code subtracted a small bias correction where it should have added it; re-run with only that sign changed: Z 7.0 -> 7.2, f 0.053 (0.040-0.066) -> 0.054 (0.041-0.068), perfect-model score 0.73 -> 0.74, over-extrapolation about 14 times (11-19) -> (11-18), Kepler-law rho 0.71 (0.54-0.88) -> 0.72 (0.55-0.89); shifts of 0.2 standard errors or less; verdict, gates and claims unchanged; the published files reproduce as they are (Zenodo description updated)"
   },
   {
    "id": "rvt",
@@ -6707,7 +6708,8 @@
    "sources": {
     "values": "doi:10.5281/zenodo.25210453 EPH_OOS_zenodo_v1.zip members results/eph_oos_results.json, results/truth_gating.json, results/posthoc_diagnostics.txt and note/fig_eph_oos_data.csv, each checked against the zip's SHA256SUMS.txt; key sentences checked against the note's text with pdftotext in this run",
     "text": "the record's published description (phrases in gen_tables.py EPH; checked against the Zenodo API in this run) and the zip's README.md"
-   }
+   },
+   "erratum": "2026-12-16 longer-horizon check (pre-registered): on 155 Gaia DR4 EBs not used here, in TESS data (Aug-Dec 2024), 6.3-8.4 yr after the DR4 epochs, 131 of 147 timed systems fell within 0.05 cycle (89.1%, exact 95% interval 82.9-93.6%) and 14 of 147 were gross misses (9.5%), below this record's 96.8% and 4.1%; the loss is at P < 1 d; the DR4 periods still fold these systems; the 4-5 yr result is not re-tested or contradicted; post hoc, \"pull widths do not grow\" holds only to about 1,900 d; no file changes (Zenodo description updated)"
   },
   {
    "id": "pf",
