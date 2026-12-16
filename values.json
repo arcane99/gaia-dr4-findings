@@ -234,13 +234,17 @@
    "live_utc": "2026-12-14T20:16:40.391727+00:00"
   },
   "pf": {
-   "doi": "10.5281/zenodo.25228243",
+   "doi": "10.5281/zenodo.25296125",
    "files_md5": {
-    "PF_DR4_zenodo_v1.zip": "1bfa2cfae1c50ee580fe96e1092c95c5"
+    "PF_DR4_zenodo_v2.zip": "383b5008a13b87c13bbd18ad0855ab05"
    },
    "checked_against_zenodo": true,
    "title": "PF-DR4: a pre-registered, gated list of Gaia DR4 astrometric-microlensing predictions (2027-2045)",
-   "live_utc": "2026-12-15T08:08:45.428324+00:00"
+   "live_utc": "2026-12-16T16:00:18.874078+00:00",
+   "version": "2",
+   "earlier_versions": [
+    "10.5281/zenodo.25228243"
+   ]
   }
  },
  "macros_used": {
@@ -6727,12 +6731,17 @@
    "kind": "prediction list: Gaia DR4 astrometric-microlensing events with closest approach in 2027-2045",
    "pf": true,
    "name": "PF-DR4: a pre-registered, gated list of Gaia DR4 astrometric-microlensing predictions (2027-2045)",
-   "object": "725 Gaia DR4 lens-source pairs with predicted closest approach in 2027-2045 (pre-registered, gated search); 165 new pairs: 109 with p ≥ 0.9 and 56 low-probability candidates; the pairs are not entries",
+   "object": "725 Gaia DR4 lens-source pairs with predicted closest approach in 2027-2045 (pre-registered, gated search); 165 new pairs: 109 with p ≥ 0.9 and 56 low-probability candidates; 11 verified, 154 not verified (version 2); the pairs are not entries",
    "gaia_dr4_source_id": "",
-   "summary": "a prediction list, not detections: 725 predicted Gaia DR4 astrometric-microlensing events with closest approach in 2027-2045 from a pre-registered, gated search; 165 pairs are in none of the 17 published prediction lists compared: 109 with p ≥ 0.9 (about 1.5 expected false from noise) and 56 low-probability candidates (0.5 ≤ p < 0.9; about 17 expected false from noise alone); no robust tier could be certified, so the record calls no new pair robust (a completeness result, not evidence against any listed event); none of these events has been observed",
-   "what": "prediction list: 725 predicted astrometric microlensing events in 2027-2045, pre-registered and gated; 165 pairs in none of 17 published lists: 109 with p ≥ 0.9 (about 1.5 expected false from noise), 56 low-probability candidates",
-   "zenodo_doi": "10.5281/zenodo.25228243",
+   "summary": "a prediction list, not detections: 725 predicted Gaia DR4 astrometric-microlensing events with closest approach in 2027-2045 from a pre-registered, gated search; 165 pairs are in none of the 17 published prediction lists compared: 109 with p ≥ 0.9 and 56 low-probability candidates (0.5 ≤ p < 0.9); version 2 (doi:10.5281/zenodo.25296125, 16 December 2026) corrects the summary of the new pairs: 14 of the 109 are astrometrically clean and 11 of these are verified (the source is detected as a separate star by an independent catalogue, which establishes the source, not the predicted geometry); the other 154 new pairs are not verified, and the version-1 statement \"about 1.5 expected false from noise\" is withdrawn; no robust tier could be certified, so the record calls no new pair robust (a completeness result, not evidence against any listed event); none of these events has been observed",
+   "what": "prediction list: 725 predicted astrometric microlensing events in 2027-2045, pre-registered and gated; 165 pairs in none of 17 published lists (109 with p ≥ 0.9, 56 low-probability candidates); version 2: 11 verified (source detected as a separate star by an independent catalogue), 154 not verified",
+   "zenodo_doi": "10.5281/zenodo.25296125",
    "published_utc": "2026-12-15",
+   "zenodo_version": "2",
+   "earlier_versions": [
+    "10.5281/zenodo.25228243"
+   ],
+   "version_2": "the 725 events and their values are unchanged (a separate re-computation of the nominal geometry from the raw Gaia DR4 rows reproduces t0 and d_min of all 725 to better than 0.1 d and 0.01 mas). Version 1 did not carry the lens-contamination flag, which 10.5281/zenodo.24843133 used as a veto, and its headline counted pairs whose source astrometry was not verified. Version 2 corrects the summary of the new pairs, adds the lens-contamination flag and verification columns to the list and a table of the 11 verified pairs, states the prior used for position-only sources, withdraws \"about 1.5 expected false from noise\" (and the counts of about 17 and 44, which hold only within the model), and completes the prediction grade",
    "status": "candidate",
    "rnaas_doi": "",
    "ads_url": "",
@@ -6741,33 +6750,36 @@
    "n_pairs": 725,
    "n_new": 165,
    "systems_text": "a pre-registered search of Gaia DR4 (epoch J2017.5): the protocol was frozen before the run and every test is logged. The record lists 725 predicted astrometric microlensing events with closest approach between 2027.0 and 2045.0, one row per lens-source pair: in each event a nearby lens star passes a background source star. For each event it gives p, the probability under the Gaia errors that the source's major-image shift reaches 0.1 mas, and the median predicted peak shift with its 16-84 % range",
-   "new": "165 pairs are in none of the 17 published prediction lists the record compared. 109 pairs with p ≥ 0.9 (about 1.5 expected false from noise); against the source-fidelity criterion of the earlier record 10.5281/zenodo.24843133 (GAVO fidelity_v2 ≥ 0.5, values re-fetched on 14 Dec), 34 pass it (26 of these have an observable shift), 60 fail it and 15 have no value. A further 56 pairs with 0.5 ≤ p < 0.9 are low-probability candidates: about 17 expected false from noise alone; the source reliability of 54 of them was not checked, and the other 2 pass. The posting-day search for newly published prediction lists (15 Dec 2026) found none that holds any of the 165 pairs: 127 meet all eight criteria of the record's prediction grade, and 38 (20 with p ≥ 0.9, 18 low-probability) are INCOMPLETE because the Bioverse catalogue, part of their catalogue check, never answered on the CfA VizieR mirror; one Bioverse query completes them",
+   "new": "165 pairs are in none of the 17 published prediction lists the record compared: 109 with p ≥ 0.9 and 56 with 0.5 ≤ p < 0.9 (low-probability candidates). Of the 109 (version 2; these groups overlap), 77 are lens-contaminated: during the Gaia observations the source passed within 1 arcsec of the lens (up to 5.5 arcsec for a lens more than 2 mag brighter than the source); against the source-fidelity criterion of the earlier record 10.5281/zenodo.24843133 (GAVO fidelity_v2 ≥ 0.5, values re-fetched on 14 Dec) 34 pass, 60 fail and 15 have no value; 12 have a position-only source or a source whose best DR3 counterpart is missing or is the lens, and are not counted as predicted events. 14 of the 109 are astrometrically clean (the criteria of 10.5281/zenodo.24843133 and standard Gaia quality cuts), and 11 of these are verified: the source is detected as a separate star by an independent catalogue (6 in Pan-STARRS1 DR2; 5 in DECaPS DR2, south of declination -30 deg). This establishes the source as a separate star, not the predicted geometry; 3 of the 11 hold only under the adopted lens class. The other 151 new pairs (95 with p ≥ 0.9 and all 56 low-probability) are candidates with unverified source astrometry; with the 3 clean pairs without a detection they are the 154 new pairs that are not verified. The prediction grade, which concerns novelty and not source verification, is complete in version 2: all 165 new pairs are ELIGIBLE (the 38 marked INCOMPLETE in version 1 were completed when the Bioverse catalogue answered on 16 December 2026)",
    "conditional": "10 new pairs (8 with p ≥ 0.9, 2 low-probability) have a lens with a Gaia DR4 companion, orbit or acceleration whose effect is at least 25 % of the shift or of the closest approach; read them as conditional, not as clean predictions (the record names them, column binarity_caution)",
-   "earlier_mentions": "the other 557 pairs are in published lists or in the earlier record 10.5281/zenodo.24843133 (events A, C and D, listed above, unchanged); 3 further new pairs are listed separately in the record: one near an unrelated OGLE event, and two new sources for lenses already in published lists; the Gaia DR4 astrometry and photometry are results of the Gaia Data Processing and Analysis Consortium (DPAC)",
+   "earlier_mentions": "the other 557 pairs are in published lists or in the earlier record 10.5281/zenodo.24843133 (events A, C and D, listed above, unchanged); 3 further pairs in no published list are set aside in the record: one near an unrelated OGLE event, and two new sources for lenses already in published lists; the Gaia DR4 astrometry and photometry are results of the Gaia Data Processing and Analysis Consortium (DPAC)",
    "robust": "'robust' has two meanings. In 10.5281/zenodo.24843133 it is a per-event label: the event passes that record's eight criteria. Separately, the record tried to certify a robust tier with injected events and source-reliability values re-fetched from GAVO; it failed in all 15 cells: the criteria reject too many injected true events (1-53 % recovered; the bars are 50 % and 90 %). So this record has no certified robust tier and calls no new pair robust. This is a completeness result. It is not evidence against any listed event, including A-D of the earlier record, and false events from unreliable source astrometry stay unbounded. The 180 rows labelled \"robust (2 Dec criteria; gates at rank_ok)\" carry the per-event label of the earlier record's 2 Dec run; no gate in this search certifies it",
-   "main_caveat": "the expected false count from measurement noise, sum(1 - p) = 44 for the whole list, was checked with injected events; false events from catastrophic lens or source astrometry are not bounded; the test for spurious-parallax lenses gives only an upper bound; lenses brighter than G = 12 are excluded; nine of 24 brightness cells failed the completeness test and contribute no events; completeness was measured with 35,633 injected events (of 72,000 planned), only where injections could be built, and not for sources moving faster than 30 mas/yr into the search corridor; the lens-class, Poisson and hindcast checks (G3b, Poisson, T-PAST) were not run; some checks were changed after a stage stopped, each disclosed and reviewed; lens classes are photometric and source astrometry is not independently verified; some pairs are close (< 1\") or have high RUWE, each flagged in the record's table; none of these events has been observed",
+   "main_caveat": "the expected false count from measurement noise, sum(1 - p) = 44 for the whole list, was checked with injected events, but it is an expectation only within the model: it assumes the adopted lens class, a real source and Gaia solutions free of gross errors (version 2), and p is not the probability that an event occurs; for the 525 pairs shared with the eDR3-based catalogue of Klüter et al. (2022) the predictions differ by more than 3 sigma for 2.5-9.4 % of pairs, tails that p does not allow for; false events from catastrophic lens or source astrometry are not bounded; the test for spurious-parallax lenses gives only an upper bound; lenses brighter than G = 12 are excluded; nine of 24 brightness cells failed the completeness test and contribute no events; completeness was measured with 35,633 injected events (of 72,000 planned), only where injections could be built, and not for sources moving faster than 30 mas/yr into the search corridor; the lens-class, Poisson and hindcast checks (G3b, Poisson, T-PAST) were not run; some checks were changed after a stage stopped, each disclosed and reviewed; lens classes are photometric and the source is verified for only 11 new pairs; some pairs are close (< 1\") or have high RUWE, each flagged in the record's table; none of these events has been observed",
    "roman": "no event lies in the Galactic Bulge Time Domain Survey footprint (proxy from the published field centres and commissioning pointings); about 99 lie in the Galactic Plane Survey wide field",
-   "legend": "Counts as the record's `data/PF_DR4_LIST.csv` gives them (columns `new_status`, `p_event`, `source_fidelity_class`, `binarity_caution`, `grade_status`). Expected false from noise: the sum of 1 - p over the group. Source fidelity: the criterion of 10.5281/zenodo.24843133 (GAVO fidelity_v2 ≥ 0.5, re-fetched on 14 Dec; most rows with p < 0.9 were not looked up). INCOMPLETE: the Bioverse catalogue never answered; one Bioverse query completes the grade. The record's table gives every pair with its closest approach, d_min, predicted shift and its range, lens class and mass, positions, quality flags and the P1-P8 grade of the new pairs; the pairs are not entries of this list. The record has no figure.",
+   "legend": "Counts as version 2 of the record gives them: `data/PF_DR4_LIST.csv` (columns `group`, `lens_contaminated`, `astrometrically_clean`, `verified`, `source_fidelity_class`, `binarity_caution`), with the novelty status (`new_status`) and the grade (`grade_status`) in `data/PF_DR4_PROTOCOL.csv` and the verified pairs also in `data/PF_DR4_VERIFIED.csv`. Lens-contaminated: the source passed within 1 arcsec of the lens during the Gaia observations (5.5 arcsec for a lens more than 2 mag brighter). Verified: the source is detected as a separate star by an independent catalogue (Pan-STARRS1 DR2 or DECaPS DR2). Source fidelity: the criterion of 10.5281/zenodo.24843133 (GAVO fidelity_v2 ≥ 0.5, re-fetched on 14 Dec; most rows with p < 0.9 were not looked up). Version 2 withdrew the expected false counts from noise as statements about the new pairs: sum(1 - p) holds only within the model. The record's tables give every pair with its closest approach, d_min, predicted shift and its range, lens class and mass, positions, quality flags, verification columns and the P1-P8 grade of the new pairs; the pairs are not entries of this list. The record has no figure.",
    "groups": [
     [
-     "New, p ≥ 0.9 (headline)",
+     "New, p ≥ 0.9",
      "109",
-     "about 1.5",
+     "77",
+     "14",
+     "11",
      "34 / 60 / 15",
-     "8",
-     "20"
+     "8"
     ],
     [
      "New, low-probability candidates (0.5 ≤ p < 0.9)",
      "56",
-     "about 17",
+     "32",
+     "0",
+     "0",
      "2 / 0 / 54",
-     "2",
-     "18"
+     "2"
     ],
     [
-     "New, listed separately (near an unrelated OGLE event; new sources for listed lenses)",
+     "Set aside (near an unrelated OGLE event; new sources for listed lenses)",
      "3",
+     "0",
      "–",
      "–",
      "–",
@@ -6776,6 +6788,7 @@
     [
      "In published lists or the earlier record (events A, C and D)",
      "557",
+     "104",
      "–",
      "–",
      "–",
@@ -6784,10 +6797,11 @@
     [
      "All",
      "725",
-     "44",
+     "213",
+     "14",
+     "11",
      "–",
-     "10",
-     "38"
+     "10"
     ]
    ],
    "values": {
@@ -6817,14 +6831,32 @@
     "n_inc": "38",
     "inc_hl": "20",
     "inc_lp": "18",
+    "n_elig_v2": "165",
+    "n_cont": "77",
+    "n_snc": "12",
+    "n_clean": "14",
+    "n_ver": "11",
+    "n_clean_nodet": "3",
+    "n_notver": "154",
+    "n_cand_hl": "95",
+    "n_cand": "151",
+    "n_ps1": "6",
+    "n_dec": "5",
+    "n_cond": "3",
+    "k22_n": "525",
+    "k22_range": "2.5-9.4",
+    "doi": "10.5281/zenodo.25296125",
     "n_robust": "180",
     "n_cells": "15",
     "rec_lo": "1",
     "rec_hi": "53",
-    "n_gps": "99"
+    "n_gps": "99",
+    "protocol": "data/PF_DR4_PROTOCOL.csv",
+    "verified": "data/PF_DR4_VERIFIED.csv"
    },
    "sources": {
-    "values": "doi:10.5281/zenodo.25228243 PF_DR4_zenodo_v1.zip members data/PF_DR4_LIST.csv, results/GATE_ADDON.json and results/LIST_ADDON_ROBUST.csv, each checked against the zip's SHA256SUMS.txt",
+    "values": "doi:10.5281/zenodo.25296125 PF_DR4_zenodo_v2.zip members data/PF_DR4_LIST.csv, data/PF_DR4_PROTOCOL.csv, data/PF_DR4_VERIFIED.csv, results/GATE_ADDON.json and results/LIST_ADDON_ROBUST.csv, each checked against the zip's SHA256SUMS.txt",
+    "version_2": "the zip's README.md and the version-2 description (phrases in gen_tables.py PF v2; checked against the Zenodo API in this run)",
     "text": "the record's published description (phrases in gen_tables.py PF; checked against the Zenodo API in this run) and the zip's README.md"
    }
   }
