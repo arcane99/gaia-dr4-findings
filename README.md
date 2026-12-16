@@ -20,8 +20,8 @@ predictions and population results, not confirmed discoveries**: read each recor
 | 11 | [343331100005596800](#gaia-dr4-343331100005596800) | dark companion (secondary list), 1.28 Msun, 51.278 d | submitted | [24905796](https://doi.org/10.5281/zenodo.24905796) |
 | 12 | [3495404982901948416](#gaia-dr4-3495404982901948416) | dark companion (secondary list), 1.18 Msun, 35.898 d | submitted | [24905796](https://doi.org/10.5281/zenodo.24905796) |
 | 13 | [6012744383779376640](#gaia-dr4-6012744383779376640) | dark companion (secondary list), 1.35 Msun, 345.02 d | submitted | [24905796](https://doi.org/10.5281/zenodo.24905796) |
-| 14 | [2035388334469594624](#v2874-cyg-gaia-dr4-2035388334469594624) | W UMa eclipsing binary in a triple, 7.6-yr outer orbit | submitted | [24907339](https://doi.org/10.5281/zenodo.24907339) |
-| 15 | [15 systems (tier A 9, tier B 6)](#eclipse-timing-confirmation-of-gaia-dr4-astrometric-orbits-9-eclipsing-binaries-in-hierarchical-triples-and-6-further-candidates) | eclipse-timing confirmation of Gaia DR4 outer orbits (1.2-5.2 yr) of eclipsing binaries in hierarchical triples | submitted | [24946743](https://doi.org/10.5281/zenodo.24946743) |
+| 14 | [2035388334469594624](#v2874-cyg-gaia-dr4-2035388334469594624) | W UMa eclipsing binary in a triple, 7.6-yr outer orbit | submitted | [25307550](https://doi.org/10.5281/zenodo.25307550) |
+| 15 | [15 systems (tier A 7, tier B 4, not kept 4)](#eclipse-timing-confirmation-of-gaia-dr4-astrometric-orbits-7-eclipsing-binaries-in-hierarchical-triples-and-4-further-candidates) | eclipse-timing confirmation of Gaia DR4 outer orbits (1.2-5.2 yr) of eclipsing binaries in hierarchical triples | submitted | [25307447](https://doi.org/10.5281/zenodo.25307447) |
 | 16 | [23 systems (24 pairs)](#23-candidate-wide-co-moving-systems-with-a-cool-white-dwarf-or-an-l0-dwarf-in-gaia-dr4-a-dated-list) | candidate wide co-moving companions: cool white-dwarf candidates (photometric) and one L0 dwarf | submitted | [24956918](https://doi.org/10.5281/zenodo.24956918) |
 | 17 | [20 systems (tier A 7, tier B 4, not kept 9)](#eclipse-timing-confirmation-of-gaia-dr4-astrometric-orbits-ii-7-more-eclipsing-binaries-in-hierarchical-triples-and-4-further-candidates) | eclipse-timing confirmation of Gaia DR4 outer orbits (0.4-5.6 yr) of eclipsing binaries in hierarchical triples, II | submitted | [25244484](https://doi.org/10.5281/zenodo.25244484) |
 | 18 | [26 TOIs (tier 1: 2, tier 2: 2, tier 3: 22)](#gaia-dr4-epoch-radial-velocities-at-tess-ephemerides-26-toi-planet-candidates-with-stellar-or-substellar-mass-rv-companions-including-two-at-or-below-the-hydrogen-burning-limit) | TOI planet candidates with stellar or substellar-mass RV companions (Gaia DR4 epoch RVs at TESS ephemerides), including two at or below the hydrogen-burning limit | submitted | [24969301](https://doi.org/10.5281/zenodo.24969301) |
@@ -174,7 +174,9 @@ V2874 Cyg they come from TESS, ASAS-SN and Gaia DR4 epoch photometry (2015 to 20
 with its Gaia DR4 epoch astrometry. The light-travel-time effect is the common delay of both eclipses as the eclipsing
 pair moves on that outer orbit. Positions are ICRS at epoch J2017.5, the Gaia DR4 reference epoch: propagate them with
 the Gaia DR4 proper motion before pointing (V2874 Cyg: an approximate J2000 position, the query centre in its record's
-code). G is the Gaia DR4 mean G magnitude (V2874 Cyg: G as its note prints it).
+code). G is the Gaia DR4 mean G magnitude (V2874 Cyg: G as its note prints it). The V2874 Cyg record was corrected on
+16 December 2026 in version 2 ([10.5281/zenodo.25307550](https://doi.org/10.5281/zenodo.25307550)): its eclipse times
+were re-checked on photometry without Gaia-based calibration, and its row's `erratum` gives the re-check.
 
 <!-- BEGIN eb-sections -->
 ### TIC 398268505: Gaia DR4 3518575511126138240
@@ -205,8 +207,9 @@ code). G is the Gaia DR4 mean G magnitude (V2874 Cyg: G as its note prints it).
 - **New:** the identification as a triple, its light-travel-time orbit, and the agreement of that orbit with the Gaia DR4 epoch astrometry and the eclipse-locked photocentre shift
 - **Earlier mentions:** the eclipsing binary itself (HATNet, ASAS-SN, GCVS); a companion implied by the Gaia DR3 astrometric acceleration solution (Gaia DR4 lists no astrometric solution for it); a fitted third-light ratio l3 = 0.38 ± 0.12 in a 2025 neural-network light-curve catalogue (ApJS 277, 51), which does not interpret it as a companion; a fitted companion (P = 47 d, about 2 solar masses; not the 7.6-yr orbit) in the Gaia DR3 search for dormant compact objects of Mueller-Horn et al. 2026 (A&A 709, A62), disclosed in the record's description on 13 December 2026
 - **Caveat:** picked after the fact from a search whose registered outcome was inconclusive; the timing covers 1.4 outer cycles and the second O-C minimum has not yet been observed; the quoted errors are widened over analysis choices; m3 assumes the inner-binary mass; no spectrum or high-resolution image exists
+- **2026-12-16 independence re-check:** the timing used Gaia-calibrated photometry (TESS QLP; ASAS-SN zero points from Refcat2, built in part on Gaia DR2) and 5 Gaia DR4 G times. The orbit is unchanged with own-FFI TESS times and without the G times, and the Gaia-free TESS times give A = 690 +- 29 s at the published shape. On fully Gaia-free photometry the period, eccentricity and periastron are not recovered (a power check finds this inconclusive). A pre-registered test on new Gaia-free WISE / NEOWISE photometry (23 visits, 2010-2024) confirms the predicted signal at the published shape (A = 752 +- 69 s; 687 +- 44 s without two discrepant 2010 visits); it does not fix the period, so the match to the DR4 astrometric orbit is not an independent confirmation.
 - **Status:** submitted
-- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24907339) · RNAAS: -
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.25307550) (version 2; version 1: [10.5281/zenodo.24907339](https://doi.org/10.5281/zenodo.24907339)) · RNAAS: -
 
 <img src="figures/fig_v2874.png" width="600" alt="Figure for V2874 Cyg (Gaia DR4 2035388334469594624)">
 
@@ -322,7 +325,8 @@ J2017.5, the Gaia DR4 reference epoch; G is the Gaia DR4 mean G magnitude. The r
 
 ## Eclipse-timing confirmations of Gaia DR4 outer orbits (one record, 16 systems)
 
-One Zenodo record, [10.5281/zenodo.24946743](https://doi.org/10.5281/zenodo.24946743), tests eclipsing binaries
+One Zenodo record, [10.5281/zenodo.24946743](https://doi.org/10.5281/zenodo.24946743) (corrected on 16 December 2026
+in version 2, [10.5281/zenodo.25307447](https://doi.org/10.5281/zenodo.25307447)), tests eclipsing binaries
 for which Gaia DR4 publishes an orbit of a few years. Such an orbit cannot belong to the eclipsing pair, so it is the
 outer orbit of a hierarchical triple, and the eclipse times must show a light-travel-time delay with the DR4 period,
 eccentricity and phase. The outer orbits were detected by the Gaia Data Processing and Analysis Consortium (DPAC):
@@ -331,42 +335,48 @@ no statement about completeness. The record's tier-A systems and tier-B candidat
 one previously reported system it confirms is listed with them, not as a finding of this project. Systems are
 identified by their Gaia DR4 source_id; the record gives the other names of each star. In `findings.csv` the entry is
 one row whose `gaia_dr4_source_id` and `aliases` list the tier-A and then the tier-B systems, separated by `; `;
-`values.json` holds every per-system value with its source.
+`values.json` holds every per-system value with its source. Version 2 re-checks the systems on Gaia-free photometry:
+`tier_a_source_ids` and `tier_b_source_ids` list the 7 and 4 systems that keep their timing confirmation; the 4 that
+do not stay in `gaia_dr4_source_id`, `aliases` and the table below as candidates, and the row's `erratum` gives the
+re-check.
 
 <!-- BEGIN etv-sections -->
-### Eclipse-timing confirmation of Gaia DR4 astrometric orbits: 9 eclipsing binaries in hierarchical triples and 6 further candidates
+### Eclipse-timing confirmation of Gaia DR4 astrometric orbits: 7 eclipsing binaries in hierarchical triples and 4 further candidates
 
 - **Systems:** 16 eclipsing binaries whose TESS and ASAS-SN eclipse times follow their Gaia DR4 outer orbit (P_out = 1.2-5.2 yr, LTT semi-amplitudes 97-1166 s); a joint fit with the Gaia DR4 epoch astrometry describes both data sets with one orbit. They come from the 60 highest-ranked of 163 such Gaia DR4 systems for which a literature screen had found no third-body report, tested with a verdict rule fixed before any of them was timed and a stricter rule (v2) registered before its own tests were run
-- **Tier A:** 9, third body at this period not reported before: the timing amplitude is also consistent with the amplitude predicted from the DR4 photocentre orbit (within 3 sigma; within 2 sigma for seven). By the photocentre test: full V2874 pattern (photocentre LUMINOUS): V489 Cep, TIC 420802071 and CRTS J070350.3-531149; luminous tertiary dominant (branch L): TYC 9380-1073-1, HD 8560 and TIC 684956744; photocentre undetermined: CD-81 10, TIC 464199693 and CRTS J100529.4-144406
-- **Tier B:** 6, third body at this period not reported before: that ratio is poorly constrained; these are candidates that need more timing: TYC 9184-344-1; UCAC4 093-011801; TYC 4275-344-1; TIC 372747875; ASASSN-V J062601.93-554111.4; TIC 355702950
+- **Tier A (version 1):** 9, third body at this period not reported before: the timing amplitude is also consistent with the amplitude predicted from the DR4 photocentre orbit (within 3 sigma; within 2 sigma for seven). By the photocentre test: full V2874 pattern (photocentre LUMINOUS): V489 Cep, TIC 420802071 and CRTS J070350.3-531149; luminous tertiary dominant (branch L): TYC 9380-1073-1, HD 8560 and TIC 684956744; photocentre undetermined: CD-81 10, TIC 464199693 and CRTS J100529.4-144406
+- **Tier B (version 1):** 6, third body at this period not reported before: that ratio is poorly constrained; these are candidates that need more timing: TYC 9184-344-1; UCAC4 093-011801; TYC 4275-344-1; TIC 372747875; ASASSN-V J062601.93-554111.4; TIC 355702950
 - **Previously reported, confirmed here:** ATO J139.5673-18.8004, not an entry of this list: it had a Gaia DR3 orbit consistent with the DR4 period (P = 1330 ± 286 d) and a reported eclipse-timing variation (Lohr et al. 2015, A&A 578, A136)
 - **New:** for each system, the identification of the eclipsing pair as the inner binary of the DR4 outer orbit, the LTT orbit in its eclipse times, a12 sin i and the LTT mass function, and the joint fit with the Gaia epoch astrometry
 - **Not new:** the outer orbits, which were detected by the Gaia Data Processing and Analysis Consortium (Gaia DR4); the eclipsing binaries themselves; for ATO J139.5673-18.8004, the Gaia DR3 orbit and the timing variation; for TYC 9184-344-1, a radial-velocity companion candidate at a different period (Mueller-Horn et al. 2026, A&A 709, A62: fitted period 76.5 d; the DR4 orbit is 439 d); Gaia DR3 acceleration solutions (four) and a radial-velocity trend (one), which implied unseen companions without a period; the methods: eclipse timing, and the joint timing and epoch-astrometry fit used for V2874 Cyg (doi:10.5281/zenodo.24907339)
 - **Controls:** in an end-to-end decoy run every system was given another system's DR4 orbit (five independent assignments): 0.020 false leads per real lead for rule v2 at the real selection threshold and 0.058 for rule v1 (pre-stated limit 0.10); on 12 published triples rule v1 recovers 5 and rule v2 4, so the rules are conservative
 - **Caveat:** these are timing confirmations of Gaia DR4 orbits, not independent discoveries of the third bodies: Gaia DPAC detected the outer orbits; the set makes no statement about completeness; the tiers were defined after the joint fits were seen (the limit of 0.3 on the ratio error and the three tier-A groups describe the result and are not part of the registered rule); the selection used TESS eclipse times, so the TESS part of the test is not independent, and the ASAS-SN times alone do not support the DR4 phase for six systems (CD-81 10, HD 8560 and CRTS J070350.3-531149 in tier A; TYC 9184-344-1, TYC 4275-344-1 and ASASSN-V J062601.93-554111.4 in tier B), for which the confirmation rests on TESS and the astrometry; dynamical eclipse-timing terms are not modelled, and masses are indicative
+- **2026-12-16 independence re-check:** the timing used Gaia-calibrated photometry (TESS PDCSAP / QLP; ASAS-SN zero points from Refcat2, built in part on Gaia DR2). Re-measured without Gaia calibration (TESS SAP / own FFI; ASAS-SN raw counts with a comparison-star ensemble), 12 of 16 keep their grade, including the lead V489 Cep (CRTS J100529.4-144406 with a 2.97-sigma amplitude shift). TYC 9184-344-1, TIC 355702950 and TIC 684956744 drop to MARGINAL, and the amplitude of TIC 464199693 moves by 3.04 sigma; a power check finds the first two inconclusive; the last two miss narrowly on data that would usually have confirmed them (82-98 % and 96-100 % of simulations). 7 of 9 tier-A systems keep their confirmation.
+- **Kept (version 2):** 7 of the 9 tier-A systems keep their confirmation on Gaia-free photometry: V489 Cep, TIC 420802071, CRTS J070350.3-531149, TYC 9380-1073-1, HD 8560, CD-81 10 and CRTS J100529.4-144406; 4 of the 6 tier-B systems keep it: UCAC4 093-011801, TYC 4275-344-1, TIC 372747875 and ASASSN-V J062601.93-554111.4. The joint fits with the Gaia DR4 astrometry and the tiers were not re-run
+- **Not kept (version 2):** 4 systems are candidates that need more timing: for them the eclipse-timing confirmation is not established on Gaia-free photometry. Tier A: TIC 684956744 and TIC 464199693; tier B: TYC 9184-344-1 and TIC 355702950
 - **Status:** submitted
-- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24946743) · RNAAS: -
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.25307447) (version 2; version 1: [10.5281/zenodo.24946743](https://doi.org/10.5281/zenodo.24946743)) · RNAAS: -
 
-| Group | Name | Gaia DR4 source_id | P_in (d) | P_out (d) | A (s) | A/A_pred | Photocentre | Prior |
-|---|---|---|---|---|---|---|---|---|
-| A: full V2874 pattern | V489 Cep | 2220906874138763648 | 2.55372 | 925 ± 6 | -612 ± 6 | 1.00 ± 0.08 | lum. | new |
-| A: full V2874 pattern | TIC 420802071 | 557846299619721472 | 1.27447 | 1332 ± 19 | -454 ± 6 | 1.01 ± 0.07 | lum. | new |
-| A: full V2874 pattern | CRTS J070350.3-531149 | 5503518698790923776 | 0.98557 | 1888 ± 174 | -502 ± 6 | 0.93 ± 0.04 | lum. | new |
-| A: luminous tertiary dominant | TYC 9380-1073-1 | 5261020137974377216 | 0.42812 | 973 ± 10 | 585 ± 8 | 1.12 ± 0.18 | lum. (3rd) | new |
-| A: luminous tertiary dominant | HD 8560 | 531656619844910720 | 1.06133 | 1344 ± 14 | -1166 ± 36 | 0.90 ± 0.21 | lum. (3rd) | new |
-| A: luminous tertiary dominant | TIC 684956744 | 4677221245066635392 | 0.26934 | 1633 ± 19 | -787 ± 6 | 0.90 ± 0.16 | lum. (3rd) | new |
-| A: photocentre undetermined | CD-81 10 | 4631159812464321792 | 0.88709 | 522 ± 0 | 387 ± 31 | 0.86 ± 0.17 | undet. | new |
-| A: photocentre undetermined | TIC 464199693 | 5354816481345421696 | 2.65089 | 877 ± 5 | 315 ± 14 | 0.49 ± 0.24 | undet. | new |
-| A: photocentre undetermined | CRTS J100529.4-144406 | 5686513854973860352 | 2.37555 | 1253 ± 8 | -446 ± 3 | 0.97 ± 0.25 | undet. | new |
-| B | TYC 9184-344-1 | 5264424535211742336 | 0.40847 | 439 ± 1 | 97 ± 10 | 1.20 ± 0.45 | undet. | EM |
-| B | UCAC4 093-011801 | 5265790124356443392 | 0.32739 | 584 ± 2 | -477 ± 6 | 1.04 ± 0.41 | undet. | new |
-| B | TYC 4275-344-1 | 2218936789821120256 | 1.69168 | 843 ± 2 | 681 ± 14 | 2.2 ± 77 | lum. (3rd) | new |
-| B | TIC 372747875 | 2278182393332433920 | 1.34151 | 863 ± 12 | -391 ± 8 | 0.61 ± 0.62 | undet. | new |
-| B | ASASSN-V J062601.93-554111.4 | 5496323048021837696 | 1.71115 | 1098 ± 7 | 124 ± 3 | 0.67 ± 0.88 | dark | new |
-| B | TIC 355702950 | 5297486093949699072 | 1.53416 | 1533 ± 11 | -612 ± 16 | 1.03 ± 0.41 | lum. (3rd) | new |
-| previously reported | ATO J139.5673-18.8004 | 5680086174421517824 | 0.28346 | 1591 ± 11 | -850 ± 39 | 0.95 ± 0.36 | undet. | rep. |
+| Group | Name | Gaia DR4 source_id | P_in (d) | P_out (d) | A (s) | A/A_pred | Photocentre | Prior | Gaia-free re-check (v2) |
+|---|---|---|---|---|---|---|---|---|---|
+| A: full V2874 pattern | V489 Cep | 2220906874138763648 | 2.55372 | 925 ± 6 | -612 ± 6 | 1.00 ± 0.08 | lum. | new | kept (PASS) |
+| A: full V2874 pattern | TIC 420802071 | 557846299619721472 | 1.27447 | 1332 ± 19 | -454 ± 6 | 1.01 ± 0.07 | lum. | new | kept (PASS) |
+| A: full V2874 pattern | CRTS J070350.3-531149 | 5503518698790923776 | 0.98557 | 1888 ± 174 | -502 ± 6 | 0.93 ± 0.04 | lum. | new | kept (PASS) |
+| A: luminous tertiary dominant | TYC 9380-1073-1 | 5261020137974377216 | 0.42812 | 973 ± 10 | 585 ± 8 | 1.12 ± 0.18 | lum. (3rd) | new | kept (PASS) |
+| A: luminous tertiary dominant | HD 8560 | 531656619844910720 | 1.06133 | 1344 ± 14 | -1166 ± 36 | 0.90 ± 0.21 | lum. (3rd) | new | kept (PASS) |
+| A: luminous tertiary dominant | TIC 684956744 | 4677221245066635392 | 0.26934 | 1633 ± 19 | -787 ± 6 | 0.90 ± 0.16 | lum. (3rd) | new | not kept (MARGINAL) |
+| A: photocentre undetermined | CD-81 10 | 4631159812464321792 | 0.88709 | 522 ± 0 | 387 ± 31 | 0.86 ± 0.17 | undet. | new | kept (PASS) |
+| A: photocentre undetermined | TIC 464199693 | 5354816481345421696 | 2.65089 | 877 ± 5 | 315 ± 14 | 0.49 ± 0.24 | undet. | new | not kept (PASS; amplitude shift 3.04 sigma) |
+| A: photocentre undetermined | CRTS J100529.4-144406 | 5686513854973860352 | 2.37555 | 1253 ± 8 | -446 ± 3 | 0.97 ± 0.25 | undet. | new | kept (PASS; amplitude shift within the 3-sigma limit) |
+| B | TYC 9184-344-1 | 5264424535211742336 | 0.40847 | 439 ± 1 | 97 ± 10 | 1.20 ± 0.45 | undet. | EM | not kept (MARGINAL) |
+| B | UCAC4 093-011801 | 5265790124356443392 | 0.32739 | 584 ± 2 | -477 ± 6 | 1.04 ± 0.41 | undet. | new | kept (PASS) |
+| B | TYC 4275-344-1 | 2218936789821120256 | 1.69168 | 843 ± 2 | 681 ± 14 | 2.2 ± 77 | lum. (3rd) | new | kept (PASS) |
+| B | TIC 372747875 | 2278182393332433920 | 1.34151 | 863 ± 12 | -391 ± 8 | 0.61 ± 0.62 | undet. | new | kept (PASS) |
+| B | ASASSN-V J062601.93-554111.4 | 5496323048021837696 | 1.71115 | 1098 ± 7 | 124 ± 3 | 0.67 ± 0.88 | dark | new | kept (PASS) |
+| B | TIC 355702950 | 5297486093949699072 | 1.53416 | 1533 ± 11 | -612 ± 16 | 1.03 ± 0.41 | lum. (3rd) | new | not kept (MARGINAL) |
+| previously reported | ATO J139.5673-18.8004 | 5680086174421517824 | 0.28346 | 1591 ± 11 | -850 ± 39 | 0.95 ± 0.36 | undet. | rep. | kept (PASS) |
 
-Values as the note's Tables 1 and 2 print them. P_in: the eclipse period; P_out: the Gaia DR4 outer period; A: the light-travel-time semi-amplitude with the DR4 elements free within ±3 sigma (its sign follows the astrometric ω convention); A/A_pred: the timing amplitude over the amplitude predicted from the DR4 photocentre orbit. Photocentre in eclipse: lum. = shift detected, light of the pair dominates; lum. (3rd) = shift detected, the third star dominates the light; dark = no shift; undet. = not determined. Prior: new = no earlier third-body report found; EM = an earlier mention at another period or without a period; rep. = the outer orbit was reported before. The record's `ETVtriples_final_set.csv` gives every value at full precision, with the other names of each star.
+Values as the note's Tables 1 and 2 print them. P_in: the eclipse period; P_out: the Gaia DR4 outer period; A: the light-travel-time semi-amplitude with the DR4 elements free within ±3 sigma (its sign follows the astrometric ω convention); A/A_pred: the timing amplitude over the amplitude predicted from the DR4 photocentre orbit. Photocentre in eclipse: lum. = shift detected, light of the pair dominates; lum. (3rd) = shift detected, the third star dominates the light; dark = no shift; undet. = not determined. Prior: new = no earlier third-body report found; EM = an earlier mention at another period or without a period; rep. = the outer orbit was reported before. The record's `ETVtriples_final_set.csv` gives every value at full precision, with the other names of each star. Gaia-free re-check (version 2, the record's `regrade_ETV-T_I.csv`): the grade under the unchanged rule v2 on TESS and ASAS-SN photometry without Gaia-based calibration; kept / not kept = the published PASS is kept / not kept (a PASS whose amplitude moves by more than 3 sigma is not kept). Groups and tiers are those of version 1 (not re-run).
 
 <img src="figures/fig_etv_triples.png" width="800" alt="O-C diagrams of the 16 systems of the eclipse-timing record">
 

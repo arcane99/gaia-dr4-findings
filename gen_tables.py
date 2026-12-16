@@ -170,6 +170,19 @@ edit: same DOI, files, title and dates): ACC a correction of the sign of a small
 check. Each entry's erratum (ERRATA below) is the findings.csv note as approved, its phrases and numbers checked
 online against the published description; the record's files and the values read from them are unchanged.
 
+The V2874 Cyg record and the first eclipse-timing record were corrected on 16 December 2026 in new Zenodo versions:
+V2874 Cyg in version 2, record 25307550 (version 1 is 24907339), the eclipse-timing record in version 2, record
+25307447 (version 1 is 24946743). Each version 2 keeps the files of version 1 unchanged (the pinned md5s are the same)
+and adds an erratum text and a re-grade table (ERRATUM_V2874Cyg.txt and regrade_V2874Cyg.csv; ERRATUM_ETV-T_I.txt and
+regrade_ETV-T_I.csv). The entries keep their first publication dates (PUBLISHED_UTC), link version 2 and name version
+1 (FILE_RECORDS "version", "earlier_versions"); each erratum (ERRATA) is the findings.csv note as approved, its phrases
+checked online against the version-2 description, and each title is checked online. regrade_ETV-T_I.csv re-grades
+every system of the record on photometry without Gaia-based calibration (ETV "regrade"; a PASS whose amplitude moves
+by more than 3 sigma is not kept): the systems it marks "not kept" leave tier_a_source_ids, tier_b_source_ids and the
+counts of the title, but stay in the entry (gaia_dr4_source_id, aliases, the README table) as candidates. The tiers
+were not re-run. The V2874 Cyg entry's summary follows the version-2 title, and the results and the TESS amplitude its
+erratum quotes are checked against regrade_V2874Cyg.csv (TRIPLES "regrade").
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
@@ -222,19 +235,27 @@ FILE_RECORDS = {
         "GaiaDR4_dark_companion_candidates_columns.csv": "7835280324416853710bd1e2a8ae76fe",
         "README.md": "c4a237d08000f93290e4e5c8443fc9a9",
     }},
-    "v2874": {"record": "24907339", "files": {
+    # version 2 (live 16 December 2026) of record 24907339: the files of version 1 unchanged, plus the re-grade table;
+    # the entry keeps its first publication date (PUBLISHED_UTC) and links this version
+    "v2874": {"record": "25307550", "version": "2", "live_utc": "2026-12-16", "earlier_versions": ["24907339"],
+              "files": {
         "README.md": "88a6b1477b38385315f27e86b41438ea",
         "V2874Cyg_fit_results.csv": "f1b348a4e38115b6ed65393afb2aa150",
         "V2874Cyg_eclipse_timing.csv": "a704c38017b2f3d2ff263ec3085b6138",
         "V2874Cyg_code.zip": "367f8f01e176672c553a6bb680c9880a",
         "V2874Cyg_triple_note.pdf": "70b23cfad344861a4620bbc08328b59c",
+        "regrade_V2874Cyg.csv": "31e3d0b909fbd80ebb1f160806f52d49",
     }},
-    "etv": {"record": "24946743", "files": {
+    # version 2 (live 16 December 2026) of record 24946743: the files of version 1 unchanged, plus the re-grade table;
+    # the entry keeps its first publication date (PUBLISHED_UTC) and links this version
+    "etv": {"record": "25307447", "version": "2", "live_utc": "2026-12-16", "earlier_versions": ["24946743"],
+            "files": {
         "README.md": "ac0966f58f36bd8a57b6cc2726b08a92",
         "ETVtriples_final_set.csv": "787624a701dad84d5e18e90835b95a7c",
         "ETVtriples_prior_catalogues.csv": "ba6e48f193b0dbfd1a6f80d2ed3757a5",
         "ETVtriples_oc_figure.png": "35c556f6656732718ad269d39d9bf81f",
         "ETVtriples_note.pdf": "c95940c4fb53ea234be2bc902061d049",
+        "regrade_ETV-T_I.csv": "242d94200c9c57864868128017d92cd2",
     }},
     "e17": {"record": "24956918", "files": {
         "README.md": "624eb2ffcb113d5a800d95fc2869b3f2",
@@ -367,9 +388,9 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  "tic178": "2026-12-06",
                  # 24905796 went live 2026-12-06 20:38 UTC.
                  "dcn": "2026-12-06",
-                 # 24907339 went live 2026-12-06 21:33 UTC.
+                 # 24907339 went live 2026-12-06 21:33 UTC (its version 2, 25307550, on 2026-12-16: FILE_RECORDS).
                  "v2874": "2026-12-06",
-                 # 24946743 went live 2026-12-07 18:11 UTC.
+                 # 24946743 went live 2026-12-07 18:11 UTC (its version 2, 25307447, on 2026-12-16: FILE_RECORDS).
                  "etv": "2026-12-07",
                  # 24956918 went live 2026-12-07 22:38 UTC.
                  "e17": "2026-12-07",
@@ -429,6 +450,61 @@ ERRATA["etv2"] = {
         "so their failures are inconclusive.",
         "For these nine systems, the eclipse-timing confirmation stated in this record does not hold on "
         "Gaia-independent data.",
+    ]}
+# The first eclipse-timing record and the V2874 Cyg record, each corrected in version 2 (16 December 2026): the
+# findings.csv erratum as approved, and the phrases of the version-2 description it rests on.
+ERRATA["etv"] = {
+    "note": "2026-12-16 independence re-check: the timing used Gaia-calibrated photometry (TESS PDCSAP / QLP; ASAS-SN "
+            "zero points from Refcat2, built in part on Gaia DR2). Re-measured without Gaia calibration (TESS SAP / own "
+            "FFI; ASAS-SN raw counts with a comparison-star ensemble), 12 of 16 keep their grade, including the lead "
+            "V489 Cep (CRTS J100529.4-144406 with a 2.97-sigma amplitude shift). TYC 9184-344-1, TIC 355702950 and "
+            "TIC 684956744 drop to MARGINAL, and the amplitude of TIC 464199693 moves by 3.04 sigma; a power check finds "
+            "the first two inconclusive; the last two miss narrowly on data that would usually have confirmed them "
+            "(82-98 % and 96-100 % of simulations). 7 of 9 tier-A systems keep their confirmation.",
+    "desc_phrases": [
+        "Note added 16 December 2026 (independence of the timing evidence). The eclipse times in this record were "
+        "measured on photometry calibrated with Gaia.",
+        "whose zero points are set with the ATLAS Refcat2 catalogue, which is built in part on Gaia DR2 photometry. I "
+        "re-measured all 16 systems without Gaia-based calibration.",
+        "The TESS times come from simple-aperture (SAP) flux or my own photometry of the full-frame images (314 "
+        "sectors). The ASAS-SN times come from the raw counts, normalised image by image with 3-6 comparison stars "
+        "chosen from 2MASS.",
+        "The lead system V489 Cep and ten others keep their grade and amplitude:",
+        "CRTS J100529.4-144406 keeps its grade, with an amplitude 2.97 sigma larger",
+        "TYC 9184-344-1 and TIC 355702950 drop from PASS to MARGINAL",
+        "so these two failures are inconclusive.",
+        "TIC 684956744 drops to MARGINAL (scramble p 0.0110). The Gaia-free data would have confirmed it in 82-98 % of "
+        "simulations",
+        "TIC 464199693 keeps PASS, but its amplitude moves by 3.04 sigma",
+        "The Gaia-free data would have kept it in 96-100 % of simulations",
+        "TIC 684956744 and TIC 464199693 are tier-A systems, so 7 of the 9 tier-A systems keep their confirmation.",
+    ]}
+ERRATA["v2874"] = {
+    "note": "2026-12-16 independence re-check: the timing used Gaia-calibrated photometry (TESS QLP; ASAS-SN zero "
+            "points from Refcat2, built in part on Gaia DR2) and 5 Gaia DR4 G times. The orbit is unchanged with "
+            "own-FFI TESS times and without the G times, and the Gaia-free TESS times give A = 690 +- 29 s at the "
+            "published shape. On fully Gaia-free photometry the period, eccentricity and periastron are not recovered "
+            "(a power check finds this inconclusive). A pre-registered test on new Gaia-free WISE / NEOWISE photometry "
+            "(23 visits, 2010-2024) confirms the predicted signal at the published shape (A = 752 +- 69 s; 687 +- 44 s "
+            "without two discrepant 2010 visits); it does not fix the period, so the match to the DR4 astrometric orbit "
+            "is not an independent confirmation.",
+    "desc_phrases": [
+        "Note added 16 December 2026 (independence of the eclipse-timing orbit). The eclipse times behind the "
+        "light-travel-time orbit were measured on photometry calibrated with Gaia.",
+        "The sources are TESS QLP light curves, deblended with the TESS Input Catalog (built on Gaia DR2);",
+        "and ASAS-SN Sky Patrol V3 light curves, whose zero points are set with the ATLAS Refcat2 catalogue, built in "
+        "part on Gaia DR2 photometry. Five of the 42 times also come from Gaia DR4 epoch photometry.",
+        "With the TESS times re-measured on my own full-frame-image photometry, the orbit is unchanged:",
+        "Without the five Gaia DR4 times, it is also unchanged:",
+        "With the published orbit shape held fixed, the Gaia-free TESS times alone give A = 690 +- 29 s.",
+        "With every Gaia-dependent input removed, the published fitting code finds no acceptable orbit:",
+        "The failure is therefore inconclusive: the Gaia-free data neither confirm nor contradict the published orbit.",
+        "WISE and NEOWISE observed V2874 Cyg in 23 visits between 2010.3 and 2024.3;",
+        "the 46 WISE eclipse times give a light-travel-time amplitude of 752 +- 69 s (10.9 sigma)",
+        "Without them, the WISE visits of 2014-2024 give 687 +- 44 s.",
+        "They do not by themselves fix the period:",
+        "The match between the timing orbit and the Gaia DR4 astrometric orbit is therefore still not confirmed "
+        "independently of Gaia:",
     ]}
 # The Roman and TESS out-of-sample records, each with a note added to its published description on 16 December 2026
 # (metadata only: same DOI, files, title and dates): the findings.csv erratum as approved, and the phrases of the
@@ -796,8 +872,22 @@ TRIPLES = [
             "epoch astrometry (99 transits, 2014.9", "The mass function is {fm}",
             "the measured timing amplitude is {ratio}",
         ],
-        "summary": "known W UMa eclipsing binary (P = {Pin} d) in a hierarchical triple: a {P3}-yr light-travel-time "
-                   "orbit that matches its Gaia DR4 epoch astrometry",
+        # the title of version 2 (record 25307550, 16 December 2026), checked online; the summary follows it
+        "title": "V2874 Cyg is a hierarchical triple: a Gaia DR4 astrometric orbit and a light-travel-time signal seen "
+                 "in Gaia-free TESS and WISE eclipse times",
+        "summary": "known W UMa eclipsing binary (P = {Pin} d) in a hierarchical triple: a Gaia DR4 astrometric orbit "
+                   "and a light-travel-time signal seen in Gaia-free TESS and WISE eclipse times",
+        # Version 2's regrade_V2874Cyg.csv (one row per variant of the timing fit): the result of each variant the
+        # erratum (ERRATA) states, and the variant whose amplitude it quotes ("A = <A> +- <eA> s at the published
+        # shape", rounded half up to 1 s)
+        "regrade": {
+            "csv": "regrade_V2874Cyg.csv",
+            "results": {"TESS re-measured on own FFI photometry": "orbit unchanged",
+                        "as above, without the 5 Gaia DR4 G times": "orbit unchanged",
+                        "fully Gaia-free (as above, without the G times)":
+                            "no acceptable orbit (all solutions at e > 0.97)"},
+            "amplitude": ("TESS times alone, published orbit shape fixed", "A = {A} +- {eA} s at the published shape"),
+        },
         "what": "W UMa eclipsing binary in a triple, {P3}-yr outer orbit",
         "pair": "a known W UMa-type eclipsing binary, P = {Pin} d (HATNet, ASAS-SN, GCVS)",
         "timing": "{n_oc} eclipse times from TESS, ASAS-SN and Gaia DR4 epoch photometry (2015-2026) follow a "
@@ -889,8 +979,9 @@ DCN_REPORT = re.compile(r"^(?P<who>[A-Z][a-z]+ 2026[ab]?), Zenodo doi:(?P<doi>10
 # ETVtriples_oc_figure.png (Figure 1 of the note), copied unchanged (md5 pinned in FILE_RECORDS).
 ETV = {
     "key": "etv", "name": "ETV", "block": "etv-sections",
-    "title": "Eclipse-timing confirmation of Gaia DR4 astrometric orbits: {n_a} eclipsing binaries in hierarchical "
-             "triples and {n_b} further candidates",
+    # the title of version 2 counts the systems that keep their confirmation ("regrade" below)
+    "title": "Eclipse-timing confirmation of Gaia DR4 astrometric orbits: {n_a_kept} eclipsing binaries in "
+             "hierarchical triples and {n_b_kept} further candidates",
     "csv": "ETVtriples_final_set.csv",
     "groups_csv": "ETVtriples_prior_catalogues.csv",
     "pdf": "ETVtriples_note.pdf",
@@ -993,10 +1084,38 @@ ETV = {
         "Dynamical eclipse-timing terms are not modelled, and masses are indicative.",
     ],
     # the entry's text; {name} is filled by build_etv()
-    "object": "{n_a} eclipsing binaries in hierarchical triples (tier A) and {n_b} further candidates (tier B)",
+    "object": "{n_a_kept} eclipsing binaries in hierarchical triples (tier A) and {n_b_kept} further candidates "
+              "(tier B)",
     "summary": "eclipse times of {n_ab} eclipsing binaries follow their Gaia DR4 outer orbits (P_out = {p_lo}-{p_hi} "
                "yr), with a joint fit of the Gaia DR4 epoch astrometry: {n_a} in hierarchical triples (tier A) and "
                "{n_b} further candidates (tier B); timing confirmations of orbits detected by Gaia DPAC",
+    # Version 2 (16 December 2026): the record's regrade_ETV-T_I.csv re-grades all its systems, with the unchanged rule
+    # v2, on photometry without Gaia-based calibration; a PASS whose amplitude moves by more than 3 sigma is not kept
+    # ("shift_limit": the limit the description says was set before the re-measurement). A system that does not keep
+    # its confirmation ("not kept") leaves the tier lists and the counts but stays in the entry as a candidate.
+    # desc_phrases: checked against the version-2 description.
+    "regrade": {
+        "csv": "regrade_ETV-T_I.csv", "unaffected_route": None, "shift_limit": 3,
+        "desc_phrases": [
+            "I re-measured all {n_regraded} systems without Gaia-based calibration.",
+            "All {w_not_kept} misses are close to a threshold. For these {w_not_kept}, the eclipse-timing "
+            "confirmation is not established on Gaia-free photometry, and they are candidates that need more timing.",
+            "{not_kept_a} are tier-A systems, so {n_a_kept} of the {n_a} tier-A systems keep their confirmation. For "
+            "the other {w_kept} systems, the eclipse-timing confirmation holds on Gaia-free photometry. The joint fits "
+            "with the Gaia DR4 astrometry and the tiers were not re-run.",
+        ],
+        "summary": "; corrected in version 2 (doi:10.5281/zenodo.{record}, 16 December 2026): on Gaia-free photometry "
+                   "{n_a_kept} of the {n_a} tier-A and {n_b_kept} of the {n_b} tier-B systems keep the timing "
+                   "confirmation, and the other {n_not_kept} are candidates that need more timing",
+        "bullets": [
+            ("Kept (version 2)", "{n_a_kept} of the {n_a} tier-A systems keep their confirmation on Gaia-free "
+                                 "photometry: {kept_a}; {n_b_kept} of the {n_b} tier-B systems keep it: {kept_b}. The "
+                                 "joint fits with the Gaia DR4 astrometry and the tiers were not re-run"),
+            ("Not kept (version 2)", "{n_not_kept} systems are candidates that need more timing: for them the "
+                                     "eclipse-timing confirmation is not established on Gaia-free photometry. Tier A: "
+                                     "{not_kept_a}; tier B: {not_kept_b}"),
+        ],
+    },
     "what": "eclipse-timing confirmation of Gaia DR4 outer orbits ({p_lo}-{p_hi} yr) of eclipsing binaries in "
             "hierarchical triples",
     "systems": "{n_all} eclipsing binaries whose TESS and ASAS-SN eclipse times follow their Gaia DR4 outer orbit "
@@ -1040,14 +1159,14 @@ ETV = {
                "for a dark third body. No offset between bands is fitted in this plot, and the ASAS-SN segments of "
                "some systems sit off the TESS points.",
     # README: (bullet label, entry key, text template) in this order; the per-system table's columns
-    "bullets": [("Systems", "systems_text", "systems"), ("Tier A", "tier_a_text", "tier_a"),
-                ("Tier B", "tier_b_text", "tier_b"),
+    "bullets": [("Systems", "systems_text", "systems"), ("Tier A (version 1)", "tier_a_text", "tier_a"),
+                ("Tier B (version 1)", "tier_b_text", "tier_b"),
                 ("Previously reported, confirmed here", "previous_text", "previous"), ("New", "new", "new"),
                 ("Not new", "earlier_mentions", "not_new"), ("Controls", "controls", "controls"),
                 ("Caveat", "main_caveat", "caveat")],
     "readme_cols": [("Group", "group"), ("Name", "name"), ("Gaia DR4 source_id", "gaia_dr4_source_id"),
                     ("P_in (d)", "p_in_d"), ("P_out (d)", "p_out_d"), ("A (s)", "a_s"), ("A/A_pred", "a_over_a_pred"),
-                    ("Photocentre", "photocentre"), ("Prior", "prior")],
+                    ("Photocentre", "photocentre"), ("Prior", "prior"), ("Gaia-free re-check (v2)", "recheck")],
     "alt": "O-C diagrams of the %d systems of the eclipse-timing record",
     "legend": "Values as the note's Tables 1 and 2 print them. P_in: the eclipse period; P_out: the Gaia DR4 outer "
               "period; A: the light-travel-time semi-amplitude with the DR4 elements free within ±3 sigma (its sign "
@@ -1056,7 +1175,11 @@ ETV = {
               "lum. (3rd) = shift detected, the third star dominates the light; dark = no shift; undet. = not "
               "determined. Prior: new = no earlier third-body report found; EM = an earlier mention at another period "
               "or without a period; rep. = the outer orbit was reported before. The record's `ETVtriples_final_set.csv` "
-              "gives every value at full precision, with the other names of each star.",
+              "gives every value at full precision, with the other names of each star. Gaia-free re-check (version 2, "
+              "the record's `regrade_ETV-T_I.csv`): the grade under the unchanged rule v2 on TESS and ASAS-SN "
+              "photometry without Gaia-based calibration; kept / not kept = the published PASS is kept / not kept (a "
+              "PASS whose amplitude moves by more than 3 sigma is not kept). Groups and tiers are those of version 1 "
+              "(not re-run).",
 }
 ETV_KIND = "eclipse-timing confirmations of Gaia DR4 outer orbits"
 
@@ -3880,6 +4003,18 @@ def build(pkgs, write_figures=True, recs=None, render=False):
 
         def fill(t):
             return re.sub(r"\{(\w+)\}", lambda mm: vals[mm.group(1)], t)
+        if rec.title is not None and "title" in spec and rec.title != spec["title"]:
+            die("%s: the record's title is %r, not %r" % (rec.key, rec.title, spec["title"]))
+        rg = spec.get("regrade")
+        if rg:  # a later version's re-grade table: the results and the amplitude the erratum quotes
+            rows = {r["variant"]: r for r in csv.DictReader(io.StringIO(rec.text(rg["csv"])))}
+            for variant, want in rg["results"].items():
+                if variant not in rows or rows[variant]["result"] != want:
+                    die("%s: %s: %r is not %r in the re-grade table" % (rec.key, rg["csv"], variant, want))
+            variant, template = rg["amplitude"]
+            amp = template.format(A=rnd(rows[variant]["A_s"], 0), eA=rnd(rows[variant]["eA_s"], 0))
+            if amp not in ERRATA[spec["key"]]["note"]:
+                die("%s: the erratum does not quote %r (%s, %r)" % (rec.key, amp, rg["csv"], variant))
         checked = pdf_phrases(rec, spec["pdf"], spec["pdf_phrases"], vals, render)
         ra_s, dec_s, pos_src = code_position(rec)
         ra, dec = float(ra_s), float(dec_s)
@@ -3921,6 +4056,13 @@ def build(pkgs, write_figures=True, recs=None, render=False):
                                                                "checked with pdftotext only with "
                                                                "--render-pdf-figures")},
         })
+        e = entries[-1]
+        if rec.version:  # a record read in a later version
+            e.update({"zenodo_version": rec.version, "earlier_versions": rec.earlier_dois})
+        if spec["key"] in ERRATA:
+            e["erratum"] = erratum(rec)
+        if rg:
+            e["sources"]["regrade"] = "%s (column result, and the amplitude the erratum quotes)" % rec.src(rg["csv"])
     if recs and ETV["key"] in recs:  # went live after V2874 Cyg
         entries.append(build_etv(recs[ETV["key"]], ETV, render))
     if recs and E17["key"] in recs:  # went live after the eclipse-timing record
@@ -4291,7 +4433,8 @@ def build_etv(rec, spec, render):
         vals.update({"w_b3": WORDS.get(routes.count("B3"), "none"), "w_ffi": WORDS.get(routes.count("FFI"), "none"),
                      "w_2l": WORDS.get(sum(x.startswith("2L") for x in routes), "none")})
 
-    # a later version's re-grade (ETV2 "regrade"): which systems keep their published grade on Gaia-independent data
+    # a later version's re-grade (ETV, ETV2 "regrade"): which systems keep their published grade on Gaia-independent
+    # data
     rg = spec.get("regrade")
     kept_a, kept_b, not_kept = tier_a, tier_b, []
     if rg:
@@ -4301,16 +4444,27 @@ def build_etv(rec, spec, render):
             s = by_sid.get(r["gaia_dr4_source_id"])
             if s is None or s["name"] != r["system"] or s["tier"] != r["tier"] or s in regraded:
                 die("%s: %s: the re-grade table does not match the final set" % (key, r["system"]))
-            if r["gaia_free_result"] not in ("kept", "not kept") \
-                    or (r["gaia_free_result"] == "kept") != (r["gaia_free_grade"] == r["published_grade"]):
+            # "kept" or "not kept", with an optional note in brackets ("kept (amplitude shift within the 3-sigma
+            # limit)"); kept = the published grade is kept and, with a shift limit, the amplitude moves by no more than
+            # that limit
+            res = re.fullmatch(r"(kept|not kept)(?: \((.+)\))?", r["gaia_free_result"])
+            want = r["gaia_free_grade"] == r["published_grade"] and (
+                "shift_limit" not in rg or abs(float(r["amplitude_shift_sigma"])) <= rg["shift_limit"])
+            if res is None or (res.group(1) == "kept") != want:
                 die("%s: %s: unexpected re-grade %s / %s" % (key, r["system"], r["gaia_free_grade"],
                                                              r["gaia_free_result"]))
-            s.update({"gaia_free_grade": r["gaia_free_grade"], "gaia_free_result": r["gaia_free_result"]})
-            s["printed"]["recheck"] = "%s (%s)" % (r["gaia_free_result"], r["gaia_free_grade"])
+            s.update({"gaia_free_grade": r["gaia_free_grade"], "gaia_free_result": res.group(1)})
+            more = [res.group(2)] if res.group(2) else []
+            if "shift_limit" in rg:
+                s["amplitude_shift_sigma"] = r["amplitude_shift_sigma"]
+                if res.group(1) == "not kept" and r["gaia_free_grade"] == r["published_grade"]:
+                    more.append("amplitude shift %s sigma" % r["amplitude_shift_sigma"])
+            s["printed"]["recheck"] = "%s (%s)" % (res.group(1), "; ".join([r["gaia_free_grade"]] + more))
             s["source"] += " and %s (row %s)" % (rec.src(rg["csv"]), s["gaia_dr4_source_id"])
             regraded.append(s)
         unaffected = [s for s in systems if s not in regraded]
-        if any(s.get("route") != rg["unaffected_route"] for s in unaffected):
+        if unaffected and (rg["unaffected_route"] is None
+                           or any(s.get("route") != rg["unaffected_route"] for s in unaffected)):
             die("%s: a system missing from the re-grade table is not an %s system" % (key, rg["unaffected_route"]))
         for s in unaffected:
             s["gaia_free_result"] = "not affected"
@@ -4322,6 +4476,8 @@ def build_etv(rec, spec, render):
             "record": FILE_RECORDS[key]["record"],
             "n_a_kept": str(len(kept_a)), "n_b_kept": str(len(kept_b)), "n_not_kept": str(len(not_kept)),
             "w_not_kept": WORDS.get(len(not_kept), "none"), "n_unaffected": str(len(unaffected)),
+            "n_regraded": str(len(regraded)),
+            "w_kept": WORDS.get(sum(s["gaia_free_result"] == "kept" for s in regraded), "none"),
             "kept_remeasured": and_list([s["name"] for s in regraded if s["gaia_free_result"] == "kept"]),
             "kept_a": and_list([s["name"] for s in kept_a]), "kept_b": and_list([s["name"] for s in kept_b]),
             "not_kept_a": and_list([s["name"] for s in not_kept if s["tier"] == "A"]),
@@ -6214,6 +6370,7 @@ def render_blocks(entries):
                 "- **New:** %s" % e["new"],
                 "- **Earlier mentions:** %s" % e["earlier_mentions"],
                 "- **Caveat:** %s" % e["main_caveat"],
+                *([erratum_line(e)] if e.get("erratum") else []),
                 "- **Status:** %s" % status_cell(e),
                 "- **Papers:** %s" % papers(e),
                 "",
@@ -6647,7 +6804,8 @@ CSV_COLUMNS = [
     # separated by "; ", in the same order; the per-system values are in values.json and the README.
     # For record 24961410, read in its version 2 (25244484), tier_a_source_ids and tier_b_source_ids list only the
     # systems that keep their confirmation in the version-2 re-grade; gaia_dr4_source_id and aliases still list all
-    # 20 systems (tier A then tier B, as in version 1).
+    # 20 systems (tier A then tier B, as in version 1). The same holds for record 24946743, read in its version 2
+    # (25307447): gaia_dr4_source_id and aliases still list all 15 tier-A and tier-B systems.
     "tier_a_source_ids", "tier_b_source_ids", "previously_reported_source_ids",
     # wide co-moving pairs, one entry of several pairs (added with record 24956918; appended so earlier columns keep
     # their places). For this entry gaia_dr4_source_id lists the companions, primary_source_ids the primaries and

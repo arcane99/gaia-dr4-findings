@@ -112,27 +112,29 @@ references:
       name: Zenodo
     url: "https://doi.org/10.5281/zenodo.24905796"
   - type: report
-    title: "V2874 Cyg is a hierarchical triple: a 7.6 yr light-travel-time orbit that matches its Gaia DR4 astrometric orbit"
+    title: "V2874 Cyg is a hierarchical triple: a Gaia DR4 astrometric orbit and a light-travel-time signal seen in Gaia-free TESS and WISE eclipse times"
     authors:
       - family-names: Badul
         given-names: Adhir
-    doi: 10.5281/zenodo.24907339
-    date-released: 2026-12-06
+    doi: 10.5281/zenodo.25307550
+    version: "2"
+    date-released: 2026-12-16
     year: 2026
     publisher:
       name: Zenodo
-    url: "https://doi.org/10.5281/zenodo.24907339"
+    url: "https://doi.org/10.5281/zenodo.25307550"
   - type: report
-    title: "Eclipse-timing confirmation of Gaia DR4 astrometric orbits: 9 eclipsing binaries in hierarchical triples and 6 further candidates"
+    title: "Eclipse-timing confirmation of Gaia DR4 astrometric orbits: 7 eclipsing binaries in hierarchical triples and 4 further candidates"
     authors:
       - family-names: Badul
         given-names: Adhir
-    doi: 10.5281/zenodo.24946743
-    date-released: 2026-12-07
+    doi: 10.5281/zenodo.25307447
+    version: "2"
+    date-released: 2026-12-16
     year: 2026
     publisher:
       name: Zenodo
-    url: "https://doi.org/10.5281/zenodo.24946743"
+    url: "https://doi.org/10.5281/zenodo.25307447"
   - type: data
     title: "23 candidate wide co-moving systems with a cool white dwarf or an L0 dwarf in Gaia DR4: a dated list"
     authors:
