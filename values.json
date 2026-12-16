@@ -163,17 +163,22 @@
    "live_utc": "2026-12-08T22:07:19.813229+00:00"
   },
   "elswr": {
-   "doi": "10.5281/zenodo.25104359",
+   "doi": "10.5281/zenodo.25295652",
    "files_md5": {
     "README.md": "2794d09ec3d6d34b689ed56f5d9638b1",
     "ELSWR_candidates.csv": "b1b85142f98078751e32cd498bc691d6",
     "ELSWR_sidelists.csv": "eea6244a785e7cc2bbc8b2843e0f1cde",
     "ELSWR_note.pdf": "bae81c1eb37ad0a7931f5c7f0b693a9e",
-    "ELSWR_xp_wc_comparison.png": "be80056b5bdf6fc3fe1b9c0f705c764f"
+    "ELSWR_xp_wc_comparison.png": "be80056b5bdf6fc3fe1b9c0f705c764f",
+    "ELSWR_v2_README.md": "f900cc2869773633e13eddabcf5f5abf"
    },
    "checked_against_zenodo": true,
    "title": "Three primary and seven secondary unconfirmed Wolf-Rayet star candidates newly labelled by the Gaia DR4 emission-line classifier: a vetted, dated list",
-   "live_utc": "2026-12-11T20:07:42.598378+00:00"
+   "live_utc": "2026-12-16T14:41:48.125932+00:00",
+   "version": "2",
+   "earlier_versions": [
+    "10.5281/zenodo.25104359"
+   ]
   },
   "bafe": {
    "doi": "10.5281/zenodo.25115951",
@@ -5723,9 +5728,14 @@
    "object": "10 unconfirmed Wolf-Rayet star candidates (3 primary, 7 secondary) newly labelled by the Gaia DR4 emission-line classifier",
    "gaia_dr4_source_id": "5971899966375062912; 2175530888252945024; 4281546214691615872; 5876863919361869184; 5975143078986892544; 5932752610828714240; 4145588097246112256; 4258520585809170688; 5940100608308984832; 2172378279184063872",
    "tiers": "primary; primary; primary; secondary; secondary; secondary; secondary; secondary; secondary; secondary",
-   "summary": "10 unconfirmed Wolf-Rayet star candidates labelled wC or wN by the Gaia DR4 emission-line classifier (ESP-ELS) and not known Wolf-Rayet stars or known objects of another class: a primary list of 3 (two with Gaia XP spectra showing the pattern of early-type WC stars, in a post-hoc comparison; one with Wolf-Rayet-like infrared colours and an X-ray source) and a secondary list of 7 (Wolf-Rayet-like infrared colours, which look-alikes also pass); no candidate has a spectrum; the split is an editorial choice made after the vetting; a dated target list for follow-up spectroscopy",
+   "summary": "10 unconfirmed Wolf-Rayet star candidates labelled wC or wN by the Gaia DR4 emission-line classifier (ESP-ELS) and not known Wolf-Rayet stars or known objects of another class: a primary list of 3 (two with Gaia XP spectra showing the pattern of early-type WC stars, in a post-hoc comparison; one with Wolf-Rayet-like infrared colours and an X-ray source) and a secondary list of 7 (Wolf-Rayet-like infrared colours, which look-alikes also pass); no candidate has a spectrum; the split is an editorial choice made after the vetting; a dated target list for follow-up spectroscopy; version 2 (doi:10.5281/zenodo.25295652, 16 December 2026) adds a SPHEREx look at the two primary candidates with the WC-like Gaia XP pattern: both show near-infrared carbon emission consistent with WC Wolf-Rayet stars, in data independent of Gaia; under the plan fixed in advance the result is formally inconclusive, and the candidates remain unconfirmed",
    "what": "unconfirmed Wolf-Rayet star candidates newly labelled by the Gaia DR4 emission-line classifier (ESP-ELS); no spectra",
-   "zenodo_doi": "10.5281/zenodo.25104359",
+   "zenodo_version": "2",
+   "earlier_versions": [
+    "10.5281/zenodo.25104359"
+   ],
+   "version_2": "a SPHEREx look at the two primary candidates with the WC-like Gaia XP pattern, 5971899966375062912 and 2175530888252945024, with the public IRSA SPHEREx Spectrophotometry Tool (the method of Crowther & Smith 2026, MNRAS 553, stag1822), alongside three known WC stars and two field stars, under a plan fixed before any SPHEREx data was requested. Both show near-infrared carbon emission consistent with WC Wolf-Rayet stars, in data independent of Gaia. The clearer case is 2175530888252945024: C IV 2.08 um at roughly three times the continuum in all seven clean exposures (a field star in the same exposures is flat), emission at 0.97 and 3.3 um, and no Br gamma; beyond 2 um 5971899966375062912 is blended with an equally Ks-bright star 10\" away. Under the plan fixed in advance the result is formally inconclusive, mainly because two of the three known WC comparison stars lost all or all but one of their points in the C IV 2.08 um window to quality flags. This look does not classify them: no subtype is assigned, a [WC] central star of a planetary nebula is not excluded, and the candidates remain unconfirmed",
+   "zenodo_doi": "10.5281/zenodo.25295652",
    "published_utc": "2026-12-11",
    "status": "candidate",
    "rnaas_doi": "",
@@ -5745,7 +5755,7 @@
    "figure": "figures/fig_elswr.png",
    "figure_sha256": "a46b32a7ec138783d5d48c2b7bb6ea49fff968c056a529909e6e77b057efda14",
    "figure_bytes": 283262,
-   "figure_source": "doi:10.5281/zenodo.25104359 ELSWR_xp_wc_comparison.png (Figure 1 of the note, copied unchanged)",
+   "figure_source": "doi:10.5281/zenodo.25295652 ELSWR_xp_wc_comparison.png (Figure 1 of the note, copied unchanged)",
    "caption": "Gaia DR3 XP spectra (GaiaXPy 2.2.0), each divided by its median over 600–1000 nm and offset. Left to right: the three wC candidates with an XP spectrum (5975143078986892544 is on the secondary list); known early-type and late-type WC stars from the GWRC; the three sources removed by the variability rule that have an XP spectrum (they have no other spectra). Dotted lines mark 465, 580, 706, 772, 828 and 971 nm. This is a post-hoc comparison, not a test.",
    "candidates": [
     {
@@ -5773,7 +5783,7 @@
       "xray": "–",
       "prio": "1"
      },
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 5971899966375062912)",
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_candidates.csv (row 5971899966375062912)",
      "description_line": "5971899966375062912 | 17 14 29.74 -40 36 29.8 | G 15.88 | wC 0.62 f4"
     },
     {
@@ -5801,7 +5811,7 @@
       "xray": "–",
       "prio": "1"
      },
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 2175530888252945024)",
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_candidates.csv (row 2175530888252945024)",
      "description_line": "2175530888252945024 | 21 11 22.24 +52 21 46.5 | G 16.59 | wC 0.80 f1"
     },
     {
@@ -5829,7 +5839,7 @@
       "xray": "LSXPS",
       "prio": "2"
      },
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 4281546214691615872)",
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_candidates.csv (row 4281546214691615872)",
      "description_line": "4281546214691615872 | 18 59 25.11 +04 39 35.9 | G 14.20 | wC 0.65 f3"
     },
     {
@@ -5857,7 +5867,7 @@
       "xray": "–",
       "prio": "–"
      },
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 5876863919361869184)",
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_candidates.csv (row 5876863919361869184)",
      "description_line": "5876863919361869184 | 15 18 33.93 -59 01 13.7 | G 14.85 | wN 0.90 f0"
     },
     {
@@ -5885,7 +5895,7 @@
       "xray": "–",
       "prio": "–"
      },
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 5975143078986892544)",
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_candidates.csv (row 5975143078986892544)",
      "description_line": "5975143078986892544 | 17 32 01.09 -34 28 01.7 | G 15.31 | wC 0.83 f1"
     },
     {
@@ -5913,7 +5923,7 @@
       "xray": "–",
       "prio": "–"
      },
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 5932752610828714240)",
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_candidates.csv (row 5932752610828714240)",
      "description_line": "5932752610828714240 | 16 01 06.27 -54 04 18.2 | G 16.05 | wN 0.82 f1"
     },
     {
@@ -5941,7 +5951,7 @@
       "xray": "–",
       "prio": "–"
      },
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 4145588097246112256)",
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_candidates.csv (row 4145588097246112256)",
      "description_line": "4145588097246112256 | 18 10 36.32 -16 34 58.2 | G 16.48 | wN 0.77 f2"
     },
     {
@@ -5969,7 +5979,7 @@
       "xray": "–",
       "prio": "–"
      },
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 4258520585809170688)",
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_candidates.csv (row 4258520585809170688)",
      "description_line": "4258520585809170688 | 18 41 11.12 -03 31 45.0 | G 16.83 | wC 0.79 f2"
     },
     {
@@ -5997,7 +6007,7 @@
       "xray": "–",
       "prio": "–"
      },
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 5940100608308984832)",
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_candidates.csv (row 5940100608308984832)",
      "description_line": "5940100608308984832 | 16 47 48.66 -46 02 39.3 | G 17.32 | wC 0.69 f2"
     },
     {
@@ -6025,7 +6035,7 @@
       "xray": "–",
       "prio": "–"
      },
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (row 2172378279184063872)",
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_candidates.csv (row 2172378279184063872)",
      "description_line": "2172378279184063872 | 21 18 48.50 +52 05 47.1 | G 15.48 | wN 0.71 f2"
     }
    ],
@@ -6033,118 +6043,119 @@
     {
      "gaia_dr4_source_id": "4153328414268611712",
      "list": "not_advanced",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4153328414268611712)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 4153328414268611712)"
     },
     {
      "gaia_dr4_source_id": "3054748008424462720",
      "list": "not_advanced",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 3054748008424462720)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 3054748008424462720)"
     },
     {
      "gaia_dr4_source_id": "4143810324415035904",
      "list": "not_advanced",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4143810324415035904)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 4143810324415035904)"
     },
     {
      "gaia_dr4_source_id": "4260337872354548992",
      "list": "known_listed",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4260337872354548992)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 4260337872354548992)"
     },
     {
      "gaia_dr4_source_id": "4258631803957117056",
      "list": "known_listed",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4258631803957117056)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 4258631803957117056)"
     },
     {
      "gaia_dr4_source_id": "2175367129741203200",
      "list": "known_listed",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 2175367129741203200)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 2175367129741203200)"
     },
     {
      "gaia_dr4_source_id": "5940106007100712192",
      "list": "unchecked",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 5940106007100712192)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 5940106007100712192)"
     },
     {
      "gaia_dr4_source_id": "4255939344814433792",
      "list": "unchecked",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4255939344814433792)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 4255939344814433792)"
     },
     {
      "gaia_dr4_source_id": "5934916346589282560",
      "list": "removed_by_rule",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 5934916346589282560)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 5934916346589282560)"
     },
     {
      "gaia_dr4_source_id": "5973057889537922560",
      "list": "removed_by_rule",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 5973057889537922560)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 5973057889537922560)"
     },
     {
      "gaia_dr4_source_id": "4306732315241160320",
      "list": "removed_by_rule",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4306732315241160320)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 4306732315241160320)"
     },
     {
      "gaia_dr4_source_id": "4056949111940868992",
      "list": "removed_by_rule",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4056949111940868992)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 4056949111940868992)"
     },
     {
      "gaia_dr4_source_id": "4095106941425872640",
      "list": "not_vetted",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4095106941425872640)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 4095106941425872640)"
     },
     {
      "gaia_dr4_source_id": "5974142970080465664",
      "list": "not_vetted",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 5974142970080465664)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 5974142970080465664)"
     },
     {
      "gaia_dr4_source_id": "5258894193588369536",
      "list": "not_vetted",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 5258894193588369536)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 5258894193588369536)"
     },
     {
      "gaia_dr4_source_id": "4057351017791650560",
      "list": "not_vetted",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4057351017791650560)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 4057351017791650560)"
     },
     {
      "gaia_dr4_source_id": "5834809691208997248",
      "list": "not_vetted",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 5834809691208997248)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 5834809691208997248)"
     },
     {
      "gaia_dr4_source_id": "6057491582153102976",
      "list": "not_vetted",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 6057491582153102976)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 6057491582153102976)"
     },
     {
      "gaia_dr4_source_id": "4147629443647233664",
      "list": "not_vetted",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 4147629443647233664)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 4147629443647233664)"
     },
     {
      "gaia_dr4_source_id": "5931731198948545408",
      "list": "not_vetted",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 5931731198948545408)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 5931731198948545408)"
     },
     {
      "gaia_dr4_source_id": "5932759478409726592",
      "list": "not_vetted",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 5932759478409726592)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 5932759478409726592)"
     },
     {
      "gaia_dr4_source_id": "5834033028058255104",
      "list": "not_vetted",
-     "source": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (row 5834033028058255104)"
+     "source": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (row 5834033028058255104)"
     }
    ],
    "sources": {
-    "per_candidate_values": "doi:10.5281/zenodo.25104359 ELSWR_candidates.csv (printed as the note's Table 1 prints them; checked against the note's text with pdftotext in this run)",
-    "side_lists": "doi:10.5281/zenodo.25104359 ELSWR_sidelists.csv (column list; counts and ids)",
-    "text": "the record's published description (phrases in gen_tables.py ELSWR; checked against the Zenodo API in this run) and doi:10.5281/zenodo.25104359 README.md"
+    "per_candidate_values": "doi:10.5281/zenodo.25295652 ELSWR_candidates.csv (printed as the note's Table 1 prints them; checked against the note's text with pdftotext in this run)",
+    "side_lists": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (column list; counts and ids)",
+    "text": "the record's published description (phrases in gen_tables.py ELSWR; checked against the Zenodo API in this run) and doi:10.5281/zenodo.25295652 README.md",
+    "version_2": "doi:10.5281/zenodo.25295652 ELSWR_v2_README.md and the version-2 description (phrases in gen_tables.py ELSWR v2; checked against the Zenodo API in this run)"
    }
   },
   {

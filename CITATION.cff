@@ -205,12 +205,13 @@ references:
     authors:
       - family-names: Badul
         given-names: Adhir
-    doi: 10.5281/zenodo.25104359
-    date-released: 2026-12-11
+    doi: 10.5281/zenodo.25295652
+    version: "2"
+    date-released: 2026-12-16
     year: 2026
     publisher:
       name: Zenodo
-    url: "https://doi.org/10.5281/zenodo.25104359"
+    url: "https://doi.org/10.5281/zenodo.25295652"
   - type: data
     title: "Companion masses of GALAH DR4 [Ba/Fe] >= +1 dwarfs and subgiants with Gaia DR4 astrometric orbits: a matched-control comparison"
     authors:

@@ -104,7 +104,11 @@ as the note's Table 1 prints it), ELSWR_sidelists.csv (the side-list counts and 
 in list order, the Figure 1 caption and the quoted sentences, with pdftotext, with --render-pdf-figures) and
 ELSWR_xp_wc_comparison.png (Figure 1 of the note, copied unchanged). Online, every quoted description phrase, each
 candidate's position, G, label, P_WR and flag as the description prints them, and the side-list ids are checked
-against the record's published description.
+against the record's published description. Its version 2 (record 25295652, live 16 December 2026; version 1 is
+25104359) keeps every file of version 1 unchanged (the pinned md5s are the same) and adds a SPHEREx look at the two
+primary candidates with the WC-like Gaia XP pattern. The entry keeps its first publication date (PUBLISHED_UTC), links
+version 2 and names version 1 (FILE_RECORDS "version", "earlier_versions"); its version-2 line (ELSWR "v2") quotes
+the version-2 note, checked against ELSWR_v2_README.md (md5 pinned) and, online, the version-2 description.
 
 The [Ba/Fe] companion-mass record (record 25115951, BAFE below) is a population result: 99 GALAH DR4 dwarfs and
 subgiants with catalogue [Ba/Fe] >= +1.0 against 223 matched controls. It is ONE entry of this list, and its systems
@@ -268,12 +272,16 @@ FILE_RECORDS = {
         "RVEPHadd2_numbers.csv": "4c0c0f909fccf9e69d50418ef8680fde",
         "RVEPHadd2_note.pdf": "2fb32a60a5e16c607da2390ab5338b3f",
     }},
-    "elswr": {"record": "25104359", "files": {
+    # version 2 (live 16 December 2026) of record 25104359: the files of version 1 unchanged, plus the SPHEREx look;
+    # the entry keeps its first publication date (PUBLISHED_UTC) and links this version
+    "elswr": {"record": "25295652", "version": "2", "live_utc": "2026-12-16", "earlier_versions": ["25104359"],
+              "files": {
         "README.md": "2794d09ec3d6d34b689ed56f5d9638b1",
         "ELSWR_candidates.csv": "b1b85142f98078751e32cd498bc691d6",
         "ELSWR_sidelists.csv": "eea6244a785e7cc2bbc8b2843e0f1cde",
         "ELSWR_note.pdf": "bae81c1eb37ad0a7931f5c7f0b693a9e",
         "ELSWR_xp_wc_comparison.png": "be80056b5bdf6fc3fe1b9c0f705c764f",
+        "ELSWR_v2_README.md": "f900cc2869773633e13eddabcf5f5abf",
     }},
     "bafe": {"record": "25115951", "files": {
         "README.md": "e48f9d0e2b3e556c0e506b62158b77d4",
@@ -368,7 +376,7 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  "rvephadd": "2026-12-08",
                  # 24988002 went live 2026-12-08 22:07 UTC.
                  "rvephadd2": "2026-12-08",
-                 # 25104359 went live 2026-12-11 20:07 UTC.
+                 # 25104359 went live 2026-12-11 20:07 UTC (its version 2, 25295652, on 2026-12-16: FILE_RECORDS).
                  "elswr": "2026-12-11",
                  # 25115951 went live 2026-12-12 07:57 UTC.
                  "bafe": "2026-12-12",
@@ -2143,6 +2151,57 @@ ELSWR = {
                 "line test could not be validated and neither removed nor supported anything, and the H-alpha test "
                 "was never validated and was not applied; X-ray matches (eROSITA-DE DR1, 5XMM-DR15, Chandra Source "
                 "Catalog 2.2, Swift 2SXPS / LSXPS, ROSAT 2RXS) are reported, and none was used to remove a candidate",
+    # Version 2 (16 December 2026) adds a SPHEREx look at the two primary candidates with the WC-like XP pattern; no
+    # file of version 1 changes. "summary" is appended to the entry's summary; "line" is the README line. Each phrase
+    # is checked against the version-2 README (readme_phrases) and, online, the version-2 description (desc_phrases).
+    "v2": {
+        "readme": "ELSWR_v2_README.md",
+        "summary": "; version 2 (doi:{doi}, 16 December 2026) adds a SPHEREx look at the two primary candidates with "
+                   "the WC-like Gaia XP pattern: both show near-infrared carbon emission consistent with WC Wolf-Rayet "
+                   "stars, in data independent of Gaia; under the plan fixed in advance the result is formally "
+                   "inconclusive, and the candidates remain unconfirmed",
+        "line": "a SPHEREx look at the two primary candidates with the WC-like Gaia XP pattern, {wc_ids}, with the "
+                "public IRSA SPHEREx Spectrophotometry Tool (the method of Crowther & Smith 2026, MNRAS 553, "
+                "stag1822), alongside three known WC stars and two field stars, under a plan fixed before any SPHEREx "
+                "data was requested. Both show near-infrared carbon emission consistent with WC Wolf-Rayet stars, in "
+                "data independent of Gaia. The clearer case is {clear_id}: C IV 2.08 um at roughly three times the "
+                "continuum in all seven clean exposures (a field star in the same exposures is flat), emission at 0.97 "
+                "and 3.3 um, and no Br gamma; beyond 2 um {blend_id} is blended with an equally Ks-bright star 10\" "
+                "away. Under the plan fixed in advance the result is formally inconclusive, mainly because two of the "
+                "three known WC comparison stars lost all or all but one of their points in the C IV 2.08 um window "
+                "to quality flags. This look does not classify them: no subtype is assigned, a [WC] central star of a "
+                "planetary nebula is not excluded, and the candidates remain unconfirmed",
+        "ids": {"clear_id": "2175530888252945024", "blend_id": "5971899966375062912"},
+        "readme_phrases": [
+            "On 16 December 2026 I measured two primary candidates, Gaia DR4 {blend_id} and {clear_id}, with the "
+            "public IRSA SPHEREx Spectrophotometry Tool, the method of Crowther & Smith (2026, MNRAS 553, stag1822;",
+            "- Both candidates show near-infrared carbon emission consistent with WC Wolf-Rayet stars, in data "
+            "independent of Gaia.",
+            "- The clearer case is {clear_id}: C IV 2.08 um emission at roughly three times the continuum in all seven "
+            "clean exposures (a field star in the same exposures is flat)",
+            "- Under the plan's frozen rules the result is formally INCONCLUSIVE for both, mainly because two of the "
+            "three WC comparison stars lost all or all but one of their points in the C IV 2.08 um window",
+            "This look does not classify them: no subtype is assigned, a [WC] central star of a planetary nebula is "
+            "not excluded, and the candidates remain unconfirmed.",
+        ],
+        "desc_phrases": [
+            "Version 2 (16 December 2026): a SPHEREx look at the two primary candidates with the WC-like Gaia XP "
+            "pattern is added. Version 1 (11 December 2026) follows below unchanged, and all its files are kept.",
+            "On 16 December 2026 I measured {blend_id} and {clear_id} with the public IRSA SPHEREx Spectrophotometry "
+            "Tool, the method of Crowther & Smith (2026, MNRAS 553, stag1822), alongside three known WC stars and two "
+            "field stars, under a plan fixed before any SPHEREx data was requested.",
+            "Both candidates show near-infrared carbon emission consistent with WC Wolf-Rayet stars, in data "
+            "independent of Gaia.",
+            "The clearer case is {clear_id}: C IV 2.08 um at roughly three times the continuum in all seven clean "
+            "exposures (a field star in the same exposures is flat), emission at 0.97 and 3.3 um, and no Br gamma",
+            "beyond 2 um it is blended with an equally Ks-bright star 10\" away.",
+            "Under the plan fixed in advance the result is formally inconclusive, mainly because two of the three "
+            "known WC comparison stars lost all or all but one of their points in the C IV 2.08 um window to quality "
+            "flags",
+            "This look does not classify them: no subtype is assigned, a [WC] central star of a planetary nebula is "
+            "not excluded, and the candidates remain unconfirmed.",
+        ],
+    },
     "caveat": "unconfirmed candidates, not Wolf-Rayet stars: no candidate has a spectrum, only a spectrum can confirm "
               "one, and the record expects only a minority of the {n_cand} to be genuine Wolf-Rayet stars; there is no "
               "out-of-training recall (of the 39 Galactic Wolf-Rayet stars published in 2024-2026 in the validated "
@@ -4738,6 +4797,24 @@ def build_elswr(rec, render):
             if r["gaia_dr4_source_id"] not in rec.description:
                 die("%s: removed source %s not in the published description" % (key, r["gaia_dr4_source_id"]))
 
+    # version 2: the SPHEREx look at the primary candidates with the WC-like XP pattern (phrases checked against the
+    # version-2 README and, online, the version-2 description)
+    v2 = spec["v2"]
+    wc_like = [r["gaia_dr4_source_id"] for r in by_list["primary"] if r["xp_wc_pattern_posthoc"] == "yes"]
+    if sorted(wc_like) != sorted(v2["ids"].values()):
+        die("%s: the primary candidates with the WC-like XP pattern are %s, not %s" % (key, wc_like, v2["ids"]))
+    v2vals = dict(v2["ids"], wc_ids=and_list(wc_like), doi=rec.doi)
+
+    def v2fill(t):
+        return re.sub(r"\{(\w+)\}", lambda mm: v2vals[mm.group(1)], t)
+    for t in v2["readme_phrases"]:
+        if flat(v2fill(t)) not in rec.flat[v2["readme"]]:
+            die("%s: phrase not in the published %s: %r" % (key, v2["readme"], v2fill(t)))
+    if rec.description is not None:
+        for t in v2["desc_phrases"]:
+            if flat(v2fill(t)) not in rec.description:
+                die("%s: version-2 phrase not in the published description: %r" % (key, v2fill(t)))
+
     # the note's Table 1 as pdftotext reads it: each list's header, then its rows
     def row_text(c):
         p = c["printed"]
@@ -4762,7 +4839,9 @@ def build_elswr(rec, render):
         "id": key, "kind": ELSWR_KIND, "elswr": True, "name": title,
         "object": fill(spec["object"]), "gaia_dr4_source_id": "; ".join(ids),
         "tiers": "; ".join(r["list"] for r in rows),
-        "summary": fill(spec["summary"]), "what": fill(spec["what"]),
+        "summary": fill(spec["summary"]) + v2fill(v2["summary"]), "what": fill(spec["what"]),
+        "zenodo_version": rec.version, "earlier_versions": rec.earlier_dois,
+        "version_2": v2fill(v2["line"]),
         "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[key],
         "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
         "aliases": [], "n_candidates": len(rows), "n_primary": n["primary"], "n_secondary": n["secondary"],
@@ -4782,7 +4861,10 @@ def build_elswr(rec, render):
                     "side_lists": rec.src(spec["side_csv"]) + " (column list; counts and ids)",
                     "text": "the record's published description (phrases in gen_tables.py ELSWR; %s) and %s" % (
                         "checked against the Zenodo API in this run" if rec.description is not None else
-                        "checked only when run online", rec.src("README.md"))},
+                        "checked only when run online", rec.src("README.md")),
+                    "version_2": "%s and the version-2 description (phrases in gen_tables.py ELSWR v2; %s)" % (
+                        rec.src(v2["readme"]), "checked against the Zenodo API in this run"
+                        if rec.description is not None else "checked only when run online")},
     }
 
 
@@ -6207,6 +6289,7 @@ def render_blocks(entries):
             "- **Controls:** %s" % e["controls"],
             "- **Caveat:** %s" % e["main_caveat"],
             "- **Side lists:** %s" % e["side_lists"],
+            "- **Version 2 (16 December 2026):** %s" % e["version_2"],
             "- **Status:** %s" % status_cell(e),
             "- **Papers:** %s" % papers(e),
             "",
@@ -6423,8 +6506,8 @@ CSV_COLUMNS = [
     # RV companions of TOIs, one entry of several TOIs (added with record 24969301; appended so earlier columns keep
     # their places). For this entry gaia_dr4_source_id, aliases (the TOIs), tic_ids and tiers list the TOIs, one per
     # TOI in the record's order, separated by "; "; the per-TOI values are in values.json and the README.
-    # The Wolf-Rayet candidates entry (record 25104359) uses gaia_dr4_source_id and tiers too: its candidates and
-    # their list (primary or secondary), one per candidate in the record's order.
+    # The Wolf-Rayet candidates entry (record 25104359, read in its version 2, 25295652) uses gaia_dr4_source_id and
+    # tiers too: its candidates and their list (primary or secondary), one per candidate in the record's order.
     # The [Ba/Fe] companion-mass entry (record 25115951) is a population result: one row with gaia_dr4_source_id
     # empty; its systems are in the record's BaFe_DR4_systems.csv and are not entries.
     # The dropped-orbits entry (record 25142658) is a population result too: one row with gaia_dr4_source_id empty;
