@@ -183,6 +183,15 @@ counts of the title, but stay in the entry (gaia_dr4_source_id, aliases, the REA
 were not re-run. The V2874 Cyg entry's summary follows the version-2 title, and the results and the TESS amplitude its
 erratum quotes are checked against regrade_V2874Cyg.csv (TRIPLES "regrade").
 
+The eclipse-ephemeris RV record (record 25551665, EPHRV below) is a population result too: Gaia DR4 epoch radial
+velocities tested against OGLE-IV and ASAS-SN eclipse ephemerides in three disjoint samples (1,662 OGLE-IV bulge, 3,765
+OGLE-IV disk and 9,731 ASAS-SN eclipsing binaries). It is ONE entry of this list; its stars are not entries. It holds
+loose files (FILE_RECORDS, md5 pinned): EPHRV_numbers.csv (every number of the note as it prints it; the entry's numbers
+are read from it), EPHRV_fig_data.csv (the plotted values of Figure 1, each checked against the numbers file, rounded
+as the note prints it) and the note PDF (the quoted sentences and Table 1 row by row, with pdftotext, with
+--render-pdf-figures). Its figure is in the note PDF and is not reproduced. Online, the title and every quoted
+description phrase are checked against the record's published description.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
@@ -341,6 +350,11 @@ FILE_RECORDS = {
            "files": {
         "PF_DR4_zenodo_v2.zip": "383b5008a13b87c13bbd18ad0855ab05",
     }},
+    "ephrv": {"record": "25551665", "files": {
+        "EPHRV_note.pdf": "76b3092a3bebd07f6950c28b9124d7d4",
+        "EPHRV_numbers.csv": "9b8cf19080280d774cb3147d98f2fd34",
+        "EPHRV_fig_data.csv": "787667480ed3a910f180ae8d7dfbf1e3",
+    }},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -370,13 +384,17 @@ STATUS = {
     "etv3": ("candidate", "", "", "none"),
     "rvephadd": ("candidate", "", "", "none"),
     "rvephadd2": ("candidate", "", "", "none"),
-    "elswr": ("submitted", "", "", "submitted (AAS85356)"),
+    # 19 Dec 2026: AAS returned AAS85356 (findings.csv and values.json updated that day; the text kept here so a
+    # regeneration keeps it)
+    "elswr": ("submitted", "", "", "returned by AAS 19 Dec 2026 (AAS85356; AAS now allows one active submission per "
+                                   "author); to be resubmitted"),
     "bafe": ("candidate", "", "", "none"),
     "drop": ("candidate", "", "", "none"),
     "acc": ("candidate", "", "", "none"),
     "rvt": ("candidate", "", "", "none"),
     "eph": ("candidate", "", "", "none"),
     "pf": ("candidate", "", "", "none"),
+    "ephrv": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
@@ -417,7 +435,9 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  # 25210453 went live 2026-12-14 20:16 UTC.
                  "eph": "2026-12-14",
                  # 25228243 went live 2026-12-15 08:08 UTC.
-                 "pf": "2026-12-15"}
+                 "pf": "2026-12-15",
+                 # 25551665 went live 2026-12-23 04:41 UTC.
+                 "ephrv": "2026-12-23"}
 
 # Errata published in a record's description (Zenodo), quoted on that entry: the note shown, and the phrases of the
 # published description it rests on (checked online).
@@ -3373,6 +3393,208 @@ PF = {
     ],
 }
 PF_KIND = "prediction list: Gaia DR4 astrometric-microlensing events with closest approach in 2027-2045"
+
+# Record 25551665 (EPH-RV-DR4) is a population result: Gaia DR4 epoch radial velocities of eclipsing binaries tested
+# against OGLE-IV and ASAS-SN eclipse ephemerides, extrapolated to the DR4 epochs, in three disjoint samples under
+# pre-registered protocols (1,662 OGLE-IV bulge and 3,765 OGLE-IV disk eclipsing binaries that DR3 did not classify as
+# eclipsing, and 9,731 ASAS-SN eclipsing binaries outside the OGLE lists). It is ONE entry of this list; its stars are
+# not entries. Every number is read from the record's EPHRV_numbers.csv ({key} below, the file's key column, printed as
+# the note prints it); the plotted values of Figure 1 (EPHRV_fig_data.csv) are checked against it. The text keeps the
+# note's wording: f is a signed net over period classes, not comparable between samples; the frozen ASAS-SN prediction
+# failed low; the giant half-cycle is descriptive only; no "first" (the note: "I am not aware of a population test").
+# The figure is in the note PDF and is not reproduced.
+EPHRV = {
+    "key": "ephrv", "block": "ephrv-sections",
+    "title": "Gaia DR4 epoch radial velocities are phase-locked to ground-based eclipse ephemerides",
+    "numbers_csv": "EPHRV_numbers.csv", "figdata": "EPHRV_fig_data.csv", "pdf": "EPHRV_note.pdf",
+    # the rows of EPHRV_fig_data.csv: (panel, label, sample) -> the numbers keys of f, lo, hi (None: no interval)
+    "fig_keys": {
+        ("a", "OGLE-IV BLG", "BLG"): ("BlgF", "BlgFlo", "BlgFhi"),
+        ("a", "OGLE-IV GD", "GD"): ("GdF", "GdFlo", "GdFhi"),
+        ("a", "ASAS-SN, all", "ASAS-SN"): ("AsnF", "AsnFlo", "AsnFhi"),
+        ("a", "ASAS-SN, DR4 EB period matches", "ASAS-SN"): ("AsnSameF", "AsnSameLo", "AsnSameHi"),
+        ("a", "ASAS-SN, no DR4 orbit, not DR3 EB", "ASAS-SN"): ("AsnMfF", "AsnMfLo", "AsnMfHi"),
+        ("a", "ASAS-SN frozen prediction", "ASAS-SN"): ("AsnFpred", None, None),
+        ("b", "P<1", "BLG"): ("BlgFa", None, None),
+        ("b", "1-10", "BLG"): ("BlgFb", None, None),
+        ("b", "P>=10", "BLG"): ("BlgFc", None, None),
+        ("b", "P<1", "GD"): ("GdFa", None, None),
+        ("b", "1-10", "GD"): ("GdFb", None, None),
+        ("b", "P>=10", "GD"): ("GdFc", None, None),
+        ("b", "P<1", "ASAS-SN"): ("AsnFa", None, None),
+        ("b", "1-10", "ASAS-SN"): ("AsnFb", None, None),
+        ("b", "P>=10", "ASAS-SN"): ("AsnFc", None, None),
+        ("b", "P>=10 giant", "ASAS-SN"): ("AsnGiF", "AsnGiLo", "AsnGiHi"),
+        ("b", "P>=10 non-giant", "ASAS-SN"): ("AsnNgF", "AsnNgLo", "AsnNgHi"),
+    },
+    # Table 1 of the note: sample label -> numbers-key prefix; the class counts must add up to the sample's n
+    "samples": {"OGLE-IV BLG": "Blg", "OGLE-IV GD": "Gd", "ASAS-SN": "Asn"},
+    "object": "three disjoint samples of eclipsing binaries with Gaia DR4 epoch radial velocities, tested against "
+              "ground-based eclipse ephemerides: OGLE-IV eclipsing binaries that Gaia DR3 did not classify as "
+              "eclipsing, {BlgN} towards the Galactic bulge (BLG) and {GdN} in the disk (GD), and {AsnN} ASAS-SN "
+              "detached and semi-detached binaries outside the OGLE lists; a population test, the stars are not "
+              "entries",
+    "what": "population result: Gaia DR4 epoch radial velocities tested against OGLE-IV and ASAS-SN eclipse "
+            "ephemerides; phase-locked in all three samples, phase offsets consistent with zero at the 0.01-cycle "
+            "level; the frozen ASAS-SN prediction failed low",
+    "summary": "a population result, not a list of candidates: eclipse ephemerides from OGLE-IV and ASAS-SN, "
+               "extrapolated to the Gaia DR4 epochs, predict the phase of the DR4 RVS epoch velocities of eclipsing "
+               "binaries in all three samples: f = {BlgF} [{BlgFlo}, {BlgFhi}] (OGLE-IV BLG, {BlgN} stars), {GdF} "
+               "[{GdFlo}, {GdFhi}] (OGLE-IV GD, {GdN}) and {AsnF} [{AsnFlo}, {AsnFhi}] (ASAS-SN, {AsnN}), each above "
+               "all 1,000 decoys, at {BlgFsd}, {GdFsd} and {AsnFsd} times its bootstrap standard deviation; f, the "
+               "inverse-variance-weighted share of a fixed yardstick amplitude realised in phase with the "
+               "ground-based ephemeris, is a signed net over period classes and is not comparable between samples; "
+               "the phase offsets are consistent with zero at the 0.01-cycle level; binaries with P ≥ 10 d give "
+               "negative f in GD and ASAS-SN, carried in ASAS-SN, descriptively, by stars flagged as giants, at half "
+               "a cycle; in {AsnMfN} ASAS-SN stars with neither a DR4 RV orbit nor a DR3 eclipsing classification, "
+               "f = {AsnMfF}; a frozen prediction for the ASAS-SN sample ({AsnFpred}) failed low",
+    "sample": "Gaia DR4 RVS epoch radial velocities (time stamps converted to TDB; at least 8 usable epochs per star, "
+              "spanning 2014.6-2020.1), against periods and primary-eclipse epochs from two ground-based surveys, "
+              "extrapolated to the DR4 epochs. OGLE-IV: the 2026 OGLE collection of Milky Way eclipsing and "
+              "ellipsoidal binaries, the stars that Gaia DR3 did not classify as eclipsing, with 12 ≤ G < 18: {BlgN} "
+              "in the bulge fields (BLG) and {GdN} in the disk fields (GD). ASAS-SN: the ASAS-SN Catalog of Variable "
+              "Stars, types EA or EB with class probability at least 0.9 and 10.5 ≤ G < 16, outside every OGLE-IV "
+              "eclipsing or ellipsoidal list and without the {AsnLtwo} stars used as validation rows in earlier tests "
+              "of this project: {AsnN} stars. The DR4 epoch-RV files used number {FilesAll}: {FilesFull} keep every "
+              "star, and {FilesRv} keep only stars with a published DR4 radial velocity, so all three samples "
+              "consist mainly of stars with a published DR4 RV",
+    "test": "a population statistic f, the inverse-variance-weighted share of a fixed yardstick amplitude realised in "
+            "phase with the ground-based ephemeris, tested against 1,000 decoys per sample that reassign the (P, T0) "
+            "pairs among the stars within period classes (P < 1, 1-10 and ≥ 10 d); a sample is labelled detected if "
+            "f exceeds all decoys, its decoy-based Z is at least 5, and its bootstrap lower bound is above zero. "
+            "Both protocols (OGLE-IV and ASAS-SN) were frozen before any velocity of a primary sample was read, and "
+            "the two pre-registered tests are reported side by side and never pooled",
+    "result": "All three samples meet the detection rule: f = {BlgF} [{BlgFlo}, {BlgFhi}] (BLG), {GdF} [{GdFlo}, "
+              "{GdFhi}] (GD) and {AsnF} [{AsnFlo}, {AsnFhi}] (ASAS-SN), at {BlgFsd}, {GdFsd} and {AsnFsd} times the "
+              "bootstrap standard deviation (Z_decoy = {BlgZ}, {GdZ} and {AsnZ}); the period-preserving null for "
+              "ASAS-SN gives Z = {AsnZc}. The phase offsets are {BlgPh} ± {BlgPhsd}, {GdPh} ± {GdPhsd} and {AsnPh} "
+              "± {AsnPhsd} cycle: consistent with zero, which tests the time systems at the 0.01-cycle level but "
+              "cannot detect errors of minutes. f is a signed, weighted net over period classes and depends on the "
+              "period mix: in GD, f = {GdF} is {GdShort} from P < 10 d and {GdLong} from P ≥ 10 d; in ASAS-SN, f "
+              "falls with field density, from {AsnDzF} in the sparsest class to {AsnDfF} in the densest ({AsnDfN} "
+              "stars). In the {AsnMfN} ASAS-SN stars with no DR4 RV orbit and no Gaia DR3 eclipsing classification, "
+              "f = {AsnMfF} [{AsnMfLo}, {AsnMfHi}], Z_decoy = {AsnMfZ}; in the {AsnNebN} of them without a DR4 "
+              "eclipsing-binary row, f = {AsnNebF} [{AsnNebLo}, {AsnNebHi}]. The frozen ASAS-SN prediction, "
+              "f_pred = {AsnFpred} ({AsnFpredS} under stressed dilution), failed low: in its stated scope, the "
+              "{AsnSameN} stars whose DR4 eclipsing-binary period matches the ASAS-SN period, f = {AsnSameF} "
+              "[{AsnSameLo}, {AsnSameHi}], {AsnSameX} times the prediction; the miss is mainly at P < 1 d (OGLE-IV "
+              "value {FcA}, ASAS-SN {AsnFa}). The P ≥ 10 d class is {BlgFc} in BLG, {GdFc} in GD (Z = {GdZfc} "
+              "against class decoys) and {AsnFc} in ASAS-SN ({AsnNc} stars); in ASAS-SN, split by a giant flag as "
+              "pre-registered and for description only, giants give f = {AsnGiF} [{AsnGiLo}, {AsnGiHi}] ({AsnGiN} "
+              "stars) and non-giants {AsnNgF} [{AsnNgLo}, {AsnNgHi}] ({AsnNgN} stars), and in a post-hoc check the "
+              "giant cell lies {AsnGiAng} cycle from a half cycle",
+    "new": "a population test of Gaia DR4 epoch velocities against ground-based eclipse ephemerides (OGLE-IV and "
+           "ASAS-SN), under pre-registered protocols, in three disjoint samples that include faint bulge fields, stars "
+           "that DR3 did not classify as eclipsing, and stars without a DR4 orbit; the note says: \"I am not aware of "
+           "a population test of DR4 epoch velocities against ground-based eclipse ephemerides\"; the results bear on "
+           "DR4 epoch velocities and time stamps at the population level, not on individual stars",
+    "not_new": "DR4 epoch velocities are validated against ground-based RV standards and APOGEE, with a z-score "
+               "calibration of the errors (Blomme et al. 2026); the DR4 single-lined orbits are compared, for "
+               "periods, with Gaia's own variability classes (Damerdji et al. 2026), and the catalogue validation "
+               "compares RVs with APOGEE (Fabricius et al. 2026); RVS spectra have been analysed along DR4 "
+               "astrometric orbits (Bashi et al. 2026); DR4 epoch velocities have been fitted star by star at fixed "
+               "TESS ephemerides of planet candidates (Badul 2026, doi:10.5281/zenodo.24969301, entry 18 of this "
+               "list; MV2 of Munim, Inc. 2026, doi:10.5281/zenodo.25277292; Semedo 2026, doi:10.5281/zenodo.25358426); "
+               "Gaia DR3 published combined eclipsing and spectroscopic solutions (Gaia Collaboration et al. 2023), "
+               "and ASAS-SN eclipsing light curves have been combined with Gaia DR3 double-lined orbital solutions "
+               "(Rowan et al. 2023); the ephemerides are those of the OGLE collection (Soszyński et al. 2026) and the "
+               "ASAS-SN Catalog of Variable Stars (Jayasinghe et al. 2018, 2019); the Gaia DR4 epoch velocities are "
+               "results of the Gaia Data Processing and Analysis Consortium (DPAC)",
+    "caveat": "the samples consist mainly of stars with a published DR4 radial velocity: of the {FilesAll} DR4 "
+              "epoch-RV files used, {FilesRv} keep only such stars, so stars without one are under-represented, not "
+              "absent; the frozen prediction for the ASAS-SN sample (f_pred = {AsnFpred}, {AsnFpredS} under stressed "
+              "dilution) failed low, mainly at P < 1 d (the reasons the note offers, fainter OGLE-IV stars in crowded "
+              "fields and a different mix of binary types, were not tested); the giant half-cycle is descriptive "
+              "only: the giant cell carries N_eff = {AsnGiNeff}, below the 121 a test would have needed, so no cause "
+              "is claimed, and the reading that the cool giant dominates the RVS spectrum is offered as an idea and "
+              "was not tested; f is a signed net that depends on the period mix, neither a physical fraction nor a "
+              "lower bound on the locked fraction, and not comparable between samples; the positive BLG value of the "
+              "P ≥ 10 d class is unexplained; a phase-locked component is not by itself orbital motion "
+              "(Rossiter-McLaughlin and line-profile effects during eclipse, and pulsating or spotted stars "
+              "catalogued as eclipsing, also lock to the photometric phase); no wrong-star rate was measured, and the "
+              "cross-match figures are post hoc and descriptive; the phase offsets cannot detect time errors of "
+              "minutes; a population result, no per-star claim",
+    "legend": "First table: Table 1 of the note, as the record's `{numbers_csv}` gives it; intervals are bootstrap "
+              "percentile intervals, and the class values of f are descriptive (no class interval), with the number "
+              "of stars per class in parentheses; f is not comparable between samples. Second table: the ASAS-SN "
+              "cells of the note and the frozen prediction, from the same file; their plotted values are in the "
+              "record's `{figdata}` (Figure 1 of the note, which is in the note PDF and is not reproduced here). The "
+              "stars are not entries of this list.",
+    # the description (Zenodo, the note's abstract) and the note PDF both print these; {key} values are filled
+    "desc_phrases": [
+        "Three disjoint samples were analysed under pre-registered protocols: OGLE-IV eclipsing binaries towards the "
+        "Galactic bulge (BLG, {BlgN} stars) and disk (GD, {GdN} stars) that Gaia DR3 did not classify as eclipsing, "
+        "and {AsnN} ASAS-SN detached and semi-detached binaries outside the OGLE lists.",
+        "Each sample carries a phase-locked component: f = {BlgF} [{BlgFlo}, {BlgFhi}], {GdF} [{GdFlo}, {GdFhi}] and "
+        "{AsnF} [{AsnFlo}, {AsnFhi}], each above all 1,000 decoys, at {BlgFsd}, {GdFsd} and {AsnFsd} times its "
+        "bootstrap standard deviation.",
+        "The phase offsets are consistent with zero at the 0.01-cycle level.",
+        "binaries with P ≥ 10 d give negative f in the GD and ASAS-SN samples, and in ASAS-SN this is carried, "
+        "descriptively, by stars flagged as giants, at half a cycle.",
+        "In {AsnMfN} ASAS-SN stars with neither a DR4 RV orbit nor a DR3 eclipsing classification, f = {AsnMfF}.",
+        "A frozen prediction for the ASAS-SN sample ({AsnFpred}) failed low.",
+        "The samples consist mainly of stars with a published DR4 radial velocity.",
+    ],
+    # the note's text layer (pdftotext, TeX minus read as "-"): "–" is the note's en dash; the ff ligature of N_eff
+    # ("ﬀ") is avoided; Table 1 is read in pdftotext's order, one phrase per run of columns
+    "pdf_phrases": [
+        "I am not aware of a population test of DR4 epoch velocities against ground-based eclipse ephemerides.",
+        "Two pre-registered tests on disjoint samples are reported side by side and never pooled.",
+        "each star needs at least 8 usable epochs, which span 2014.6–2020.1.",
+        "with 12 ≤ G < 18: {BlgN} in the bulge fields (BLG) and {GdN} in the disk fields (GD).",
+        "The sample has types EA or EB with class probability at least 0.9",
+        "and 10.5 ≤ G < 16. Stars in any OGLE-IV eclipsing or ellipsoidal list are excluded, as are {AsnLtwo} stars "
+        "used as validation rows in earlier tests of this project",
+        "This leaves {AsnN} stars.",
+        "The DR4 epoch-RV files used here number {FilesAll}: {FilesFull} keep every star, and {FilesRv} keep only "
+        "stars with a published DR4 radial velocity. All three samples therefore consist mainly of stars with a "
+        "published DR4 RV; stars without one are under-represented, not absent.",
+        "The null distribution comes from 1,000 decoys per sample. Each decoy reassigns the (P, T0) pairs among the "
+        "stars of the sample within period classes (P < 1, 1–10 and ≥ 10 d)",
+        "Both protocols were frozen at git tags",
+        "before any velocity of a primary sample was read.",
+        "A sample is labelled detected if f exceeds all decoys, its decoy-based Z is at least 5, and its bootstrap "
+        "lower bound is above zero.",
+        "All three samples meet the detection rule (Table 1). R also exceeds every decoy, and the period-preserving "
+        "null for ASAS-SN gives Z = {AsnZc}. The phase offsets are {BlgPh} ± {BlgPhsd}, {GdPh} ± {GdPhsd} and "
+        "{AsnPh} ± {AsnPhsd} cycle: consistent with zero, which tests the time systems at the 0.01-cycle level but "
+        "cannot detect errors of minutes.",
+        "f is a signed, weighted net over period classes and depends on the period mix.",
+        "in GD, f = {GdF} is {GdShort} from P < 10 d and {GdLong} from P ≥ 10 d. f is therefore neither a physical "
+        "fraction nor a lower bound on the locked fraction, and it is not comparable between samples. In ASAS-SN, f "
+        "falls with field density, from {AsnDzF} in the sparsest class to {AsnDfF} in the densest ({AsnDfN} stars).",
+        "In the {AsnMfN} ASAS-SN stars with no DR4 RV orbit and no Gaia DR3 eclipsing classification, a component "
+        "locked to the ASAS-SN ephemeris is present: f = {AsnMfF} [{AsnMfLo}, {AsnMfHi}], Zdecoy = {AsnMfZ}. Many of "
+        "these stars have a DR4 eclipsing-binary row; in the {AsnNebN} stars without one, f = {AsnNebF} "
+        "[{AsnNebLo}, {AsnNebHi}].",
+        "sample OGLE-IV BLG OGLE-IV GD ASAS-SN n {BlgN} {GdN} {AsnN}",
+        "f [interval] {BlgF} [{BlgFlo}, {BlgFhi}] {GdF} [{GdFlo}, {GdFhi}] {AsnF} [{AsnFlo}, {AsnFhi}] f /sdboot "
+        "{BlgFsd} {GdFsd} {AsnFsd} Zdecoy {BlgZ} {GdZ} {AsnZ} R [interval] {BlgR} [{BlgRlo}, {BlgRhi}] {GdR} "
+        "[{GdRlo}, {GdRhi}] {AsnR} [{AsnRlo}, {AsnRhi}] f, P < 1d {BlgFa} ({BlgNa}) {GdFa} ({GdNa}) {AsnFa} "
+        "({AsnNa}) f , 1–10 d {BlgFb} ({BlgNb}) {GdFb} ({GdNb}) {AsnFb} ({AsnNb}) f , P ≥ 10 d {BlgFc} ({BlgNc}) "
+        "{GdFc} ({GdNc}) {AsnFc} ({AsnNc})",
+        "The ASAS-SN protocol fixed fpred = {AsnFpred} ({AsnFpredS} under stressed dilution)",
+        "In its stated scope, the {AsnSameN} stars whose DR4 eclipsing-binary period matches the ASAS-SN period, f = "
+        "{AsnSameF} [{AsnSameLo}, {AsnSameHi}], {AsnSameX} times the prediction. The miss is mainly at P < 1 d "
+        "(OGLE-IV value {FcA}, from fainter stars in crowded fields and a different mix of binary types, not tested; "
+        "ASAS-SN {AsnFa}).",
+        "The P ≥ 10 d class is {BlgFc} in BLG, {GdFc} in GD (Z = {GdZfc} against class decoys) and {AsnFc} in "
+        "ASAS-SN ({AsnNc} stars,",
+        "the positive BLG value is unexplained.",
+        "In ASAS-SN the class was split, as pre-registered and for description only, by a giant flag from Gaia DR3 "
+        "parallax and photometry: giants give f = {AsnGiF} [{AsnGiLo}, {AsnGiHi}] ({AsnGiN} stars) and non-giants "
+        "{AsnNgF} [{AsnNgLo}, {AsnNgHi}] ({AsnNgN} stars). In post hoc, descriptive checks, the phase angle "
+        "arctan(fquad/f ) of the giant cell lies {AsnGiAng} cycle from a half cycle",
+        "= {AsnGiNeff}, below the 121 a test would have needed, so no cause is claimed.",
+        "this is offered as an idea and was not tested.",
+        "These cross-match figures are post hoc and descriptive. This excludes gross mismatches only. No wrong-star "
+        "rate was measured",
+        "A phase-locked component is not by itself orbital motion: Rossiter–McLaughlin and line-profile effects "
+        "during eclipse, and pulsating or spotted stars catalogued as eclipsing, also lock to the photometric phase.",
+        "The results bear on DR4 epoch velocities and time stamps at the population level, not on individual stars.",
+    ],
+}
+EPHRV_KIND = "population result: Gaia DR4 epoch radial velocities tested against ground-based eclipse ephemerides"
 # RVEPH_candidates.csv columns kept per TOI in values.json
 RVEPH_COLS = ["tier", "class", "toi", "toi_full", "tic_id", "gaia_dr4_source_id", "gaia_dr3_source_id",
               "tfopwg_disposition", "P_d", "T0_BJD", "best_period", "G_mag", "n_epochs", "noise_cell", "K_kms",
@@ -4091,6 +4313,8 @@ def build(pkgs, write_figures=True, recs=None, render=False):
         entries.append(build_eph(recs[EPH["key"]], render))
     if recs and PF["key"] in recs:  # went live after the eclipsing-binary ephemeris out-of-sample record
         entries.append(build_pf(recs[PF["key"]], render))
+    if recs and EPHRV["key"] in recs:  # went live after the PF-DR4 prediction list
+        entries.append(build_ephrv(recs[EPHRV["key"]], render))
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
@@ -6170,6 +6394,107 @@ def build_pf(rec, render):
     }
 
 
+def build_ephrv(rec, render):
+    """The one entry of the eclipse-ephemeris RV record: a population result; its stars are not entries."""
+    spec = EPHRV
+    key = spec["key"]
+    num = {}
+    for r in csv.DictReader(io.StringIO(rec.text(spec["numbers_csv"]))):
+        if r["key"] in num:
+            die("%s: key %s twice in %s" % (key, r["key"], spec["numbers_csv"]))
+        num[r["key"]] = r["value"]
+    used = set()
+
+    def n(k):
+        if k not in num:
+            die("%s: key %s not in %s" % (key, k, spec["numbers_csv"]))
+        used.add(k)
+        return num[k]
+
+    def count(k):
+        return int(n(k).replace(",", ""))
+
+    # Figure 1's plotted values (EPHRV_fig_data.csv): each one, rounded as the note prints it, is the numbers file's
+    seen = set()
+    for x in csv.DictReader(io.StringIO(rec.text(spec["figdata"]))):
+        k = (x["panel"], x["label"], x["sample"])
+        if k not in spec["fig_keys"] or k in seen:
+            die("%s: unexpected row %r in %s" % (key, k, spec["figdata"]))
+        seen.add(k)
+        for col, nk in zip(("f", "lo", "hi"), spec["fig_keys"][k]):
+            if nk is None:
+                if x[col]:
+                    die("%s: %s row %r has a %s the note does not print" % (key, spec["figdata"], k, col))
+            elif rnd(x[col], 3) != n(nk):
+                die("%s: %s row %r %s is %s, not %s" % (key, spec["figdata"], k, col, x[col], num[nk]))
+    if seen != set(spec["fig_keys"]):
+        die("%s: %s lacks rows %s" % (key, spec["figdata"], sorted(set(spec["fig_keys"]) - seen)))
+    # Table 1: the three period classes of each sample add up to the sample
+    for lab, p in spec["samples"].items():
+        if sum(count(p + c) for c in ("Na", "Nb", "Nc")) != count(p + "N"):
+            die("%s: the period classes of %s do not add up to its n" % (key, lab))
+    if count("AsnGiN") + count("AsnNgN") > count("AsnNc") or count("AsnNebN") > count("AsnMfN") \
+            or count("AsnSameN") > count("AsnN") or count("AsnMfN") > count("AsnN"):
+        die("%s: an ASAS-SN cell is larger than the set it is drawn from" % key)
+    if count("FilesFull") + count("FilesRv") != count("FilesAll"):
+        die("%s: the DR4 epoch-RV file counts do not add up" % key)
+
+    def fill(t):
+        return re.sub(r"\{(\w+)\}", lambda mm: n(mm.group(1)) if mm.group(1) in num else
+                      {"numbers_csv": spec["numbers_csv"], "figdata": spec["figdata"]}[mm.group(1)], t)
+    title = spec["title"]
+    if rec.title is not None and rec.title != title:
+        die("%s: the record's title is %r, not %r" % (key, rec.title, title))
+    if rec.description is not None:
+        for p in spec["desc_phrases"]:
+            if flat(fill(p)) not in rec.description:
+                die("%s: phrase not in the published description: %r" % (key, fill(p)))
+    checked = pdf_phrases(rec, spec["pdf"], [fill(p) for p in spec["desc_phrases"] + spec["pdf_phrases"]], {},
+                          render)
+
+    def fi(p):  # f [interval]
+        return "%s [%s, %s]" % (n(p + "F"), n(p + "Flo"), n(p + "Fhi"))
+    samples = [[lab, n(p + "N"), n(p + "Neff"), fi(p), n(p + "Fsd"), n(p + "Z"),
+                "%s [%s, %s]" % (n(p + "R"), n(p + "Rlo"), n(p + "Rhi")),
+                "%s (%s)" % (n(p + "Fa"), n(p + "Na")), "%s (%s)" % (n(p + "Fb"), n(p + "Nb")),
+                "%s (%s)" % (n(p + "Fc"), n(p + "Nc"))] for lab, p in spec["samples"].items()]
+    cells = [["all", n("AsnN"), fi("Asn")],
+             ["DR4 eclipsing-binary period matches the ASAS-SN period", n("AsnSameN"),
+              "%s [%s, %s]" % (n("AsnSameF"), n("AsnSameLo"), n("AsnSameHi"))],
+             ["no DR4 RV orbit and no Gaia DR3 eclipsing classification", n("AsnMfN"),
+              "%s [%s, %s]" % (n("AsnMfF"), n("AsnMfLo"), n("AsnMfHi"))],
+             ["of these, no DR4 eclipsing-binary row", n("AsnNebN"),
+              "%s [%s, %s]" % (n("AsnNebF"), n("AsnNebLo"), n("AsnNebHi"))],
+             ["P ≥ 10 d, flagged giants (description only)", n("AsnGiN"),
+              "%s [%s, %s]" % (n("AsnGiF"), n("AsnGiLo"), n("AsnGiHi"))],
+             ["P ≥ 10 d, not flagged giants (description only)", n("AsnNgN"),
+              "%s [%s, %s]" % (n("AsnNgF"), n("AsnNgLo"), n("AsnNgHi"))],
+             ["frozen prediction (failed low)", "–", "%s (%s under stressed dilution)" % (
+                 n("AsnFpred"), n("AsnFpredS"))]]
+    st = STATUS[key]
+    e = {
+        "id": key, "kind": EPHRV_KIND, "ephrv": True, "name": title,
+        "object": fill(spec["object"]), "gaia_dr4_source_id": "",
+        "summary": fill(spec["summary"]), "what": fill(spec["what"]),
+        "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[key],
+        "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+        "aliases": [], "n_blg": count("BlgN"), "n_gd": count("GdN"), "n_asn": count("AsnN"),
+        "systems_text": fill(spec["sample"]), "test": fill(spec["test"]), "result": fill(spec["result"]),
+        "new": fill(spec["new"]), "earlier_mentions": fill(spec["not_new"]), "main_caveat": fill(spec["caveat"]),
+        "legend": fill(spec["legend"]), "samples": samples, "cells": cells,
+    }
+    e["values"] = {k: num[k] for k in sorted(used)}
+    e["sources"] = {
+        "values": "%s (column value, as the note prints it); the plotted values in %s checked against it; %s" % (
+            rec.src(spec["numbers_csv"]), rec.src(spec["figdata"]),
+            "the quoted sentences and Table 1 checked against the note's text with pdftotext in this run" if checked
+            else "checked with pdftotext only with --render-pdf-figures"),
+        "text": "the record's published description (phrases in gen_tables.py EPHRV; %s) and %s" % (
+            "checked against the Zenodo API in this run" if rec.description is not None else
+            "checked only when run online", rec.src(spec["pdf"]))}
+    return e
+
+
 # ---------------------------------------------------------------- render
 def papers(e):
     parts = ["[Zenodo](https://doi.org/%s)" % e["zenodo_doi"]]
@@ -6208,7 +6533,8 @@ def slug(heading):
 
 def heading(e):
     if e.get("etv") or e.get("e17") or e.get("rveph") or e.get("rvephadd") or e.get("rvephadd2") or e.get("elswr") \
-            or e.get("bafe") or e.get("drop") or e.get("acc") or e.get("rvt") or e.get("eph") or e.get("pf"):
+            or e.get("bafe") or e.get("drop") or e.get("acc") or e.get("rvt") or e.get("eph") or e.get("pf") \
+            or e.get("ephrv"):
         return e["name"]
     if e.get("dcn") and e["name"]:
         return "%s: Gaia DR4 %s" % (e["name"], e["gaia_dr4_source_id"])
@@ -6287,6 +6613,10 @@ def render_blocks(entries):
             what = e["what"]
             obj = "[prediction list: {:,} events, {:,} new pairs](#{})".format(
                 e["n_pairs"], e["n_new"], slug(heading(e)))
+        elif e.get("ephrv"):
+            what = e["what"]
+            obj = "[population: {:,} BLG, {:,} GD and {:,} ASAS-SN stars](#{})".format(
+                e["n_blg"], e["n_gd"], e["n_asn"], slug(heading(e)))
         elif e in dcn:
             what = "dark companion%s, %s Msun, %s d" % (
                 " (secondary list)" if e["note_table"] == DCN_TABLE["new_lower"] else "",
@@ -6752,6 +7082,28 @@ def render_blocks(entries):
             e["legend"],
         ]))
     b[PF["block"]] = (NL + NL).join(out)
+
+    out = []
+    for e in (x for x in entries if x.get("ephrv")):
+        out.append(NL.join([
+            "### " + heading(e), "",
+            "- **Samples:** %s" % e["systems_text"],
+            "- **Test:** %s" % e["test"],
+            "- **Result:** %s" % e["result"],
+            "- **New:** %s" % e["new"],
+            "- **Not new:** %s" % e["earlier_mentions"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+            "",
+            table(["Sample", "n", "N_eff", "f [interval]", "f / sd_boot", "Z_decoy", "R [interval]",
+                   "f, P < 1 d (n)", "f, 1-10 d (n)", "f, P ≥ 10 d (n)"], e["samples"]),
+            "",
+            table(["ASAS-SN cell", "n", "f [interval]"], e["cells"]),
+            "",
+            e["legend"],
+        ]))
+    b[EPHRV["block"]] = (NL + NL).join(out)
     return b
 
 
@@ -6829,6 +7181,8 @@ CSV_COLUMNS = [
     # gaia_dr4_source_id empty; its systems are in the record's data/eph_oos_systems.csv and are not entries.
     # The PF-DR4 prediction-list entry (record 25228243) is one row with gaia_dr4_source_id empty too; its lens-source
     # pairs are in the record's data/PF_DR4_LIST.csv and are not entries.
+    # The eclipse-ephemeris RV entry (record 25551665) is a population result too: one row with gaia_dr4_source_id
+    # empty; its three samples are not entries.
     "tic_ids", "tiers",
     # errata published in a record's description (added 9 December 2026 for the two RV-companion records; appended so
     # earlier columns keep their places)

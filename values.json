@@ -255,6 +255,17 @@
    "earlier_versions": [
     "10.5281/zenodo.25228243"
    ]
+  },
+  "ephrv": {
+   "doi": "10.5281/zenodo.25551665",
+   "files_md5": {
+    "EPHRV_note.pdf": "76b3092a3bebd07f6950c28b9124d7d4",
+    "EPHRV_numbers.csv": "9b8cf19080280d774cb3147d98f2fd34",
+    "EPHRV_fig_data.csv": "787667480ed3a910f180ae8d7dfbf1e3"
+   },
+   "checked_against_zenodo": true,
+   "title": "Gaia DR4 epoch radial velocities are phase-locked to ground-based eclipse ephemerides",
+   "live_utc": "2026-12-23T04:41:31.714729+00:00"
   }
  },
  "macros_used": {
@@ -441,7 +452,8 @@
   "acc": {},
   "rvt": {},
   "eph": {},
-  "pf": {}
+  "pf": {},
+  "ephrv": {}
  },
  "entries": [
   {
@@ -1170,7 +1182,7 @@
     "names_and_periods": "doi:10.5281/zenodo.25307550 README.md (phrases in gen_tables.py TRIPLES)",
     "orbit_values": "doi:10.5281/zenodo.25307550 V2874Cyg_fit_results.csv (quoted_value, quoted_err; rounded half up as the note prints them)",
     "position": "doi:10.5281/zenodo.25307550 V2874Cyg_code.zip/code/fetch_phot.py (query centre, 5 decimals; approximate, J2000)",
-    "g_caveats_earlier_mentions": "doi:10.5281/zenodo.25307550 V2874Cyg_triple_note.pdf (phrases in gen_tables.py TRIPLES; checked with pdftotext only with --render-pdf-figures)",
+    "g_caveats_earlier_mentions": "doi:10.5281/zenodo.25307550 V2874Cyg_triple_note.pdf (phrases in gen_tables.py TRIPLES; checked with pdftotext in this run)",
     "regrade": "doi:10.5281/zenodo.25307550 regrade_V2874Cyg.csv (column result, and the amplitude the erratum quotes)"
    },
    "zenodo_version": "2",
@@ -1844,7 +1856,7 @@
     }
    ],
    "sources": {
-    "per_system_values": "doi:10.5281/zenodo.25307447 ETVtriples_final_set.csv (printed as the note's Tables 1 and 2 print them; checked with pdftotext only with --render-pdf-figures)",
+    "per_system_values": "doi:10.5281/zenodo.25307447 ETVtriples_final_set.csv (printed as the note's Tables 1 and 2 print them; checked against the note's text with pdftotext in this run)",
     "groups": "doi:10.5281/zenodo.25307447 ETVtriples_prior_catalogues.csv (column group; names and order as the note's tables)",
     "text": "the record's published description (phrases in gen_tables.py ETV; checked against the Zenodo API in this run) and doi:10.5281/zenodo.25307447 README.md",
     "regrade": "doi:10.5281/zenodo.25307447 regrade_ETV-T_I.csv (columns gaia_free_grade, gaia_free_result; counts checked against the record's published description, online in this run)"
@@ -2849,7 +2861,7 @@
     }
    ],
    "sources": {
-    "per_pair_values": "doi:10.5281/zenodo.24956918 E17_subset.csv (printed as the note's Table 1 prints them; checked with pdftotext only with --render-pdf-figures)",
+    "per_pair_values": "doi:10.5281/zenodo.24956918 E17_subset.csv (printed as the note's Table 1 prints them; checked against the note's text with pdftotext in this run)",
     "text": "the record's published description (phrases in gen_tables.py E17; checked against the Zenodo API in this run) and doi:10.5281/zenodo.24956918 README.md"
    }
   },
@@ -3634,7 +3646,7 @@
     }
    ],
    "sources": {
-    "per_system_values": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (printed as the note's Tables 1 and 2 print them; checked with pdftotext only with --render-pdf-figures)",
+    "per_system_values": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (printed as the note's Tables 1 and 2 print them; checked against the note's text with pdftotext in this run)",
     "groups": "doi:10.5281/zenodo.25244484 ETVtriplesII_final_set.csv (column tier; photocentre groups, names and order as the note's tables)",
     "text": "the record's published description (phrases in gen_tables.py ETV2; checked against the Zenodo API in this run) and doi:10.5281/zenodo.25244484 README.md",
     "regrade": "doi:10.5281/zenodo.25244484 regrade_ETV-T_II.csv (columns gaia_free_grade, gaia_free_result; counts checked against the record's published description, online in this run)"
@@ -5161,7 +5173,7 @@
     }
    ],
    "sources": {
-    "per_toi_values": "doi:10.5281/zenodo.24969301 RVEPH_candidates.csv (printed as the note's Table 1 prints them; checked with pdftotext only with --render-pdf-figures)",
+    "per_toi_values": "doi:10.5281/zenodo.24969301 RVEPH_candidates.csv (printed as the note's Table 1 prints them; checked against the note's text with pdftotext in this run)",
     "controls": "doi:10.5281/zenodo.24969301 RVEPH_controls.csv (quoted in the text; not entries of this list)",
     "counts": "doi:10.5281/zenodo.24969301 RVEPH_numbers.csv (the row counts checked against the candidate table)",
     "text": "the record's published description (phrases in gen_tables.py RVEPH; checked against the Zenodo API in this run) and doi:10.5281/zenodo.24969301 README.md"
@@ -5348,7 +5360,7 @@
     }
    ],
    "sources": {
-    "per_system_values": "doi:10.5281/zenodo.24972171 ETVtriplesIIadd_systems.csv (printed as the note's Tables 1 and 2 print them; checked with pdftotext only with --render-pdf-figures)",
+    "per_system_values": "doi:10.5281/zenodo.24972171 ETVtriplesIIadd_systems.csv (printed as the note's Tables 1 and 2 print them; checked against the note's text with pdftotext in this run)",
     "groups": "doi:10.5281/zenodo.24972171 ETVtriplesIIadd_systems.csv (column tier; photocentre groups, names and order as the note's tables)",
     "text": "the record's published description (phrases in gen_tables.py ETV3; checked against the Zenodo API in this run) and doi:10.5281/zenodo.24972171 README.md"
    }
@@ -5714,7 +5726,7 @@
     }
    ],
    "sources": {
-    "per_toi_values": "doi:10.5281/zenodo.24974694 RVEPHadd_candidates.csv (printed as the note's Table 1 prints them; checked with pdftotext only with --render-pdf-figures)",
+    "per_toi_values": "doi:10.5281/zenodo.24974694 RVEPHadd_candidates.csv (printed as the note's Table 1 prints them; checked against the note's text with pdftotext in this run)",
     "counts": "doi:10.5281/zenodo.24974694 RVEPHadd_numbers.csv (the row counts checked against the candidate table)",
     "text": "the record's published description (phrases in gen_tables.py RVEPHADD; checked against the Zenodo API in this run) and doi:10.5281/zenodo.24974694 README.md"
    }
@@ -5818,7 +5830,7 @@
     "source": "doi:10.5281/zenodo.24988002 RVEPHadd2_candidates.csv"
    },
    "sources": {
-    "values": "doi:10.5281/zenodo.24988002 RVEPHadd2_numbers.csv (as the note prints them; each one checked against doi:10.5281/zenodo.24988002 RVEPHadd2_candidates.csv; the quoted cells checked with pdftotext only with --render-pdf-figures)",
+    "values": "doi:10.5281/zenodo.24988002 RVEPHadd2_numbers.csv (as the note prints them; each one checked against doi:10.5281/zenodo.24988002 RVEPHadd2_candidates.csv; the quoted cells checked against the note's text with pdftotext in this run)",
     "text": "the record's published description (phrases in gen_tables.py RVEPHADD2; checked against the Zenodo API in this run) and doi:10.5281/zenodo.24988002 README.md"
    }
   },
@@ -6254,7 +6266,7 @@
     }
    ],
    "sources": {
-    "per_candidate_values": "doi:10.5281/zenodo.25295652 ELSWR_candidates.csv (printed as the note's Table 1 prints them; checked with pdftotext only with --render-pdf-figures)",
+    "per_candidate_values": "doi:10.5281/zenodo.25295652 ELSWR_candidates.csv (printed as the note's Table 1 prints them; checked against the note's text with pdftotext in this run)",
     "side_lists": "doi:10.5281/zenodo.25295652 ELSWR_sidelists.csv (column list; counts and ids)",
     "text": "the record's published description (phrases in gen_tables.py ELSWR; checked against the Zenodo API in this run) and doi:10.5281/zenodo.25295652 README.md",
     "version_2": "doi:10.5281/zenodo.25295652 ELSWR_v2_README.md and the version-2 description (phrases in gen_tables.py ELSWR v2; checked against the Zenodo API in this run)"
@@ -6360,7 +6372,7 @@
     "esc_low_b": "2"
    },
    "sources": {
-    "values": "doi:10.5281/zenodo.25115951 BaFe_DR4_systems.csv (column group: bafe_ge_1 and control; counts, medians, mass windows, eccentricities and overlaps computed from it; the parent counts and the 95% intervals of the medians are fixed text in gen_tables.py BAFE; checked with pdftotext only with --render-pdf-figures)",
+    "values": "doi:10.5281/zenodo.25115951 BaFe_DR4_systems.csv (column group: bafe_ge_1 and control; counts, medians, mass windows, eccentricities and overlaps computed from it; the parent counts and the 95% intervals of the medians are fixed text in gen_tables.py BAFE; all checked against the note's text, and its Table 1 row by row, with pdftotext in this run)",
     "text": "the record's published description (phrases in gen_tables.py BAFE; checked against the Zenodo API in this run) and doi:10.5281/zenodo.25115951 README.md"
    }
   },
@@ -6478,7 +6490,7 @@
     "conf_id": "4565911287778792192"
    },
    "sources": {
-    "values": "doi:10.5281/zenodo.25142658 dropped_orbits_apogee.csv (Test 2 counts, rates, the Clopper-Pearson interval, binomial p-values against 0.05 chance, classes, timing groups and Table 1 computed from it) and doi:10.5281/zenodo.25142658 novelty_evidence.csv (names and literature status); the Test 1, kept-orbit and ratio values and the Literature cells are fixed text in gen_tables.py DROP, checked against each other and the computed values; each file's sha256 checked against the record's SHA256SUMS; checked with pdftotext only with --render-pdf-figures",
+    "values": "doi:10.5281/zenodo.25142658 dropped_orbits_apogee.csv (Test 2 counts, rates, the Clopper-Pearson interval, binomial p-values against 0.05 chance, classes, timing groups and Table 1 computed from it) and doi:10.5281/zenodo.25142658 novelty_evidence.csv (names and literature status); the Test 1, kept-orbit and ratio values and the Literature cells are fixed text in gen_tables.py DROP, checked against each other and the computed values; each file's sha256 checked against the record's SHA256SUMS; all checked against the note's text, and its Table 1 column by column, with pdftotext in this run",
     "text": "the record's published description (phrases in gen_tables.py DROP; checked against the Zenodo API in this run) and doi:10.5281/zenodo.25142658 README.md"
    }
   },
@@ -6558,7 +6570,7 @@
     "pct": "0.7"
    },
    "sources": {
-    "values": "doi:10.5281/zenodo.25178891 ACC_OOS_zenodo_v1.zip members results/acc_oos_results.json, results/posthoc_sensitivity.json, heldout/heldout_summary.json and note/fig_acc_oos_data.csv, each checked against the zip's SHA256SUMS.txt; the number of DR4 acceleration solutions is fixed text in gen_tables.py ACC; checked with pdftotext only with --render-pdf-figures",
+    "values": "doi:10.5281/zenodo.25178891 ACC_OOS_zenodo_v1.zip members results/acc_oos_results.json, results/posthoc_sensitivity.json, heldout/heldout_summary.json and note/fig_acc_oos_data.csv, each checked against the zip's SHA256SUMS.txt; the number of DR4 acceleration solutions is fixed text in gen_tables.py ACC; all checked against the note's text with pdftotext in this run",
     "text": "the record's published description (phrases in gen_tables.py ACC; checked against the Zenodo API in this run) and the zip's README.md"
    },
    "erratum": "2026-12-16 correction: the code subtracted a small bias correction where it should have added it; re-run with only that sign changed: Z 7.0 -> 7.2, f 0.053 (0.040-0.066) -> 0.054 (0.041-0.068), perfect-model score 0.73 -> 0.74, over-extrapolation about 14 times (11-19) -> (11-18), Kepler-law rho 0.71 (0.54-0.88) -> 0.72 (0.55-0.89); shifts of 0.2 standard errors or less; verdict, gates and claims unchanged; the published files reproduce as they are (Zenodo description updated)"
@@ -6646,7 +6658,7 @@
     "n_matched": "13"
    },
    "sources": {
-    "values": "doi:10.5281/zenodo.25192410 RVT_OOS_zenodo_v1.zip members results/rvt_oos_results.json and note/fig_rvt_oos_data.csv, each checked against the zip's SHA256SUMS.txt; checked with pdftotext only with --render-pdf-figures",
+    "values": "doi:10.5281/zenodo.25192410 RVT_OOS_zenodo_v1.zip members results/rvt_oos_results.json and note/fig_rvt_oos_data.csv, each checked against the zip's SHA256SUMS.txt; key sentences checked against the note's text with pdftotext in this run",
     "text": "the record's published description (phrases in gen_tables.py RVT; checked against the Zenodo API in this run) and the zip's README.md"
    }
   },
@@ -6819,7 +6831,7 @@
     "validity_frozen": "0.989"
    },
    "sources": {
-    "values": "doi:10.5281/zenodo.25210453 EPH_OOS_zenodo_v1.zip members results/eph_oos_results.json, results/truth_gating.json, results/posthoc_diagnostics.txt and note/fig_eph_oos_data.csv, each checked against the zip's SHA256SUMS.txt; checked with pdftotext only with --render-pdf-figures",
+    "values": "doi:10.5281/zenodo.25210453 EPH_OOS_zenodo_v1.zip members results/eph_oos_results.json, results/truth_gating.json, results/posthoc_diagnostics.txt and note/fig_eph_oos_data.csv, each checked against the zip's SHA256SUMS.txt; key sentences checked against the note's text with pdftotext in this run",
     "text": "the record's published description (phrases in gen_tables.py EPH; checked against the Zenodo API in this run) and the zip's README.md"
    },
    "erratum": "2026-12-16 longer-horizon check (pre-registered): on 155 Gaia DR4 EBs not used here, in TESS data (Aug-Dec 2024), 6.3-8.4 yr after the DR4 epochs, 131 of 147 timed systems fell within 0.05 cycle (89.1%, exact 95% interval 82.9-93.6%) and 14 of 147 were gross misses (9.5%), below this record's 96.8% and 4.1%; the loss is at P < 1 d; the DR4 periods still fold these systems; the 4-5 yr result is not re-tested or contradicted; post hoc, \"pull widths do not grow\" holds only to about 1,900 d; no file changes (Zenodo description updated)"
@@ -6956,6 +6968,206 @@
     "values": "doi:10.5281/zenodo.25296125 PF_DR4_zenodo_v2.zip members data/PF_DR4_LIST.csv, data/PF_DR4_PROTOCOL.csv, data/PF_DR4_VERIFIED.csv, results/GATE_ADDON.json and results/LIST_ADDON_ROBUST.csv, each checked against the zip's SHA256SUMS.txt",
     "version_2": "the zip's README.md and the version-2 description (phrases in gen_tables.py PF v2; checked against the Zenodo API in this run)",
     "text": "the record's published description (phrases in gen_tables.py PF; checked against the Zenodo API in this run) and the zip's README.md"
+   }
+  },
+  {
+   "id": "ephrv",
+   "kind": "population result: Gaia DR4 epoch radial velocities tested against ground-based eclipse ephemerides",
+   "ephrv": true,
+   "name": "Gaia DR4 epoch radial velocities are phase-locked to ground-based eclipse ephemerides",
+   "object": "three disjoint samples of eclipsing binaries with Gaia DR4 epoch radial velocities, tested against ground-based eclipse ephemerides: OGLE-IV eclipsing binaries that Gaia DR3 did not classify as eclipsing, 1,662 towards the Galactic bulge (BLG) and 3,765 in the disk (GD), and 9,731 ASAS-SN detached and semi-detached binaries outside the OGLE lists; a population test, the stars are not entries",
+   "gaia_dr4_source_id": "",
+   "summary": "a population result, not a list of candidates: eclipse ephemerides from OGLE-IV and ASAS-SN, extrapolated to the Gaia DR4 epochs, predict the phase of the DR4 RVS epoch velocities of eclipsing binaries in all three samples: f = 0.204 [0.146, 0.266] (OGLE-IV BLG, 1,662 stars), 0.146 [0.111, 0.183] (OGLE-IV GD, 3,765) and 0.227 [0.208, 0.248] (ASAS-SN, 9,731), each above all 1,000 decoys, at 6.7, 7.7 and 23.2 times its bootstrap standard deviation; f, the inverse-variance-weighted share of a fixed yardstick amplitude realised in phase with the ground-based ephemeris, is a signed net over period classes and is not comparable between samples; the phase offsets are consistent with zero at the 0.01-cycle level; binaries with P ≥ 10 d give negative f in GD and ASAS-SN, carried in ASAS-SN, descriptively, by stars flagged as giants, at half a cycle; in 2,140 ASAS-SN stars with neither a DR4 RV orbit nor a DR3 eclipsing classification, f = 0.120; a frozen prediction for the ASAS-SN sample (0.114) failed low",
+   "what": "population result: Gaia DR4 epoch radial velocities tested against OGLE-IV and ASAS-SN eclipse ephemerides; phase-locked in all three samples, phase offsets consistent with zero at the 0.01-cycle level; the frozen ASAS-SN prediction failed low",
+   "zenodo_doi": "10.5281/zenodo.25551665",
+   "published_utc": "2026-12-23",
+   "status": "candidate",
+   "rnaas_doi": "",
+   "ads_url": "",
+   "rnaas_status": "none",
+   "aliases": [],
+   "n_blg": 1662,
+   "n_gd": 3765,
+   "n_asn": 9731,
+   "systems_text": "Gaia DR4 RVS epoch radial velocities (time stamps converted to TDB; at least 8 usable epochs per star, spanning 2014.6-2020.1), against periods and primary-eclipse epochs from two ground-based surveys, extrapolated to the DR4 epochs. OGLE-IV: the 2026 OGLE collection of Milky Way eclipsing and ellipsoidal binaries, the stars that Gaia DR3 did not classify as eclipsing, with 12 ≤ G < 18: 1,662 in the bulge fields (BLG) and 3,765 in the disk fields (GD). ASAS-SN: the ASAS-SN Catalog of Variable Stars, types EA or EB with class probability at least 0.9 and 10.5 ≤ G < 16, outside every OGLE-IV eclipsing or ellipsoidal list and without the 1,802 stars used as validation rows in earlier tests of this project: 9,731 stars. The DR4 epoch-RV files used number 2,160: 693 keep every star, and 1,467 keep only stars with a published DR4 radial velocity, so all three samples consist mainly of stars with a published DR4 RV",
+   "test": "a population statistic f, the inverse-variance-weighted share of a fixed yardstick amplitude realised in phase with the ground-based ephemeris, tested against 1,000 decoys per sample that reassign the (P, T0) pairs among the stars within period classes (P < 1, 1-10 and ≥ 10 d); a sample is labelled detected if f exceeds all decoys, its decoy-based Z is at least 5, and its bootstrap lower bound is above zero. Both protocols (OGLE-IV and ASAS-SN) were frozen before any velocity of a primary sample was read, and the two pre-registered tests are reported side by side and never pooled",
+   "result": "All three samples meet the detection rule: f = 0.204 [0.146, 0.266] (BLG), 0.146 [0.111, 0.183] (GD) and 0.227 [0.208, 0.248] (ASAS-SN), at 6.7, 7.7 and 23.2 times the bootstrap standard deviation (Z_decoy = 16.9, 24.1 and 89.6); the period-preserving null for ASAS-SN gives Z = 32.7. The phase offsets are +0.004 ± 0.007, +0.004 ± 0.005 and +0.0018 ± 0.0014 cycle: consistent with zero, which tests the time systems at the 0.01-cycle level but cannot detect errors of minutes. f is a signed, weighted net over period classes and depends on the period mix: in GD, f = 0.146 is +0.164 from P < 10 d and -0.018 from P ≥ 10 d; in ASAS-SN, f falls with field density, from 0.296 in the sparsest class to 0.073 in the densest (169 stars). In the 2,140 ASAS-SN stars with no DR4 RV orbit and no Gaia DR3 eclipsing classification, f = 0.120 [0.098, 0.146], Z_decoy = 34.2; in the 1,462 of them without a DR4 eclipsing-binary row, f = 0.094 [0.070, 0.121]. The frozen ASAS-SN prediction, f_pred = 0.114 (0.089 under stressed dilution), failed low: in its stated scope, the 7,051 stars whose DR4 eclipsing-binary period matches the ASAS-SN period, f = 0.334 [0.310, 0.359], 2.9 times the prediction; the miss is mainly at P < 1 d (OGLE-IV value 0.050, ASAS-SN 0.235). The P ≥ 10 d class is 0.197 in BLG, -0.138 in GD (Z = -8.8 against class decoys) and -0.217 in ASAS-SN (280 stars); in ASAS-SN, split by a giant flag as pre-registered and for description only, giants give f = -0.762 [-1.138, -0.445] (79 stars) and non-giants 0.072 [-0.137, 0.291] (198 stars), and in a post-hoc check the giant cell lies 0.019 cycle from a half cycle",
+   "new": "a population test of Gaia DR4 epoch velocities against ground-based eclipse ephemerides (OGLE-IV and ASAS-SN), under pre-registered protocols, in three disjoint samples that include faint bulge fields, stars that DR3 did not classify as eclipsing, and stars without a DR4 orbit; the note says: \"I am not aware of a population test of DR4 epoch velocities against ground-based eclipse ephemerides\"; the results bear on DR4 epoch velocities and time stamps at the population level, not on individual stars",
+   "earlier_mentions": "DR4 epoch velocities are validated against ground-based RV standards and APOGEE, with a z-score calibration of the errors (Blomme et al. 2026); the DR4 single-lined orbits are compared, for periods, with Gaia's own variability classes (Damerdji et al. 2026), and the catalogue validation compares RVs with APOGEE (Fabricius et al. 2026); RVS spectra have been analysed along DR4 astrometric orbits (Bashi et al. 2026); DR4 epoch velocities have been fitted star by star at fixed TESS ephemerides of planet candidates (Badul 2026, doi:10.5281/zenodo.24969301, entry 18 of this list; MV2 of Munim, Inc. 2026, doi:10.5281/zenodo.25277292; Semedo 2026, doi:10.5281/zenodo.25358426); Gaia DR3 published combined eclipsing and spectroscopic solutions (Gaia Collaboration et al. 2023), and ASAS-SN eclipsing light curves have been combined with Gaia DR3 double-lined orbital solutions (Rowan et al. 2023); the ephemerides are those of the OGLE collection (Soszyński et al. 2026) and the ASAS-SN Catalog of Variable Stars (Jayasinghe et al. 2018, 2019); the Gaia DR4 epoch velocities are results of the Gaia Data Processing and Analysis Consortium (DPAC)",
+   "main_caveat": "the samples consist mainly of stars with a published DR4 radial velocity: of the 2,160 DR4 epoch-RV files used, 1,467 keep only such stars, so stars without one are under-represented, not absent; the frozen prediction for the ASAS-SN sample (f_pred = 0.114, 0.089 under stressed dilution) failed low, mainly at P < 1 d (the reasons the note offers, fainter OGLE-IV stars in crowded fields and a different mix of binary types, were not tested); the giant half-cycle is descriptive only: the giant cell carries N_eff = 32, below the 121 a test would have needed, so no cause is claimed, and the reading that the cool giant dominates the RVS spectrum is offered as an idea and was not tested; f is a signed net that depends on the period mix, neither a physical fraction nor a lower bound on the locked fraction, and not comparable between samples; the positive BLG value of the P ≥ 10 d class is unexplained; a phase-locked component is not by itself orbital motion (Rossiter-McLaughlin and line-profile effects during eclipse, and pulsating or spotted stars catalogued as eclipsing, also lock to the photometric phase); no wrong-star rate was measured, and the cross-match figures are post hoc and descriptive; the phase offsets cannot detect time errors of minutes; a population result, no per-star claim",
+   "legend": "First table: Table 1 of the note, as the record's `EPHRV_numbers.csv` gives it; intervals are bootstrap percentile intervals, and the class values of f are descriptive (no class interval), with the number of stars per class in parentheses; f is not comparable between samples. Second table: the ASAS-SN cells of the note and the frozen prediction, from the same file; their plotted values are in the record's `EPHRV_fig_data.csv` (Figure 1 of the note, which is in the note PDF and is not reproduced here). The stars are not entries of this list.",
+   "samples": [
+    [
+     "OGLE-IV BLG",
+     "1,662",
+     "203",
+     "0.204 [0.146, 0.266]",
+     "6.7",
+     "16.9",
+     "125 [106, 146]",
+     "0.053 (121)",
+     "0.290 (995)",
+     "0.197 (546)"
+    ],
+    [
+     "OGLE-IV GD",
+     "3,765",
+     "334",
+     "0.146 [0.111, 0.183]",
+     "7.7",
+     "24.1",
+     "267 [243, 293]",
+     "0.050 (404)",
+     "0.292 (2,391)",
+     "-0.138 (970)"
+    ],
+    [
+     "ASAS-SN",
+     "9,731",
+     "1,230",
+     "0.227 [0.208, 0.248]",
+     "23.2",
+     "89.6",
+     "411 [385, 437]",
+     "0.235 (3,398)",
+     "0.232 (6,053)",
+     "-0.217 (280)"
+    ]
+   ],
+   "cells": [
+    [
+     "all",
+     "9,731",
+     "0.227 [0.208, 0.248]"
+    ],
+    [
+     "DR4 eclipsing-binary period matches the ASAS-SN period",
+     "7,051",
+     "0.334 [0.310, 0.359]"
+    ],
+    [
+     "no DR4 RV orbit and no Gaia DR3 eclipsing classification",
+     "2,140",
+     "0.120 [0.098, 0.146]"
+    ],
+    [
+     "of these, no DR4 eclipsing-binary row",
+     "1,462",
+     "0.094 [0.070, 0.121]"
+    ],
+    [
+     "P ≥ 10 d, flagged giants (description only)",
+     "79",
+     "-0.762 [-1.138, -0.445]"
+    ],
+    [
+     "P ≥ 10 d, not flagged giants (description only)",
+     "198",
+     "0.072 [-0.137, 0.291]"
+    ],
+    [
+     "frozen prediction (failed low)",
+     "–",
+     "0.114 (0.089 under stressed dilution)"
+    ]
+   ],
+   "values": {
+    "AsnDfF": "0.073",
+    "AsnDfN": "169",
+    "AsnDzF": "0.296",
+    "AsnF": "0.227",
+    "AsnFa": "0.235",
+    "AsnFb": "0.232",
+    "AsnFc": "-0.217",
+    "AsnFhi": "0.248",
+    "AsnFlo": "0.208",
+    "AsnFpred": "0.114",
+    "AsnFpredS": "0.089",
+    "AsnFsd": "23.2",
+    "AsnGiAng": "0.019",
+    "AsnGiF": "-0.762",
+    "AsnGiHi": "-0.445",
+    "AsnGiLo": "-1.138",
+    "AsnGiN": "79",
+    "AsnGiNeff": "32",
+    "AsnLtwo": "1,802",
+    "AsnMfF": "0.120",
+    "AsnMfHi": "0.146",
+    "AsnMfLo": "0.098",
+    "AsnMfN": "2,140",
+    "AsnMfZ": "34.2",
+    "AsnN": "9,731",
+    "AsnNa": "3,398",
+    "AsnNb": "6,053",
+    "AsnNc": "280",
+    "AsnNebF": "0.094",
+    "AsnNebHi": "0.121",
+    "AsnNebLo": "0.070",
+    "AsnNebN": "1,462",
+    "AsnNeff": "1,230",
+    "AsnNgF": "0.072",
+    "AsnNgHi": "0.291",
+    "AsnNgLo": "-0.137",
+    "AsnNgN": "198",
+    "AsnPh": "+0.0018",
+    "AsnPhsd": "0.0014",
+    "AsnR": "411",
+    "AsnRhi": "437",
+    "AsnRlo": "385",
+    "AsnSameF": "0.334",
+    "AsnSameHi": "0.359",
+    "AsnSameLo": "0.310",
+    "AsnSameN": "7,051",
+    "AsnSameX": "2.9",
+    "AsnZ": "89.6",
+    "AsnZc": "32.7",
+    "BlgF": "0.204",
+    "BlgFa": "0.053",
+    "BlgFb": "0.290",
+    "BlgFc": "0.197",
+    "BlgFhi": "0.266",
+    "BlgFlo": "0.146",
+    "BlgFsd": "6.7",
+    "BlgN": "1,662",
+    "BlgNa": "121",
+    "BlgNb": "995",
+    "BlgNc": "546",
+    "BlgNeff": "203",
+    "BlgPh": "+0.004",
+    "BlgPhsd": "0.007",
+    "BlgR": "125",
+    "BlgRhi": "146",
+    "BlgRlo": "106",
+    "BlgZ": "16.9",
+    "FcA": "0.050",
+    "FilesAll": "2,160",
+    "FilesFull": "693",
+    "FilesRv": "1,467",
+    "GdF": "0.146",
+    "GdFa": "0.050",
+    "GdFb": "0.292",
+    "GdFc": "-0.138",
+    "GdFhi": "0.183",
+    "GdFlo": "0.111",
+    "GdFsd": "7.7",
+    "GdLong": "-0.018",
+    "GdN": "3,765",
+    "GdNa": "404",
+    "GdNb": "2,391",
+    "GdNc": "970",
+    "GdNeff": "334",
+    "GdPh": "+0.004",
+    "GdPhsd": "0.005",
+    "GdR": "267",
+    "GdRhi": "293",
+    "GdRlo": "243",
+    "GdShort": "+0.164",
+    "GdZ": "24.1",
+    "GdZfc": "-8.8"
+   },
+   "sources": {
+    "values": "doi:10.5281/zenodo.25551665 EPHRV_numbers.csv (column value, as the note prints it); the plotted values in doi:10.5281/zenodo.25551665 EPHRV_fig_data.csv checked against it; the quoted sentences and Table 1 checked against the note's text with pdftotext in this run",
+    "text": "the record's published description (phrases in gen_tables.py EPHRV; checked against the Zenodo API in this run) and doi:10.5281/zenodo.25551665 EPHRV_note.pdf"
    }
   }
  ],
