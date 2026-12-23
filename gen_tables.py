@@ -82,7 +82,10 @@ Table 1 cells and the quoted sentences, with pdftotext, with --render-pdf-figure
 phrase is checked against the record's published description. Its figure is in the note PDF and is not reproduced.
 
 The two RV-companion records above (24969301, 24974694) carry an erratum of 8 December 2026 in their published
-descriptions (ERRATA below; checked online): their candidates CSV column G_mag holds the Gaia RVS magnitude.
+descriptions (ERRATA below; checked online): their candidates CSV column G_mag holds the Gaia RVS magnitude. The first
+(24969301) also carries a note added to its description on 23 December 2026 (TOI-860.01: its amplitude and companion
+mass are not secured; NOTES_ADDED below, checked online): a README note line, a marker on the TOI-860 table row, and
+the note after the erratum in the row's findings.csv erratum column.
 
 The second eclipse-timing record was corrected on 15 December 2026 in a new Zenodo version: version 2, record 25244484
 (version 1 is 24961410). Version 2 keeps the files of version 1 unchanged (the pinned md5s are the same) and adds
@@ -579,6 +582,30 @@ NOTES_ADDED = {
                                   "arXiv:2611.20785), posted before this record. The Gaia DR4 epoch radial velocities "
                                   "reported here, which vary in anti-phase at the TOI period, give a dynamical reason: "
                                   "an eclipsing binary."]},
+    # 23 December 2026 (metadata only: same DOI, version 1, files unchanged). "mark": the README table cell that
+    # carries a marker; "in_csv": the note is also appended to the row's erratum column in findings.csv.
+    "rveph": {"note": "Note added 23 Dec 2026: %s" % (
+                  "TOI-860.01: its 45 Gaia DR4 epoch velocities scatter by 39 km/s rms against errors of about 4 km/s; "
+                  "the outlier mixture used in the record set aside 16 of them, and K = 49.45 ± 1.58 km/s was fitted "
+                  "to the rest; with a per-star jitter term instead, the same epochs give K = 13 km/s (1 sigma range "
+                  "5-22) and no significant signal at the TESS period (false-alarm probability 0.17), as also found by "
+                  "Semedo (2026, doi:10.5281/zenodo.25358426); the velocities of TOI-860 are variable, but its "
+                  "amplitude and companion mass at the TESS period are not secured; for other high-scatter stars in "
+                  "the table the amplitude also depends on the noise model (e.g. TOI-3413: 80 vs 55 km/s), and their "
+                  "detections stand (Zenodo description updated)"),
+              "mark": {"TOI-860": "(not secured: note added 23 Dec 2026)"}, "in_csv": True,
+              # the published description as gen_tables.py reads it: tags dropped, so "km s<sup>-1</sup>" reads
+              # "km s -1"; "&plusmn;", "&sigma;" and "&ndash;" are unescaped
+              "desc_phrases": ["Note added (23 December 2026): TOI-860.01. Its 45 DR4 epoch velocities scatter by 39 "
+                               "km s -1 rms against errors of about 4 km s -1 ; the outlier mixture used here set aside "
+                               "16 of them, and K = 49.45 ± 1.58 km s -1 was fitted to the rest.",
+                               "With a per-star jitter term instead, the same epochs give K = 13 km s -1 (1σ range "
+                               "5–22) and no significant signal at the TESS period (false-alarm probability 0.17), as "
+                               "also found by Semedo (2026, doi:10.5281/zenodo.25358426).",
+                               "The velocities of TOI-860 are variable, but its amplitude and companion mass at the "
+                               "TESS period are not secured.",
+                               "For other high-scatter stars in the table the amplitude also depends on the noise model "
+                               "(e.g. TOI-3413: 80 vs 55 km s -1 ); their detections stand."]},
 }
 
 # ---------------------------------------------------------------- dark companions
@@ -4943,6 +4970,8 @@ def build_rveph(rec, render):
         "earlier_mentions": spec["not_new"],
         "controls": typo(fill(spec["controls_text"])).replace("). For ", "); for "), "main_caveat": fill(spec["caveat"]),
         "flags": fill(spec["flags_text"]), "legend": fill(spec["legend"]), "erratum": erratum(rec),
+        "note_added": note_added(rec), "note_mark": NOTES_ADDED[rec.key].get("mark", {}),
+        "note_in_csv": NOTES_ADDED[rec.key].get("in_csv", False),
         "tois": tois,
         "controls_not_entries": [dict(c, source="%s (row %s)" % (rec.src(spec["controls_csv"]), c["toi"]))
                                  for c in ctl_rows],
@@ -6862,11 +6891,13 @@ def render_blocks(entries):
             "- **Caveat:** %s" % e["main_caveat"],
             "- **Flags:** %s" % e["flags"],
             erratum_line(e),
+            note_line(e),
             "- **Status:** %s" % status_cell(e),
             "- **Papers:** %s" % papers(e),
             "",
             table(["Tier", "TOI", "TIC", "Gaia DR4 source_id", "P (d)", "K (km/s)", "m2 sin i (MJ)", "Class", "Flags"],
-                  [[t["tier"], t["toi"], t["tic_id"], t["gaia_dr4_source_id"], t["printed"]["p_d"], t["printed"]["k"],
+                  [[t["tier"], t["toi"], t["tic_id"], t["gaia_dr4_source_id"], t["printed"]["p_d"],
+                    " ".join([t["printed"]["k"]] + ([e["note_mark"][t["toi"]]] if t["toi"] in e["note_mark"] else [])),
                     t["printed"]["m2"], t["class"], t["printed"]["flags"]] for t in e["tois"]]),
             "",
             e["legend"],
@@ -7185,7 +7216,8 @@ CSV_COLUMNS = [
     # empty; its three samples are not entries.
     "tic_ids", "tiers",
     # errata published in a record's description (added 9 December 2026 for the two RV-companion records; appended so
-    # earlier columns keep their places)
+    # earlier columns keep their places). For record 24969301 it also carries the note added to its description on 23
+    # December 2026 (TOI-860.01), after the erratum.
     "erratum",
 ]
 
@@ -7198,6 +7230,8 @@ def write_csv(entries, path):
         row = dict(e)
         row["companion_or_event"] = e["summary"]
         row["aliases"] = "; ".join(e["aliases"])
+        if e.get("note_in_csv"):  # a note added to the description, kept with the erratum (NOTES_ADDED "in_csv")
+            row["erratum"] = "; ".join(x for x in (e.get("erratum"), e["note_added"]) if x)
         w.writerow([row.get(c, "") for c in CSV_COLUMNS])
     path.write_text(buf.getvalue(), encoding="utf-8", newline="\n")
 
