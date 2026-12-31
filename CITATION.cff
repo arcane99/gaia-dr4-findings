@@ -236,3 +236,14 @@ references:
     publisher:
       name: Zenodo
     url: "https://doi.org/10.5281/zenodo.25142658"
+  - type: report
+    title: "Eclipse ephemeris and geometry of TIC 137580206, an eccentric 30.2-day M-dwarf binary with a Gaia DR4 orbit"
+    authors:
+      - family-names: Badul
+        given-names: Adhir
+    doi: 10.5281/zenodo.25830632
+    date-released: 2026-12-31
+    year: 2026
+    publisher:
+      name: Zenodo
+    url: "https://doi.org/10.5281/zenodo.25830632"

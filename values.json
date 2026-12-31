@@ -266,6 +266,19 @@
    "checked_against_zenodo": true,
    "title": "Gaia DR4 epoch radial velocities are phase-locked to ground-based eclipse ephemerides",
    "live_utc": "2026-12-23T04:41:31.714729+00:00"
+  },
+  "tic137": {
+   "doi": "10.5281/zenodo.25830632",
+   "files_md5": {
+    "TIC137580206_note.pdf": "2961e75370d9e938f3c3b4cb32ec01ec",
+    "TIC137580206_eclipse_times.csv": "b99292f4d200f6334196237dfa5fb18e",
+    "TIC137580206_parameters.csv": "1b733f857ff2f8517b0b91c6b31bfb1b",
+    "recompute_tic137580206.py": "1c6e1b3cc8816e861b0773c066e685c4"
+   },
+   "checked_against_zenodo": false,
+   "title": null,
+   "live_utc": null,
+   "offline_note": "read from the local copies of the files uploaded to Zenodo (md5 pinned), not downloaded from the record; files, title, description and publication time not yet checked against the Zenodo API"
   }
  },
  "macros_used": {
@@ -453,7 +466,8 @@
   "rvt": {},
   "eph": {},
   "pf": {},
-  "ephrv": {}
+  "ephrv": {},
+  "tic137": {}
  },
  "entries": [
   {
@@ -7173,6 +7187,64 @@
    "sources": {
     "values": "doi:10.5281/zenodo.25551665 EPHRV_numbers.csv (column value, as the note prints it); the plotted values in doi:10.5281/zenodo.25551665 EPHRV_fig_data.csv checked against it; the quoted sentences and Table 1 checked against the note's text with pdftotext in this run",
     "text": "the record's published description (phrases in gen_tables.py EPHRV; checked against the Zenodo API in this run) and doi:10.5281/zenodo.25551665 EPHRV_note.pdf"
+   }
+  },
+  {
+   "id": "tic137",
+   "kind": "characterisation of a known eclipsing-binary candidate",
+   "ebchar": true,
+   "tic": "137580206",
+   "title": "Eclipse ephemeris and geometry of TIC 137580206, an eccentric 30.2-day M-dwarf binary with a Gaia DR4 orbit",
+   "object": "Gaia DR4 1145720394935884800",
+   "gaia_dr4_source_id": "1145720394935884800",
+   "summary": "known TESS eclipsing-binary candidate (Kostov et al. 2025) with a Gaia DR4 orbit: eclipse ephemeris, P = 30.2073591 d, and light-curve geometry of an eccentric M-dwarf pair; a characterisation, not a discovery",
+   "what": "known eclipsing-binary candidate, characterised: eclipse ephemeris, 30.2073591 d",
+   "zenodo_doi": "10.5281/zenodo.25830632",
+   "published_utc": "2026-12-31",
+   "status": "candidate",
+   "rnaas_doi": "",
+   "ads_url": "",
+   "rnaas_status": "none",
+   "ra_deg": "136.9600",
+   "dec_deg": "82.30619",
+   "radec_sexagesimal": "09:07:50.40 +82:18:22.3",
+   "coord_epoch": "J2000 (approximate)",
+   "ra_deg_j2000": "136.9600",
+   "dec_deg_j2000": "82.30619",
+   "gaia_g": "13.3",
+   "distance_pc": "87",
+   "aliases": [
+    "TIC 137580206",
+    "2MASS J09075040+8218223",
+    "FBS 0859+825"
+   ],
+   "period_days": "30.2073591",
+   "period_days_err": "0.0000041",
+   "period_yr": "",
+   "period_basis": "eclipse ephemeris: linear fit to the TESS-SPOC mid-eclipse times",
+   "t_mid_bjd_tdb": "2458858.67572",
+   "t_mid_err_d": "0.00014",
+   "tess_sectors": "19; 20; 26; 40; 47; 53; 60; 73; 74",
+   "eccentricity": "0.302",
+   "eccentricity_err": "0.002",
+   "companion_mass_msun": "0.217",
+   "companion_mass_note": "± 0.010; depends on a photometric mass relation (M1 = 0.54 Msun); an M dwarf, not a dark companion",
+   "host": "M dwarf, M1 = 0.54 ± 0.02 Msun (photometric relation), R1 = 0.534 ± 0.007 Rsun (same)",
+   "new": "the eclipse ephemeris, the secondary-eclipse phase and the light-curve geometry; no published eclipse ephemeris was found as of 31 December 2026 (SIMBAD could be read only through mirrors, not live)",
+   "earlier_mentions": "the eclipsing-binary candidacy is from Kostov et al. (2025, doi:10.3847/1538-4365/ade2d8), who list the star as a TESS candidate, unvetted and without a period; the orbit is from Gaia DR4 (AstroSpectroSB1, astrometric and single-lined spectroscopic: P = 30.1995 ± 0.0073 d, e = 0.317 ± 0.029, i = 90.5 ± 1.8 deg, K1 = 18.8 ± 0.6 km/s); the star, its binarity, the approximate period and its eclipsing-candidate status were therefore already known. It is also in VSX as a rotational variable without a period; Ogunwale et al. (2025) list automatic TESS detections near its position without a period or type; and an automated screen of October 2026 in a public GitHub repository (relh/exoplanet, not accessible on 31 December 2026) flagged one primary eclipse, with trial periods of 16.31, 17.30 and 10.06 d",
+   "ephemeris": "primary mid-eclipse = BJD_TDB 2458858.67572 ± 0.00014 + E × 30.2073591 ± 0.0000041 d; secondary eclipse at phase 0.319635 ± 0.000008; from 7 primary and 8 secondary eclipses in 9 TESS sectors (19, 20, 26, 40, 47, 53, 60, 73, 74); the linear fit uses the TESS-SPOC times, and one secondary (sector 73) is in the QLP data only",
+   "geometry": "e cos ω = -0.28592 ± 0.00016, e sin ω = 0.099 ± 0.005, e = 0.302 ± 0.002, i = 89.85 ± 0.02 deg, R2/R1 = 0.441 ± 0.005, a/R1 = 69.8 ± 0.4, companion's share of the TESS-band light 0.0709 ± 0.0009; the secondary eclipse is total; consistent with the Gaia DR4 orbit",
+   "masses": "for a primary of 0.54 ± 0.02 Msun from a photometric relation (Mann et al. 2019), the companion has M2 = 0.217 ± 0.010 Msun and R2 = 0.236 ± 0.004 Rsun, and the primary R1 = 0.534 ± 0.007 Rsun; the companion's surface gravity, log g2 = 5.03 ± 0.02 (cgs), needs no stellar model",
+   "main_caveat": "the masses and radii depend on the photometric mass relation used for the primary, so they are not a test of stellar models; the Gaia DR4 eclipsing-binary database of Prša et al. (2026, arXiv:2612.47379) was not public on 31 December 2026 and may contain a period for this star; the orbit is single-lined, with no ground-based velocities known; light from an unresolved third star would bias R2/R1",
+   "figure": "figures/fig_tic137.png",
+   "figure_sha256": "b7b5e431e7c064abb825f00fd4100f9c8cf1b73aedb7b9214e5b079b73b652ed",
+   "figure_bytes": 60886,
+   "figure_source": "doi:10.5281/zenodo.25830632 TIC137580206_note.pdf, page 2 (Figure 1), rendered with pdftoppm -r 200, crop x 245 y 830 W 1220 H 435 px",
+   "caption": "Figure 1 of the note, rendered from its PDF: TESS-SPOC photometry folded on the eclipse ephemeris: (a) seven primary and (b) seven secondary eclipses, with the model for zero exposure time (line). (c) Mid-time residuals from the linear ephemeris.",
+   "sources": {
+    "values": "doi:10.5281/zenodo.25830632 TIC137580206_parameters.csv (columns adopted_fit and gaia_dr4_AstroSpectroSB1); eclipse counts and sectors from doi:10.5281/zenodo.25830632 TIC137580206_eclipse_times.csv, each O-C checked against the ephemeris",
+    "position": "the 2MASS designation the note prints (approximate, J2000)",
+    "text": "doi:10.5281/zenodo.25830632 TIC137580206_note.pdf (phrases in gen_tables.py EBCHAR; checked with pdftotext in this run); the record's published description (not checked: run offline)"
    }
   }
  ],

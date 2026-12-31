@@ -36,6 +36,7 @@ predictions and population results, not confirmed discoveries**: read each recor
 | 27 | [population: 9,116 systems, 8,538 timed by TESS](#out-of-sample-test-of-gaia-dr4-eclipsing-binary-ephemerides-with-tess-most-eclipses-fall-within-005-cycle-period-errors-need-about-twofold-inflation-driven-by-periods-below-one-day) | population result: Gaia DR4 eclipsing-binary ephemerides tested out of sample with TESS; most eclipses fall within 0.05 cycle, period errors need about twofold inflation, driven by periods below one day | candidate | [25210453](https://doi.org/10.5281/zenodo.25210453) |
 | 28 | [prediction list: 725 events, 165 new pairs](#pf-dr4-a-pre-registered-gated-list-of-gaia-dr4-astrometric-microlensing-predictions-2027-2045) | prediction list: 725 predicted astrometric microlensing events in 2027-2045, pre-registered and gated; 165 pairs in none of 17 published lists (109 with p ≥ 0.9, 56 low-probability candidates); version 2: 11 verified (source detected as a separate star by an independent catalogue), 154 not verified | candidate | [25296125](https://doi.org/10.5281/zenodo.25296125) |
 | 29 | [population: 1,662 BLG, 3,765 GD and 9,731 ASAS-SN stars](#gaia-dr4-epoch-radial-velocities-are-phase-locked-to-ground-based-eclipse-ephemerides) | population result: Gaia DR4 epoch radial velocities tested against OGLE-IV and ASAS-SN eclipse ephemerides; phase-locked in all three samples, phase offsets consistent with zero at the 0.01-cycle level; the frozen ASAS-SN prediction failed low | candidate | [25551665](https://doi.org/10.5281/zenodo.25551665) |
+| 30 | [1145720394935884800](#tic-137580206-gaia-dr4-1145720394935884800) | known eclipsing-binary candidate, characterised: eclipse ephemeris, 30.2073591 d | candidate | [25830632](https://doi.org/10.5281/zenodo.25830632) |
 <!-- END summary -->
 
 Machine-readable list: [`findings.csv`](findings.csv). The numbers, dates, positions and names below are read from
@@ -991,6 +992,33 @@ values with their sources, and the record's `EPHRV_numbers.csv` lists every numb
 First table: Table 1 of the note, as the record's `EPHRV_numbers.csv` gives it; intervals are bootstrap percentile intervals, and the class values of f are descriptive (no class interval), with the number of stars per class in parentheses; f is not comparable between samples. Second table: the ASAS-SN cells of the note and the frozen prediction, from the same file; their plotted values are in the record's `EPHRV_fig_data.csv` (Figure 1 of the note, which is in the note PDF and is not reproduced here). The stars are not entries of this list.
 <!-- END ephrv-sections -->
 
+## Characterised eclipsing binaries that were already known (one record, one system)
+
+One Zenodo record, [10.5281/zenodo.25830632](https://doi.org/10.5281/zenodo.25830632), gives the eclipse ephemeris and
+light-curve geometry of TIC 137580206, an eccentric pair of M dwarfs, from TESS light curves. It is a characterisation,
+not a discovery: Kostov et al. (2025) listed the star as an eclipsing-binary candidate, and Gaia DR4 published its
+30.2-day orbit. The status "candidate" below means only that the Zenodo record is published.
+
+<!-- BEGIN ebchar-sections -->
+### TIC 137580206: Gaia DR4 1145720394935884800
+
+- **Position** (approximate, J2000: from the 2MASS designation): RA 136.9600, Dec 82.30619 (09:07:50.40 +82:18:22.3)
+- **Gaia G:** 13.3 (as the note prints it); distance 87 pc
+- **Other names:** TIC 137580206; 2MASS J09075040+8218223; FBS 0859+825
+- **Already known:** the eclipsing-binary candidacy is from Kostov et al. (2025, doi:10.3847/1538-4365/ade2d8), who list the star as a TESS candidate, unvetted and without a period; the orbit is from Gaia DR4 (AstroSpectroSB1, astrometric and single-lined spectroscopic: P = 30.1995 ± 0.0073 d, e = 0.317 ± 0.029, i = 90.5 ± 1.8 deg, K1 = 18.8 ± 0.6 km/s); the star, its binarity, the approximate period and its eclipsing-candidate status were therefore already known. It is also in VSX as a rotational variable without a period; Ogunwale et al. (2025) list automatic TESS detections near its position without a period or type; and an automated screen of October 2026 in a public GitHub repository (relh/exoplanet, not accessible on 31 December 2026) flagged one primary eclipse, with trial periods of 16.31, 17.30 and 10.06 d
+- **Added by this record:** the eclipse ephemeris, the secondary-eclipse phase and the light-curve geometry; no published eclipse ephemeris was found as of 31 December 2026 (SIMBAD could be read only through mirrors, not live)
+- **Ephemeris:** primary mid-eclipse = BJD_TDB 2458858.67572 ± 0.00014 + E × 30.2073591 ± 0.0000041 d; secondary eclipse at phase 0.319635 ± 0.000008; from 7 primary and 8 secondary eclipses in 9 TESS sectors (19, 20, 26, 40, 47, 53, 60, 73, 74); the linear fit uses the TESS-SPOC times, and one secondary (sector 73) is in the QLP data only
+- **Geometry:** e cos ω = -0.28592 ± 0.00016, e sin ω = 0.099 ± 0.005, e = 0.302 ± 0.002, i = 89.85 ± 0.02 deg, R2/R1 = 0.441 ± 0.005, a/R1 = 69.8 ± 0.4, companion's share of the TESS-band light 0.0709 ± 0.0009; the secondary eclipse is total; consistent with the Gaia DR4 orbit
+- **Masses and radii (model-dependent):** for a primary of 0.54 ± 0.02 Msun from a photometric relation (Mann et al. 2019), the companion has M2 = 0.217 ± 0.010 Msun and R2 = 0.236 ± 0.004 Rsun, and the primary R1 = 0.534 ± 0.007 Rsun; the companion's surface gravity, log g2 = 5.03 ± 0.02 (cgs), needs no stellar model
+- **Caveat:** the masses and radii depend on the photometric mass relation used for the primary, so they are not a test of stellar models; the Gaia DR4 eclipsing-binary database of Prša et al. (2026, arXiv:2612.47379) was not public on 31 December 2026 and may contain a period for this star; the orbit is single-lined, with no ground-based velocities known; light from an unresolved third star would bias R2/R1
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.25830632) · RNAAS: -
+
+<img src="figures/fig_tic137.png" width="700" alt="Figure for TIC 137580206 (Gaia DR4 1145720394935884800)">
+
+*Figure 1 of the note, rendered from its PDF: TESS-SPOC photometry folded on the eclipse ephemeris: (a) seven primary and (b) seven secondary eclipses, with the model for zero exposure time (line). (c) Mid-time residuals from the linear ephemeris. Figure from the Zenodo record (CC BY 4.0).*
+<!-- END ebchar-sections -->
+
 ## Status
 
 Each entry has one status: **candidate** (Zenodo record published), **submitted** (note submitted to Research Notes
@@ -1017,7 +1045,7 @@ Report errors or follow-up via [Issues](https://github.com/arcane99/gaia-dr4-fin
 ## Licences
 
 Our text, tables and figures: CC BY 4.0 (the figures are copied unchanged from the Zenodo records;
-`fig_tic178.png` and `fig_v2874.png` are Figure 1 of those records' PDFs, rendered as images). Code
+`fig_tic178.png`, `fig_v2874.png` and `fig_tic137.png` are Figure 1 of those records' PDFs, rendered as images). Code
 (`gen_tables.py`): MIT. Gaia-derived values (source_ids, positions, magnitudes and values computed from Gaia data)
 keep ESA's terms, CC BY-NC 3.0 IGO (ESA/Gaia/DPAC); credit Gaia DR4 (doi:10.57780/esa-da4c46f). Licences are also
 set per record on Zenodo. This work has made use of data from the European Space Agency (ESA) mission Gaia

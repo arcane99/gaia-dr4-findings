@@ -195,10 +195,19 @@ as the note prints it) and the note PDF (the quoted sentences and Table 1 row by
 --render-pdf-figures). Its figure is in the note PDF and is not reproduced. Online, the title and every quoted
 description phrase are checked against the record's published description.
 
+The TIC 137580206 record (record 25830632, EBCHAR below) characterises one already-known eclipsing-binary candidate:
+its eclipse ephemeris and light-curve geometry. It is not a discovery. It holds loose files (FILE_RECORDS, md5 pinned):
+TIC137580206_parameters.csv (every value of the entry it holds), TIC137580206_eclipse_times.csv (the eclipse counts and
+sectors; each O-C is checked against the ephemeris) and the note PDF (the quoted sentences, with pdftotext, and
+Figure 1, with --render-pdf-figures). It was added on 31 December 2026 with --offline-add, from the local copies of the
+uploaded files (FILE_RECORDS "offline_note"); an ordinary online run checks it against Zenodo like the others.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
     python gen_tables.py --offline        # no network: skip the Zenodo checksum check
+    python gen_tables.py --offline-add KEY      # no network: add (or redo) record KEY only; every other record must
+                                          # come out as in values.json, which keeps its last online check
     python gen_tables.py --render-pdf-figures   # re-render figures taken from a PDF and check PDF phrases
 
 Needs only the Python 3 standard library (and pdftoppm and pdftotext for --render-pdf-figures).
@@ -358,6 +367,14 @@ FILE_RECORDS = {
         "EPHRV_numbers.csv": "9b8cf19080280d774cb3147d98f2fd34",
         "EPHRV_fig_data.csv": "787667480ed3a910f180ae8d7dfbf1e3",
     }},
+    "tic137": {"record": "25830632", "files": {
+        "TIC137580206_note.pdf": "2961e75370d9e938f3c3b4cb32ec01ec",
+        "TIC137580206_eclipse_times.csv": "b99292f4d200f6334196237dfa5fb18e",
+        "TIC137580206_parameters.csv": "1b733f857ff2f8517b0b91c6b31bfb1b",
+        "recompute_tic137580206.py": "1c6e1b3cc8816e861b0773c066e685c4",
+    }, "offline_note": "read from the local copies of the files uploaded to Zenodo (md5 pinned), not downloaded from "
+                       "the record; files, title, description and publication time not yet checked against the Zenodo "
+                       "API"},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -398,6 +415,7 @@ STATUS = {
     "eph": ("candidate", "", "", "none"),
     "pf": ("candidate", "", "", "none"),
     "ephrv": ("candidate", "", "", "none"),
+    "tic137": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
@@ -440,7 +458,9 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  # 25228243 went live 2026-12-15 08:08 UTC.
                  "pf": "2026-12-15",
                  # 25551665 went live 2026-12-23 04:41 UTC.
-                 "ephrv": "2026-12-23"}
+                 "ephrv": "2026-12-23",
+                 # 25830632 went live 2026-12-31 10:30 UTC.
+                 "tic137": "2026-12-31"}
 
 # Errata published in a record's description (Zenodo), quoted on that entry: the note shown, and the phrases of the
 # published description it rests on (checked online).
@@ -3622,6 +3642,94 @@ EPHRV = {
     ],
 }
 EPHRV_KIND = "population result: Gaia DR4 epoch radial velocities tested against ground-based eclipse ephemerides"
+
+# ---------------------------------------------------------------- a known eclipsing-binary candidate, characterised
+# {key} values are read from the record's parameters file (its column adopted_fit, or gaia_dr4_AstroSpectroSB1 for the
+# keys in "gaia") and its eclipse-times file; every sentence in pdf_phrases is checked in the note's text layer.
+EBCHAR_KIND = "characterisation of a known eclipsing-binary candidate"
+EBCHAR = {
+    "key": "tic137", "block": "ebchar-sections", "tic": "137580206", "source_id": "1145720394935884800",
+    "title": "Eclipse ephemeris and geometry of TIC 137580206, an eccentric 30.2-day M-dwarf binary with a Gaia DR4 "
+             "orbit",
+    "params": "TIC137580206_parameters.csv", "times": "TIC137580206_eclipse_times.csv", "pdf": "TIC137580206_note.pdf",
+    "rows": {"P": "period_d", "T0": "T0_primary_BJD_TDB_minus_2450000", "ph": "secondary_phase", "ec": "e_cos_omega",
+             "es": "e_sin_omega", "e": "eccentricity", "i": "inclination_deg", "aR": "a_over_R1", "k": "k_R2_over_R1",
+             "b": "b_primary", "L": "L2_fraction_TESS_band", "logg": "log_g2_cgs",
+             "M2": "M2_Msun_model_dependent_M1_0.544", "R1": "R1_Rsun_model_dependent",
+             "R2": "R2_Rsun_model_dependent"},
+    "gaia": {"gP": "period_d", "ge": "eccentricity", "gi": "inclination_deg", "K1": "K1_km_s"},
+    "gaia_g": "13.3", "distance_pc": "87", "twomass": "2MASS J09075040+8218223", "other": ["FBS 0859+825"],
+    "summary": "known TESS eclipsing-binary candidate (Kostov et al. 2025) with a Gaia DR4 orbit: eclipse ephemeris, P = "
+               "{P} d, and light-curve geometry of an eccentric M-dwarf pair; a characterisation, not a discovery",
+    "what": "known eclipsing-binary candidate, characterised: eclipse ephemeris, {P} d",
+    "known": "the eclipsing-binary candidacy is from Kostov et al. (2025, doi:10.3847/1538-4365/ade2d8), who list the "
+             "star as a TESS candidate, unvetted and without a period; the orbit is from Gaia DR4 (AstroSpectroSB1, "
+             "astrometric and single-lined spectroscopic: P = {gP} ± {gP_e} d, e = {ge} ± {ge_e}, i = {gi} ± {gi_e} "
+             "deg, K1 = {K1} ± {K1_e} km/s); the star, its binarity, the approximate period and its eclipsing-candidate "
+             "status were therefore already known. It is also in VSX as a rotational variable without a period; Ogunwale "
+             "et al. (2025) list automatic TESS detections near its position without a period or type; and an automated "
+             "screen of October 2026 in a public GitHub repository (relh/exoplanet, not accessible on 31 December 2026) "
+             "flagged one primary eclipse, with trial periods of 16.31, 17.30 and 10.06 d",
+    "added": "the eclipse ephemeris, the secondary-eclipse phase and the light-curve geometry; no published eclipse "
+             "ephemeris was found as of 31 December 2026 (SIMBAD could be read only through mirrors, not live)",
+    "ephemeris": "primary mid-eclipse = BJD_TDB {T0full} ± {T0_e} + E × {P} ± {P_e} d; secondary eclipse at phase {ph} "
+                 "± {ph_e}; from {n_pri} primary and {n_sec} secondary eclipses in {n_sectors} TESS sectors ({sectors}); "
+                 "the linear fit uses the TESS-SPOC times, and one secondary (sector 73) is in the QLP data only",
+    "geometry": "e cos ω = {ec} ± {ec_e}, e sin ω = {es} ± {es_e}, e = {e} ± {e_e}, i = {i} ± {i_e} deg, R2/R1 = {k} ± "
+                "{k_e}, a/R1 = {aR} ± {aR_e}, companion's share of the TESS-band light {L} ± {L_e}; the secondary "
+                "eclipse is total; consistent with the Gaia DR4 orbit",
+    "masses": "for a primary of 0.54 ± 0.02 Msun from a photometric relation (Mann et al. 2019), the companion has "
+              "M2 = {M2} ± {M2_e} Msun and R2 = {R2} ± {R2_e} Rsun, and the primary R1 = {R1} ± {R1_e} Rsun; the "
+              "companion's surface gravity, log g2 = {logg} ± {logg_e} (cgs), needs no stellar model",
+    "caveat": "the masses and radii depend on the photometric mass relation used for the primary, so they are not a test "
+              "of stellar models; the Gaia DR4 eclipsing-binary database of Prša et al. (2026, arXiv:2612.47379) was "
+              "not public on 31 December 2026 and may contain a period for this star; the orbit is single-lined, with "
+              "no ground-based velocities known; light from an unresolved third star would bias R2/R1",
+    "mass_note": "± {M2_e}; depends on a photometric mass relation (M1 = 0.54 Msun); an M dwarf, not a dark companion",
+    "period_basis": "eclipse ephemeris: linear fit to the TESS-SPOC mid-eclipse times",
+    "host": "M dwarf, M1 = 0.54 ± 0.02 Msun (photometric relation), R1 = {R1} ± {R1_e} Rsun (same)",
+    # Figure 1 of the note PDF (page 2), rendered with pdftoppm -r 200 and cropped to the figure
+    "figure": {"name": "fig_tic137.png", "pdf": "TIC137580206_note.pdf", "label": "Figure 1",
+               "page": 2, "dpi": 200, "crop_px": (245, 830, 1220, 435),
+               "sha256": "b7b5e431e7c064abb825f00fd4100f9c8cf1b73aedb7b9214e5b079b73b652ed"},
+    "caption": "Figure 1 of the note, rendered from its PDF: TESS-SPOC photometry folded on the eclipse ephemeris: (a) "
+               "seven primary and (b) seven secondary eclipses, with the model for zero exposure time (line). (c) "
+               "Mid-time residuals from the linear ephemeris.",
+    # the published description, checked when run online
+    "desc_phrases": [
+        "is a TESS eclipsing-binary candidate listed without a period by Kostov et al. (2025).",
+        "The masses and radii depend on that relation. The star, its binarity, the approximate period and its "
+        "eclipsing-candidate status were already known. No published eclipse ephemeris was found as of 31 December 2026.",
+        "was not public at that date and may contain a period for this star.",
+    ],
+    "pdf_phrases": [
+        "TIC {tic} (Gaia DR4 {source_id}; G = {gaia_g}, {distance_pc} pc)",
+        "Seven primary and eight secondary eclipses in nine TESS sectors give P = {P} ± {P_e} d, T0 = BJDTDB {T0full} ± "
+        "{T0_e}",
+        "The secondary eclipse is total.",
+        "consistent with the Gaia orbit. For a primary mass of 0.54 M⊙ from a photometric relation, the companion has "
+        "{M2} ± {M2_e} M⊙ and {R2} ± {R2_e} R⊙. The masses and radii depend on that relation;",
+        "TIC {tic} ({twomass}, FBS 0859+825) is listed as an M3/4 dwarf",
+        "list it as a TESS eclipsing-binary candidate, unvetted and without a period.",
+        "publishes an AstroSpectroSB1 orbit with P = {gP} ± {gP_e} d, e = {ge} ± {ge_e} and i = {gi} ± {gi_e} deg. The "
+        "binary, its approximate period and its eclipsing-candidate status were therefore known.",
+        "I found no published eclipse ephemeris as of 2026 December 31",
+        "Sectors {sectors_and}.",
+        "The adopted ephemeris is a linear fit to the TESS-SPOC mid-times",
+        "log g2 = {logg} ± {logg_e}.",
+        "The quoted errors assume ±0.02 M⊙ on M1.",
+        "This is a consistency check and not a test of stellar models",
+        "the star is in VSX as a rotational variable without a period",
+        "list automatic TESS detections near its position without a period or type.",
+        "(relh/exoplanet; not accessible on 2026 December 31) flagged one primary eclipse, with trial periods of 16.31, "
+        "17.30 and 10.06 d.",
+        "An eighth secondary (Sector 73) is present only in QLP.",
+        "SIMBAD could not be checked live",
+        "Their database was not public when this Note was written, and it may contain a period for this star.",
+        "The orbit is single-lined and no ground-based velocities exist to my knowledge. Any light from an unresolved "
+        "third star would bias k.",
+    ],
+}
 # RVEPH_candidates.csv columns kept per TOI in values.json
 RVEPH_COLS = ["tier", "class", "toi", "toi_full", "tic_id", "gaia_dr4_source_id", "gaia_dr3_source_id",
               "tfopwg_disposition", "P_d", "T0_BJD", "best_period", "G_mag", "n_epochs", "noise_cell", "K_kms",
@@ -3939,6 +4047,8 @@ def get_file_records(pkgdir, offline):
                      "live_utc": api["created"] if api else None}
         if "version" in rec:
             meta[key].update({"version": rec["version"], "earlier_versions": recs[key].earlier_dois})
+        if offline and "offline_note" in rec:
+            meta[key]["offline_note"] = rec["offline_note"]
     return recs, meta
 
 
@@ -4342,6 +4452,8 @@ def build(pkgs, write_figures=True, recs=None, render=False):
         entries.append(build_pf(recs[PF["key"]], render))
     if recs and EPHRV["key"] in recs:  # went live after the PF-DR4 prediction list
         entries.append(build_ephrv(recs[EPHRV["key"]], render))
+    if recs and EBCHAR["key"] in recs:  # went live after the eclipse-ephemeris RV record
+        entries.append(build_ebchar(recs[EBCHAR["key"]], render))
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
@@ -6524,6 +6636,79 @@ def build_ephrv(rec, render):
     return e
 
 
+def build_ebchar(rec, render):
+    """The entry of the TIC 137580206 record: a known eclipsing-binary candidate, characterised."""
+    spec = EBCHAR
+    key = spec["key"]
+    par = {r["parameter"]: r for r in csv.DictReader(io.StringIO(rec.text(spec["params"])))}
+    v = {k: spec[k] for k in ("tic", "source_id", "gaia_g", "distance_pc", "twomass")}
+    for rows, col in ((spec["rows"], "adopted_fit"), (spec["gaia"], "gaia_dr4_AstroSpectroSB1")):
+        for k, name in rows.items():
+            m = re.fullmatch(r"([-+]?\d+(?:\.\d+)?) \+/- (\d+(?:\.\d+)?)", par[name][col])
+            if not m:
+                die("%s: cannot read %s %s: %r" % (key, name, col, par[name][col]))
+            v[k], v[k + "_e"] = m.groups()
+    v["T0full"] = str(Decimal(v["T0"]) + 2450000)
+    # the eclipse times: counts, sectors, and each O-C against the ephemeris (to the rounding of the printed values)
+    times = list(csv.DictReader(io.StringIO(rec.text(spec["times"]))))
+    for r in times:
+        phase = {"primary": 0.0, "secondary": float(v["ph"])}[r["eclipse"]]
+        oc = 1440.0 * (float(r["bjd_tdb"]) - float(v["T0full"]) - (int(r["cycle"]) + phase) * float(v["P"]))
+        if abs(oc - float(r["o_minus_c_min"])) > 0.05:
+            die("%s: O-C of %r is %.3f min with the printed ephemeris" % (key, r, oc))
+    for k, which in (("n_pri", "primary"), ("n_sec", "secondary")):
+        v[k] = str(len({r["cycle"] for r in times if r["eclipse"] == which}))
+    if (v["n_pri"], v["n_sec"]) != ("7", "8"):  # the note: seven primary and eight secondary eclipses
+        die("%s: %s primary and %s secondary eclipses in %s" % (key, v["n_pri"], v["n_sec"], spec["times"]))
+    sectors = sorted({int(r["sector"]) for r in times})
+    v["n_sectors"], v["sectors"] = str(len(sectors)), ", ".join(map(str, sectors))
+    v["sectors_and"] = and_list([str(s) for s in sectors])
+
+    def fill(t):
+        return re.sub(r"\{(\w+)\}", lambda mm: v[mm.group(1)], t)
+    if rec.title is not None and rec.title != spec["title"]:
+        die("%s: the record's title is %r, not %r" % (key, rec.title, spec["title"]))
+    if rec.description is not None:
+        for p in spec["desc_phrases"]:
+            if flat(p) not in rec.description:
+                die("%s: phrase not in the published description: %r" % (key, p))
+    checked = pdf_phrases(rec, spec["pdf"], spec["pdf_phrases"], v, render)
+    m = re.fullmatch(r"2MASS J(\d\d)(\d\d)(\d\d\d\d)\+(\d\d)(\d\d)(\d\d\d)", spec["twomass"])
+    h, mi, cs, d, dm, ds = (int(x) for x in m.groups())
+    ra, dec = 15.0 * (h + mi / 60.0 + cs / 360000.0), d + dm / 60.0 + ds / 36000.0
+    ra_s, dec_s = "%.4f" % ra, "%.5f" % dec
+    fig, fig_out, fig_src = pdf_figure(rec, spec["figure"], render)
+    st = STATUS[key]
+    return {
+        "id": key, "kind": EBCHAR_KIND, "ebchar": True, "tic": spec["tic"], "title": spec["title"],
+        "object": "Gaia DR4 " + spec["source_id"], "gaia_dr4_source_id": spec["source_id"],
+        "summary": fill(spec["summary"]), "what": fill(spec["what"]),
+        "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[key],
+        "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+        "ra_deg": ra_s, "dec_deg": dec_s, "radec_sexagesimal": sexagesimal(ra, dec, 2, 1),
+        "coord_epoch": "J2000 (approximate)", "ra_deg_j2000": ra_s, "dec_deg_j2000": dec_s,
+        "gaia_g": spec["gaia_g"], "distance_pc": spec["distance_pc"],
+        "aliases": ["TIC " + spec["tic"], spec["twomass"]] + spec["other"],
+        "period_days": v["P"], "period_days_err": v["P_e"], "period_yr": "", "period_basis": spec["period_basis"],
+        "t_mid_bjd_tdb": v["T0full"], "t_mid_err_d": v["T0_e"], "tess_sectors": "; ".join(map(str, sectors)),
+        "eccentricity": v["e"], "eccentricity_err": v["e_e"],
+        "companion_mass_msun": v["M2"], "companion_mass_note": fill(spec["mass_note"]), "host": fill(spec["host"]),
+        "new": spec["added"], "earlier_mentions": fill(spec["known"]), "ephemeris": fill(spec["ephemeris"]),
+        "geometry": fill(spec["geometry"]), "masses": fill(spec["masses"]), "main_caveat": spec["caveat"],
+        "figure": "figures/" + fig_out.name, "figure_sha256": sha256(fig), "figure_bytes": len(fig),
+        "figure_source": fig_src, "caption": spec["caption"],
+        "sources": {
+            "values": "%s (columns adopted_fit and gaia_dr4_AstroSpectroSB1); eclipse counts and sectors from %s, each "
+                      "O-C checked against the ephemeris" % (rec.src(spec["params"]), rec.src(spec["times"])),
+            "position": "the 2MASS designation the note prints (approximate, J2000)",
+            "text": "%s (phrases in gen_tables.py EBCHAR; %s); the record's published description (%s)" % (
+                rec.src(spec["pdf"]), "checked with pdftotext in this run" if checked else
+                "checked with pdftotext only with --render-pdf-figures",
+                "checked against the Zenodo API in this run" if rec.description is not None else
+                "not checked: run offline")},
+    }
+
+
 # ---------------------------------------------------------------- render
 def papers(e):
     parts = ["[Zenodo](https://doi.org/%s)" % e["zenodo_doi"]]
@@ -6573,7 +6758,7 @@ def heading(e):
         return "%s: Gaia DR4 %s" % (e["name"], e["gaia_dr4_source_id"])
     if e["kind"] == EB_KIND:
         return "TIC %s: Gaia DR4 %s" % (e["tic"], e["gaia_dr4_source_id"])
-    if e["kind"] == TC_KIND:
+    if e["kind"] in (TC_KIND, EBCHAR_KIND):
         return "TIC %s: Gaia DR4 %s" % (e["tic"], e["gaia_dr4_source_id"])
     return "Event %s: lens Gaia DR4 %s" % (e["id"], e["gaia_dr4_source_id"])
 
@@ -6655,7 +6840,7 @@ def render_blocks(entries):
             what = "dark companion, %s Msun, %s" % (
                 e["companion_mass_msun"], ("%s yr" % e["period_yr"]) if e["period_yr"] else "%s d" % e["period_days"])
             obj = "[%s](#%s)" % (e["gaia_dr4_source_id"], slug(heading(e)))
-        elif e in ebs or e in tcs:
+        elif e in ebs or e in tcs or e.get("ebchar"):
             what = e["what"]
             obj = "[%s](#%s)" % (e["gaia_dr4_source_id"], slug(heading(e)))
         else:
@@ -7135,6 +7320,30 @@ def render_blocks(entries):
             e["legend"],
         ]))
     b[EPHRV["block"]] = (NL + NL).join(out)
+
+    out = []
+    for e in (x for x in entries if x.get("ebchar")):
+        out.append(NL.join([
+            "### " + heading(e), "",
+            "- **Position** (approximate, J2000: from the 2MASS designation): RA %s, Dec %s (%s)" % (
+                e["ra_deg"], e["dec_deg"], e["radec_sexagesimal"]),
+            "- **Gaia G:** %s (as the note prints it); distance %s pc" % (e["gaia_g"], e["distance_pc"]),
+            "- **Other names:** %s" % "; ".join(e["aliases"]),
+            "- **Already known:** %s" % e["earlier_mentions"],
+            "- **Added by this record:** %s" % e["new"],
+            "- **Ephemeris:** %s" % e["ephemeris"],
+            "- **Geometry:** %s" % e["geometry"],
+            "- **Masses and radii (model-dependent):** %s" % e["masses"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+            "",
+            '<img src="%s" width="700" alt="Figure for TIC %s (Gaia DR4 %s)">' % (
+                e["figure"], e["tic"], e["gaia_dr4_source_id"]),
+            "",
+            "*%s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
+        ]))
+    b[EBCHAR["block"]] = (NL + NL).join(out)
     return b
 
 
@@ -7214,6 +7423,8 @@ CSV_COLUMNS = [
     # pairs are in the record's data/PF_DR4_LIST.csv and are not entries.
     # The eclipse-ephemeris RV entry (record 25551665) is a population result too: one row with gaia_dr4_source_id
     # empty; its three samples are not entries.
+    # The TIC 137580206 entry (record 25830632), a known eclipsing-binary candidate, uses t_mid_bjd_tdb and t_mid_err_d
+    # for its primary mid-eclipse, and companion_mass_msun for its M-dwarf companion (model-dependent).
     "tic_ids", "tiers",
     # errata published in a record's description (added 9 December 2026 for the two RV-companion records; appended so
     # earlier columns keep their places). For record 24969301 it also carries the note added to its description on 23
@@ -7246,16 +7457,47 @@ def write_readme(blocks, path):
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
+def keep_online_checks(key, meta, entries):
+    """--offline-add KEY: every record but KEY must come out as values.json has it, apart from the fields that say how
+    it was checked; those keep the last online run's text, as nothing was checked against Zenodo in this run."""
+    old = json.loads((HERE / "values.json").read_text(encoding="utf-8"))
+    how = ("checked_against_zenodo", "title", "live_utc")
+
+    def same(a, b, skip):
+        return {k: x for k, x in a.items() if k not in skip} == {k: x for k, x in b.items() if k not in skip}
+    if set(old["packages"]) | {key} != set(meta):
+        die("--offline-add %s: the other records are not those of values.json" % key)
+    for k in meta:
+        if k != key:
+            if not same(meta[k], old["packages"][k], how):
+                die("--offline-add %s: record %s differs from values.json" % (key, k))
+            meta[k] = old["packages"][k]
+    doi = meta[key]["doi"]
+    before = [e for e in old["entries"] if e["zenodo_doi"] != doi]
+    others = [i for i, e in enumerate(entries) if e["zenodo_doi"] != doi]
+    if len(before) != len(others):
+        die("--offline-add %s: the number of other entries changed" % key)
+    for i, was in zip(others, before):
+        now = json.loads(json.dumps(entries[i]))
+        if not same(now, was, ("sources",)) or set(now["sources"]) != set(was["sources"]):
+            die("--offline-add %s: entry %s differs from values.json" % (key, was["id"]))
+        entries[i]["sources"] = was["sources"]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--packages", type=Path, default=HERE / "_zenodo")
     ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--offline-add", metavar="KEY", choices=sorted(FILE_RECORDS))
     ap.add_argument("--render-pdf-figures", action="store_true")
     a = ap.parse_args()
+    a.offline = a.offline or bool(a.offline_add)
     pkgs, meta = get_packages(a.packages, a.offline)
     recs, rec_meta = get_file_records(a.packages, a.offline)
     meta.update(rec_meta)
     entries = build(pkgs, recs=recs, render=a.render_pdf_figures)
+    if a.offline_add:
+        keep_online_checks(a.offline_add, meta, entries)
     values = {"generated_by": "gen_tables.py", "packages": meta,
               "macros_used": {k: dict(sorted(p.used.items())) for k, p in pkgs.items()},
               "values_captured": {k: dict(sorted(r.captured.items())) for k, r in recs.items()},
