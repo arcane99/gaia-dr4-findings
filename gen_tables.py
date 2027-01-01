@@ -1541,6 +1541,11 @@ _ETV3_TIER_A = (
     "Its timing amplitude agrees with the amplitude predicted from the DR4 photocentre orbit (ratio 0.909 +- "
     "0.129), and the photocentre moves in eclipse with light dominated by the eclipsing pair: the pattern of "
     "V2874 Cyg. Paper I left it out for this cone alone.")
+# shown on the page; the record's own sentence above is kept for the check (see the correction of 1 January 2027, ERRATA)
+_ETV3_TIER_A_SHOWN = _ETV3_TIER_A.replace(
+    "moves in eclipse with light dominated by the eclipsing pair:",
+    "moves in eclipse and stays on the eclipsing pair's side of the barycentre:")
+assert _ETV3_TIER_A_SHOWN != _ETV3_TIER_A
 _ETV3_TIER_B = (
     "The amplitude ratio is poorly constrained; these are candidates that need more timing. ATO "
     "J278.3246+50.1205 is timed in ZTF; ATO J296.0455+41.8987 and TIC 61010544 in the author's own photometry "
@@ -1645,7 +1650,7 @@ ETV3 = {
     "what": "eclipse-timing confirmation of Gaia DR4 outer orbits ({p_lo}-{p_hi} yr) of eclipsing binaries in "
             "hierarchical triples, II (addendum)",
     "systems": "Paper II (Zenodo, doi:10.5281/zenodo.24961410) and Paper I (doi:10.5281/zenodo.24946743) " + _ETV3_HELD,
-    "tier_a": "{n_a}: ATO J128.4289+09.6354. " + _ETV3_TIER_A,
+    "tier_a": "{n_a}: ATO J128.4289+09.6354. " + _ETV3_TIER_A_SHOWN,
     "tier_b": "{n_b}: TIC 61010544; ATO J296.0455+41.8987; ATO J278.3246+50.1205. " + _ETV3_TIER_B,
     "cones": _ETV3_CONES,
     "new": _ETV3_NEW,
@@ -1672,8 +1677,8 @@ ETV3 = {
               "in ZTF light curves (Paper II's ZTF route). P_in: the eclipse period; P_out: the Gaia DR4 outer period; "
               "A: the light-travel-time semi-amplitude with the DR4 elements free within ±3 sigma (its sign follows "
               "the astrometric ω convention); A/A_pred: the timing amplitude over the amplitude predicted from the DR4 "
-              "photocentre orbit (the joint fit's ratio). Photocentre in eclipse: lum. = shift detected, light "
-              "dominated by the eclipsing pair; undet. = not determined. The record's "
+              "photocentre orbit (the joint fit's ratio). Photocentre in eclipse: lum. = luminous third star, "
+              "photocentre on the pair's side; undet. = not determined. The record's "
               "`ETVtriplesIIadd_systems.csv` gives every value at full precision, with the other names of each star.",
 }
 ETV_SPECS = [ETV, ETV2, ETV3]
