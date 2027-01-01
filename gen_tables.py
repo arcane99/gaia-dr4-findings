@@ -202,6 +202,12 @@ sectors; each O-C is checked against the ephemeris) and the note PDF (the quoted
 Figure 1, with --render-pdf-figures). It was added on 31 December 2026 with --offline-add, from the local copies of the
 uploaded files (FILE_RECORDS "offline_note"); an ordinary online run checks it against Zenodo like the others.
 
+The Magellanic apsidal-motion record (record 25860877, MCAPSE below) is a list of candidates from OGLE photometry; Gaia
+DR4 is one of its outside tests. It is one population-type entry: its stars are not entries. It holds the note PDF and
+one zip (FILE_RECORDS, md5 pinned): every count of the entry is taken from data/candidates.csv in the zip, and the
+quoted sentences are checked against the note (pdftotext, with --render-pdf-figures). Added on 1 January 2027 with
+--offline-add, from the local copies of the uploaded files.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
@@ -375,6 +381,12 @@ FILE_RECORDS = {
     }, "offline_note": "read from the local copies of the files uploaded to Zenodo (md5 pinned), not downloaded from "
                        "the record; files, title, description and publication time not yet checked against the Zenodo "
                        "API"},
+    "mcapse": {"record": "25860877", "files": {
+        "MCAPSE_note.pdf": "e484fee80366e54df888f29f5e3531b0",
+        "MCAPSE_zenodo_v1_20270101.zip": "ba46bd79e9ae095dc899f9a379f5317d",
+    }, "offline_note": "read from the local copies of the files uploaded to Zenodo (md5 pinned), not downloaded from "
+                       "the record; files, title, description and publication time not yet checked against the Zenodo "
+                       "API"},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -416,6 +428,7 @@ STATUS = {
     "pf": ("candidate", "", "", "none"),
     "ephrv": ("candidate", "", "", "none"),
     "tic137": ("candidate", "", "", "none"),
+    "mcapse": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
@@ -460,7 +473,9 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  # 25551665 went live 2026-12-23 04:41 UTC.
                  "ephrv": "2026-12-23",
                  # 25830632 went live 2026-12-31 10:30 UTC.
-                 "tic137": "2026-12-31"}
+                 "tic137": "2026-12-31",
+                 # 25860877 went live 2027-01-01 07:47 UTC.
+                 "mcapse": "2027-01-01"}
 
 # Errata published in a record's description (Zenodo), quoted on that entry: the note shown, and the phrases of the
 # published description it rests on (checked online).
@@ -3730,6 +3745,66 @@ EBCHAR = {
         "third star would bias k.",
     ],
 }
+
+# ---------------------------------------------------------------- apsidal-motion candidates in the Magellanic Clouds
+# {key} values are counted from data/candidates.csv in the record's zip, or (the keys in "note") read from the note's text
+# by the phrases that carry them; every sentence in pdf_phrases is checked in the note's text layer.
+MCAPSE_KIND = "candidate list: apsidal motion of eclipsing binaries in the Magellanic Clouds"
+MCAPSE = {
+    "key": "mcapse", "block": "mcapse-sections", "pdf": "MCAPSE_note.pdf", "zip": "MCAPSE_zenodo_v1_20270101.zip",
+    "table": "MCAPSE/data/candidates.csv",
+    "title": "{n} candidate eclipsing binaries with apsidal motion in the Magellanic Clouds from OGLE photometry, with "
+             "tests in earlier MACHO and OGLE-II data",
+    # printed in the note, not derivable from candidates.csv alone
+    "note": {"mn": "959", "mr": "952", "on": "281", "or_": "280", "rf": "189", "rn": "206", "kall": "931"},
+    "object": "{n} known OGLE eclipsing binaries in the Large ({lmc}) and Small ({smc}) Magellanic Cloud, candidates for "
+              "apsidal motion; a candidate list, the stars are not entries",
+    "summary": "candidate list: {n} known eclipsing binaries whose primary and secondary eclipses drift against each other "
+               "in OGLE-III and OGLE-IV photometry (2001-2024), as expected for apsidal motion; {a} are confirmed by data "
+               "outside the fit (grade A), {b} pass the OGLE tests only (grade B); rotation periods determined for {per}; "
+               "not found as apsidal-motion systems in the lists compared, but {k} had been listed earlier, with a "
+               "changing eclipse separation, in the public repository chosen-141/kepleris",
+    "what": "candidate list: eclipsing binaries in the Magellanic Clouds with apsidal motion, from OGLE photometry, tested "
+            "in earlier MACHO and OGLE-II data and in Gaia DR4; {k} had been listed earlier in a public repository",
+    "sample": "{n} known OGLE eclipsing binaries, {lmc} in the LMC and {smc} in the SMC, with I ≤ 19 and orbital periods of "
+              "0.9-20 d. The search uses OGLE-III and OGLE-IV photometry, not Gaia; Gaia DR4 is one of three outside tests",
+    "result": "the eclipses drift against each other as expected when an eccentric orbit slowly turns. Rotation periods are "
+              "determined for {per} systems (median {med} yr), indicative for {ind}; for {dri} only the drift rate is "
+              "measured. The same search recovers {rf} of {rn} published systems",
+    "test": "grade A ({a}): data outside the fit agree with the predicted eclipse separation and disagree with a fixed one "
+            "(MACHO {ma}, OGLE-II {og}, Gaia DR4 {g4}; some by more than one). Grade B ({b}): OGLE tests only. Of {mn} "
+            "detections outside the published lists with a testable prediction, before any grading, MACHO lies on the "
+            "predicted side for {mr}; OGLE-II for {or_} of {on}",
+    "earlier": "all stars are known OGLE eclipsing binaries. {k} of them had been listed earlier, with a changing eclipse "
+               "separation, in the public repository https://github.com/chosen-141/kepleris (30 December 2026, not refereed; {kall} Magellanic binaries), with trial apsidal periods for {kp} of these. "
+               "None was found as an apsidal-motion system in the lists compared, which the note names; the list of 79 LMC "
+               "systems of Hong et al. (2014) and the Gaia DR4 solutions of Prša et al. (2026) could not be checked",
+    "caveat": "candidates, not confirmed discoveries; the pre-set stop rule of the search plan fails as first written, and "
+              "the list rests on the tests in earlier data instead (Section 4 of the note); {mult} have more than one Gaia "
+              "source within 1.5 arcsec, {com} also show a shift common to both eclipses, and for OGLE-SMC-ECL-05540 a weak "
+              "MACHO measurement may contradict the prediction; the list is incomplete for slow rotation and is not suited "
+              "to occurrence rates",
+    "pdf_phrases": [
+        "I list {n} known eclipsing binaries in the Large and Small Magellanic Clouds (LMC {lmc}, SMC {smc})",
+        "for {k} of them a changing separation had been listed earlier in an unrefereed public repository.",
+        "For {a} of them (grade A) data outside the fit",
+        "{b} (grade B) pass the OGLE tests only.",
+        "Of all {mn} detections outside these lists with a testable prediction, before any grading, MACHO lies on the "
+        "predicted side of the mean for {mr};",
+        "does so for {or_} of {on}.",
+        "periods are determined for {per} systems (median {med} yr",
+        "for {ind} they are indicative, and for the other {dri} only the drift rate is measured.",
+        "The same search recovers {rf} of {rn} published systems",
+        "Of grade A, {ma} are confirmed by MACHO, {og} by OGLE-II and {g4} by Gaia DR4 (some by more than one;",
+        "lists changing eclipse separations for {kall} Magellanic binaries, {k} of them among these candidates, and trial "
+        "apsidal periods for {kp} of these,",
+        "(ii) {mult} of the {n} have more than one Gaia source within",
+        "(iii) {com} show a shift common to both eclipses.",
+        "Under the rule as first written the search fails.",
+        "is not suited to occurrence rates",
+        "For OGLE-SMC-ECL-05540 (grade B) the MACHO measurement gives no usable separation",
+    ],
+}
 # RVEPH_candidates.csv columns kept per TOI in values.json
 RVEPH_COLS = ["tier", "class", "toi", "toi_full", "tic_id", "gaia_dr4_source_id", "gaia_dr3_source_id",
               "tfopwg_disposition", "P_d", "T0_BJD", "best_period", "G_mag", "n_epochs", "noise_cell", "K_kms",
@@ -4454,6 +4529,8 @@ def build(pkgs, write_figures=True, recs=None, render=False):
         entries.append(build_ephrv(recs[EPHRV["key"]], render))
     if recs and EBCHAR["key"] in recs:  # went live after the eclipse-ephemeris RV record
         entries.append(build_ebchar(recs[EBCHAR["key"]], render))
+    if recs and MCAPSE["key"] in recs:  # went live after the TIC 137580206 record
+        entries.append(build_mcapse(recs[MCAPSE["key"]], render))
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
@@ -6709,6 +6786,58 @@ def build_ebchar(rec, render):
     }
 
 
+def build_mcapse(rec, render):
+    """The one entry of the Magellanic apsidal-motion record: a candidate list; its stars are not entries."""
+    spec = MCAPSE
+    key = spec["key"]
+    with zipfile.ZipFile(rec.path(spec["zip"])) as z:
+        rows = list(csv.DictReader(io.StringIO(z.read(spec["table"]).decode("utf-8"))))
+    if len({r["ogle_id"] for r in rows}) != len(rows):
+        die("%s: an OGLE name twice in %s" % (key, spec["table"]))
+
+    def c(col, *val):
+        return sum(r[col] in val for r in rows)
+    periods = sorted(float(r["u_yr"]) for r in rows if r["u_class"] == "period")
+    half = len(periods) // 2
+    num = {"n": len(rows), "lmc": c("cloud", "LMC"), "smc": c("cloud", "SMC"), "a": c("grade", "A"), "b": c("grade", "B"),
+           "per": len(periods), "ind": c("u_class", "indicative"), "dri": c("u_class", "drift only"),
+           "k": c("kepleris_screen", "yes"), "kp": c("kepleris_period", "yes"),
+           "mult": sum(int(float(r["gaia_n_1p5as"] or 0)) > 1 for r in rows), "com": c("common_shift", "True")}
+    for k, col in (("ma", "macho"), ("og", "ogle2"), ("g4", "dr4")):
+        num[k] = sum(r["grade"] == "A" and r[col] == "confirms" for r in rows)
+    if num["a"] + num["b"] != num["n"] or num["lmc"] + num["smc"] != num["n"] \
+            or num["per"] + num["ind"] + num["dri"] != num["n"]:
+        die("%s: the counts of %s do not add up" % (key, spec["table"]))
+    v = {k: "{:,}".format(x) for k, x in num.items()}
+    v["med"] = "%.0f" % ((periods[half] + periods[-half - 1]) / 2.0)
+    v.update(spec["note"])
+
+    def fill(t):
+        return re.sub(r"\{(\w+)\}", lambda mm: v[mm.group(1)], t)
+    title = fill(spec["title"])
+    if rec.title is not None and rec.title != title:
+        die("%s: the record's title is %r, not %r" % (key, rec.title, title))
+    checked = pdf_phrases(rec, spec["pdf"], spec["pdf_phrases"], v, render)
+    st = STATUS[key]
+    return {
+        "id": key, "kind": MCAPSE_KIND, "mcapse": True, "name": title,
+        "object": fill(spec["object"]), "gaia_dr4_source_id": "",
+        "summary": fill(spec["summary"]), "what": fill(spec["what"]),
+        "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[key],
+        "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+        "aliases": [], "n_systems": num["n"], "n_grade_a": num["a"],
+        "systems_text": fill(spec["sample"]), "result": fill(spec["result"]), "test": fill(spec["test"]),
+        "earlier_mentions": fill(spec["earlier"]), "main_caveat": fill(spec["caveat"]),
+        "values": dict(sorted(v.items())),
+        "sources": {
+            "values": "counted from %s in %s; the keys %s from the note" % (
+                spec["table"], rec.src(spec["zip"]), ", ".join(sorted(spec["note"]))),
+            "text": "%s (phrases in gen_tables.py MCAPSE; %s)" % (
+                rec.src(spec["pdf"]), "checked with pdftotext in this run" if checked else
+                "checked with pdftotext only with --render-pdf-figures")},
+    }
+
+
 # ---------------------------------------------------------------- render
 def papers(e):
     parts = ["[Zenodo](https://doi.org/%s)" % e["zenodo_doi"]]
@@ -6748,7 +6877,7 @@ def slug(heading):
 def heading(e):
     if e.get("etv") or e.get("e17") or e.get("rveph") or e.get("rvephadd") or e.get("rvephadd2") or e.get("elswr") \
             or e.get("bafe") or e.get("drop") or e.get("acc") or e.get("rvt") or e.get("eph") or e.get("pf") \
-            or e.get("ephrv"):
+            or e.get("ephrv") or e.get("mcapse"):
         return e["name"]
     if e.get("dcn") and e["name"]:
         return "%s: Gaia DR4 %s" % (e["name"], e["gaia_dr4_source_id"])
@@ -6831,6 +6960,10 @@ def render_blocks(entries):
             what = e["what"]
             obj = "[population: {:,} BLG, {:,} GD and {:,} ASAS-SN stars](#{})".format(
                 e["n_blg"], e["n_gd"], e["n_asn"], slug(heading(e)))
+        elif e.get("mcapse"):
+            what = e["what"]
+            obj = "[candidate list: {:,} systems, {:,} of grade A](#{})".format(
+                e["n_systems"], e["n_grade_a"], slug(heading(e)))
         elif e in dcn:
             what = "dark companion%s, %s Msun, %s d" % (
                 " (secondary list)" if e["note_table"] == DCN_TABLE["new_lower"] else "",
@@ -7344,6 +7477,20 @@ def render_blocks(entries):
             "*%s Figure from the Zenodo record (CC BY 4.0).*" % e["caption"],
         ]))
     b[EBCHAR["block"]] = (NL + NL).join(out)
+
+    out = []
+    for e in (x for x in entries if x.get("mcapse")):
+        out.append(NL.join([
+            "### " + heading(e), "",
+            "- **Sample:** %s" % e["systems_text"],
+            "- **Result:** %s" % e["result"],
+            "- **Tests and grades:** %s" % e["test"],
+            "- **Listed or known before:** %s" % e["earlier_mentions"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+        ]))
+    b[MCAPSE["block"]] = (NL + NL).join(out)
     return b
 
 

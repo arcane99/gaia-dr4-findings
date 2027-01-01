@@ -37,6 +37,7 @@ predictions and population results, not confirmed discoveries**: read each recor
 | 28 | [prediction list: 725 events, 165 new pairs](#pf-dr4-a-pre-registered-gated-list-of-gaia-dr4-astrometric-microlensing-predictions-2027-2045) | prediction list: 725 predicted astrometric microlensing events in 2027-2045, pre-registered and gated; 165 pairs in none of 17 published lists (109 with p ≥ 0.9, 56 low-probability candidates); version 2: 11 verified (source detected as a separate star by an independent catalogue), 154 not verified | candidate | [25296125](https://doi.org/10.5281/zenodo.25296125) |
 | 29 | [population: 1,662 BLG, 3,765 GD and 9,731 ASAS-SN stars](#gaia-dr4-epoch-radial-velocities-are-phase-locked-to-ground-based-eclipse-ephemerides) | population result: Gaia DR4 epoch radial velocities tested against OGLE-IV and ASAS-SN eclipse ephemerides; phase-locked in all three samples, phase offsets consistent with zero at the 0.01-cycle level; the frozen ASAS-SN prediction failed low | candidate | [25551665](https://doi.org/10.5281/zenodo.25551665) |
 | 30 | [1145720394935884800](#tic-137580206-gaia-dr4-1145720394935884800) | known eclipsing-binary candidate, characterised: eclipse ephemeris, 30.2073591 d | candidate | [25830632](https://doi.org/10.5281/zenodo.25830632) |
+| 31 | [candidate list: 1,212 systems, 646 of grade A](#1212-candidate-eclipsing-binaries-with-apsidal-motion-in-the-magellanic-clouds-from-ogle-photometry-with-tests-in-earlier-macho-and-ogle-ii-data) | candidate list: eclipsing binaries in the Magellanic Clouds with apsidal motion, from OGLE photometry, tested in earlier MACHO and OGLE-II data and in Gaia DR4; 348 had been listed earlier in a public repository | candidate | [25860877](https://doi.org/10.5281/zenodo.25860877) |
 <!-- END summary -->
 
 Machine-readable list: [`findings.csv`](findings.csv). The numbers, dates, positions and names below are read from
@@ -1018,6 +1019,26 @@ not a discovery: Kostov et al. (2025) listed the star as an eclipsing-binary can
 
 *Figure 1 of the note, rendered from its PDF: TESS-SPOC photometry folded on the eclipse ephemeris: (a) seven primary and (b) seven secondary eclipses, with the model for zero exposure time (line). (c) Mid-time residuals from the linear ephemeris. Figure from the Zenodo record (CC BY 4.0).*
 <!-- END ebchar-sections -->
+
+## Apsidal-motion candidates in the Magellanic Clouds (one record, 1,212 candidates)
+
+One Zenodo record, [10.5281/zenodo.25860877](https://doi.org/10.5281/zenodo.25860877), lists known eclipsing binaries
+in the Large and Small Magellanic Clouds whose orbits appear to turn slowly (apsidal motion). The search uses OGLE
+photometry; Gaia DR4 is one of its outside tests. They are candidates. The record is one entry of this list; its stars are
+not entries. In `findings.csv` the entry is one row with `gaia_dr4_source_id` empty; the stars are in the record's
+`data/candidates.csv`.
+
+<!-- BEGIN mcapse-sections -->
+### 1,212 candidate eclipsing binaries with apsidal motion in the Magellanic Clouds from OGLE photometry, with tests in earlier MACHO and OGLE-II data
+
+- **Sample:** 1,212 known OGLE eclipsing binaries, 886 in the LMC and 326 in the SMC, with I ≤ 19 and orbital periods of 0.9-20 d. The search uses OGLE-III and OGLE-IV photometry, not Gaia; Gaia DR4 is one of three outside tests
+- **Result:** the eclipses drift against each other as expected when an eccentric orbit slowly turns. Rotation periods are determined for 450 systems (median 76 yr), indicative for 263; for 499 only the drift rate is measured. The same search recovers 189 of 206 published systems
+- **Tests and grades:** grade A (646): data outside the fit agree with the predicted eclipse separation and disagree with a fixed one (MACHO 594, OGLE-II 106, Gaia DR4 62; some by more than one). Grade B (566): OGLE tests only. Of 959 detections outside the published lists with a testable prediction, before any grading, MACHO lies on the predicted side for 952; OGLE-II for 280 of 281
+- **Listed or known before:** all stars are known OGLE eclipsing binaries. 348 of them had been listed earlier, with a changing eclipse separation, in the public repository https://github.com/chosen-141/kepleris (30 December 2026, not refereed; 931 Magellanic binaries), with trial apsidal periods for 8 of these. None was found as an apsidal-motion system in the lists compared, which the note names; the list of 79 LMC systems of Hong et al. (2014) and the Gaia DR4 solutions of Prša et al. (2026) could not be checked
+- **Caveat:** candidates, not confirmed discoveries; the pre-set stop rule of the search plan fails as first written, and the list rests on the tests in earlier data instead (Section 4 of the note); 472 have more than one Gaia source within 1.5 arcsec, 83 also show a shift common to both eclipses, and for OGLE-SMC-ECL-05540 a weak MACHO measurement may contradict the prediction; the list is incomplete for slow rotation and is not suited to occurrence rates
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.25860877) · RNAAS: -
+<!-- END mcapse-sections -->
 
 ## Status
 
