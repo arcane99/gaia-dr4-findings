@@ -158,15 +158,15 @@ the record's published description.
 
 The PF-DR4 record (record 25228243, PF below) is a pre-registered, gated list of 725 predicted Gaia DR4 astrometric
 microlensing events with closest approach in 2027-2045. It is ONE entry of this list; its lens-source pairs are not
-entries (the earlier record 24843133's events A-D stay entries of their own, unchanged). It is read in its version 2
-(record 25296125, live 16 December 2026; version 1 is 25228243): one zip, pinned by md5 (FILE_RECORDS) and kept whole
-in ./_zenodo/25296125/; each member used is checked against the zip's own SHA256SUMS.txt. Version 2 leaves the 725
+entries (the earlier record 24843133's events A-D stay entries of their own, unchanged). It is read in its version 3
+(record 25861383, live 1 January 2027; version 2 is 25296125, version 1 is 25228243): one zip, pinned by md5 (FILE_RECORDS) and kept
+whole in ./_zenodo/25861383/; each member used is checked against the zip's own SHA256SUMS.txt. Version 2 leaves the 725
 events and their values unchanged and corrects the summary of the new pairs (lens contamination, astrometrically
 clean and verified pairs; "about 1.5 expected false from noise" withdrawn); the protocol columns moved to
 data/PF_DR4_PROTOCOL.csv. The counts are computed from data/PF_DR4_LIST.csv, data/PF_DR4_PROTOCOL.csv,
 data/PF_DR4_VERIFIED.csv and results/GATE_ADDON.json; the zip's README.md must print them. The entry keeps its first
-publication date (PUBLISHED_UTC) and links version 2. The record has no note PDF and no figure. Online, the quoted
-description phrases (version 1 and version 2) are checked against the version-2 published description.
+publication date (PUBLISHED_UTC) and links version 3, which adds a second list and the best targets (PF "v3"). The record has
+no note PDF and no figure. Online, the quoted description phrases (all versions) are checked against the version-3 published description.
 
 The ACC and EPH records each carry a note added to their published descriptions on 16 December 2026 (a metadata-only
 edit: same DOI, files, title and dates): ACC a correction of the sign of a small bias correction, EPH a longer-horizon
@@ -361,12 +361,12 @@ FILE_RECORDS = {
     "eph": {"record": "25210453", "files": {
         "EPH_OOS_zenodo_v1.zip": "70263df2097ddf2a718012379ce06911",
     }},
-    # one zip; its members are read in build_pf and checked against the zip's SHA256SUMS.txt. Version 2 (live 16
-    # December 2026) of record 25228243 (version 1: PF_DR4_zenodo_v1.zip, md5 1bfa2cfae1c50ee580fe96e1092c95c5); the
+    # one zip; its members are read in build_pf and checked against the zip's SHA256SUMS.txt. Version 3 (live 1 January 2027;
+    # version 2: 25296125) of record 25228243 (version 1: PF_DR4_zenodo_v1.zip, md5 1bfa2cfae1c50ee580fe96e1092c95c5); the
     # entry keeps its first publication date (PUBLISHED_UTC) and links this version
-    "pf": {"record": "25296125", "version": "2", "live_utc": "2026-12-16", "earlier_versions": ["25228243"],
+    "pf": {"record": "25861383", "version": "3", "live_utc": "2027-01-01", "earlier_versions": ["25228243", "25296125"],
            "files": {
-        "PF_DR4_zenodo_v2.zip": "383b5008a13b87c13bbd18ad0855ab05",
+        "PF_DR4_zenodo_v3.zip": "3f25b6d0985dd711f9da539b43c3ea19",
     }},
     "ephrv": {"record": "25551665", "files": {
         "EPHRV_note.pdf": "76b3092a3bebd07f6950c28b9124d7d4",
@@ -3241,10 +3241,15 @@ EPH_KIND = "population result: Gaia DR4 eclipsing-binary ephemerides tested out 
 PF = {
     "key": "pf", "block": "pf-sections",
     "title": "PF-DR4: a pre-registered, gated list of Gaia DR4 astrometric-microlensing predictions (2027-2045)",
-    "zip": "PF_DR4_zenodo_v2.zip", "sums": "SHA256SUMS.txt",
+    "zip": "PF_DR4_zenodo_v3.zip", "sums": "SHA256SUMS.txt",
     "list": "data/PF_DR4_LIST.csv", "addon": "results/GATE_ADDON.json", "addon_list": "results/LIST_ADDON_ROBUST.csv",
     # version 2: the protocol columns (novelty status, run labels, test results, grade) and the verified pairs
     "protocol": "data/PF_DR4_PROTOCOL.csv", "verified": "data/PF_DR4_VERIFIED.csv",
+    # version 3: the version-2 list (for roman_gps_wide_proxy, removed in version 3), the second list, the best targets and
+    # the README line ("line3"; its counts are computed from these files)
+    "list_v2": "code_v3/results/inputs/PF_DR4_LIST_v2.csv", "second": "data/PF_DR4_KNOWN_OTHER_BINS.csv",
+    "targets": "data/PF_DR4_BEST_TARGETS.csv",
+    "line3": "the {n_all} events and their predicted values are unchanged. The record adds a second list (`{second}`): DR4 values for {n_sec} events of Klüter et al. (2022) outside the magnitude bins of the catalogue, of which {n_sec_ok} pass its cuts; and the best targets for mass measurements (`{targets}`): {n_tgt} events of {n_tgt_wd} white dwarfs with types from spectra, the first that of LAWD 45 on 7 March 2028. None of the {n_tgt} is new: all were predicted before, by Bramich & Nielsen (2018), Klüter et al. (2018) or Klüter et al. (2022). It also adds DR4 astrometry, published white-dwarf types and masses and measurable shifts to the list, and the scripts. Events A, C and D are counted as known events, and the {n_sep} pairs that version 2 counted separately as new: {n_old} known, {n_new_v3} new",
     # version 2 column group, from the protocol's novelty and new_status
     "group_hl": "new, p >= 0.9", "group_lp": "new, 0.5 <= p < 0.9", "group_sep": "set aside",
     "group_old": "in earlier lists", "group_earlier": "event %s",
@@ -3271,13 +3276,14 @@ PF = {
     "summary": "a prediction list, not detections: {n_all} predicted Gaia DR4 astrometric-microlensing events with "
                "closest approach in 2027-2045 from a pre-registered, gated search; {n_new} pairs are in none of the 17 "
                "published prediction lists compared: {n_hl} with p ≥ 0.9 and {n_lp} low-probability candidates "
-               "(0.5 ≤ p < 0.9); version 2 (doi:{doi}, 16 December 2026) corrects the summary of the new pairs: "
+               "(0.5 ≤ p < 0.9); version 2 (doi:10.5281/zenodo.25296125, 16 December 2026) corrects the summary of the new pairs: "
                "{n_clean} of the {n_hl} are astrometrically clean and {n_ver} of these are verified (the source is "
                "detected as a separate star by an independent catalogue, which establishes the source, not the "
                "predicted geometry); the other {n_notver} new pairs are not verified, and the version-1 statement "
                "\"about {ef_hl} expected false from noise\" is withdrawn; no robust tier could be certified, so the "
                "record calls no new pair robust (a completeness result, not evidence against any listed event); none "
-               "of these events has been observed",
+               "of these events has been observed; version 3 (doi:{doi}, 1 January 2027) adds DR4 values for {n_sec_ok} further known events and a "
+               "table of the {n_tgt} best targets for mass measurements, all known events, and changes no predicted value of the {n_all}",
     "sample": "a pre-registered search of Gaia DR4 (epoch J2017.5): the protocol was frozen before the run and every "
               "test is logged. The record lists {n_all} predicted astrometric microlensing events with closest "
               "approach between 2027.0 and 2045.0, one row per lens-source pair: in each event a nearby lens star "
@@ -6440,6 +6446,26 @@ def build_pf(rec, render):
                 die("%s: column %s is in the list, not only in the protocol table" % (key, c))
             x[c] = y[c]
     verified_tab = list(csv.DictReader(io.StringIO(member(spec["verified"]).decode("utf-8"))))
+    # version 3: every column of the version-2 list that is still there is unchanged; roman_gps_wide_proxy comes from it
+    rows2 = list(csv.DictReader(io.StringIO(member(spec["list_v2"]).decode("utf-8"))))
+    # version 3 counts the pairs "set aside" in version 2 as new and fills their check columns; the text about versions 1 and 2 needs the old cells
+    for x, y in zip(rows, rows2):
+        if y["group"] == "set aside":
+            diff = {c for c in y if c != "roman_gps_wide_proxy" and y[c] != x[c]}
+            if not x["group"].startswith("new, ") or any(y[c] for c in diff - {"group", "cautions"}) or x["verified"] != "False":
+                die("%s: unexpected change of a pair set aside in version 2" % key)
+            x.update(y)
+    if len(rows2) != len(rows) or any(y[c] != x[c] for x, y in zip(rows, rows2) for c in y if c != "roman_gps_wide_proxy"):
+        die("%s: a version-2 value of the list changed" % key)
+    for x, y in zip(rows, rows2):
+        x["roman_gps_wide_proxy"] = y["roman_gps_wide_proxy"]
+    second = list(csv.DictReader(io.StringIO(member(spec["second"]).decode("utf-8"))))
+    targets = list(csv.DictReader(io.StringIO(member(spec["targets"]).decode("utf-8"))))
+    pairs = {(x["lens_id"], x["source_id"]): x["new_status"] for x in rows}
+    pairs.update({(x["lens_id"], x["source_id"]): "" for x in second if x["passes_cuts"] == "True"})
+    if any(pairs.get((x["lens_id"], x["source_id"]), "?") for x in targets) or targets[0]["lens_name"] != "LAWD 45" \
+            or targets[0]["t0_date"] != "2028-03-07" or any("kluter2022" not in x["earlier_lists"] for x in targets):
+        die("%s: a best target is not a known event of the two lists, or the first is not LAWD 45" % key)
     addon = json.loads(member(spec["addon"]))
     addon_list = [x for x in member(spec["addon_list"]).decode("utf-8").splitlines() if x.strip()]
     # README.md is listed in this zip's SHA256SUMS.txt; read without its ** bold markers, as the description shows it
@@ -6547,6 +6573,9 @@ def build_pf(rec, render):
         "n_cells": str(len(cells)), "rec_lo": rnd(repr(min(recall)), 0), "rec_hi": rnd(repr(max(recall)), 0),
         "n_gps": str(sum(x["roman_gps_wide_proxy"] == "True" for x in rows)),
         "list": spec["list"], "protocol": spec["protocol"], "verified": spec["verified"],
+        "second": spec["second"], "targets": spec["targets"], "n_sec": str(len(second)), "n_new_v3": str(len(new)),
+        "n_sec_ok": str(sum(x["passes_cuts"] == "True" for x in second)), "n_tgt": str(len(targets)),
+        "n_tgt_wd": str(len({x["lens_id"] for x in targets})),
     }
 
     def fill(t):
@@ -6593,6 +6622,7 @@ def build_pf(rec, render):
         "summary": fill(spec["summary"]), "what": readme(spec["what"]),
         "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[key],
         "zenodo_version": rec.version, "earlier_versions": rec.earlier_dois, "version_2": readme(v2["line"]),
+        "version_3": readme(spec["line3"]), "version_3_date": "1 January 2027",
         "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
         "aliases": [], "n_pairs": len(rows), "n_new": len(graded),
         "systems_text": readme(spec["sample"]), "new": readme(spec["new"]),
@@ -7421,6 +7451,7 @@ def render_blocks(entries):
             "- **Caveat:** %s" % e["main_caveat"],
             "- **Roman:** %s" % e["roman"],
             "- **Version 2 (16 December 2026):** %s" % e["version_2"],
+            "- **Version 3 (%s):** %s" % (e["version_3_date"], e["version_3"]),
             "- **Status:** %s" % status_cell(e),
             "- **Papers:** %s" % papers(e),
             "",

@@ -244,16 +244,17 @@
    "live_utc": "2026-12-14T20:16:40.391727+00:00"
   },
   "pf": {
-   "doi": "10.5281/zenodo.25296125",
+   "doi": "10.5281/zenodo.25861383",
    "files_md5": {
-    "PF_DR4_zenodo_v2.zip": "383b5008a13b87c13bbd18ad0855ab05"
+    "PF_DR4_zenodo_v3.zip": "3f25b6d0985dd711f9da539b43c3ea19"
    },
    "checked_against_zenodo": true,
    "title": "PF-DR4: a pre-registered, gated list of Gaia DR4 astrometric-microlensing predictions (2027-2045)",
-   "live_utc": "2026-12-16T16:00:18.874078+00:00",
-   "version": "2",
+   "live_utc": "2027-01-01T08:37:39.558313+00:00",
+   "version": "3",
    "earlier_versions": [
-    "10.5281/zenodo.25228243"
+    "10.5281/zenodo.25228243",
+    "10.5281/zenodo.25296125"
    ]
   },
   "ephrv": {
@@ -275,10 +276,9 @@
     "TIC137580206_parameters.csv": "1b733f857ff2f8517b0b91c6b31bfb1b",
     "recompute_tic137580206.py": "1c6e1b3cc8816e861b0773c066e685c4"
    },
-   "checked_against_zenodo": false,
-   "title": null,
-   "live_utc": null,
-   "offline_note": "read from the local copies of the files uploaded to Zenodo (md5 pinned), not downloaded from the record; files, title, description and publication time not yet checked against the Zenodo API"
+   "checked_against_zenodo": true,
+   "title": "Eclipse ephemeris and geometry of TIC 137580206, an eccentric 30.2-day M-dwarf binary with a Gaia DR4 orbit",
+   "live_utc": "2026-12-31T10:30:36.234190+00:00"
   },
   "mcapse": {
    "doi": "10.5281/zenodo.25860877",
@@ -286,10 +286,9 @@
     "MCAPSE_note.pdf": "e484fee80366e54df888f29f5e3531b0",
     "MCAPSE_zenodo_v1_20270101.zip": "ba46bd79e9ae095dc899f9a379f5317d"
    },
-   "checked_against_zenodo": false,
-   "title": null,
-   "live_utc": null,
-   "offline_note": "read from the local copies of the files uploaded to Zenodo (md5 pinned), not downloaded from the record; files, title, description and publication time not yet checked against the Zenodo API"
+   "checked_against_zenodo": true,
+   "title": "1,212 candidate eclipsing binaries with apsidal motion in the Magellanic Clouds from OGLE photometry, with tests in earlier MACHO and OGLE-II data",
+   "live_utc": "2027-01-01T07:47:13.603290+00:00"
   }
  },
  "macros_used": {
@@ -6874,15 +6873,18 @@
    "name": "PF-DR4: a pre-registered, gated list of Gaia DR4 astrometric-microlensing predictions (2027-2045)",
    "object": "725 Gaia DR4 lens-source pairs with predicted closest approach in 2027-2045 (pre-registered, gated search); 165 new pairs: 109 with p ≥ 0.9 and 56 low-probability candidates; 11 verified, 154 not verified (version 2); the pairs are not entries",
    "gaia_dr4_source_id": "",
-   "summary": "a prediction list, not detections: 725 predicted Gaia DR4 astrometric-microlensing events with closest approach in 2027-2045 from a pre-registered, gated search; 165 pairs are in none of the 17 published prediction lists compared: 109 with p ≥ 0.9 and 56 low-probability candidates (0.5 ≤ p < 0.9); version 2 (doi:10.5281/zenodo.25296125, 16 December 2026) corrects the summary of the new pairs: 14 of the 109 are astrometrically clean and 11 of these are verified (the source is detected as a separate star by an independent catalogue, which establishes the source, not the predicted geometry); the other 154 new pairs are not verified, and the version-1 statement \"about 1.5 expected false from noise\" is withdrawn; no robust tier could be certified, so the record calls no new pair robust (a completeness result, not evidence against any listed event); none of these events has been observed",
+   "summary": "a prediction list, not detections: 725 predicted Gaia DR4 astrometric-microlensing events with closest approach in 2027-2045 from a pre-registered, gated search; 165 pairs are in none of the 17 published prediction lists compared: 109 with p ≥ 0.9 and 56 low-probability candidates (0.5 ≤ p < 0.9); version 2 (doi:10.5281/zenodo.25296125, 16 December 2026) corrects the summary of the new pairs: 14 of the 109 are astrometrically clean and 11 of these are verified (the source is detected as a separate star by an independent catalogue, which establishes the source, not the predicted geometry); the other 154 new pairs are not verified, and the version-1 statement \"about 1.5 expected false from noise\" is withdrawn; no robust tier could be certified, so the record calls no new pair robust (a completeness result, not evidence against any listed event); none of these events has been observed; version 3 (doi:10.5281/zenodo.25861383, 1 January 2027) adds DR4 values for 309 further known events and a table of the 18 best targets for mass measurements, all known events, and changes no predicted value of the 725",
    "what": "prediction list: 725 predicted astrometric microlensing events in 2027-2045, pre-registered and gated; 165 pairs in none of 17 published lists (109 with p ≥ 0.9, 56 low-probability candidates); version 2: 11 verified (source detected as a separate star by an independent catalogue), 154 not verified",
-   "zenodo_doi": "10.5281/zenodo.25296125",
+   "zenodo_doi": "10.5281/zenodo.25861383",
    "published_utc": "2026-12-15",
-   "zenodo_version": "2",
+   "zenodo_version": "3",
    "earlier_versions": [
-    "10.5281/zenodo.25228243"
+    "10.5281/zenodo.25228243",
+    "10.5281/zenodo.25296125"
    ],
    "version_2": "the 725 events and their values are unchanged (a separate re-computation of the nominal geometry from the raw Gaia DR4 rows reproduces t0 and d_min of all 725 to better than 0.1 d and 0.01 mas). Version 1 did not carry the lens-contamination flag, which 10.5281/zenodo.24843133 used as a veto, and its headline counted pairs whose source astrometry was not verified. Version 2 corrects the summary of the new pairs, adds the lens-contamination flag and verification columns to the list and a table of the 11 verified pairs, states the prior used for position-only sources, withdraws \"about 1.5 expected false from noise\" (and the counts of about 17 and 44, which hold only within the model), and completes the prediction grade",
+   "version_3": "the 725 events and their predicted values are unchanged. The record adds a second list (`data/PF_DR4_KNOWN_OTHER_BINS.csv`): DR4 values for 503 events of Klüter et al. (2022) outside the magnitude bins of the catalogue, of which 309 pass its cuts; and the best targets for mass measurements (`data/PF_DR4_BEST_TARGETS.csv`): 18 events of 17 white dwarfs with types from spectra, the first that of LAWD 45 on 7 March 2028. None of the 18 is new: all were predicted before, by Bramich & Nielsen (2018), Klüter et al. (2018) or Klüter et al. (2022). It also adds DR4 astrometry, published white-dwarf types and masses and measurable shifts to the list, and the scripts. Events A, C and D are counted as known events, and the 3 pairs that version 2 counted separately as new: 557 known, 168 new",
+   "version_3_date": "1 January 2027",
    "status": "candidate",
    "rnaas_doi": "",
    "ads_url": "",
@@ -6986,17 +6988,24 @@
     "n_cond": "3",
     "k22_n": "525",
     "k22_range": "2.5-9.4",
-    "doi": "10.5281/zenodo.25296125",
+    "doi": "10.5281/zenodo.25861383",
     "n_robust": "180",
     "n_cells": "15",
     "rec_lo": "1",
     "rec_hi": "53",
     "n_gps": "99",
     "protocol": "data/PF_DR4_PROTOCOL.csv",
-    "verified": "data/PF_DR4_VERIFIED.csv"
+    "verified": "data/PF_DR4_VERIFIED.csv",
+    "second": "data/PF_DR4_KNOWN_OTHER_BINS.csv",
+    "targets": "data/PF_DR4_BEST_TARGETS.csv",
+    "n_sec": "503",
+    "n_new_v3": "168",
+    "n_sec_ok": "309",
+    "n_tgt": "18",
+    "n_tgt_wd": "17"
    },
    "sources": {
-    "values": "doi:10.5281/zenodo.25296125 PF_DR4_zenodo_v2.zip members data/PF_DR4_LIST.csv, data/PF_DR4_PROTOCOL.csv, data/PF_DR4_VERIFIED.csv, results/GATE_ADDON.json and results/LIST_ADDON_ROBUST.csv, each checked against the zip's SHA256SUMS.txt",
+    "values": "doi:10.5281/zenodo.25861383 PF_DR4_zenodo_v3.zip members data/PF_DR4_LIST.csv, data/PF_DR4_PROTOCOL.csv, data/PF_DR4_VERIFIED.csv, results/GATE_ADDON.json and results/LIST_ADDON_ROBUST.csv, each checked against the zip's SHA256SUMS.txt",
     "version_2": "the zip's README.md and the version-2 description (phrases in gen_tables.py PF v2; checked against the Zenodo API in this run)",
     "text": "the record's published description (phrases in gen_tables.py PF; checked against the Zenodo API in this run) and the zip's README.md"
    }
@@ -7256,7 +7265,7 @@
    "sources": {
     "values": "doi:10.5281/zenodo.25830632 TIC137580206_parameters.csv (columns adopted_fit and gaia_dr4_AstroSpectroSB1); eclipse counts and sectors from doi:10.5281/zenodo.25830632 TIC137580206_eclipse_times.csv, each O-C checked against the ephemeris",
     "position": "the 2MASS designation the note prints (approximate, J2000)",
-    "text": "doi:10.5281/zenodo.25830632 TIC137580206_note.pdf (phrases in gen_tables.py EBCHAR; checked with pdftotext in this run); the record's published description (not checked: run offline)"
+    "text": "doi:10.5281/zenodo.25830632 TIC137580206_note.pdf (phrases in gen_tables.py EBCHAR; checked with pdftotext in this run); the record's published description (checked against the Zenodo API in this run)"
    }
   },
   {
