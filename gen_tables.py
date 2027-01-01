@@ -208,11 +208,13 @@ sectors; each O-C is checked against the ephemeris) and the note PDF (the quoted
 Figure 1, with --render-pdf-figures). It was added on 31 December 2026 with --offline-add, from the local copies of the
 uploaded files (FILE_RECORDS "offline_note"); an ordinary online run checks it against Zenodo like the others.
 
-The Magellanic apsidal-motion record (record 25860877, MCAPSE below) is a list of candidates from OGLE photometry; Gaia
+The Magellanic apsidal-motion record (record 25863947, MCAPSE below) is a list of candidates from OGLE photometry; Gaia
 DR4 is one of its outside tests. It is one population-type entry: its stars are not entries. It holds the note PDF and
 one zip (FILE_RECORDS, md5 pinned): every count of the entry is taken from data/candidates.csv in the zip, and the
 quoted sentences are checked against the note (pdftotext, with --render-pdf-figures). Added on 1 January 2027 with
---offline-add, from the local copies of the uploaded files.
+--offline-add, from the local copies of the uploaded files. The entry is read in version 2 (record 25863947, the same day;
+version 1 is 25860877): it keeps the two files of version 1 unchanged and adds 328 fainter stars (MCAPSE_v2_note.pdf,
+MCAPSE_zenodo_v2_additions.zip). Counts are taken from the tables of both zips and checked against each other.
 
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
@@ -387,12 +389,13 @@ FILE_RECORDS = {
     }, "offline_note": "read from the local copies of the files uploaded to Zenodo (md5 pinned), not downloaded from "
                        "the record; files, title, description and publication time not yet checked against the Zenodo "
                        "API"},
-    "mcapse": {"record": "25860877", "files": {
+    "mcapse": {"record": "25863947", "version": "2", "live_utc": "2027-01-01", "earlier_versions": ["25860877"],
+               "files": {
         "MCAPSE_note.pdf": "e484fee80366e54df888f29f5e3531b0",
         "MCAPSE_zenodo_v1_20270101.zip": "ba46bd79e9ae095dc899f9a379f5317d",
-    }, "offline_note": "read from the local copies of the files uploaded to Zenodo (md5 pinned), not downloaded from "
-                       "the record; files, title, description and publication time not yet checked against the Zenodo "
-                       "API"},
+        "MCAPSE_v2_note.pdf": "4386ef6355991c9118da6d3d7dd0323d",
+        "MCAPSE_zenodo_v2_additions.zip": "809a5b1a980dec9236875521f8e29eea",
+    }},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -3806,43 +3809,99 @@ EBCHAR = {
 }
 
 # ---------------------------------------------------------------- apsidal-motion candidates in the Magellanic Clouds
-# {key} values are counted from data/candidates.csv in the record's zip, or (the keys in "note") read from the note's text
-# by the phrases that carry them; every sentence in pdf_phrases is checked in the note's text layer.
+# {key} values are counted from the tables in the record's two zips (1: version 1, 2: the fainter stars of version 2, no
+# suffix: both), or (the keys in "note") read from the version-1 note's text by the phrases that carry them; every sentence
+# in pdf_phrases and pdf_phrases_v2 is checked in the two notes' text layers, desc_phrases in the published description.
 MCAPSE_KIND = "candidate list: apsidal motion of eclipsing binaries in the Magellanic Clouds"
 MCAPSE = {
     "key": "mcapse", "block": "mcapse-sections", "pdf": "MCAPSE_note.pdf", "zip": "MCAPSE_zenodo_v1_20270101.zip",
     "table": "MCAPSE/data/candidates.csv",
+    "pdf_v2": "MCAPSE_v2_note.pdf", "zip_v2": "MCAPSE_zenodo_v2_additions.zip",
+    "table_all": "MCAPSE_v2/data/all_candidates.csv", "table_faint": "MCAPSE_v2/data/faint_candidates.csv",
+    "table_test": "MCAPSE_v2/data/faint_old_data_test.csv",
     "title": "{n} candidate eclipsing binaries with apsidal motion in the Magellanic Clouds from OGLE photometry, with "
              "tests in earlier MACHO and OGLE-II data",
-    # printed in the note, not derivable from candidates.csv alone
+    # printed in the version-1 note, not derivable from the tables alone
     "note": {"mn": "959", "mr": "952", "on": "281", "or_": "280", "rf": "189", "rn": "206", "kall": "931"},
     "object": "{n} known OGLE eclipsing binaries in the Large ({lmc}) and Small ({smc}) Magellanic Cloud, candidates for "
               "apsidal motion; a candidate list, the stars are not entries",
-    "summary": "candidate list: {n} known eclipsing binaries whose primary and secondary eclipses drift against each other "
-               "in OGLE-III and OGLE-IV photometry (2001-2024), as expected for apsidal motion; {a} are confirmed by data "
-               "outside the fit (grade A), {b} pass the OGLE tests only (grade B); rotation periods determined for {per}; "
-               "not found as apsidal-motion systems in the lists compared, but {k} had been listed earlier, with a "
-               "changing eclipse separation, in the public repository chosen-141/kepleris",
+    "summary": "candidate list: {n} known eclipsing binaries ({n1} in version 1, {n2} fainter ones added in version 2) whose "
+               "primary and secondary eclipses drift against each other in OGLE-III and OGLE-IV photometry (2001-2024), as "
+               "expected for apsidal motion; {a} are supported by data outside the fit (grade A), {b} pass the OGLE tests "
+               "only (grade B); rotation periods determined for {per}; not found as apsidal-motion systems in the lists "
+               "compared, but {k1} + {k2} had been listed earlier, with a changing eclipse separation, in the public "
+               "repository chosen-141/kepleris, and {s1} + {s2} others are in its screening tables",
     "what": "candidate list: eclipsing binaries in the Magellanic Clouds with apsidal motion, from OGLE photometry, tested "
-            "in earlier MACHO and OGLE-II data and in Gaia DR4; {k} had been listed earlier in a public repository",
-    "sample": "{n} known OGLE eclipsing binaries, {lmc} in the LMC and {smc} in the SMC, with I ≤ 19 and orbital periods of "
-              "0.9-20 d. The search uses OGLE-III and OGLE-IV photometry, not Gaia; Gaia DR4 is one of three outside tests",
+            "in earlier MACHO and OGLE-II data and in Gaia DR4; {k} had been listed earlier in a public repository, and "
+            "{s} others are in its screening tables",
+    "sample": "{n} known OGLE eclipsing binaries, {lmc} in the LMC and {smc} in the SMC, with orbital periods of 0.9-20 d: "
+              "{n1} with I ≤ 19 (version 1) and {n2} with 19 < I ≤ 20 (added in version 2). The search uses OGLE-III and "
+              "OGLE-IV photometry, not Gaia; Gaia DR4 is one of three outside tests",
     "result": "the eclipses drift against each other as expected when an eccentric orbit slowly turns. Rotation periods are "
               "determined for {per} systems (median {med} yr), indicative for {ind}; for {dri} only the drift rate is "
-              "measured. The same search recovers {rf} of {rn} published systems",
-    "test": "grade A ({a}): data outside the fit agree with the predicted eclipse separation and disagree with a fixed one "
-            "(MACHO {ma}, OGLE-II {og}, Gaia DR4 {g4}; some by more than one). Grade B ({b}): OGLE tests only. Of {mn} "
-            "detections outside the published lists with a testable prediction, before any grading, MACHO lies on the "
-            "predicted side for {mr}; OGLE-II for {or_} of {on}",
-    "earlier": "all stars are known OGLE eclipsing binaries. {k} of them had been listed earlier, with a changing eclipse "
-               "separation, in the public repository https://github.com/chosen-141/kepleris (30 December 2026, not refereed; {kall} Magellanic binaries), with trial apsidal periods for {kp} of these. "
-               "None was found as an apsidal-motion system in the lists compared, which the note names; the list of 79 LMC "
+              "measured. At I ≤ 19 the same search recovers {rf} of {rn} published systems",
+    "test": "grade A ({a}; {a1} of version 1, {a2} of version 2): data outside the fit agree with the predicted eclipse "
+            "separation and disagree with a fixed one (MACHO {ma}, OGLE-II {og}, Gaia DR4 {g4}; some by more than one). "
+            "Grade B ({b}; {b1} and {b2}): OGLE tests only. Version 1: of {mn} detections outside the published lists with a "
+            "testable prediction, before any grading, MACHO lies on the predicted side for {mr}; OGLE-II for {or_} of {on}. "
+            "Version 2: all {t2} detections that could be tested with MACHO or OGLE-II, before any grading, lie on the "
+            "predicted side; {tl} of them are in the list, and {tn} of its {n2} stars could not be tested",
+    "earlier": "all stars are known OGLE eclipsing binaries. {k1} stars of version 1 and {k2} of version 2 had been listed "
+               "earlier, with a changing eclipse separation, in the public repository https://github.com/chosen-141/kepleris "
+               "(30 December 2026, not refereed; {kall} Magellanic binaries), with trial apsidal periods for {kp1} and {kp2} "
+               "of these. Another {s1} and {s2} are in its screening tables but not in that list, {f1} and {f2} of them with "
+               "a fitted change of the separation; one, OGLE-LMC-ECL-01916, is also named there as a binary with changing "
+               "eclipse spacing. {kn} stars are in none of its tables. "
+               "None was found as an apsidal-motion system in the lists compared, which the notes name; the list of 79 LMC "
                "systems of Hong et al. (2014) and the Gaia DR4 solutions of Prša et al. (2026) could not be checked",
-    "caveat": "candidates, not confirmed discoveries; the pre-set stop rule of the search plan fails as first written, and "
-              "the list rests on the tests in earlier data instead (Section 4 of the note); {mult} have more than one Gaia "
-              "source within 1.5 arcsec, {com} also show a shift common to both eclipses, and for OGLE-SMC-ECL-05540 a weak "
-              "MACHO measurement may contradict the prediction; the list is incomplete for slow rotation and is not suited "
-              "to occurrence rates",
+    "caveat": "candidates, not confirmed discoveries; the pre-set stop rule of the version 1 search plan fails as first "
+              "written, and the list rests on the tests in earlier data instead (Section 4 of the version 1 note); in {fast} "
+              "stars, all of version 1, the drift is at least ten times faster than a rough estimate for tides and relativity "
+              "(column `fast_drift`): a third star is possible there and was not tested; {mult} have more than one Gaia source "
+              "within 1.5 arcsec, {com} also show a shift common to both eclipses, and for OGLE-SMC-ECL-05540 a weak MACHO "
+              "measurement may contradict the prediction; three more faint stars are set apart and not counted ({apart}); the "
+              "list is incomplete for slow rotation and is not suited to occurrence rates",
+    "line2": "{n2} candidates with 19 < I ≤ 20 added (LMC {lmc2}, SMC {smc2}) from the same search of {ns} further binaries. "
+             "No star, grade or number of version 1 changes. Version 2 also gives two things that version 1 left out: the "
+             "{s1} stars in the screening tables of the kepleris repository (the sentence was added to the description of "
+             "version 1 too) and the {fast} fast drifts",
+    "table_searched": "MCAPSE_v2/data/faint_searched.csv",
+    "apart": ["OGLE-LMC-ECL-17098", "OGLE-LMC-ECL-03431", "OGLE-LMC-ECL-17500"],
+    "pdf_phrases_v2": [
+        "adds {n2} candidates",
+        "so that the catalogue now holds {n}.",
+        "{a2} of grade A and {b2} of grade B.",
+        "For {k2} of them",
+        "all {t2} lie on the predicted side.",
+        "the {n2} candidates {tl} could be tested",
+        "fitted change of the separation, but not in its final list",
+        "For version 1 the numbers are {k1} and {kp1}.",
+        "OGLE-LMC-ECL-01916",
+    ],
+    "desc_phrases": [
+        "(LMC {lmc}, SMC {smc}): the {n1} of version 1 and {n2} fainter ones.",
+        "They were not found as apsidal-motion systems in the lists compared. They are candidates.",
+        "(LMC {lmc2}, SMC {smc2}), from the same search of {ns} further binaries",
+        "for {k2} of the {n2}, a change of the eclipse separation was already public (30 December 2026) in a repository that "
+        "is not refereed",
+        "it also gives trial apsidal periods for {kp2} of these. A further {s2} are in its screening tables but not in its "
+        "list of changing systems.",
+        "grade A ({a2}) is supported by MACHO, OGLE-II or Gaia DR4 data outside the fit; grade B ({b2}) passes the OGLE "
+        "tests only.",
+        "before any grading, {t2} detections could be tested with earlier MACHO or OGLE-II data, and all lie on the side "
+        "predicted beforehand",
+        "{tl} of them are in the list;",
+        "{tn} candidates could not be tested.",
+        "{n1} candidates with I <= 19 (grade A {a1}, grade B {b1}); {mr} of {mn} testable detections on the predicted side "
+        "in MACHO and {or_} of {on} in OGLE-II; {rf} of {rn} published systems recovered;",
+        "For {k1} of them a changing separation had been listed earlier in the same repository, with trial periods for "
+        "{kp1}. Of the other {o1}, {s1} are in the screening tables of that repository, {f1} of them with a fitted change of "
+        "the separation; one, OGLE-LMC-ECL-01916, is named there as a binary with changing eclipse spacing.",
+        "{mult2} of the new candidates have more than one Gaia source within 1.5 arcsec",
+        "In {fast} candidates of version 1 the drift is at least ten times faster than a rough estimate for tides and "
+        "relativity; a third star is possible there and was not tested",
+        "The list is incomplete for slow rotation and is not suited to occurrence rates.",
+    ],
     "pdf_phrases": [
         "I list {n} known eclipsing binaries in the Large and Small Magellanic Clouds (LMC {lmc}, SMC {smc})",
         "for {k} of them a changing separation had been listed earlier in an unrefereed public repository.",
@@ -6903,50 +6962,104 @@ def build_mcapse(rec, render):
     """The one entry of the Magellanic apsidal-motion record: a candidate list; its stars are not entries."""
     spec = MCAPSE
     key = spec["key"]
-    with zipfile.ZipFile(rec.path(spec["zip"])) as z:
-        rows = list(csv.DictReader(io.StringIO(z.read(spec["table"]).decode("utf-8"))))
-    if len({r["ogle_id"] for r in rows}) != len(rows):
-        die("%s: an OGLE name twice in %s" % (key, spec["table"]))
 
-    def c(col, *val):
-        return sum(r[col] in val for r in rows)
-    periods = sorted(float(r["u_yr"]) for r in rows if r["u_class"] == "period")
-    half = len(periods) // 2
-    num = {"n": len(rows), "lmc": c("cloud", "LMC"), "smc": c("cloud", "SMC"), "a": c("grade", "A"), "b": c("grade", "B"),
-           "per": len(periods), "ind": c("u_class", "indicative"), "dri": c("u_class", "drift only"),
-           "k": c("kepleris_screen", "yes"), "kp": c("kepleris_period", "yes"),
-           "mult": sum(int(float(r["gaia_n_1p5as"] or 0)) > 1 for r in rows), "com": c("common_shift", "True")}
-    for k, col in (("ma", "macho"), ("og", "ogle2"), ("g4", "dr4")):
-        num[k] = sum(r["grade"] == "A" and r[col] == "confirms" for r in rows)
-    if num["a"] + num["b"] != num["n"] or num["lmc"] + num["smc"] != num["n"] \
-            or num["per"] + num["ind"] + num["dri"] != num["n"]:
-        die("%s: the counts of %s do not add up" % (key, spec["table"]))
+    def table(z, name):
+        return list(csv.DictReader(io.StringIO(z.read(name).decode("utf-8"))))
+    with zipfile.ZipFile(rec.path(spec["zip"])) as z:
+        rows = table(z, spec["table"])
+    with zipfile.ZipFile(rec.path(spec["zip_v2"])) as z:
+        both, faint, tests, searched = (table(z, spec[k]) for k in ("table_all", "table_faint", "table_test",
+                                                                    "table_searched"))
+    apart = [r["ogle_id"] for r in faint if r["status"] != "candidate"]
+    new = [r for r in faint if r["status"] == "candidate"]
+    if sorted(apart) != sorted(spec["apart"]):
+        die("%s: the stars set apart are %s" % (key, apart))
+    # the table of both versions holds exactly the two lists, with the same grades, classes and repository columns
+    allrow = {r["ogle_id"]: r for r in both}
+    if len(allrow) != len(both) or len({r["ogle_id"] for r in rows}) != len(rows) or len(both) != len(rows) + len(new):
+        die("%s: an OGLE name twice, or the tables of the two versions do not add up" % key)
+    for part, group in (("version 1", rows), ("version 2, fainter", new)):
+        for r in group:
+            x = allrow.get(r["ogle_id"])
+            if x is None or x["part"] != part or any(
+                    x[c] != r[c] for c in ("cloud", "grade", "u_class", "kepleris_screen", "kepleris_period")):
+                die("%s: %s differs between %s and its version's table" % (key, r["ogle_id"], spec["table_all"]))
+    for x in both:
+        if (x["kepleris_screen"] == "yes") != (x["kepleris_tables"] == "list") \
+                or x["kepleris_tables"] not in ("list", "fitted", "screened", "no") or x["fast_drift"] not in ("yes", "no"):
+            die("%s: %s: unexpected kepleris or fast_drift columns" % (key, x["ogle_id"]))
+    old, neu = ([x for x in both if x["part"] == p] for p in ("version 1", "version 2, fainter"))
+    if any(x["fast_drift"] == "yes" for x in neu):
+        die("%s: a fast drift among the stars of version 2" % key)
+    used = [r for r in tests if r["used_in_test"] == "True"]
+    if len({r["ogle_id"] for r in used}) != len(used) or any(
+            (float(r["measured"]) - float(r["ogle_mean"])) * (float(r["predicted"]) - float(r["ogle_mean"])) <= 0
+            for r in used):
+        die("%s: a tested detection twice, or not on the predicted side" % key)
+    listed = {r["ogle_id"] for r in new}
+
+    def counts(small, full):  # small: rows of a version's own table; full: its rows in the table of both versions
+        def c(group, col, *val):
+            return sum(r[col] in val for r in group)
+        d = {"n": len(small), "lmc": c(small, "cloud", "LMC"), "smc": c(small, "cloud", "SMC"),
+             "a": c(small, "grade", "A"), "b": c(small, "grade", "B"), "per": c(small, "u_class", "period"),
+             "ind": c(small, "u_class", "indicative"), "dri": c(small, "u_class", "drift only"),
+             "k": c(small, "kepleris_screen", "yes"), "kp": c(small, "kepleris_period", "yes"),
+             "s": c(full, "kepleris_tables", "fitted", "screened"), "f": c(full, "kepleris_tables", "fitted"),
+             "kn": c(full, "kepleris_tables", "no"), "mult": sum(int(float(r["gaia_n_1p5as"] or 0)) > 1 for r in small),
+             "com": c(small, "common_shift", "True")}
+        for k, col in (("ma", "macho"), ("og", "ogle2"), ("g4", "dr4")):
+            d[k] = sum(r["grade"] == "A" and r[col] == "confirms" for r in small)
+        if d["a"] + d["b"] != d["n"] or d["lmc"] + d["smc"] != d["n"] or d["per"] + d["ind"] + d["dri"] != d["n"] \
+                or d["k"] + d["s"] + d["kn"] != d["n"]:
+            die("%s: the counts of a version do not add up" % key)
+        return d
+
+    def median(group):
+        p = sorted(float(r["u_yr"]) for r in group if r["u_class"] == "period")
+        return "%.0f" % ((p[len(p) // 2] + p[-(len(p) // 2) - 1]) / 2.0)
+    c1, c2 = counts(rows, old), counts(new, neu)
+    num = {k: c1[k] + c2[k] for k in c1}
+    num.update({k + "1": x for k, x in c1.items()})
+    num.update({k + "2": x for k, x in c2.items()})
+    num.update({"o1": c1["n"] - c1["k"], "fast": sum(x["fast_drift"] == "yes" for x in both), "t2": len(used),
+                "tl": sum(r["ogle_id"] in listed for r in used), "ns": len(searched)})
+    num["tn"] = c2["n"] - num["tl"]
     v = {k: "{:,}".format(x) for k, x in num.items()}
-    v["med"] = "%.0f" % ((periods[half] + periods[-half - 1]) / 2.0)
+    v["med"], v["apart"] = median(rows + new), ", ".join(apart)
     v.update(spec["note"])
+    # version 1's values, for the phrases of its note
+    v1 = {**{k: "{:,}".format(x) for k, x in c1.items()}, "med": median(rows), **spec["note"]}
 
     def fill(t):
         return re.sub(r"\{(\w+)\}", lambda mm: v[mm.group(1)], t)
     title = fill(spec["title"])
     if rec.title is not None and rec.title != title:
         die("%s: the record's title is %r, not %r" % (key, rec.title, title))
-    checked = pdf_phrases(rec, spec["pdf"], spec["pdf_phrases"], v, render)
+    checked = pdf_phrases(rec, spec["pdf"], spec["pdf_phrases"], v1, render)
+    pdf_phrases(rec, spec["pdf_v2"], spec["pdf_phrases_v2"], v, render)
+    if rec.description is not None:
+        for p in spec["desc_phrases"]:
+            if flat(fill(p)) not in rec.description:
+                die("%s: phrase not in the published description: %r" % (key, fill(p)))
     st = STATUS[key]
     return {
         "id": key, "kind": MCAPSE_KIND, "mcapse": True, "name": title,
         "object": fill(spec["object"]), "gaia_dr4_source_id": "",
         "summary": fill(spec["summary"]), "what": fill(spec["what"]),
         "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[key],
+        "zenodo_version": rec.version, "earlier_versions": rec.earlier_dois, "version_2": fill(spec["line2"]),
         "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
         "aliases": [], "n_systems": num["n"], "n_grade_a": num["a"],
         "systems_text": fill(spec["sample"]), "result": fill(spec["result"]), "test": fill(spec["test"]),
         "earlier_mentions": fill(spec["earlier"]), "main_caveat": fill(spec["caveat"]),
         "values": dict(sorted(v.items())),
         "sources": {
-            "values": "counted from %s in %s; the keys %s from the note" % (
-                spec["table"], rec.src(spec["zip"]), ", ".join(sorted(spec["note"]))),
-            "text": "%s (phrases in gen_tables.py MCAPSE; %s)" % (
-                rec.src(spec["pdf"]), "checked with pdftotext in this run" if checked else
+            "values": "counted from %s in %s and %s, %s, %s and %s in %s; the keys %s from the version 1 note" % (
+                spec["table"], rec.src(spec["zip"]), spec["table_all"], spec["table_faint"], spec["table_test"],
+                spec["table_searched"], rec.src(spec["zip_v2"]), ", ".join(sorted(spec["note"]))),
+            "text": "%s and %s (phrases in gen_tables.py MCAPSE; %s)" % (
+                rec.src(spec["pdf"]), spec["pdf_v2"], "checked with pdftotext in this run" if checked else
                 "checked with pdftotext only with --render-pdf-figures")},
     }
 
@@ -7601,6 +7714,7 @@ def render_blocks(entries):
             "- **Tests and grades:** %s" % e["test"],
             "- **Listed or known before:** %s" % e["earlier_mentions"],
             "- **Caveat:** %s" % e["main_caveat"],
+            "- **Version 2 (1 January 2027):** %s" % e["version_2"],
             "- **Status:** %s" % status_cell(e),
             "- **Papers:** %s" % papers(e),
         ]))
