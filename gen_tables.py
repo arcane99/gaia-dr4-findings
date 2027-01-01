@@ -214,7 +214,8 @@ one zip (FILE_RECORDS, md5 pinned): every count of the entry is taken from data/
 quoted sentences are checked against the note (pdftotext, with --render-pdf-figures). Added on 1 January 2027 with
 --offline-add, from the local copies of the uploaded files. The entry is read in version 2 (record 25863947, the same day;
 version 1 is 25860877): it keeps the two files of version 1 unchanged and adds 328 fainter stars (MCAPSE_v2_note.pdf,
-MCAPSE_zenodo_v2_additions.zip). Counts are taken from the tables of both zips and checked against each other.
+MCAPSE_zenodo_v2_additions.zip). Counts are taken from the tables of both zips and checked against each other. The limits
+on wandering stars (7 % and 10 %) are from the correction in the descriptions of 1 January 2027, not from the files.
 
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
@@ -3845,7 +3846,10 @@ MCAPSE = {
             "Grade B ({b}; {b1} and {b2}): OGLE tests only. Version 1: of {mn} detections outside the published lists with a "
             "testable prediction, before any grading, MACHO lies on the predicted side for {mr}; OGLE-II for {or_} of {on}. "
             "Version 2: all {t2} detections that could be tested with MACHO or OGLE-II, before any grading, lie on the "
-            "predicted side; {tl} of them are in the list, and {tn} of its {n2} stars could not be tested",
+            "predicted side; {tl} of them are in the list, and {tn} of its {n2} stars could not be tested. A slowly wandering "
+            "separation would also lie on the predicted side in most cases; the size of the change, which agrees with the "
+            "prediction (median ratio 0.97 and 1.00), limits such stars to about 7 % (version 1) and 10 % (version 2) of the "
+            "tested ones that pass the OGLE checks",
     "earlier": "all stars are known OGLE eclipsing binaries. {k1} stars of version 1 and {k2} of version 2 had been listed "
                "earlier, with a changing eclipse separation, in the public repository https://github.com/chosen-141/kepleris "
                "(30 December 2026, not refereed; {kall} Magellanic binaries), with trial apsidal periods for {kp1} and {kp2} "
@@ -3890,10 +3894,14 @@ MCAPSE = {
         "tests only.",
         "before any grading, {t2} detections could be tested with earlier MACHO or OGLE-II data, and all lie on the side "
         "predicted beforehand",
-        "{tl} of them are in the list;",
+        "{tl} of them are in the list, 70 of these in grade B. Correction (1 January 2027):",
+        "a separation that wanders slowly would also lie on the predicted side in 75-95 % of cases. The size of the change "
+        "is a stronger test: its median equals the predicted one, and it gives no sign of wandering stars, at most about "
+        "10 % among the tested stars that pass the OGLE checks (95 % confidence).",
         "{tn} candidates could not be tested.",
         "{n1} candidates with I <= 19 (grade A {a1}, grade B {b1}); {mr} of {mn} testable detections on the predicted side "
-        "in MACHO and {or_} of {on} in OGLE-II; {rf} of {rn} published systems recovered;",
+        "in MACHO and {or_} of {on} in OGLE-II (at most about 7 % wandering stars from the size of the change); {rf} of "
+        "{rn} published systems recovered;",
         "For {k1} of them a changing separation had been listed earlier in the same repository, with trial periods for "
         "{kp1}. Of the other {o1}, {s1} are in the screening tables of that repository, {f1} of them with a fitted change of "
         "the separation; one, OGLE-LMC-ECL-01916, is named there as a binary with changing eclipse spacing.",
