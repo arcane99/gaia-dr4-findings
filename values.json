@@ -1269,9 +1269,9 @@
      "4 systems are candidates that need more timing: for them the eclipse-timing confirmation is not established on Gaia-free photometry. Tier A: TIC 684956744 and TIC 464199693; tier B: TYC 9184-344-1 and TIC 355702950"
     ]
    ],
-   "erratum": "2026-12-16 independence re-check: the timing used Gaia-calibrated photometry (TESS PDCSAP / QLP; ASAS-SN zero points from Refcat2, built in part on Gaia DR2). Re-measured without Gaia calibration (TESS SAP / own FFI; ASAS-SN raw counts with a comparison-star ensemble), 12 of 16 keep their grade, including the lead V489 Cep (CRTS J100529.4-144406 with a 2.97-sigma amplitude shift). TYC 9184-344-1, TIC 355702950 and TIC 684956744 drop to MARGINAL, and the amplitude of TIC 464199693 moves by 3.04 sigma; a power check finds the first two inconclusive; the last two miss narrowly on data that would usually have confirmed them (82-98 % and 96-100 % of simulations). 7 of 9 tier-A systems keep their confirmation.",
+   "erratum": "2026-12-16 independence re-check: the timing used Gaia-calibrated photometry (TESS PDCSAP / QLP; ASAS-SN zero points from Refcat2, built in part on Gaia DR2). Re-measured without Gaia calibration (TESS SAP / own FFI; ASAS-SN raw counts with a comparison-star ensemble), 12 of 16 keep their grade, including the lead V489 Cep (CRTS J100529.4-144406 with a 2.97-sigma amplitude shift). TYC 9184-344-1, TIC 355702950 and TIC 684956744 drop to MARGINAL, and the amplitude of TIC 464199693 moves by 3.04 sigma; a power check finds the first two inconclusive; the last two miss narrowly on data that would usually have confirmed them (82-98 % and 96-100 % of simulations). 7 of 9 tier-A systems keep their confirmation. 2027-01-01 correction (wording only): where the record says that the third star \"dominates the light\" (label LUMINOUS_TERTIARY_DOMINANT), read: the photocentre lies on the third star's side of the barycentre, so its share of the light exceeds its share of the mass; where it says that the pair dominates the light (label LUMINOUS), read: the photocentre stays on the pair's side; neither shows which of the two gives more light; all numbers, fits and grades are unchanged (Zenodo description updated).",
    "systems_text": "16 eclipsing binaries whose TESS and ASAS-SN eclipse times follow their Gaia DR4 outer orbit (P_out = 1.2-5.2 yr, LTT semi-amplitudes 97-1166 s); a joint fit with the Gaia DR4 epoch astrometry describes both data sets with one orbit. They come from the 60 highest-ranked of 163 such Gaia DR4 systems for which a literature screen had found no third-body report, tested with a verdict rule fixed before any of them was timed and a stricter rule (v2) registered before its own tests were run",
-   "tier_a_text": "9, third body at this period not reported before: the timing amplitude is also consistent with the amplitude predicted from the DR4 photocentre orbit (within 3 sigma; within 2 sigma for seven). By the photocentre test: full V2874 pattern (photocentre LUMINOUS): V489 Cep, TIC 420802071 and CRTS J070350.3-531149; luminous tertiary dominant (branch L): TYC 9380-1073-1, HD 8560 and TIC 684956744; photocentre undetermined: CD-81 10, TIC 464199693 and CRTS J100529.4-144406",
+   "tier_a_text": "9, third body at this period not reported before: the timing amplitude is also consistent with the amplitude predicted from the DR4 photocentre orbit (within 3 sigma; within 2 sigma for seven). By the photocentre test: full V2874 pattern (photocentre LUMINOUS): V489 Cep, TIC 420802071 and CRTS J070350.3-531149; photocentre on the third star's side (branch L): TYC 9380-1073-1, HD 8560 and TIC 684956744; photocentre undetermined: CD-81 10, TIC 464199693 and CRTS J100529.4-144406",
    "tier_b_text": "6, third body at this period not reported before: that ratio is poorly constrained; these are candidates that need more timing: TYC 9184-344-1; UCAC4 093-011801; TYC 4275-344-1; TIC 372747875; ASASSN-V J062601.93-554111.4; TIC 355702950",
    "previous_text": "ATO J139.5673-18.8004, not an entry of this list: it had a Gaia DR3 orbit consistent with the DR4 period (P = 1330 ± 286 d) and a reported eclipse-timing variation (Lohr et al. 2015, A&A 578, A136)",
    "new": "for each system, the identification of the eclipsing pair as the inner binary of the DR4 outer orbit, the LTT orbit in its eclipse times, a12 sin i and the LTT mass function, and the joint fit with the Gaia epoch astrometry",
@@ -1397,8 +1397,8 @@
      "amplitude_shift_sigma": "-0.02"
     },
     {
-     "group": "A: luminous tertiary dominant",
-     "group_label": "Tier A: luminous tertiary dominant (branch L)",
+     "group": "A: photocentre on the third star's side",
+     "group_label": "Tier A: photocentre on the third star's side (branch L)",
      "tier": "A",
      "name": "TYC 9380-1073-1",
      "gaia_dr4_source_id": "5261020137974377216",
@@ -1434,8 +1434,8 @@
      "amplitude_shift_sigma": "-0.15"
     },
     {
-     "group": "A: luminous tertiary dominant",
-     "group_label": "Tier A: luminous tertiary dominant (branch L)",
+     "group": "A: photocentre on the third star's side",
+     "group_label": "Tier A: photocentre on the third star's side (branch L)",
      "tier": "A",
      "name": "HD 8560",
      "gaia_dr4_source_id": "531656619844910720",
@@ -1473,8 +1473,8 @@
      "amplitude_shift_sigma": "-0.27"
     },
     {
-     "group": "A: luminous tertiary dominant",
-     "group_label": "Tier A: luminous tertiary dominant (branch L)",
+     "group": "A: photocentre on the third star's side",
+     "group_label": "Tier A: photocentre on the third star's side (branch L)",
      "tier": "A",
      "name": "TIC 684956744",
      "gaia_dr4_source_id": "4677221245066635392",
@@ -2948,9 +2948,9 @@
      "9 systems are candidates, not confirmed triples: for them the eclipse-timing confirmation stated in the record does not hold on Gaia-independent data. Tier A: ATO J353.2465+59.8350, TIC 306256367, Gaia DR3 5302949670311291648, HD 111171, Gaia DR3 571400971591410816 and ZTF J220636.26+664433.7; tier B: TYC 3964-1227-1, TYC 8609-1021-1 and TIC 384555164"
     ]
    ],
-   "erratum": "2026-12-15 independence re-check: 11 of 20 systems were timed on Gaia-calibrated photometry (TESS PDCSAP / QLP; ASAS-SN zero points from Refcat2, built in part on Gaia DR2), and 4 second looks used Gaia DR4 epoch times. Re-measured without them, 2 keep their grade (Gaia DR3 5358482291789322112, HD 226957). The lead ATO J353.2465+59.8350 drops to MARGINAL. ZTF J220636.26+664433.7 and TIC 306256367 lose PASS only when the Gaia DR4 times are removed, and 6 others grade FAIL. A power check finds 2 of the 9 in tension with the published orbit and 7 inconclusive. The 9 own-FFI systems are unaffected. For 9 of the 20 systems the timing confirmation is not independent of Gaia.",
+   "erratum": "2026-12-15 independence re-check: 11 of 20 systems were timed on Gaia-calibrated photometry (TESS PDCSAP / QLP; ASAS-SN zero points from Refcat2, built in part on Gaia DR2), and 4 second looks used Gaia DR4 epoch times. Re-measured without them, 2 keep their grade (Gaia DR3 5358482291789322112, HD 226957). The lead ATO J353.2465+59.8350 drops to MARGINAL. ZTF J220636.26+664433.7 and TIC 306256367 lose PASS only when the Gaia DR4 times are removed, and 6 others grade FAIL. A power check finds 2 of the 9 in tension with the published orbit and 7 inconclusive. The 9 own-FFI systems are unaffected. For 9 of the 20 systems the timing confirmation is not independent of Gaia. 2027-01-01 correction (wording only): where the record says that the third star \"dominates the light\" (label LUMINOUS_TERTIARY_DOMINANT), read: the photocentre lies on the third star's side of the barycentre, so its share of the light exceeds its share of the mass; where it says that the pair dominates the light (label LUMINOUS), read: the photocentre stays on the pair's side; neither shows which of the two gives more light; all numbers, fits and grades are unchanged (Zenodo description updated).",
    "systems_text": "20 eclipsing binaries whose eclipse times follow their Gaia DR4 outer orbit (P_out = 0.4-5.6 yr, LTT semi-amplitudes 124-903 s); one orbit describes both the timing and the Gaia DR4 epoch astrometry. The record applies Paper I's frozen verdict rule (v2) and joint fit (doi:10.5281/zenodo.24946743) to the next 100 systems of the same ranked list (batch 3), to a second look with added data (Gaia DR4 epoch photometry and earlier ASAS-SN seasons) at leads that had missed one gate, to systems timed in ZTF light curves, and to systems without a TESS light-curve product, timed in the author's own photometry of the TESS full-frame images (FFI): seven systems pass from batch 3, four from the second looks (marked as promoted on added data) and nine from the FFI timing",
-   "tier_a_text": "13: the timing amplitude is also consistent with the amplitude predicted from the DR4 photocentre orbit (within 3 sigma; within 2 sigma for nine). Luminous tertiary dominant (branch L): ATO J353.2465+59.8350 and TIC 306256367; photocentre undetermined: ZTF J222404.63+642623.1, HD 226957, Gaia DR3 5477705533025735936, Gaia DR3 2298221542505028224, Gaia DR3 5302949670311291648, Gaia DR3 5201882836355697408, Gaia DR3 5358482291789322112, HD 111171, Gaia DR3 5488453705865998080, Gaia DR3 571400971591410816 and ZTF J220636.26+664433.7",
+   "tier_a_text": "13: the timing amplitude is also consistent with the amplitude predicted from the DR4 photocentre orbit (within 3 sigma; within 2 sigma for nine). Photocentre on the third star's side (branch L): ATO J353.2465+59.8350 and TIC 306256367; photocentre undetermined: ZTF J222404.63+642623.1, HD 226957, Gaia DR3 5477705533025735936, Gaia DR3 2298221542505028224, Gaia DR3 5302949670311291648, Gaia DR3 5201882836355697408, Gaia DR3 5358482291789322112, HD 111171, Gaia DR3 5488453705865998080, Gaia DR3 571400971591410816 and ZTF J220636.26+664433.7",
    "tier_b_text": "7: that ratio is poorly constrained; these are candidates that need more timing: Gaia DR3 5799024921358557568; TYC 3964-1227-1; ZTF J203943.02+613351.4; TYC 8609-1021-1; TIC 361277603; Gaia DR3 5321081991443014528; TIC 384555164",
    "near_misses_text": "ATO J278.3246+50.1205 (the ZTF route's one PASS), ATO J296.0455+41.8987 and TIC 61010544 (FFI route) and ATO J128.4289+09.6354 (left out of Paper I) pass the timing and joint-fit tests, but their 30-arcsec VizieR all-catalogue cone never completed; they are not in the set and are not entries of this list",
    "new": "for each system, the identification of the eclipsing pair as the inner binary of the DR4 outer orbit, the LTT orbit in its eclipse times, a12 sin i and the LTT mass function, and the joint fit with the Gaia epoch astrometry; for none of them did a literature search find an earlier report of the third body",
@@ -2964,8 +2964,8 @@
    "caption": "Figure 1 of the note: O-C of the 20 systems after subtraction of the fitted linear ephemeris, ordered by tier (in brackets) and outer period; \"2nd look\" marks the systems promoted on added data and \"FFI\" those timed in the author's FFI photometry. Filled circles: TESS sectors; open circles: TESS FFI sectors; triangles: ASAS-SN V; squares: ASAS-SN g (120-day segments; open symbols: one point per sparse season); diamonds: Gaia DR4 G (yearly bins). Solid: the LTT curve of the Gaia DR4 outer orbit (P, e, ω, T_peri fixed) with the fitted amplitude (DR4 elements fixed); dashed: the same curve with the amplitude predicted for a dark third body. No offset between data sets is fitted in this plot.",
    "systems": [
     {
-     "group": "A: luminous tertiary dominant",
-     "group_label": "Tier A: luminous tertiary dominant (branch L)",
+     "group": "A: photocentre on the third star's side",
+     "group_label": "Tier A: photocentre on the third star's side (branch L)",
      "tier": "A",
      "name": "ATO J353.2465+59.8350",
      "gaia_dr4_source_id": "2012047527979262464",
@@ -2999,8 +2999,8 @@
      "gaia_free_result": "not kept"
     },
     {
-     "group": "A: luminous tertiary dominant",
-     "group_label": "Tier A: luminous tertiary dominant (branch L)",
+     "group": "A: photocentre on the third star's side",
+     "group_label": "Tier A: photocentre on the third star's side (branch L)",
      "tier": "A",
      "name": "TIC 306256367",
      "gaia_dr4_source_id": "5340820286772498816",
@@ -6603,7 +6603,7 @@
     "values": "doi:10.5281/zenodo.25178891 ACC_OOS_zenodo_v1.zip members results/acc_oos_results.json, results/posthoc_sensitivity.json, heldout/heldout_summary.json and note/fig_acc_oos_data.csv, each checked against the zip's SHA256SUMS.txt; the number of DR4 acceleration solutions is fixed text in gen_tables.py ACC; all checked against the note's text with pdftotext in this run",
     "text": "the record's published description (phrases in gen_tables.py ACC; checked against the Zenodo API in this run) and the zip's README.md"
    },
-   "erratum": "2026-12-16 correction: the code subtracted a small bias correction where it should have added it; re-run with only that sign changed: Z 7.0 -> 7.2, f 0.053 (0.040-0.066) -> 0.054 (0.041-0.068), perfect-model score 0.73 -> 0.74, over-extrapolation about 14 times (11-19) -> (11-18), Kepler-law rho 0.71 (0.54-0.88) -> 0.72 (0.55-0.89); shifts of 0.2 standard errors or less; verdict, gates and claims unchanged; the published files reproduce as they are (Zenodo description updated)"
+   "erratum": "2026-12-16 correction: the code subtracted a small bias correction where it should have added it; re-run with only that sign changed: Z 7.0 -> 7.2, f 0.053 (0.040-0.066) -> 0.054 (0.041-0.068), perfect-model score 0.73 -> 0.74, over-extrapolation about 14 times (11-19) -> (11-18), Kepler-law rho 0.71 (0.54-0.88) -> 0.72 (0.55-0.89); shifts of 0.2 standard errors or less for these values; the secondary test with the acceleration alone moves from Z 3.7 to 4.4 (0.7 standard errors; added 2027-01-01); verdict, gates and claims unchanged; the published files reproduce as they are (Zenodo description updated)"
   },
   {
    "id": "rvt",
@@ -6864,7 +6864,7 @@
     "values": "doi:10.5281/zenodo.25210453 EPH_OOS_zenodo_v1.zip members results/eph_oos_results.json, results/truth_gating.json, results/posthoc_diagnostics.txt and note/fig_eph_oos_data.csv, each checked against the zip's SHA256SUMS.txt; key sentences checked against the note's text with pdftotext in this run",
     "text": "the record's published description (phrases in gen_tables.py EPH; checked against the Zenodo API in this run) and the zip's README.md"
    },
-   "erratum": "2026-12-16 longer-horizon check (pre-registered): on 155 Gaia DR4 EBs not used here, in TESS data (Aug-Dec 2024), 6.3-8.4 yr after the DR4 epochs, 131 of 147 timed systems fell within 0.05 cycle (89.1%, exact 95% interval 82.9-93.6%) and 14 of 147 were gross misses (9.5%), below this record's 96.8% and 4.1%; the loss is at P < 1 d; the DR4 periods still fold these systems; the 4-5 yr result is not re-tested or contradicted; post hoc, \"pull widths do not grow\" holds only to about 1,900 d; no file changes (Zenodo description updated)"
+   "erratum": "2026-12-16 longer-horizon check (pre-registered): on 155 Gaia DR4 EBs not used here, in TESS data (Aug-Dec 2024), 6.3-8.4 yr after the DR4 epochs, 131 of 147 timed systems fell within 0.05 cycle (89.1%, exact 95% interval 82.9-93.6%) and 14 of 147 were gross misses (9.5%), below this record's 96.8% and 4.1%; the loss is at P < 1 d; the DR4 periods still fold these systems; the 4-5 yr result is not re-tested or contradicted; post hoc, \"pull widths do not grow\" holds only to about 1,900 d; no file changes (Zenodo description updated); 2027-01-01 correction: 6,443 systems had never been examined before, not 6,446 (star identifiers rounded in one list); share within 0.05 cycle 97.11% instead of 97.08%; no other value changes except the related counts of earlier looks (Zenodo description updated)"
   },
   {
    "id": "pf",

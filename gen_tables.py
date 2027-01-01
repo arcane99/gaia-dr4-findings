@@ -173,6 +173,12 @@ edit: same DOI, files, title and dates): ACC a correction of the sign of a small
 check. Each entry's erratum (ERRATA below) is the findings.csv note as approved, its phrases and numbers checked
 online against the published description; the record's files and the values read from them are unchanged.
 
+On 1 January 2027 four of these descriptions got a further note (metadata only; ERRATA below, checked online): ACC one more
+secondary value moved by the sign correction, EPH one count (6,443 systems never examined, not 6,446; the "n_never" read
+from the record's file stays as published), and both eclipse-timing records a correction of wording: a photocentre on the
+third star's side does not show that this star gives most of the light. The page uses the corrected wording ("label_shown",
+"desc_shown"); the record's own wording is kept only for the checks against its note, description and data files.
+
 The V2874 Cyg record and the first eclipse-timing record were corrected on 16 December 2026 in new Zenodo versions:
 V2874 Cyg in version 2, record 25307550 (version 1 is 24907339), the eclipse-timing record in version 2, record
 25307447 (version 1 is 24946743). Each version 2 keeps the files of version 1 unchanged (the pinned md5s are the same)
@@ -495,8 +501,19 @@ ERRATA["etv2"] = {
             "ATO J353.2465+59.8350 drops to MARGINAL. ZTF J220636.26+664433.7 and TIC 306256367 lose PASS only when "
             "the Gaia DR4 times are removed, and 6 others grade FAIL. A power check finds 2 of the 9 in tension with "
             "the published orbit and 7 inconclusive. The 9 own-FFI systems are unaffected. For 9 of the 20 systems the "
-            "timing confirmation is not independent of Gaia.",
+            "timing confirmation is not independent of Gaia."
+            " 2027-01-01 correction (wording only): where the record says that the third star \"dominates the light\" "
+            "(label LUMINOUS_TERTIARY_DOMINANT), read: the photocentre lies on the third star's side of the barycentre, "
+            "so its share of the light exceeds its share of the mass; where it says that the pair dominates the light "
+            "(label LUMINOUS), read: the photocentre stays on the pair's side; neither shows which of the two gives more "
+            "light; all numbers, fits and grades are unchanged (Zenodo description updated).",
     "desc_phrases": [
+        "Correction (wording only, 1 January 2027).",
+        "the photocentre lies on the third star's side of the barycentre, which means that the third star's share of "
+        "the light exceeds its share of the mass.",
+        "the photocentre stays on the pair's side. Neither shows which of the two gives more light.",
+        "The labels rest on the timing amplitude and the shift of the photocentre in eclipse together, not on the "
+        "shift alone. All numbers, fits and grades are unchanged.",
         "Note added 15 December 2026 (independence of the timing evidence). For 11 of the 20 systems, the eclipse "
         "times were measured on photometry calibrated with Gaia.",
         "whose zero points are set with the ATLAS Refcat2 catalogue, built in part on Gaia DR2 photometry. Four second "
@@ -518,8 +535,19 @@ ERRATA["etv"] = {
             "V489 Cep (CRTS J100529.4-144406 with a 2.97-sigma amplitude shift). TYC 9184-344-1, TIC 355702950 and "
             "TIC 684956744 drop to MARGINAL, and the amplitude of TIC 464199693 moves by 3.04 sigma; a power check finds "
             "the first two inconclusive; the last two miss narrowly on data that would usually have confirmed them "
-            "(82-98 % and 96-100 % of simulations). 7 of 9 tier-A systems keep their confirmation.",
+            "(82-98 % and 96-100 % of simulations). 7 of 9 tier-A systems keep their confirmation."
+            " 2027-01-01 correction (wording only): where the record says that the third star \"dominates the light\" "
+            "(label LUMINOUS_TERTIARY_DOMINANT), read: the photocentre lies on the third star's side of the barycentre, "
+            "so its share of the light exceeds its share of the mass; where it says that the pair dominates the light "
+            "(label LUMINOUS), read: the photocentre stays on the pair's side; neither shows which of the two gives more "
+            "light; all numbers, fits and grades are unchanged (Zenodo description updated).",
     "desc_phrases": [
+        "Correction (wording only, 1 January 2027).",
+        "the photocentre lies on the third star's side of the barycentre, which means that the third star's share of "
+        "the light exceeds its share of the mass.",
+        "the photocentre stays on the pair's side. Neither shows which of the two gives more light.",
+        "The labels rest on the timing amplitude and the shift of the photocentre in eclipse together, not on the "
+        "shift alone. All numbers, fits and grades are unchanged.",
         "Note added 16 December 2026 (independence of the timing evidence). The eclipse times in this record were "
         "measured on photometry calibrated with Gaia.",
         "whose zero points are set with the ATLAS Refcat2 catalogue, which is built in part on Gaia DR2 photometry. I "
@@ -571,8 +599,9 @@ ERRATA["acc"] = {
     "note": "2026-12-16 correction: the code subtracted a small bias correction where it should have added it; re-run "
             "with only that sign changed: Z 7.0 -> 7.2, f 0.053 (0.040-0.066) -> 0.054 (0.041-0.068), perfect-model "
             "score 0.73 -> 0.74, over-extrapolation about 14 times (11-19) -> (11-18), Kepler-law rho 0.71 (0.54-0.88) "
-            "-> 0.72 (0.55-0.89); shifts of 0.2 standard errors or less; verdict, gates and claims unchanged; the "
-            "published files reproduce as they are (Zenodo description updated)",
+            "-> 0.72 (0.55-0.89); shifts of 0.2 standard errors or less for these values; the secondary test with "
+            "the acceleration alone moves from Z 3.7 to 4.4 (0.7 standard errors; added 2027-01-01); verdict, gates and "
+            "claims unchanged; the published files reproduce as they are (Zenodo description updated)",
     "desc_phrases": [
         "Correction (16 December 2026). The code subtracted a small bias correction where it should have added it.",
         "I re-ran the frozen analysis with only that sign changed. The verdict, every gate and every claim stay the "
@@ -584,6 +613,11 @@ ERRATA["acc"] = {
         "perfect-model score (post hoc) 0.73 0.74",
         "over-extrapolation about 14 times (11-19) about 14 times (11-18)",
         "ρ, Kepler-law prior 0.71 (0.54-0.88) 0.72 (0.55-0.89)",
+        "Addition (1 January 2027). One secondary value in the result file moves by more than 0.2 standard errors. For "
+        "the acceleration alone, without its derivative",
+        "Z changes from 3.7 to 4.4 and the realised share from 0.11 (0.05-0.17) to 0.13 (0.07-0.19), or 0.7 standard "
+        "errors.",
+        "The note in this record does not use this value, and the conclusions do not change.",
     ]}
 ERRATA["eph"] = {
     "note": "2026-12-16 longer-horizon check (pre-registered): on 155 Gaia DR4 EBs not used here, in TESS data "
@@ -591,7 +625,9 @@ ERRATA["eph"] = {
             "exact 95% interval 82.9-93.6%) and 14 of 147 were gross misses (9.5%), below this record's 96.8% and "
             "4.1%; the loss is at P < 1 d; the DR4 periods still fold these systems; the 4-5 yr result is not "
             "re-tested or contradicted; post hoc, \"pull widths do not grow\" holds only to about 1,900 d; no file "
-            "changes (Zenodo description updated)",
+            "changes (Zenodo description updated); 2027-01-01 correction: 6,443 systems had never been examined before, "
+            "not 6,446 (star identifiers rounded in one list); share within 0.05 cycle 97.11% instead of 97.08%; no other "
+            "value changes except the related counts of earlier looks (Zenodo description updated)",
     "desc_phrases": [
         "Longer-horizon check (16 December 2026). After posting, I tested this record's predictions further ahead "
         "than it did: on 155 Gaia DR4 eclipsing binaries it never used, in TESS data from August–December 2024, "
@@ -603,6 +639,11 @@ ERRATA["eph"] = {
         "Looking back at this record's own data (post hoc), the same short-period systems also drift after about 5 "
         "years, so the statement that errors do not grow with time holds only up to about 1,900 days.",
         "The 4–5 year result itself is not contradicted, and no file in this record changes.",
+        "Correction (one count, 1 January 2027). The number of systems that had never been examined before is 6,443, "
+        "not 6,446. One list of earlier looks was read with rounded star identifiers, so three systems were counted by "
+        "mistake.",
+        "Of the 6,443, 97.11 % (6,257) fall within 0.05 cycle;",
+        "The main results and the conclusions do not change, and the files stay as they are.",
     ]}
 
 # Notes added to a record's published description after publication (Zenodo), quoted on that entry after any
@@ -1077,7 +1118,10 @@ ETV = {
          "require": {"full_v2874_pattern": "True", "photocentre": "LUMINOUS", "joint_branch": "D"},
          "names": ["V489 Cep", "TIC 420802071", "CRTS J070350.3-531149"]},
         {"group": "A", "tier": "A", "label": "Tier A: luminous tertiary dominant (branch L)",
-         "short": "A: luminous tertiary dominant", "desc": "luminous tertiary dominant (branch L)",
+         "short": "A: photocentre on the third star's side", "desc": "luminous tertiary dominant (branch L)",
+         # shown on the page instead of the record's wording (correction of 1 January 2027, ERRATA)
+         "label_shown": "Tier A: photocentre on the third star's side (branch L)",
+         "desc_shown": "photocentre on the third star's side (branch L)",
          "require": {"full_v2874_pattern": "False", "photocentre": "LUMINOUS_TERTIARY_DOMINANT", "joint_branch": "L"},
          "names": ["TYC 9380-1073-1", "HD 8560", "TIC 684956744"]},
         {"group": "A", "tier": "A", "label": "Tier A: photocentre undetermined",
@@ -1208,7 +1252,7 @@ ETV = {
                "were run",
     "tier_a": "{n_a}, third body at this period not reported before: the timing amplitude is also consistent with the "
               "amplitude predicted from the DR4 photocentre orbit (within 3 sigma; within 2 sigma for seven). By the "
-              "photocentre test: {tier_a_desc}",
+              "photocentre test: {tier_a_shown}",
     "tier_b": "{n_b}, third body at this period not reported before: that ratio is poorly constrained; these are "
               "candidates that need more timing: {tier_b_desc}",
     "previous": "{prev}, not an entry of this list: it had a Gaia DR3 orbit consistent with the DR4 period "
@@ -1253,8 +1297,9 @@ ETV = {
     "legend": "Values as the note's Tables 1 and 2 print them. P_in: the eclipse period; P_out: the Gaia DR4 outer "
               "period; A: the light-travel-time semi-amplitude with the DR4 elements free within ±3 sigma (its sign "
               "follows the astrometric ω convention); A/A_pred: the timing amplitude over the amplitude predicted from "
-              "the DR4 photocentre orbit. Photocentre in eclipse: lum. = shift detected, light of the pair dominates; "
-              "lum. (3rd) = shift detected, the third star dominates the light; dark = no shift; undet. = not "
+              "the DR4 photocentre orbit. Photocentre in eclipse: lum. = luminous third star, photocentre on the pair's "
+              "side; lum. (3rd) = luminous third star, photocentre on the third star's side (its share of the light "
+              "exceeds its share of the mass); dark = no shift; undet. = not "
               "determined. Prior: new = no earlier third-body report found; EM = an earlier mention at another period "
               "or without a period; rep. = the outer orbit was reported before. The record's `ETVtriples_final_set.csv` "
               "gives every value at full precision, with the other names of each star. Gaia-free re-check (version 2, "
@@ -1280,7 +1325,10 @@ ETV2 = {
     "figure": {"name": "fig_etv_triples_ii.png", "file": "ETVtriplesII_oc_figure.png", "max_kb": 600},
     "groups": [
         {"group": "A", "tier": "A", "label": "Tier A: luminous tertiary dominant (branch L)",
-         "short": "A: luminous tertiary dominant", "desc": "Luminous tertiary dominant (branch L)",
+         "short": "A: photocentre on the third star's side", "desc": "Luminous tertiary dominant (branch L)",
+         # shown on the page instead of the record's wording (correction of 1 January 2027, ERRATA)
+         "label_shown": "Tier A: photocentre on the third star's side (branch L)",
+         "desc_shown": "Photocentre on the third star's side (branch L)",
          "require": {"full_v2874_pattern": "False", "photocentre": "LUMINOUS_TERTIARY_DOMINANT", "joint_branch": "L"},
          "names": ["ATO J353.2465+59.8350", "TIC 306256367"]},
         {"group": "A", "tier": "A", "label": "Tier A: photocentre undetermined",
@@ -1415,7 +1463,7 @@ ETV2 = {
                "batch 3, {w_2l} from the second looks (marked as promoted on added data) and {w_ffi} from the FFI "
                "timing",
     "tier_a": "{n_a}: the timing amplitude is also consistent with the amplitude predicted from the DR4 photocentre "
-              "orbit (within 3 sigma; within 2 sigma for nine). {tier_a_desc}",
+              "orbit (within 3 sigma; within 2 sigma for nine). {tier_a_shown}",
     "tier_b": "{n_b}: that ratio is poorly constrained; these are candidates that need more timing: {tier_b_desc}",
     "near": "ATO J278.3246+50.1205 (the ZTF route's one PASS), ATO J296.0455+41.8987 and TIC 61010544 (FFI route) "
             "and ATO J128.4289+09.6354 (left out of Paper I) pass the timing and joint-fit tests, but their "
@@ -1466,8 +1514,8 @@ ETV2 = {
               "full-frame-image photometry. P_in: the eclipse period; P_out: the Gaia DR4 outer period; A: the "
               "light-travel-time semi-amplitude with the DR4 elements free within ±3 sigma (its sign follows the "
               "astrometric ω convention); A/A_pred: the timing amplitude over the amplitude predicted from the DR4 "
-              "photocentre orbit. Photocentre in eclipse: lum. (3rd) = shift detected, the third star dominates the "
-              "light; undet. = not determined. The record's `ETVtriplesII_final_set.csv` gives every value at full "
+              "photocentre orbit. Photocentre in eclipse: lum. (3rd) = luminous third star, photocentre on the "
+              "third star's side (its share of the light exceeds its share of the mass); undet. = not determined. The record's `ETVtriplesII_final_set.csv` gives every value at full "
               "precision, with the other names of each star. Gaia-free re-check (version 2, the record's "
               "`regrade_ETV-T_II.csv`): the grade under the unchanged rule v2 on photometry without Gaia-based "
               "calibration and without the Gaia DR4 times; kept / not kept = the published PASS is kept / not kept; "
@@ -4811,7 +4859,7 @@ def build_etv(rec, spec, render):
             ratio, ratio_e = r["joint_ratio_kappa_free"], r["e_joint_ratio"]
             rdp = spec.get("ratio_dp", 2)
             s = {
-                "group": g["short"], "group_label": g["label"], "tier": r["tier"], "name": name,
+                "group": g["short"], "group_label": g.get("label_shown", g["label"]), "tier": r["tier"], "name": name,
                 "gaia_dr4_source_id": sid, "other_names": [n for n in r["names"].split(";") if n != name],
                 "dr4_solution_type": r["dr4_solution_type"], "joint_branch": r["joint_branch"],
                 "p_in_d": r["P_in_d"], "p_out_dr4_d": r["P_out_dr4_d"], "p_out_dr4_err_d": r["e_P_out_dr4_d"],
@@ -4866,6 +4914,8 @@ def build_etv(rec, spec, render):
         "n_ab": str(len(tier_a) + len(tier_b)),
         "p_lo": "%.1f" % min(p_out), "p_hi": "%.1f" % max(p_out), "a_lo": "%.0f" % min(amp), "a_hi": "%.0f" % max(amp),
         "tier_a_desc": "; ".join("%s: %s" % (g["desc"], and_list(g["names"])) for g in spec["groups"] if g["desc"]),
+        "tier_a_shown": "; ".join("%s: %s" % (g.get("desc_shown", g["desc"]), and_list(g["names"]))
+                                  for g in spec["groups"] if g["desc"]),
         "tier_b_desc": "; ".join(s["name"] for s in tier_b),
         "support_not": ("%s in tier A; %s in tier B" % (and_list(spec["support_not"]["A"]),
                                                         and_list(spec["support_not"]["B"]))
@@ -4945,11 +4995,11 @@ def build_etv(rec, spec, render):
     t2 = spec.get("table2") or {"head": "", "fields": [], "cols": []}
     table1 = "Name Gaia DR4 source_id " + " ".join(
         g["label"] + " " + " ".join("%s %s" % (s["name"], s["gaia_dr4_source_id"]) for s in systems
-                                    if s["group_label"] == g["label"]) for g in spec["groups"])
+                                    if s["group"] == g["short"]) for g in spec["groups"])
     table2 = t2["head"] + " " + " ".join(
         g["label"] + " " + " ".join(" ".join([s["name"]] + [s["joint_branch"] if k == "branch" else s["printed"][k]
                                                             for k in t2["fields"]])
-                                    for s in systems if s["group_label"] == g["label"]) for g in spec["groups"])
+                                    for s in systems if s["group"] == g["short"]) for g in spec["groups"])
     phrases = [fill(p) for p in spec["pdf_phrases"]]
     if spec.get("row_pdf"):
         phrases += row_phrases
