@@ -40,6 +40,7 @@ predictions and population results, not confirmed discoveries**: read each recor
 | 31 | [candidate list: 1,540 systems, 800 of grade A](#1540-candidate-eclipsing-binaries-with-apsidal-motion-in-the-magellanic-clouds-from-ogle-photometry-with-tests-in-earlier-macho-and-ogle-ii-data) | candidate list: eclipsing binaries in the Magellanic Clouds with apsidal motion, from OGLE photometry, tested in earlier MACHO and OGLE-II data and in Gaia DR4; 486 had been listed earlier in a public repository, and 576 others are in its screening tables | candidate | [25863947](https://doi.org/10.5281/zenodo.25863947) |
 | 32 | [candidate list: 214 systems, 158 without a mark](#214-candidate-eclipsing-binaries-with-changing-orbital-inclination-in-the-magellanic-clouds-from-eclipse-depth-trends-in-ogle-photometry) | candidate list: eclipsing binaries in the Magellanic Clouds whose eclipses change depth in OGLE photometry, candidates for a changing orbital inclination; 31 had an earlier public indication | candidate | [25892460](https://doi.org/10.5281/zenodo.25892460) |
 | 33 | [population: 1.34 million ordinary stars; test repeated for 14.7 million](#false-alarms-in-gaia-dr4-radial-velocities-noise-of-ordinary-stars-by-brightness-and-number-of-visits-and-the-velocity-constancy-test-repeated-with-valid-transits-only) | population result: false-alarm rates of the Gaia DR4 radial velocities by brightness and number of visits, and the velocity-constancy test repeated with valid transits only; no new variable or binary star is claimed | candidate | [25892569](https://doi.org/10.5281/zenodo.25892569) |
+| 34 | [population: further tests; 117,759 orbits scored](#testing-the-predictions-of-gaia-dr4-binary-solutions-outside-the-gaia-observing-window-plans-results-per-star-tables-and-code) | population tests: further tests of Gaia DR4 binary solutions outside the Gaia observing window, with plans, results and code; failed and stopped tests are included; continues entries 25, 26 and 27 | candidate | [25892825](https://doi.org/10.5281/zenodo.25892825) |
 <!-- END summary -->
 
 Machine-readable list: [`findings.csv`](findings.csv). The numbers, dates, positions and names below are read from
@@ -801,6 +802,7 @@ is itself calibrated on Gaia, and the held-out half is a replication, not indepe
 entry of this list; its 2,700 tested stars are not entries. In `findings.csv` the entry is one row with
 `gaia_dr4_source_id` empty; `values.json` holds the values with their sources, and the record's
 `data/acc_oos_hosts_primary.csv` holds every tested star.
+Further tests are in entry 34, [10.5281/zenodo.25892825](https://doi.org/10.5281/zenodo.25892825).
 
 <!-- BEGIN acc-sections -->
 ### Out-of-sample Test of Gaia DR4 Acceleration Solutions with Roman: Displacements Detected, but about 14 Times Smaller than the Extrapolated Polynomial
@@ -838,6 +840,7 @@ zero points are tied to Gaia, and the backward RAVE result is an open puzzle. Th
 its 1,568 tested stars are not entries. In `findings.csv` the entry is one row with `gaia_dr4_source_id` empty;
 `values.json` holds the values with their sources, and the record's `data/rvt_oos_units_apogee_boss.csv` holds every
 tested star.
+Further tests are in entry 34, [10.5281/zenodo.25892825](https://doi.org/10.5281/zenodo.25892825).
 
 <!-- BEGIN rvt-sections -->
 ### Out-of-sample Test of Gaia DR4 Radial-velocity Trends with Later Ground-based Spectroscopy: Changes Detected, Several Times Smaller than the Extrapolated Polynomial, Consistent with Kepler-law Orbits
@@ -874,6 +877,7 @@ error scale factors are what an observer must apply rather than a measurement of
 offset of about +20 s is of open origin. The record is one entry of this list; its 9,116 observed systems are not
 entries. In `findings.csv` the entry is one row with `gaia_dr4_source_id` empty; `values.json` holds the values with
 their sources, and the record's `data/eph_oos_systems.csv` holds every in-scope system of both halves.
+Further tests are in entry 34, [10.5281/zenodo.25892825](https://doi.org/10.5281/zenodo.25892825).
 
 <!-- BEGIN eph-sections -->
 ### Out-of-sample Test of Gaia DR4 Eclipsing-binary Ephemerides with TESS: Most Eclipses Fall within 0.05 Cycle; Period Errors Need about Twofold Inflation, Driven by Periods below One Day
@@ -1101,6 +1105,26 @@ this list; its stars are not entries. In `findings.csv` the entry is one row wit
 
 First table: from `data/noise_by_half_magnitude.csv` in the record's zip, 30 or more visits, random periods of 1-10 days, rounded as the description prints them (–: not in the description, see the table); the amplitudes are rough. Second table: shares of all stars that DR4's test flags, from `data/flag_states.csv`. The repeated test for 14.7 million stars with G_RVS 12-13.5 and no row in a DR4 non-single-star table is in the record's `rv_constancy_valid_transits_dr4.parquet`; the record's three figures are not reproduced here. The stars are not entries of this list.
 <!-- END rvnoise-sections -->
+
+## Further tests of Gaia DR4 binary solutions outside the observing window (one record, population tests)
+
+One Zenodo record, [10.5281/zenodo.25892825](https://doi.org/10.5281/zenodo.25892825), continues the three out-of-sample
+tests above (entries 25, 26 and 27: Roman positions, velocity trends and TESS eclipse times). It holds the plans, results,
+per-star tables and code of further tests, including those that failed or were stopped. These are population tests: the
+rows describe samples and are not verdicts on single stars. The record is one entry of this list; its stars are not
+entries. In `findings.csv` the entry is one row with `gaia_dr4_source_id` empty.
+
+<!-- BEGIN poos-sections -->
+### Testing the predictions of Gaia DR4 binary solutions outside the Gaia observing window: plans, results, per-star tables and code
+
+- **Continues:** entry 25, [Out-of-sample Test of Gaia DR4 Acceleration Solutions with Roman: Displacements Detected, but about 14 Times Smaller than the Extrapolated Polynomial](#out-of-sample-test-of-gaia-dr4-acceleration-solutions-with-roman-displacements-detected-but-about-14-times-smaller-than-the-extrapolated-polynomial); entry 26, [Out-of-sample Test of Gaia DR4 Radial-velocity Trends with Later Ground-based Spectroscopy: Changes Detected, Several Times Smaller than the Extrapolated Polynomial, Consistent with Kepler-law Orbits](#out-of-sample-test-of-gaia-dr4-radial-velocity-trends-with-later-ground-based-spectroscopy-changes-detected-several-times-smaller-than-the-extrapolated-polynomial-consistent-with-kepler-law-orbits); entry 27, [Out-of-sample Test of Gaia DR4 Eclipsing-binary Ephemerides with TESS: Most Eclipses Fall within 0.05 Cycle; Period Errors Need about Twofold Inflation, Driven by Periods below One Day](#out-of-sample-test-of-gaia-dr4-eclipsing-binary-ephemerides-with-tess-most-eclipses-fall-within-005-cycle-period-errors-need-about-twofold-inflation-driven-by-periods-below-one-day)
+- **Tests:** velocity changes between nights (APOGEE, BOSS); orbits below 10 days (APOGEE, BOSS, GALAH); a score for each single-lined orbit below 10 days (tested with LAMOST); later velocities against the Gaia mean velocity (APOGEE, BOSS, GALAH); positions from Euclid, 2MASS, NEOWISE and Hubble; a comparison of ways to predict positions; the eclipse check at 6-8 years; two eclipse tests that were stopped (ZTF, MACHO); and the assumed populations of binaries
+- **In the record:** for each test, the analysis plan as committed before the comparison data were examined, with the date of the commit, the result files and the code; for the orbit tests, one row per star with the predicted change, the observed change and its error
+- **Catalogue of scores:** one row for each of the 117,759 SB1 orbits of DR4 with periods below 10 days. The score ranks orbits well; it is not an exact probability: of the orbits scored 0.90-0.97, 85 % were right (95 % interval 79-90 %)
+- **Caveat:** tests that failed or were stopped are included; in the NEOWISE test a programming error left the planned ratio undefined, and the files show this; the score is not an exact probability; in the plans and the code a few passages on other work and the names of a few stars are cut and marked; the record holds the files behind a paper, whose results are not quoted here
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.25892825) · RNAAS: -
+<!-- END poos-sections -->
 
 ## Status
 

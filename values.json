@@ -316,6 +316,16 @@
    "title": null,
    "live_utc": null,
    "offline_note": "read from the local copies of the files uploaded to Zenodo (md5 pinned), not downloaded from the record; files, title, description and publication time not yet checked against the Zenodo API"
+  },
+  "poos": {
+   "doi": "10.5281/zenodo.25892825",
+   "files_md5": {
+    "P_OOS_data_and_code.zip": "3daca2cb56cef4a72737d6e82588ed89"
+   },
+   "checked_against_zenodo": false,
+   "title": null,
+   "live_utc": null,
+   "offline_note": "read from the local copies of the files uploaded to Zenodo (md5 pinned), not downloaded from the record; files, title, description and publication time not yet checked against the Zenodo API"
   }
  },
  "macros_used": {
@@ -507,7 +517,8 @@
   "tic137": {},
   "mcapse": {},
   "mctilt": {},
-  "rvnoise": {}
+  "rvnoise": {},
+  "poos": {}
  },
  "entries": [
   {
@@ -7529,6 +7540,32 @@
    "sources": {
     "values": "computed from data/flag_states.csv, data/flag_real_share.csv, data/star_file_counts.csv, data/noise_by_half_magnitude.csv in doi:10.5281/zenodo.25892569 rv_noise_note_v1.zip, each checked against the zip's SHA256SUMS.txt",
     "text": "the record's published description (phrases in gen_tables.py RVNOISE; checked only when run online)"
+   }
+  },
+  {
+   "id": "poos",
+   "kind": "population tests: Gaia DR4 binary solutions outside the Gaia observing window",
+   "poos": true,
+   "name": "Testing the predictions of Gaia DR4 binary solutions outside the Gaia observing window: plans, results, per-star tables and code",
+   "object": "population tests of Gaia DR4 binary solutions; a score for 117,759 single-lined orbits below 10 days; the stars are not entries",
+   "gaia_dr4_source_id": "",
+   "summary": "population tests: plans, results, per-star tables and code of further tests of Gaia DR4 binary solutions outside the Gaia observing window, including tests that failed or were stopped, and a score for each of the 117,759 SB1 orbits with periods below 10 days (a ranking, not an exact probability); continues records 25178891, 25192410 and 25210453",
+   "what": "population tests: further tests of Gaia DR4 binary solutions outside the Gaia observing window, with plans, results and code; failed and stopped tests are included; continues entries 25, 26 and 27",
+   "zenodo_doi": "10.5281/zenodo.25892825",
+   "published_utc": "2027-01-02",
+   "status": "candidate",
+   "rnaas_doi": "",
+   "ads_url": "",
+   "rnaas_status": "none",
+   "aliases": [],
+   "n_scored": 117759,
+   "test": "velocity changes between nights (APOGEE, BOSS); orbits below 10 days (APOGEE, BOSS, GALAH); a score for each single-lined orbit below 10 days (tested with LAMOST); later velocities against the Gaia mean velocity (APOGEE, BOSS, GALAH); positions from Euclid, 2MASS, NEOWISE and Hubble; a comparison of ways to predict positions; the eclipse check at 6-8 years; two eclipse tests that were stopped (ZTF, MACHO); and the assumed populations of binaries",
+   "contents": "for each test, the analysis plan as committed before the comparison data were examined, with the date of the commit, the result files and the code; for the orbit tests, one row per star with the predicted change, the observed change and its error",
+   "score": "one row for each of the 117,759 SB1 orbits of DR4 with periods below 10 days. The score ranks orbits well; it is not an exact probability: of the orbits scored 0.90-0.97, 85 % were right (95 % interval 79-90 %)",
+   "main_caveat": "tests that failed or were stopped are included; in the NEOWISE test a programming error left the planned ratio undefined, and the files show this; the score is not an exact probability; in the plans and the code a few passages on other work and the names of a few stars are cut and marked; the record holds the files behind a paper, whose results are not quoted here",
+   "sources": {
+    "values": "n_scored: rows of score/sb1_prob_catalogue_v2.csv.gz in doi:10.5281/zenodo.25892825 P_OOS_data_and_code.zip, checked against the zip's SHA256SUMS.txt",
+    "text": "the record's published description (phrases in gen_tables.py POOS; checked only when run online)"
    }
   }
  ],

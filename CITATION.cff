@@ -280,3 +280,14 @@ references:
     publisher:
       name: Zenodo
     url: "https://doi.org/10.5281/zenodo.25892569"
+  - type: data
+    title: "Testing the predictions of Gaia DR4 binary solutions outside the Gaia observing window: plans, results, per-star tables and code"
+    authors:
+      - family-names: Badul
+        given-names: Adhir
+    doi: 10.5281/zenodo.25892825
+    date-released: 2027-01-02
+    year: 2027
+    publisher:
+      name: Zenodo
+    url: "https://doi.org/10.5281/zenodo.25892825"

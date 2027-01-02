@@ -226,6 +226,11 @@ plots of the first record, the 285 MB star file of the second) are not read. Bot
 description (metadata only; ERRATA below, checked online): its files still carry the corrected sentence, which this list
 never quoted.
 
+The record of the further out-of-window tests (record 25892825, POOS below) continues records 25178891, 25192410 and
+25210453 (ACC, RVT and EPH). It is ONE population entry; its stars are not entries. Its zip is pinned by md5 (FILE_RECORDS);
+only the number of scored orbits is counted from it, and all other text follows the published description (checked online).
+Added on 2 January 2027 with --offline-add, from the local copy of the uploaded file.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
@@ -239,6 +244,7 @@ Licence: MIT (see README).
 """
 import argparse
 import csv
+import gzip
 import hashlib
 import html
 import io
@@ -419,6 +425,11 @@ FILE_RECORDS = {
     }, "offline_note": "read from the local copies of the files uploaded to Zenodo (md5 pinned), not downloaded from "
                        "the record; files, title, description and publication time not yet checked against the Zenodo "
                        "API"},
+    "poos": {"record": "25892825", "files": {
+        "P_OOS_data_and_code.zip": "3daca2cb56cef4a72737d6e82588ed89",
+    }, "offline_note": "read from the local copies of the files uploaded to Zenodo (md5 pinned), not downloaded from "
+                       "the record; files, title, description and publication time not yet checked against the Zenodo "
+                       "API"},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -463,6 +474,7 @@ STATUS = {
     "mcapse": ("candidate", "", "", "none"),
     "mctilt": ("candidate", "", "", "none"),
     "rvnoise": ("candidate", "", "", "none"),
+    "poos": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
@@ -510,8 +522,8 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  "tic137": "2026-12-31",
                  # 25860877 went live 2027-01-01 07:47 UTC.
                  "mcapse": "2027-01-01",
-                 # 25892460 went live 2027-01-02 08:07 UTC, 25892569 at 08:12 UTC.
-                 "mctilt": "2027-01-02", "rvnoise": "2027-01-02"}
+                 # 25892460 went live 2027-01-02 08:07 UTC, 25892569 at 08:12, 25892825 at 08:25 UTC.
+                 "mctilt": "2027-01-02", "rvnoise": "2027-01-02", "poos": "2027-01-02"}
 
 # Errata published in a record's description (Zenodo), quoted on that entry: the note shown, and the phrases of the
 # published description it rests on (checked online).
@@ -4135,6 +4147,54 @@ RVNOISE = {
     ],
 }
 
+# ---------------------------------------------------------------- further tests outside the Gaia observing window
+# The text follows the published description (desc_phrases, checked online); {n}, the number of scored orbits, is counted
+# from the score table in the record's zip. No result of the paper the record belongs to is quoted.
+POOS_KIND = "population tests: Gaia DR4 binary solutions outside the Gaia observing window"
+POOS = {
+    "key": "poos", "block": "poos-sections", "zip": "P_OOS_data_and_code.zip",
+    "scores": "P_OOS_data_and_code/score/sb1_prob_catalogue_v2.csv.gz", "sums": "P_OOS_data_and_code/SHA256SUMS.txt",
+    "title": "Testing the predictions of Gaia DR4 binary solutions outside the Gaia observing window: plans, results, "
+             "per-star tables and code",
+    "object": "population tests of Gaia DR4 binary solutions; a score for {n} single-lined orbits below 10 days; the stars "
+              "are not entries",
+    "summary": "population tests: plans, results, per-star tables and code of further tests of Gaia DR4 binary solutions "
+               "outside the Gaia observing window, including tests that failed or were stopped, and a score for each of the "
+               "{n} SB1 orbits with periods below 10 days (a ranking, not an exact probability); continues records 25178891, "
+               "25192410 and 25210453",
+    "what": "population tests: further tests of Gaia DR4 binary solutions outside the Gaia observing window, with plans, "
+            "results and code; failed and stopped tests are included; continues entries 25, 26 and 27",
+    "tests": "velocity changes between nights (APOGEE, BOSS); orbits below 10 days (APOGEE, BOSS, GALAH); a score for each "
+             "single-lined orbit below 10 days (tested with LAMOST); later velocities against the Gaia mean velocity (APOGEE, "
+             "BOSS, GALAH); positions from Euclid, 2MASS, NEOWISE and Hubble; a comparison of ways to predict positions; the "
+             "eclipse check at 6-8 years; two eclipse tests that were stopped (ZTF, MACHO); and the assumed populations of "
+             "binaries",
+    "contents": "for each test, the analysis plan as committed before the comparison data were examined, with the date of the "
+                "commit, the result files and the code; for the orbit tests, one row per star with the predicted change, the "
+                "observed change and its error",
+    "score": "one row for each of the {n} SB1 orbits of DR4 with periods below 10 days. The score ranks orbits well; it is not "
+             "an exact probability: of the orbits scored 0.90-0.97, 85 % were right (95 % interval 79-90 %)",
+    "caveat": "tests that failed or were stopped are included; in the NEOWISE test a programming error left the planned ratio "
+              "undefined, and the files show this; the score is not an exact probability; in the plans and the code a few "
+              "passages on other work and the names of a few stars are cut and marked; the record holds the files behind a "
+              "paper, whose results are not quoted here",
+    "desc_phrases": [
+        "that are not in three earlier records (10.5281/zenodo.25178891, Roman positions; 10.5281/zenodo.25192410, velocity "
+        "trends; 10.5281/zenodo.25210453, TESS eclipse times).",
+        "the analysis plan as committed before the comparison data were examined, with the date of the commit; the result "
+        "files; the code; and, for the orbit tests, one row per star with the predicted change, the observed change and its "
+        "error.",
+        "velocity changes between nights (APOGEE, BOSS), orbits below 10 days (APOGEE, BOSS, GALAH), a score for each "
+        "single-lined orbit below 10 days (tested with LAMOST), later velocities against the Gaia mean velocity (APOGEE, BOSS, "
+        "GALAH), positions from Euclid, 2MASS, NEOWISE and Hubble, a comparison of ways to predict positions, the eclipse "
+        "check at 6-8 years, two eclipse tests that were stopped (ZTF, MACHO), and the assumed populations of binaries. Tests "
+        "that failed or were stopped are included. In the NEOWISE test a programming error left the planned ratio undefined; "
+        "the files show this. The catalogue of scores has one row for each of the {n} SB1 orbits of DR4 with periods below 10 "
+        "days. The score ranks orbits well; it is not an exact probability (of the orbits scored 0.90-0.97, 85 per cent were "
+        "right, 95 per cent interval 79-90).",
+        "a few passages on other work and the names of a few stars are cut and marked.",
+    ],
+}
 # RVEPH_candidates.csv columns kept per TOI in values.json
 RVEPH_COLS = ["tier", "class", "toi", "toi_full", "tic_id", "gaia_dr4_source_id", "gaia_dr3_source_id",
               "tfopwg_disposition", "P_d", "T0_BJD", "best_period", "G_mag", "n_epochs", "noise_cell", "K_kms",
@@ -4866,6 +4926,8 @@ def build(pkgs, write_figures=True, recs=None, render=False):
         entries.append(build_mctilt(recs[MCTILT["key"]]))
     if recs and RVNOISE["key"] in recs:  # went live after the changing-depth record
         entries.append(build_rvnoise(recs[RVNOISE["key"]]))
+    if recs and POOS["key"] in recs:  # went live after the velocity-noise record
+        entries.append(build_poos(recs[POOS["key"]]))
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
@@ -7423,6 +7485,40 @@ def build_rvnoise(rec):
     }
 
 
+def build_poos(rec):
+    """The one entry of the further out-of-window tests: population tests; the stars are not entries."""
+    spec = POOS
+    key = spec["key"]
+    with zipfile.ZipFile(rec.path(spec["zip"])) as z:
+        data = z.read(spec["scores"])
+        if "%s  %s" % (sha256(data), spec["scores"].split("/", 1)[1]) not in z.read(spec["sums"]).decode("utf-8"):
+            die("%s: %s does not match the zip's checksum file" % (key, spec["scores"]))
+    ids = [r["source_id"] for r in csv.DictReader(io.StringIO(gzip.decompress(data).decode("utf-8")))]
+    if len(set(ids)) != len(ids):
+        die("%s: a star twice in %s" % (key, spec["scores"]))
+    n = "{:,}".format(len(ids))
+
+    def fill(t):
+        return t.replace("{n}", n)
+    check_description(rec, spec["title"], [fill(p) for p in spec["desc_phrases"]])
+    st = STATUS[key]
+    return {
+        "id": key, "kind": POOS_KIND, "poos": True, "name": spec["title"],
+        "object": fill(spec["object"]), "gaia_dr4_source_id": "",
+        "summary": fill(spec["summary"]), "what": spec["what"],
+        "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[key],
+        "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+        "aliases": [], "n_scored": len(ids), "test": spec["tests"], "contents": spec["contents"],
+        "score": fill(spec["score"]), "main_caveat": spec["caveat"],
+        "sources": {
+            "values": "n_scored: rows of %s in %s, checked against the zip's SHA256SUMS.txt" % (
+                spec["scores"].split("/", 1)[1], rec.src(spec["zip"])),
+            "text": "the record's published description (phrases in gen_tables.py POOS; %s)" % (
+                "checked against the Zenodo API in this run" if rec.description is not None else
+                "checked only when run online")},
+    }
+
+
 # ---------------------------------------------------------------- render
 def papers(e):
     parts = ["[Zenodo](https://doi.org/%s)" % e["zenodo_doi"]]
@@ -7462,7 +7558,8 @@ def slug(heading):
 def heading(e):
     if e.get("etv") or e.get("e17") or e.get("rveph") or e.get("rvephadd") or e.get("rvephadd2") or e.get("elswr") \
             or e.get("bafe") or e.get("drop") or e.get("acc") or e.get("rvt") or e.get("eph") or e.get("pf") \
-            or e.get("ephrv") or e.get("mcapse") or e.get("mctilt") or e.get("rvnoise"):
+            or e.get("ephrv") or e.get("mcapse") or e.get("mctilt") or e.get("rvnoise") \
+            or e.get("poos"):
         return e["name"]
     if e.get("dcn") and e["name"]:
         return "%s: Gaia DR4 %s" % (e["name"], e["gaia_dr4_source_id"])
@@ -7557,6 +7654,9 @@ def render_blocks(entries):
             what = e["what"]
             obj = "[population: 1.34 million ordinary stars; test repeated for %s million](#%s)" % (
                 e["stars_in_file_million"], slug(heading(e)))
+        elif e.get("poos"):
+            what = e["what"]
+            obj = "[population: further tests; {:,} orbits scored](#{})".format(e["n_scored"], slug(heading(e)))
         elif e in dcn:
             what = "dark companion%s, %s Msun, %s d" % (
                 " (secondary list)" if e["note_table"] == DCN_TABLE["new_lower"] else "",
@@ -8099,6 +8199,18 @@ def render_blocks(entries):
             "- **Status:** %s" % status_cell(e),
             "- **Papers:** %s" % papers(e),
         ])
+    earlier = [(i, e) for i, e in enumerate(entries, 1) if e.get("acc") or e.get("rvt") or e.get("eph")]
+    for e in (x for x in entries if x.get("poos")):
+        b[POOS["block"]] = NL.join([
+            "### " + heading(e), "",
+            "- **Continues:** %s" % "; ".join("entry %d, [%s](#%s)" % (i, x["name"], slug(heading(x))) for i, x in earlier),
+            "- **Tests:** %s" % e["test"],
+            "- **In the record:** %s" % e["contents"],
+            "- **Catalogue of scores:** %s" % e["score"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+        ])
     for e in (x for x in entries if x.get("rvnoise")):
         b[RVNOISE["block"]] = NL.join([
             "### " + heading(e), "",
@@ -8199,7 +8311,7 @@ CSV_COLUMNS = [
     # pairs are in the record's data/PF_DR4_LIST.csv and are not entries.
     # The eclipse-ephemeris RV entry (record 25551665) is a population result too: one row with gaia_dr4_source_id
     # empty; its three samples are not entries.
-    # The velocity-noise entry (record 25892569) is a population result too, and the Magellanic entries (records 25863947
+    # The velocity-noise entry (record 25892569) and the further out-of-window tests (25892825) are population results, and the Magellanic entries (records 25863947
     # and 25892460) are candidate lists: one row each with gaia_dr4_source_id empty; their stars are not entries.
     # The TIC 137580206 entry (record 25830632), a known eclipsing-binary candidate, uses t_mid_bjd_tdb and t_mid_err_d
     # for its primary mid-eclipse, and companion_mass_msun for its M-dwarf companion (model-dependent).
