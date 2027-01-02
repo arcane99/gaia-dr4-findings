@@ -258,3 +258,25 @@ references:
     publisher:
       name: Zenodo
     url: "https://doi.org/10.5281/zenodo.25863947"
+  - type: data
+    title: "214 candidate eclipsing binaries with changing orbital inclination in the Magellanic Clouds from eclipse-depth trends in OGLE photometry"
+    authors:
+      - family-names: Badul
+        given-names: Adhir
+    doi: 10.5281/zenodo.25892460
+    date-released: 2027-01-02
+    year: 2027
+    publisher:
+      name: Zenodo
+    url: "https://doi.org/10.5281/zenodo.25892460"
+  - type: data
+    title: "False alarms in Gaia DR4 radial velocities: noise of ordinary stars by brightness and number of visits, and the velocity-constancy test repeated with valid transits only"
+    authors:
+      - family-names: Badul
+        given-names: Adhir
+    doi: 10.5281/zenodo.25892569
+    date-released: 2027-01-02
+    year: 2027
+    publisher:
+      name: Zenodo
+    url: "https://doi.org/10.5281/zenodo.25892569"

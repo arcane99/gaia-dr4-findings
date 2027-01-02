@@ -46,7 +46,8 @@
    },
    "checked_against_zenodo": true,
    "title": "TIC 178484144: a transiting-companion candidate (giant planet or low-mass star) on an evolved F star from TESS full-frame images, with archival vetting",
-   "live_utc": "2026-12-06T03:58:17.995395+00:00"
+   "live_utc": "2026-12-06T03:58:17.995395+00:00",
+   "offline_note": "the correction of 2 January 2027 in the record's description is quoted from the text as posted, not yet checked against the Zenodo API; files, title and publication time were checked before"
   },
   "dcn": {
    "doi": "10.5281/zenodo.24905796",
@@ -295,6 +296,26 @@
    "earlier_versions": [
     "10.5281/zenodo.25860877"
    ]
+  },
+  "mctilt": {
+   "doi": "10.5281/zenodo.25892460",
+   "files_md5": {
+    "MC_TILT_zenodo_v1.zip": "c9188ec2aea0170fe498fb1d665790fe"
+   },
+   "checked_against_zenodo": false,
+   "title": null,
+   "live_utc": null,
+   "offline_note": "read from the local copies of the files uploaded to Zenodo (md5 pinned), not downloaded from the record; files, title, description and publication time not yet checked against the Zenodo API"
+  },
+  "rvnoise": {
+   "doi": "10.5281/zenodo.25892569",
+   "files_md5": {
+    "rv_noise_note_v1.zip": "aa533bb027a25353ff63a75cc2a2427f"
+   },
+   "checked_against_zenodo": false,
+   "title": null,
+   "live_utc": null,
+   "offline_note": "read from the local copies of the files uploaded to Zenodo (md5 pinned), not downloaded from the record; files, title, description and publication time not yet checked against the Zenodo API"
   }
  },
  "macros_used": {
@@ -484,7 +505,9 @@
   "pf": {},
   "ephrv": {},
   "tic137": {},
-  "mcapse": {}
+  "mcapse": {},
+  "mctilt": {},
+  "rvnoise": {}
  },
  "entries": [
   {
@@ -929,6 +952,7 @@
    "figure_bytes": 214750,
    "figure_source": "doi:10.5281/zenodo.24873406 TIC178484144_candidate_report.pdf, page 2 (Figure 1), rendered with pdftoppm -r 200, crop x 164 y 111 W 1328 H 714 px",
    "caption": "Figure 1 of the report, rendered from its PDF: QLP SAP light curves folded on the fitted ephemeris, one column per sector (S7, S33, S87). Top: the transit with the fitted model (orange). Bottom: the same data around phase 0.5; the blue band is the box used to measure a phase-0.5 dip. Grey: individual points; black: means in 0.75-h (top) and 1-h (bottom) bins.",
+   "erratum": "2027-01-02 correction: the \"unexplained excess scatter\" in the Gaia DR4 velocities that the record reports (p = 6e-15) comes mostly from one of 45 transits, which Gaia marks invalid; the 44 valid transits scatter by 7.5 km/s for a mean error of 6.9 (p = 3.9e-4, common at this brightness); the companion limit is unchanged: it already excluded that transit (Zenodo description updated)",
    "sources": {
     "values": "doi:10.5281/zenodo.24873406 README.md and doi:10.5281/zenodo.24873406 vetting_summary.md (phrases in gen_tables.py TRANSITS, each found in the published text)",
     "position": "doi:10.5281/zenodo.24873406 vetting_summary.md (5 decimals, no epoch given; labelled J2000, 0.18 arcsec from the record's 2MASS J2000 designation)",
@@ -7370,6 +7394,141 @@
    "sources": {
     "values": "counted from MCAPSE/data/candidates.csv in doi:10.5281/zenodo.25863947 MCAPSE_zenodo_v1_20270101.zip and MCAPSE_v2/data/all_candidates.csv, MCAPSE_v2/data/faint_candidates.csv, MCAPSE_v2/data/faint_old_data_test.csv and MCAPSE_v2/data/faint_searched.csv in doi:10.5281/zenodo.25863947 MCAPSE_zenodo_v2_additions.zip; the keys kall, mn, mr, on, or_, rf, rn from the version 1 note",
     "text": "doi:10.5281/zenodo.25863947 MCAPSE_note.pdf and MCAPSE_v2_note.pdf (phrases in gen_tables.py MCAPSE; checked with pdftotext in this run)"
+   }
+  },
+  {
+   "id": "mctilt",
+   "kind": "candidate list: changing orbital inclination of eclipsing binaries in the Magellanic Clouds",
+   "mctilt": true,
+   "name": "214 candidate eclipsing binaries with changing orbital inclination in the Magellanic Clouds from eclipse-depth trends in OGLE photometry",
+   "object": "214 eclipsing binaries in the Large (149) and Small (65) Magellanic Cloud, candidates for a changing orbital inclination; a candidate list, the stars are not entries",
+   "gaia_dr4_source_id": "",
+   "summary": "candidate list: 214 eclipsing binaries whose two eclipses grow or fade by about the same factor in OGLE photometry (2001-2024) while the light outside eclipse stays constant; a changing orbital inclination is the simplest explanation; 31 of them had an earlier public indication of a changing eclipse depth; no statement about a third star in any single system",
+   "what": "candidate list: eclipsing binaries in the Magellanic Clouds whose eclipses change depth in OGLE photometry, candidates for a changing orbital inclination; 31 had an earlier public indication",
+   "zenodo_doi": "10.5281/zenodo.25892460",
+   "published_utc": "2027-01-02",
+   "status": "candidate",
+   "rnaas_doi": "",
+   "ads_url": "",
+   "rnaas_status": "none",
+   "aliases": [],
+   "n_systems": 214,
+   "n_clean": 158,
+   "systems_text": "214 eclipsing binaries, 149 in the LMC and 65 in the SMC, with I = 13.3-19.0 and periods of 0.5-25 d, selected to be blue (V - I < 0.5, or no V magnitude). 163 were found in OGLE-IV alone (2010-2024) and 51 by fitting OGLE-III and OGLE-IV together (2001-2024). The search uses OGLE photometry, not Gaia",
+   "result": "both eclipses of each binary grow or fade by about the same factor while the light outside eclipse stays constant; the median change is 58 % of the largest eclipse depth. In 33 the change reverses within 2001-2024, which is expected for some tilting orbits, but spots or cycles can cause it too. A changing orbital inclination is the simplest explanation, and a third star is its usual cause; the record reports the depth changes only and makes no statement about a third star in any single system",
+   "test": "for 95 of the 163, OGLE-III offers an independent test: in 69 the earlier depth is closer to the extrapolated trend than to a depth varying about its mean (69 ± 4 expected if every trend continues, 27 if none does). In the V band, 81 of 84 measurable pairs change in the same direction as in I. OGLE-II and MACHO data (1992-2000) are inconclusive",
+   "earlier_mentions": "31 of the 214 have an earlier public indication of a changing eclipse depth (column `earlier_public_indication`): 26 stand in a preliminary ranking of 50 Magellanic Cloud binaries by changing eclipse amplitude in the public repository https://github.com/chosen-141/kepleris (30 December 2026), and 6 have pages on their changing eclipses in https://github.com/dexes-org/skydex (13-31 December 2026); one is in both. For the other 183 no earlier public indication was found. None of the 214 is among the 134 published systems with changing eclipse depth that were compared (Graczyk et al. 2011; Jurysek et al. 2018; remarks in Glowacki et al. 2024). One has a published third body (OGLE-SMC-ECL-02315, Zasche et al. 2017), and OGLE-LMC-ECL-03906, 12857 and 35820 are known double eclipsing systems. The search of full texts in NASA ADS misses most OGLE names, so its silence proves little",
+   "main_caveat": "candidates, not confirmed discoveries; up to about 30 % of the pairs found in OGLE-IV alone could be irregular variations, and up to about 35 % cycles of 10-40 years; growing pairs follow the extrapolation less often than expected (28 of 41; 34 ± 2 expected); 56 pairs carry a mark for data quality, a known property, or disagreement with older data, and the other 158 form the cleaner sample; no light-curve models were fitted, and no inclinations, masses or occurrence rates are given",
+   "values": {
+    "both": "51",
+    "cl": "158",
+    "e": "31",
+    "ek": "26",
+    "en": "183",
+    "es": "6",
+    "g": "41",
+    "gc": "28",
+    "iv": "163",
+    "lmc": "149",
+    "m": "56",
+    "med": "58",
+    "n": "214",
+    "rev": "33",
+    "smc": "65",
+    "t": "95",
+    "tc": "69",
+    "v": "84",
+    "vs": "81"
+   },
+   "sources": {
+    "values": "counted from data/candidates.csv in doi:10.5281/zenodo.25892460 MC_TILT_zenodo_v1.zip, checked against the zip's SHA256SUMS.txt",
+    "text": "the zip's README.md (phrases in gen_tables.py MCTILT, each found there) and the record's published description (checked only when run online)"
+   }
+  },
+  {
+   "id": "rvnoise",
+   "kind": "population result: false alarms in the Gaia DR4 radial velocities",
+   "rvnoise": true,
+   "name": "False alarms in Gaia DR4 radial velocities: noise of ordinary stars by brightness and number of visits, and the velocity-constancy test repeated with valid transits only",
+   "object": "1.34 million ordinary stars (false-alarm rates) and 14.7 million stars with G_RVS 12-13.5 (velocity-constancy test repeated); a population result, the stars are not entries",
+   "gaia_dr4_source_id": "",
+   "summary": "population result: how often ordinary stars show a \"5 sigma\" velocity signal in Gaia DR4, by brightness and number of visits, and DR4's velocity-constancy test repeated with valid transits only; of the flagged stars without a DR4 orbit that APOGEE or GALAH observed on two or more nights, at most about 15 % (G_RVS 12-13) and 10 % (13-13.5) show a real change of the size DR4 suggests; no new variable or binary star is claimed",
+   "what": "population result: false-alarm rates of the Gaia DR4 radial velocities by brightness and number of visits, and the velocity-constancy test repeated with valid transits only; no new variable or binary star is claimed",
+   "zenodo_doi": "10.5281/zenodo.25892569",
+   "published_utc": "2027-01-02",
+   "status": "candidate",
+   "rnaas_doi": "",
+   "ads_url": "",
+   "rnaas_status": "none",
+   "aliases": [],
+   "stars_in_file_million": "14.7",
+   "systems_text": "1.34 million stars without a known orbit or catalogued variability, with 10 or more valid transits each, tested at random periods: each trial uses one period and one zero time fixed beforehand, with 2 km/s added in quadrature to every quoted error. For the share of flagged stars that really vary: 34,252 stars at G_RVS 12-13 and 27,214 at 13-13.5 that DR4's constancy test flags (`rv_chisq_pvalue` below 0.0001 with 10 or more transits), that have no DR4 orbit, and that APOGEE or GALAH observed on two or more nights",
+   "result": "a sinusoid of 5 or more times its error appears at a random period of 1-10 days in about 1 of 1,400 trials at G_RVS 9-9.5 with 30 or more visits, 1 of 110 at 12-12.5 and 1 of 24 at 13-13.5; correct errors would give fewer than 1 in a million. To be misled in only 3 of 10,000 trials, the amplitude must reach roughly 7 km/s at 10-10.5, 16-20 km/s at 12-12.5 and 36-42 km/s at 13-13.5 (30 or more visits); with 10-19 visits it is 56-70 km/s at 12-12.5, and fainter than 13.5 it is above 170 km/s. A search over many periods needs much higher limits",
+   "real_share": "of the flagged stars observed from the ground, at most about 15 % (12-13) and 10 % (13-13.5) show a real change of the size DR4 suggests. Counting every ground change above 5 sigma as real gives 12 % and 10 % for the assumed mix of orbits; 15 % allows for other mixes. If every real orbit were longer than 1,000 days, the limit at 12-13 would be 22 %",
+   "test": "DR4's test uses the transits that were valid after the main processing (Sartoretti et al. 2026); many of them were marked invalid later, mostly by the cut on the outlier probability (Blomme et al. 2026). Without these, 68 % of the flags survive at 12-13 and 27 % at 13-13.5 (second table); brighter than 12 almost nothing changes",
+   "new": "the record says: \"We know of no published value for the share of flagged stars that really vary, or for the share of DR4 flags that rest on transits marked invalid\"",
+   "earlier_mentions": "Katz et al. (2023) give false-alarm rates of the DR3 recipe for stars brighter than 12; Gaia's own recipe for variable stars also uses `rv_renormalised_gof`, which is empty at these magnitudes, and its papers warn that small p values of faint stars do not prove variability; the velocities and the constancy test are results of the Gaia Data Processing and Analysis Consortium (DPAC)",
+   "main_caveat": "a surviving flag does not show that a star varies (only about 1 in 10 is real at 12-13 and 1 in 20 at 13-13.5), and a lost flag does not show that a star is constant (at 12-13 the stars with too few valid transits are the richest in real changes, 25-33 %); the false-alarm rates include undetected binaries and are not a binary fraction; the star file is not complete and is not suited to binary fractions or complete samples; the ground test covers mostly cool stars, and its shares assume a mix of orbits; the shares for the three groups of flags are exploratory; for stars that large ground surveys observed on several nights the noise limits can be up to about a third higher",
+   "legend": "First table: from `data/noise_by_half_magnitude.csv` in the record's zip, 30 or more visits, random periods of 1-10 days, rounded as the description prints them (–: not in the description, see the table); the amplitudes are rough. Second table: shares of all stars that DR4's test flags, from `data/flag_states.csv`. The repeated test for 14.7 million stars with G_RVS 12-13.5 and no row in a DR4 non-single-star table is in the record's `rv_constancy_valid_transits_dr4.parquet`; the record's three figures are not reproduced here. The stars are not entries of this list.",
+   "false_alarms": [
+    [
+     "9-9.5",
+     "1 of 1,400",
+     "–"
+    ],
+    [
+     "10-10.5",
+     "–",
+     "7"
+    ],
+    [
+     "12-12.5",
+     "1 of 110",
+     "16-20"
+    ],
+    [
+     "13-13.5",
+     "1 of 24",
+     "36-42"
+    ]
+   ],
+   "flag_states": [
+    [
+     "12-13",
+     "68 %",
+     "26 %",
+     "6 %"
+    ],
+    [
+     "13-13.5",
+     "27 %",
+     "29 %",
+     "44 %"
+    ]
+   ],
+   "values": {
+    "a10": "7",
+    "a12": "16-20",
+    "a13": "36-42",
+    "b12": "56-70",
+    "f12": "110",
+    "f13": "24",
+    "f9": "1,400",
+    "i12": "26",
+    "i13": "29",
+    "k12": "68",
+    "k13": "27",
+    "nfile": "14.7",
+    "r12": "12",
+    "r13": "10",
+    "s12": "34,252",
+    "s13": "27,214",
+    "w12": "6",
+    "w13": "44"
+   },
+   "sources": {
+    "values": "computed from data/flag_states.csv, data/flag_real_share.csv, data/star_file_counts.csv, data/noise_by_half_magnitude.csv in doi:10.5281/zenodo.25892569 rv_noise_note_v1.zip, each checked against the zip's SHA256SUMS.txt",
+    "text": "the record's published description (phrases in gen_tables.py RVNOISE; checked only when run online)"
    }
   }
  ],

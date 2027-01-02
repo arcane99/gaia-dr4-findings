@@ -38,6 +38,8 @@ predictions and population results, not confirmed discoveries**: read each recor
 | 29 | [population: 1,662 BLG, 3,765 GD and 9,731 ASAS-SN stars](#gaia-dr4-epoch-radial-velocities-are-phase-locked-to-ground-based-eclipse-ephemerides) | population result: Gaia DR4 epoch radial velocities tested against OGLE-IV and ASAS-SN eclipse ephemerides; phase-locked in all three samples, phase offsets consistent with zero at the 0.01-cycle level; the frozen ASAS-SN prediction failed low | candidate | [25551665](https://doi.org/10.5281/zenodo.25551665) |
 | 30 | [1145720394935884800](#tic-137580206-gaia-dr4-1145720394935884800) | known eclipsing-binary candidate, characterised: eclipse ephemeris, 30.2073591 d | candidate | [25830632](https://doi.org/10.5281/zenodo.25830632) |
 | 31 | [candidate list: 1,540 systems, 800 of grade A](#1540-candidate-eclipsing-binaries-with-apsidal-motion-in-the-magellanic-clouds-from-ogle-photometry-with-tests-in-earlier-macho-and-ogle-ii-data) | candidate list: eclipsing binaries in the Magellanic Clouds with apsidal motion, from OGLE photometry, tested in earlier MACHO and OGLE-II data and in Gaia DR4; 486 had been listed earlier in a public repository, and 576 others are in its screening tables | candidate | [25863947](https://doi.org/10.5281/zenodo.25863947) |
+| 32 | [candidate list: 214 systems, 158 without a mark](#214-candidate-eclipsing-binaries-with-changing-orbital-inclination-in-the-magellanic-clouds-from-eclipse-depth-trends-in-ogle-photometry) | candidate list: eclipsing binaries in the Magellanic Clouds whose eclipses change depth in OGLE photometry, candidates for a changing orbital inclination; 31 had an earlier public indication | candidate | [25892460](https://doi.org/10.5281/zenodo.25892460) |
+| 33 | [population: 1.34 million ordinary stars; test repeated for 14.7 million](#false-alarms-in-gaia-dr4-radial-velocities-noise-of-ordinary-stars-by-brightness-and-number-of-visits-and-the-velocity-constancy-test-repeated-with-valid-transits-only) | population result: false-alarm rates of the Gaia DR4 radial velocities by brightness and number of visits, and the velocity-constancy test repeated with valid transits only; no new variable or binary star is claimed | candidate | [25892569](https://doi.org/10.5281/zenodo.25892569) |
 <!-- END summary -->
 
 Machine-readable list: [`findings.csv`](findings.csv). The numbers, dates, positions and names below are read from
@@ -237,6 +239,7 @@ Positions are J2000, to the precision the record gives; G is the Gaia mean G mag
 - **Host:** evolved F star, Teff 6083 K (GALAH DR4); adopted R* = 2.7 ± 0.25 Rsun, M* = 1.6 ± 0.15 Msun; distance about 1.18 kpc (Gaia DR3 parallax)
 - **Caveat:** unverified by spectroscopy, and not a TOI or a CTOI; a ~250 ppm (2.4 sigma) dip at phase 0.5 in sectors 7 and 33 (absent in sector 87); a bound companion seen in the Gaia DR4 astrometry (5.2 sigma acceleration); Gaia RVS epochs (K 2.8 ± 2.0 km/s) disfavour, but do not rule out, a stellar companion
 - **Ephemeris:** predicted times of 27 transits (2026-12-08 to 2027-04-27) and of the quadratures (phases 0.25 and 0.75) are in the record's `ephem_178484144_2026-27.csv` (realistic error 20-21 min)
+- **2027-01-02 correction:** the "unexplained excess scatter" in the Gaia DR4 velocities that the record reports (p = 6e-15) comes mostly from one of 45 transits, which Gaia marks invalid; the 44 valid transits scatter by 7.5 km/s for a mean error of 6.9 (p = 3.9e-4, common at this brightness); the companion limit is unchanged: it already excluded that transit (Zenodo description updated)
 - **Status:** candidate
 - **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.24873406) · RNAAS: -
 
@@ -1045,6 +1048,60 @@ are in the record's `data/all_candidates.csv`.
 - **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.25863947) (version 2; version 1: [10.5281/zenodo.25860877](https://doi.org/10.5281/zenodo.25860877)) · RNAAS: -
 <!-- END mcapse-sections -->
 
+## Changing eclipse depths in the Magellanic Clouds (one record, 214 candidates)
+
+One Zenodo record, [10.5281/zenodo.25892460](https://doi.org/10.5281/zenodo.25892460), lists eclipsing binaries in the
+Large and Small Magellanic Clouds whose eclipses change depth in OGLE photometry, as candidates for a changing orbital
+inclination. The search does not use Gaia. The record is one entry of this list; its stars are not entries. In
+`findings.csv` the entry is one row with `gaia_dr4_source_id` empty; the stars are in the record's `data/candidates.csv`.
+
+<!-- BEGIN mctilt-sections -->
+### 214 candidate eclipsing binaries with changing orbital inclination in the Magellanic Clouds from eclipse-depth trends in OGLE photometry
+
+- **Sample:** 214 eclipsing binaries, 149 in the LMC and 65 in the SMC, with I = 13.3-19.0 and periods of 0.5-25 d, selected to be blue (V - I < 0.5, or no V magnitude). 163 were found in OGLE-IV alone (2010-2024) and 51 by fitting OGLE-III and OGLE-IV together (2001-2024). The search uses OGLE photometry, not Gaia
+- **Result:** both eclipses of each binary grow or fade by about the same factor while the light outside eclipse stays constant; the median change is 58 % of the largest eclipse depth. In 33 the change reverses within 2001-2024, which is expected for some tilting orbits, but spots or cycles can cause it too. A changing orbital inclination is the simplest explanation, and a third star is its usual cause; the record reports the depth changes only and makes no statement about a third star in any single system
+- **Tests:** for 95 of the 163, OGLE-III offers an independent test: in 69 the earlier depth is closer to the extrapolated trend than to a depth varying about its mean (69 ± 4 expected if every trend continues, 27 if none does). In the V band, 81 of 84 measurable pairs change in the same direction as in I. OGLE-II and MACHO data (1992-2000) are inconclusive
+- **Listed or known before:** 31 of the 214 have an earlier public indication of a changing eclipse depth (column `earlier_public_indication`): 26 stand in a preliminary ranking of 50 Magellanic Cloud binaries by changing eclipse amplitude in the public repository https://github.com/chosen-141/kepleris (30 December 2026), and 6 have pages on their changing eclipses in https://github.com/dexes-org/skydex (13-31 December 2026); one is in both. For the other 183 no earlier public indication was found. None of the 214 is among the 134 published systems with changing eclipse depth that were compared (Graczyk et al. 2011; Jurysek et al. 2018; remarks in Glowacki et al. 2024). One has a published third body (OGLE-SMC-ECL-02315, Zasche et al. 2017), and OGLE-LMC-ECL-03906, 12857 and 35820 are known double eclipsing systems. The search of full texts in NASA ADS misses most OGLE names, so its silence proves little
+- **Caveat:** candidates, not confirmed discoveries; up to about 30 % of the pairs found in OGLE-IV alone could be irregular variations, and up to about 35 % cycles of 10-40 years; growing pairs follow the extrapolation less often than expected (28 of 41; 34 ± 2 expected); 56 pairs carry a mark for data quality, a known property, or disagreement with older data, and the other 158 form the cleaner sample; no light-curve models were fitted, and no inclinations, masses or occurrence rates are given
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.25892460) · RNAAS: -
+<!-- END mctilt-sections -->
+
+## False alarms in the Gaia DR4 radial velocities (one record, a population result)
+
+One Zenodo record, [10.5281/zenodo.25892569](https://doi.org/10.5281/zenodo.25892569), measures how often ordinary stars
+show a "5 sigma" velocity signal in Gaia DR4, by brightness and number of visits, and repeats DR4's velocity-constancy test
+with valid transits only. It is a population result: no new variable or binary star is claimed. The record is one entry of
+this list; its stars are not entries. In `findings.csv` the entry is one row with `gaia_dr4_source_id` empty.
+
+<!-- BEGIN rvnoise-sections -->
+### False alarms in Gaia DR4 radial velocities: noise of ordinary stars by brightness and number of visits, and the velocity-constancy test repeated with valid transits only
+
+- **Sample:** 1.34 million stars without a known orbit or catalogued variability, with 10 or more valid transits each, tested at random periods: each trial uses one period and one zero time fixed beforehand, with 2 km/s added in quadrature to every quoted error. For the share of flagged stars that really vary: 34,252 stars at G_RVS 12-13 and 27,214 at 13-13.5 that DR4's constancy test flags (`rv_chisq_pvalue` below 0.0001 with 10 or more transits), that have no DR4 orbit, and that APOGEE or GALAH observed on two or more nights
+- **False alarms:** a sinusoid of 5 or more times its error appears at a random period of 1-10 days in about 1 of 1,400 trials at G_RVS 9-9.5 with 30 or more visits, 1 of 110 at 12-12.5 and 1 of 24 at 13-13.5; correct errors would give fewer than 1 in a million. To be misled in only 3 of 10,000 trials, the amplitude must reach roughly 7 km/s at 10-10.5, 16-20 km/s at 12-12.5 and 36-42 km/s at 13-13.5 (30 or more visits); with 10-19 visits it is 56-70 km/s at 12-12.5, and fainter than 13.5 it is above 170 km/s. A search over many periods needs much higher limits
+- **Flagged stars that really vary:** of the flagged stars observed from the ground, at most about 15 % (12-13) and 10 % (13-13.5) show a real change of the size DR4 suggests. Counting every ground change above 5 sigma as real gives 12 % and 10 % for the assumed mix of orbits; 15 % allows for other mixes. If every real orbit were longer than 1,000 days, the limit at 12-13 would be 22 %
+- **The flag with valid transits only:** DR4's test uses the transits that were valid after the main processing (Sartoretti et al. 2026); many of them were marked invalid later, mostly by the cut on the outlier probability (Blomme et al. 2026). Without these, 68 % of the flags survive at 12-13 and 27 % at 13-13.5 (second table); brighter than 12 almost nothing changes
+- **New:** the record says: "We know of no published value for the share of flagged stars that really vary, or for the share of DR4 flags that rest on transits marked invalid"
+- **Not new:** Katz et al. (2023) give false-alarm rates of the DR3 recipe for stars brighter than 12; Gaia's own recipe for variable stars also uses `rv_renormalised_gof`, which is empty at these magnitudes, and its papers warn that small p values of faint stars do not prove variability; the velocities and the constancy test are results of the Gaia Data Processing and Analysis Consortium (DPAC)
+- **Caveat:** a surviving flag does not show that a star varies (only about 1 in 10 is real at 12-13 and 1 in 20 at 13-13.5), and a lost flag does not show that a star is constant (at 12-13 the stars with too few valid transits are the richest in real changes, 25-33 %); the false-alarm rates include undetected binaries and are not a binary fraction; the star file is not complete and is not suited to binary fractions or complete samples; the ground test covers mostly cool stars, and its shares assume a mix of orbits; the shares for the three groups of flags are exploratory; for stars that large ground surveys observed on several nights the noise limits can be up to about a third higher
+- **Status:** candidate
+- **Papers:** [Zenodo](https://doi.org/10.5281/zenodo.25892569) · RNAAS: -
+
+| G_RVS | Trials with a "5 sigma" sinusoid | Amplitude reached in 3 of 10,000 trials (km/s) |
+|---|---|---|
+| 9-9.5 | 1 of 1,400 | – |
+| 10-10.5 | – | 7 |
+| 12-12.5 | 1 of 110 | 16-20 |
+| 13-13.5 | 1 of 24 | 36-42 |
+
+| G_RVS | Flags that survive | No longer significant | Fewer than 10 valid transits left |
+|---|---|---|---|
+| 12-13 | 68 % | 26 % | 6 % |
+| 13-13.5 | 27 % | 29 % | 44 % |
+
+First table: from `data/noise_by_half_magnitude.csv` in the record's zip, 30 or more visits, random periods of 1-10 days, rounded as the description prints them (–: not in the description, see the table); the amplitudes are rough. Second table: shares of all stars that DR4's test flags, from `data/flag_states.csv`. The repeated test for 14.7 million stars with G_RVS 12-13.5 and no row in a DR4 non-single-star table is in the record's `rv_constancy_valid_transits_dr4.parquet`; the record's three figures are not reproduced here. The stars are not entries of this list.
+<!-- END rvnoise-sections -->
+
 ## Status
 
 Each entry has one status: **candidate** (Zenodo record published), **submitted** (note submitted to Research Notes
@@ -1089,5 +1146,6 @@ values (Buder et al. 2025), which keep the GALAH terms. The dropped-orbits entry
 DR17 velocities (SDSS DR17, Abdurro'uf et al. 2022), which keep the SDSS terms; funding for SDSS-IV has been provided
 by the Alfred P. Sloan Foundation, the U.S. Department of Energy Office of Science, and the Participating
 Institutions. The PF-DR4 entry quotes counts that rest on source-fidelity values (Rybizki et al. 2022) served by the
-GAVO Data Center, which keep their provider's terms. Data from other surveys named in the dark-companion re-fit
-entries (for example the archival spectra in the HD 220798 caveat) keep their providers' terms.
+GAVO Data Center, which keep their provider's terms. The velocity-noise entry quotes results derived from
+APOGEE (SDSS DR17 and DR20) and GALAH DR4 velocities, which keep their providers' terms. Data from other surveys named
+in the dark-companion re-fit entries (for example the archival spectra in the HD 220798 caveat) keep their providers' terms.

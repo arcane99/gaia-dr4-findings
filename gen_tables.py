@@ -217,11 +217,20 @@ version 1 is 25860877): it keeps the two files of version 1 unchanged and adds 3
 MCAPSE_zenodo_v2_additions.zip). Counts are taken from the tables of both zips and checked against each other. The limits
 on wandering stars (7 % and 10 %) are from the correction in the descriptions of 1 January 2027, not from the files.
 
+The changing-depth record (record 25892460, MCTILT below) is a list of 214 candidates from OGLE photometry, and the
+velocity-noise record (record 25892569, RVNOISE below) a population result on the Gaia DR4 radial velocities. Each is ONE
+entry of this list; their stars are not entries. Of each record the zip is pinned by md5 (FILE_RECORDS) and read; the members
+used are checked against the zip's own SHA256SUMS.txt, and the numbers are computed from its tables. The other files (the
+plots of the first record, the 285 MB star file of the second) are not read. Both were added on 2 January 2027 with
+--offline-add, from the local copies of the uploaded files. On the same day the TIC 178484144 record got a correction in its
+description (metadata only; ERRATA below, checked online): its files still carry the corrected sentence, which this list
+never quoted.
+
 Usage:
     python gen_tables.py                  # downloads the zips into ./_zenodo/ if missing
     python gen_tables.py --packages DIR   # use zips already in DIR
     python gen_tables.py --offline        # no network: skip the Zenodo checksum check
-    python gen_tables.py --offline-add KEY      # no network: add (or redo) record KEY only; every other record must
+    python gen_tables.py --offline-add KEY ...  # no network: add (or redo) these records only; every other one must
                                           # come out as in values.json, which keeps its last online check
     python gen_tables.py --render-pdf-figures   # re-render figures taken from a PDF and check PDF phrases
 
@@ -265,7 +274,8 @@ FILE_RECORDS = {
         "vetting_summary.md": "a01cbdad3c3c14bce8dd9ea972c9a3c6",
         "ephem_178484144_2026-27.csv": "be87dc2897e085531ec5e1d4efde0a20",
         "TIC178484144_candidate_report.pdf": "83b4d1995baa6a722909eab49a30e7cf",
-    }},
+    }, "offline_note": "the correction of 2 January 2027 in the record's description is quoted from the text as posted, not "
+                       "yet checked against the Zenodo API; files, title and publication time were checked before"},
     "dcn": {"record": "24905796", "files": {
         "GaiaDR4_dark_companion_candidates.csv": "b91cd49327269202941eebbae58f2696",
         "GaiaDR4_dark_companion_candidates_columns.csv": "7835280324416853710bd1e2a8ae76fe",
@@ -397,6 +407,18 @@ FILE_RECORDS = {
         "MCAPSE_v2_note.pdf": "4386ef6355991c9118da6d3d7dd0323d",
         "MCAPSE_zenodo_v2_additions.zip": "809a5b1a980dec9236875521f8e29eea",
     }},
+    # the record's second file, plots_all_candidates.pdf, is not read
+    "mctilt": {"record": "25892460", "files": {
+        "MC_TILT_zenodo_v1.zip": "c9188ec2aea0170fe498fb1d665790fe",
+    }, "offline_note": "read from the local copies of the files uploaded to Zenodo (md5 pinned), not downloaded from "
+                       "the record; files, title, description and publication time not yet checked against the Zenodo "
+                       "API"},
+    # the record's second file, rv_constancy_valid_transits_dr4.parquet (285 MB), is not read
+    "rvnoise": {"record": "25892569", "files": {
+        "rv_noise_note_v1.zip": "aa533bb027a25353ff63a75cc2a2427f",
+    }, "offline_note": "read from the local copies of the files uploaded to Zenodo (md5 pinned), not downloaded from "
+                       "the record; files, title, description and publication time not yet checked against the Zenodo "
+                       "API"},
 }
 
 # Status vocabulary (README, "Status"). Entries are never deleted.
@@ -439,6 +461,8 @@ STATUS = {
     "ephrv": ("candidate", "", "", "none"),
     "tic137": ("candidate", "", "", "none"),
     "mcapse": ("candidate", "", "", "none"),
+    "mctilt": ("candidate", "", "", "none"),
+    "rvnoise": ("candidate", "", "", "none"),
 }
 # Reason for a refuted entry (README, "Status"); empty while none is refuted.
 REFUTED_REASON = {}
@@ -485,7 +509,9 @@ PUBLISHED_UTC = {"3798": "2026-12-04", "2092": "2026-12-04", "3557": "2026-12-04
                  # 25830632 went live 2026-12-31 10:30 UTC.
                  "tic137": "2026-12-31",
                  # 25860877 went live 2027-01-01 07:47 UTC.
-                 "mcapse": "2027-01-01"}
+                 "mcapse": "2027-01-01",
+                 # 25892460 went live 2027-01-02 08:07 UTC, 25892569 at 08:12 UTC.
+                 "mctilt": "2027-01-02", "rvnoise": "2027-01-02"}
 
 # Errata published in a record's description (Zenodo), quoted on that entry: the note shown, and the phrases of the
 # published description it rests on (checked online).
@@ -648,6 +674,17 @@ ERRATA["eph"] = {
         "mistake.",
         "Of the 6,443, 97.11 % (6,257) fall within 0.05 cycle;",
         "The main results and the conclusions do not change, and the files stay as they are.",
+    ]}
+# The TIC 178484144 record: a correction in its description (metadata only: same DOI, files, title and dates).
+ERRATA["tic178"] = {
+    "note": "2027-01-02 correction: the \"unexplained excess scatter\" in the Gaia DR4 velocities that the record reports "
+            "(p = 6e-15) comes mostly from one of 45 transits, which Gaia marks invalid; the 44 valid transits scatter by 7.5 "
+            "km/s for a mean error of 6.9 (p = 3.9e-4, common at this brightness); the companion limit is unchanged: it "
+            "already excluded that transit (Zenodo description updated)",
+    "desc_phrases": [
+        "the \"unexplained excess scatter\" in the Gaia DR4 velocities (p = 6e-15) comes mostly from one of 45 transits, which "
+        "Gaia marks invalid. The 44 valid transits scatter by 7.5 km/s for a mean error of 6.9 (p = 3.9e-4, common at this "
+        "brightness). The companion limit is unchanged: it already excluded that transit.",
     ]}
 
 # Notes added to a record's published description after publication (Zenodo), quoted on that entry after any
@@ -3931,6 +3968,173 @@ MCAPSE = {
         "For OGLE-SMC-ECL-05540 (grade B) the MACHO measurement gives no usable separation",
     ],
 }
+# ---------------------------------------------------------------- changing eclipse depths in the Magellanic Clouds
+# {key} values are counted from data/candidates.csv in the record's zip; the other numbers are fixed text from the
+# published description. desc_phrases are checked in the zip's README.md (which carries the same text) and, online, in the
+# published description.
+MCTILT_KIND = "candidate list: changing orbital inclination of eclipsing binaries in the Magellanic Clouds"
+MCTILT = {
+    "key": "mctilt", "block": "mctilt-sections", "zip": "MC_TILT_zenodo_v1.zip", "table": "data/candidates.csv",
+    "readme": "README.md", "sums": "SHA256SUMS.txt",
+    "title": "{n} candidate eclipsing binaries with changing orbital inclination in the Magellanic Clouds from "
+             "eclipse-depth trends in OGLE photometry",
+    "object": "{n} eclipsing binaries in the Large ({lmc}) and Small ({smc}) Magellanic Cloud, candidates for a changing "
+              "orbital inclination; a candidate list, the stars are not entries",
+    "summary": "candidate list: {n} eclipsing binaries whose two eclipses grow or fade by about the same factor in OGLE "
+               "photometry (2001-2024) while the light outside eclipse stays constant; a changing orbital inclination is "
+               "the simplest explanation; {e} of them had an earlier public indication of a changing eclipse depth; no "
+               "statement about a third star in any single system",
+    "what": "candidate list: eclipsing binaries in the Magellanic Clouds whose eclipses change depth in OGLE photometry, "
+            "candidates for a changing orbital inclination; {e} had an earlier public indication",
+    "sample": "{n} eclipsing binaries, {lmc} in the LMC and {smc} in the SMC, with I = 13.3-19.0 and periods of 0.5-25 d, "
+              "selected to be blue (V - I < 0.5, or no V magnitude). {iv} were found in OGLE-IV alone (2010-2024) and {both} "
+              "by fitting OGLE-III and OGLE-IV together (2001-2024). The search uses OGLE photometry, not Gaia",
+    "result": "both eclipses of each binary grow or fade by about the same factor while the light outside eclipse stays "
+              "constant; the median change is {med} % of the largest eclipse depth. In {rev} the change reverses within "
+              "2001-2024, which is expected for some tilting orbits, but spots or cycles can cause it too. A changing "
+              "orbital inclination is the simplest explanation, and a third star is its usual cause; the record reports the "
+              "depth changes only and makes no statement about a third star in any single system",
+    "test": "for {t} of the {iv}, OGLE-III offers an independent test: in {tc} the earlier depth is closer to the extrapolated "
+            "trend than to a depth varying about its mean (69 ± 4 expected if every trend continues, 27 if none does). In the "
+            "V band, {vs} of {v} measurable pairs change in the same direction as in I. OGLE-II and MACHO data (1992-2000) "
+            "are inconclusive",
+    "earlier": "{e} of the {n} have an earlier public indication of a changing eclipse depth (column "
+               "`earlier_public_indication`): {ek} stand in a preliminary ranking of 50 Magellanic Cloud binaries by changing "
+               "eclipse amplitude in the public repository https://github.com/chosen-141/kepleris (30 December 2026), and "
+               "{es} have pages on their changing eclipses in https://github.com/dexes-org/skydex (13-31 December 2026); one "
+               "is in both. For the other {en} no earlier public indication was found. None of the {n} is among the 134 "
+               "published systems with changing eclipse depth that were compared (Graczyk et al. 2011; Jurysek et al. 2018; "
+               "remarks in Glowacki et al. 2024). One has a published third body (OGLE-SMC-ECL-02315, Zasche et al. 2017), and "
+               "OGLE-LMC-ECL-03906, 12857 and 35820 are known double eclipsing systems. The search of full texts in NASA ADS "
+               "misses most OGLE names, so its silence proves little",
+    "caveat": "candidates, not confirmed discoveries; up to about 30 % of the pairs found in OGLE-IV alone could be irregular "
+              "variations, and up to about 35 % cycles of 10-40 years; growing pairs follow the extrapolation less often than "
+              "expected ({gc} of {g}; 34 ± 2 expected); {m} pairs carry a mark for data quality, a known property, or "
+              "disagreement with older data, and the other {cl} form the cleaner sample; no light-curve models were fitted, and "
+              "no inclinations, masses or occurrence rates are given",
+    "desc_phrases": [
+        "{n} eclipsing binaries in the Magellanic Clouds ({lmc} LMC, {smc} SMC) whose eclipses change depth, as candidates for "
+        "a changing orbital inclination.",
+        "both eclipses of each binary grow or fade by about the same factor while the light outside eclipse stays constant; in "
+        "{rev} the change reverses within 2001-2024",
+        "A reversal is expected for some tilting orbits, when the inclination passes its extreme value, but spots or cycles "
+        "can cause one too. The median change is {med} % of the largest eclipse depth. The binaries have I = 13.3-19.0, "
+        "periods of 0.5-25 d, and were selected to be blue (V - I < 0.5, or no V magnitude).",
+        "A changing orbital inclination is the simplest explanation, and a third star is its usual cause. This note reports "
+        "the depth changes only. It makes no statement about a third star in any single system; one has a published third "
+        "body (OGLE-SMC-ECL-02315).",
+        "{iv} were found in OGLE-IV alone (2010-2024) and {both} by fitting OGLE-III and OGLE-IV together (2001-2024). For {t} "
+        "of the {iv}, OGLE-III offers an independent test: in {tc} the earlier depth is closer to the extrapolated trend than "
+        "to a depth varying about its mean (69 +- 4 expected if every trend continues, 27 if none does). In the V band, {vs} "
+        "of {v} measurable pairs change in the same direction as in I.",
+        "Up to about 30 % of the pairs found in OGLE-IV alone could be irregular variations, and up to about 35 % cycles of "
+        "10-40 years. Growing pairs follow the extrapolation less often than expected ({gc} of {g}; 34 +- 2 expected). "
+        "OGLE-II and MACHO data (1992-2000) are inconclusive. {m} pairs carry a mark for data quality, a known property, or "
+        "disagreement with older data",
+        "The other {cl} form the cleaner sample. No light-curve models were fitted, and no inclinations, masses or occurrence "
+        "rates are given.",
+        "None of the {n} is among the 134 published systems with changing eclipse depth",
+        "Thirty-one of the {n} have an earlier public indication of a changing eclipse depth. Twenty-six stand in a "
+        "preliminary ranking of 50 Magellanic Cloud binaries by changing eclipse amplitude in the kepleris repository",
+        "Six have pages on their changing eclipses in the skydex repository",
+        "the last is in both.",
+        "For the other {en} we found no earlier public indication of a changing eclipse depth.",
+        "and OGLE-LMC-ECL-03906, 12857 and 35820 are known double eclipsing systems.",
+        "that search misses most names (7 of 72 in a test on Jurysek et al. 2018), so its silence proves little.",
+    ],
+}
+
+# ---------------------------------------------------------------- false alarms in the DR4 radial velocities
+# {key} values are computed from the tables in the record's zip, rounded as the published description prints them; the
+# other numbers are fixed text from the description (desc_phrases, checked online). The record's second file, the star
+# file (rv_constancy_valid_transits_dr4.parquet, 285 MB), is neither pinned nor read here.
+RVNOISE_KIND = "population result: false alarms in the Gaia DR4 radial velocities"
+RVNOISE = {
+    "key": "rvnoise", "block": "rvnoise-sections", "zip": "rv_noise_note_v1.zip",
+    "states": "rv_noise_note/data/flag_states.csv", "share": "rv_noise_note/data/flag_real_share.csv",
+    "counts": "rv_noise_note/data/star_file_counts.csv", "noise": "rv_noise_note/data/noise_by_half_magnitude.csv",
+    "sums": "rv_noise_note/SHA256SUMS.txt",
+    "title": "False alarms in Gaia DR4 radial velocities: noise of ordinary stars by brightness and number of visits, and "
+             "the velocity-constancy test repeated with valid transits only",
+    "object": "1.34 million ordinary stars (false-alarm rates) and {nfile} million stars with G_RVS 12-13.5 "
+              "(velocity-constancy test repeated); a population result, the stars are not entries",
+    "summary": "population result: how often ordinary stars show a \"5 sigma\" velocity signal in Gaia DR4, by brightness and "
+               "number of visits, and DR4's velocity-constancy test repeated with valid transits only; of the flagged stars "
+               "without a DR4 orbit that APOGEE or GALAH observed on two or more nights, at most about 15 % (G_RVS 12-13) and "
+               "10 % (13-13.5) show a real change of the size DR4 suggests; no new variable or binary star is claimed",
+    "what": "population result: false-alarm rates of the Gaia DR4 radial velocities by brightness and number of visits, and "
+            "the velocity-constancy test repeated with valid transits only; no new variable or binary star is claimed",
+    "sample": "1.34 million stars without a known orbit or catalogued variability, with 10 or more valid transits each, tested "
+              "at random periods: each trial uses one period and one zero time fixed beforehand, with 2 km/s added in "
+              "quadrature to every quoted error. For the share of flagged stars that really vary: {s12} stars at G_RVS 12-13 "
+              "and {s13} at 13-13.5 that DR4's constancy test flags (`rv_chisq_pvalue` below 0.0001 with 10 or more transits), "
+              "that have no DR4 orbit, and that APOGEE or GALAH observed on two or more nights",
+    "result": "a sinusoid of 5 or more times its error appears at a random period of 1-10 days in about 1 of {f9} trials at "
+              "G_RVS 9-9.5 with 30 or more visits, 1 of {f12} at 12-12.5 and 1 of {f13} at 13-13.5; correct errors would give "
+              "fewer than 1 in a million. To be misled in only 3 of 10,000 trials, the amplitude must reach roughly {a10} km/s at "
+              "10-10.5, {a12} km/s at 12-12.5 and {a13} km/s at 13-13.5 (30 or more visits); with 10-19 visits it is {b12} km/s "
+              "at 12-12.5, and fainter than 13.5 it is above 170 km/s. A search over many periods needs much higher limits",
+    "real": "of the flagged stars observed from the ground, at most about 15 % (12-13) and 10 % (13-13.5) show a real change of "
+            "the size DR4 suggests. Counting every ground change above 5 sigma as real gives {r12} % and {r13} % for the "
+            "assumed mix of orbits; 15 % allows for other mixes. If every real orbit were longer than 1,000 days, the limit at "
+            "12-13 would be 22 %",
+    "test": "DR4's test uses the transits that were valid after the main processing (Sartoretti et al. 2026); many of them were "
+            "marked invalid later, mostly by the cut on the outlier probability (Blomme et al. 2026). Without these, {k12} % of "
+            "the flags survive at 12-13 and {k13} % at 13-13.5 (second table); brighter than 12 almost nothing changes",
+    "new": "the record says: \"We know of no published value for the share of flagged stars that really vary, or for the share "
+           "of DR4 flags that rest on transits marked invalid\"",
+    "not_new": "Katz et al. (2023) give false-alarm rates of the DR3 recipe for stars brighter than 12; Gaia's own recipe for "
+               "variable stars also uses `rv_renormalised_gof`, which is empty at these magnitudes, and its papers warn that "
+               "small p values of faint stars do not prove variability; the velocities and the constancy test are results of "
+               "the Gaia Data Processing and Analysis Consortium (DPAC)",
+    "caveat": "a surviving flag does not show that a star varies (only about 1 in 10 is real at 12-13 and 1 in 20 at 13-13.5), "
+              "and a lost flag does not show that a star is constant (at 12-13 the stars with too few valid transits are the "
+              "richest in real changes, 25-33 %); the false-alarm rates include undetected binaries and are not a binary "
+              "fraction; the star file is not complete and is not suited to binary fractions or complete samples; the ground "
+              "test covers mostly cool stars, and its shares assume a mix of orbits; the shares for the three groups of flags "
+              "are exploratory; for stars that large ground surveys observed on several nights the noise limits can be up to "
+              "about a third higher",
+    "legend": "First table: from `data/noise_by_half_magnitude.csv` in the record's zip, 30 or more visits, random periods of "
+              "1-10 days, rounded as the description prints them (–: not in the description, see the table); the "
+              "amplitudes are rough. Second table: shares of all stars "
+              "that DR4's test flags, from `data/flag_states.csv`. The repeated test for {nfile} million stars with G_RVS "
+              "12-13.5 and no row in a DR4 non-single-star table is in the record's `rv_constancy_valid_transits_dr4.parquet`; "
+              "the record's three figures are not reproduced here. The stars are not entries of this list.",
+    "desc_phrases": [
+        "the test repeated with valid transits only for {nfile} million stars.",
+        "1.34 million stars without a known orbit or catalogued variability, 10 or more valid transits each, tested at random "
+        "periods. Each trial uses one period and one zero time fixed beforehand, with 2 km/s added in quadrature to every "
+        "quoted error. A search over many periods needs much higher limits.",
+        "A sinusoid of 5 or more times its error appears at a random period of 1-10 days in about 1 of {f9} trials at G_RVS "
+        "9-9.5 with 30 or more visits, 1 of {f12} at 12-12.5 and 1 of {f13} at 13-13.5. Correct errors would give fewer than 1 "
+        "in a million.",
+        "the amplitude must reach roughly {a10} km/s at 10-10.5, {a12} km/s at 12-12.5 and {a13} km/s at 13-13.5 (30 or more "
+        "visits). With 10-19 visits it is {b12} km/s at 12-12.5. Fainter than 13.5 it is above 170 km/s.",
+        "These rates include undetected binaries. They are false-alarm rates for a search, not a binary fraction.",
+        "({s12} at G_RVS 12-13 and {s13} at 13-13.5), at most about 15 % and 10 % show a real change of the size DR4 suggests. "
+        "Counting every ground change above 5 sigma as real gives {r12} % and {r13} % for the assumed mix of orbits (figure "
+        "2); 15 % allows for other mixes. If every real orbit were longer than 1,000 days, the limit at 12-13 would be 22 %.",
+        "DR4's test uses the transits that were valid after the main processing, as Sartoretti et al. (2026, Sect. 6.1.4) "
+        "state. Many of them were marked invalid later (rv_validity_flag false), mostly by the cut on the outlier probability "
+        "(Blomme et al. 2026).",
+        "At 12-13, {k12} % of the flags survive, {i12} % are no longer significant and {w12} % have fewer than 10 valid "
+        "transits left.",
+        "At 13-13.5, {k13} % survive, {i13} % are no longer significant and {w13} % have too few valid transits. Brighter than "
+        "12 almost nothing changes.",
+        "A surviving flag does not show that a star varies: only about 1 in 10 is real at 12-13 and 1 in 20 at 13-13.5.",
+        "A lost flag does not show that a star is constant. At 12-13 the stars with too few valid transits are the richest in "
+        "real changes (25-33 %).",
+        "The file is not suited to binary fractions or complete samples.",
+        "The ground test covers mostly cool stars, and its shares assume a mix of orbits. The shares for the three groups of "
+        "flags are exploratory. The noise tables leave out stars that large ground surveys observed on several nights; for "
+        "such stars the limits can be up to about a third higher.",
+        "Katz et al. (2023) give false-alarm rates of the DR3 recipe for stars brighter than 12.",
+        "which is empty at these magnitudes, and its papers warn that small p values of faint stars do not prove variability. "
+        "We know of no published value for the share of flagged stars that really vary, or for the share of DR4 flags that rest "
+        "on transits marked invalid.",
+    ],
+}
+
 # RVEPH_candidates.csv columns kept per TOI in values.json
 RVEPH_COLS = ["tier", "class", "toi", "toi_full", "tic_id", "gaia_dr4_source_id", "gaia_dr3_source_id",
               "tfopwg_disposition", "P_d", "T0_BJD", "best_period", "G_mag", "n_epochs", "noise_cell", "K_kms",
@@ -4535,6 +4739,7 @@ def build(pkgs, write_figures=True, recs=None, render=False):
                              eph["n_transits"], eph["first"], eph["last"], spec["ephemeris"], eph["sigma"]),
             "figure": "figures/" + fig_out.name, "figure_sha256": sha256(fig), "figure_bytes": len(fig),
             "figure_source": fig_src, "caption": spec["caption"],
+            "erratum": erratum(rec),
             "sources": {"values": "%s and %s (phrases in gen_tables.py TRANSITS, each found in the published text)"
                                   % (rec.src("README.md"), rec.src("vetting_summary.md")),
                         "position": rec.src("vetting_summary.md") + " (5 decimals, no epoch given; labelled J2000, "
@@ -4657,6 +4862,10 @@ def build(pkgs, write_figures=True, recs=None, render=False):
         entries.append(build_ebchar(recs[EBCHAR["key"]], render))
     if recs and MCAPSE["key"] in recs:  # went live after the TIC 137580206 record
         entries.append(build_mcapse(recs[MCAPSE["key"]], render))
+    if recs and MCTILT["key"] in recs:  # went live after the Magellanic apsidal-motion record
+        entries.append(build_mctilt(recs[MCTILT["key"]]))
+    if recs and RVNOISE["key"] in recs:  # went live after the changing-depth record
+        entries.append(build_rvnoise(recs[RVNOISE["key"]]))
     for e in entries:
         if e["status"] not in STATUS_VOCAB:
             die("%s: status %r not in the vocabulary" % (e["id"], e["status"]))
@@ -7072,6 +7281,148 @@ def build_mcapse(rec, render):
     }
 
 
+def zip_members(rec, spec, names):
+    """Members of a record's zip as text, each checked against the zip's own checksum file."""
+    with zipfile.ZipFile(rec.path(spec["zip"])) as z:
+        base = spec["sums"].rpartition("/")[0]
+        sums = dict(reversed(line.split(maxsplit=1)) for line in z.read(spec["sums"]).decode("utf-8").splitlines() if line)
+        out = {}
+        for name in names:
+            data = z.read(name)
+            if sums.get(name[len(base) + 1:] if base else name) != sha256(data):
+                die("%s: %s does not match the zip's checksum file" % (rec.key, name))
+            out[name] = data.decode("utf-8")
+    return out
+
+
+def check_description(rec, title, phrases):
+    """The title and the quoted phrases against the published record (only online)."""
+    if rec.title is not None and rec.title != title:
+        die("%s: the record's title is %r, not %r" % (rec.key, rec.title, title))
+    if rec.description is not None:
+        for p in phrases:
+            if flat(p) not in rec.description:
+                die("%s: phrase not in the published description: %r" % (rec.key, p))
+
+
+def build_mctilt(rec):
+    """The one entry of the changing-depth record: a candidate list; its stars are not entries."""
+    spec = MCTILT
+    key = spec["key"]
+    files = zip_members(rec, spec, (spec["table"], spec["readme"]))
+    rows = list(csv.DictReader(io.StringIO(files[spec["table"]])))
+    if len({r["name"] for r in rows}) != len(rows):
+        die("%s: an OGLE name twice" % key)
+
+    def c(test, group=rows):
+        return sum(bool(test(r)) for r in group)
+    tested = [r for r in rows if r["ogle3_test"] == "tested"]
+    grow = [r for r in tested if float(r["ogle3_forecast"]) < 0]  # the record's METHOD: positive = deeper earlier
+    vband = [r for r in rows if r["v_band_change"]]
+    early = [r["earlier_public_indication"] for r in rows if r["earlier_public_indication"]]
+
+    def closer(r):
+        return float(r["score_ogle3"]) > 0
+    num = {"n": len(rows), "lmc": c(lambda r: r["cloud"] == "LMC"), "smc": c(lambda r: r["cloud"] == "SMC"),
+           "rev": c(lambda r: r["reverses"]), "iv": c(lambda r: r["found_in"] == "OGLE-IV alone"),
+           "both": c(lambda r: r["found_in"] == "OGLE-III + OGLE-IV together"), "t": len(tested),
+           "tc": c(closer, tested), "g": len(grow), "gc": c(closer, grow), "v": len(vband),
+           "vs": c(lambda r: float(r["v_band_change"]) * float(r["i_band_change_same_halves"]) > 0, vband),
+           "m": c(lambda r: r["mark"]), "cl": c(lambda r: not r["mark"]), "e": len(early),
+           "ek": sum("chosen-141/kepleris" in x for x in early), "es": sum("dexes-org/skydex" in x for x in early)}
+    num["en"] = num["n"] - num["e"]
+    if num["lmc"] + num["smc"] != num["n"] or num["iv"] + num["both"] != num["n"] or num["ek"] + num["es"] != num["e"] + 1:
+        die("%s: the counts do not add up" % key)
+    v = {k: str(x) for k, x in num.items()}
+    # 0.585 in the table; the record prints 58 %
+    v["med"] = str(int(100 * statistics.median(Decimal(r["relative_change"]) for r in rows)))
+
+    def fill(t):
+        return re.sub(r"\{(\w+)\}", lambda mm: v[mm.group(1)], t)
+    phrases = [fill(p) for p in spec["desc_phrases"]]
+    readme = flat(files[spec["readme"]].replace("**", ""))
+    for p in phrases:
+        if flat(p) not in readme:
+            die("%s: phrase not in the zip's README.md: %r" % (key, p))
+    title = fill(spec["title"])
+    check_description(rec, title, phrases)
+    st = STATUS[key]
+    return {
+        "id": key, "kind": MCTILT_KIND, "mctilt": True, "name": title,
+        "object": fill(spec["object"]), "gaia_dr4_source_id": "",
+        "summary": fill(spec["summary"]), "what": fill(spec["what"]),
+        "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[key],
+        "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+        "aliases": [], "n_systems": num["n"], "n_clean": num["cl"],
+        "systems_text": fill(spec["sample"]), "result": fill(spec["result"]), "test": fill(spec["test"]),
+        "earlier_mentions": fill(spec["earlier"]), "main_caveat": fill(spec["caveat"]),
+        "values": dict(sorted(v.items())),
+        "sources": {
+            "values": "counted from %s in %s, checked against the zip's %s" % (
+                spec["table"], rec.src(spec["zip"]), spec["sums"]),
+            "text": "the zip's README.md (phrases in gen_tables.py MCTILT, each found there) and the record's published "
+                    "description (%s)" % ("checked against the Zenodo API in this run" if rec.description is not None else
+                                          "checked only when run online")},
+    }
+
+
+def build_rvnoise(rec):
+    """The one entry of the velocity-noise record: a population result; its stars are not entries."""
+    spec = RVNOISE
+    key = spec["key"]
+    names = [spec[k] for k in ("states", "share", "counts", "noise")]
+    files = zip_members(rec, spec, names)
+    states, share, counts, noise = (list(csv.DictReader(io.StringIO(files[n]))) for n in names)
+    v = {"nfile": "%.1f" % (sum(int(r["stars"]) for r in counts) / 1e6)}
+    for tag, mag in (("12", "12-13"), ("13", "13-13.5")):
+        flagged = {r["state"]: int(r["stars"]) for r in states if r["g_rvs"] == mag and r["share_of_dr4_flags"]}
+        few = sum(x for s, x in flagged.items() if s.startswith("too few valid transits"))
+        total = sum(flagged.values())
+        if flagged["still flagged"] + flagged["not significant"] + few != total:
+            die("%s: the states of the flag at %s do not add up" % (key, mag))
+        for k, x in (("k", flagged["still flagged"]), ("i", flagged["not significant"]), ("w", few)):
+            v[k + tag] = "%.0f" % (100.0 * x / total)
+        row, = (r for r in share if r["g_rvs"] == mag and r["group"] == "flagged by DR4")
+        v["s" + tag] = "{:,}".format(int(row["stars"]))
+        v["r" + tag] = "%.0f" % (100 * float(row["real_share_at_most"]))
+
+    def cell(mag, visits):
+        row, = (r for r in noise if (r["g_rvs"], r["visits"], r["period_days"]) == (mag, visits, "1-10"))
+        lo, hi = ("%.0f" % float(row["kms_3in10000_" + x]) for x in ("low", "high"))
+        one_in = 1 / float(row["share_s5"])
+        return "{:,.0f}".format(float("%.2g" % one_in)), lo if lo == hi else "%s-%s" % (lo, hi)
+    many = [(mag, cell(mag, "30 or more")) for mag in ("9.0-9.5", "10.0-10.5", "12.0-12.5", "13.0-13.5")]
+    (v["f9"], _), (_, v["a10"]), (v["f12"], v["a12"]), (v["f13"], v["a13"]) = (x for _, x in many)
+    v["b12"] = cell("12.0-12.5", "10-19")[1]
+
+    def fill(t):
+        return re.sub(r"\{(\w+)\}", lambda mm: v[mm.group(1)], t)
+    check_description(rec, spec["title"], [fill(p) for p in spec["desc_phrases"]])
+    st = STATUS[key]
+    return {
+        "id": key, "kind": RVNOISE_KIND, "rvnoise": True, "name": spec["title"],
+        "object": fill(spec["object"]), "gaia_dr4_source_id": "",
+        "summary": fill(spec["summary"]), "what": fill(spec["what"]),
+        "zenodo_doi": rec.doi, "published_utc": PUBLISHED_UTC[key],
+        "status": st[0], "rnaas_doi": st[1], "ads_url": st[2], "rnaas_status": st[3],
+        "aliases": [], "stars_in_file_million": v["nfile"],
+        "systems_text": fill(spec["sample"]), "result": fill(spec["result"]), "real_share": fill(spec["real"]),
+        "test": fill(spec["test"]), "new": spec["new"], "earlier_mentions": spec["not_new"],
+        "main_caveat": spec["caveat"], "legend": fill(spec["legend"]),
+        # only the values the description prints; the others are in the record's table
+        "false_alarms": [["9-9.5", "1 of " + v["f9"], "–"], ["10-10.5", "–", v["a10"]],
+                         ["12-12.5", "1 of " + v["f12"], v["a12"]], ["13-13.5", "1 of " + v["f13"], v["a13"]]],
+        "flag_states": [[mag] + [v[k + tag] + " %" for k in "kiw"] for tag, mag in (("12", "12-13"), ("13", "13-13.5"))],
+        "values": dict(sorted(v.items())),
+        "sources": {
+            "values": "computed from %s in %s, each checked against the zip's SHA256SUMS.txt" % (
+                ", ".join(n.split("/", 1)[1] for n in names), rec.src(spec["zip"])),
+            "text": "the record's published description (phrases in gen_tables.py RVNOISE; %s)" % (
+                "checked against the Zenodo API in this run" if rec.description is not None else
+                "checked only when run online")},
+    }
+
+
 # ---------------------------------------------------------------- render
 def papers(e):
     parts = ["[Zenodo](https://doi.org/%s)" % e["zenodo_doi"]]
@@ -7111,7 +7462,7 @@ def slug(heading):
 def heading(e):
     if e.get("etv") or e.get("e17") or e.get("rveph") or e.get("rvephadd") or e.get("rvephadd2") or e.get("elswr") \
             or e.get("bafe") or e.get("drop") or e.get("acc") or e.get("rvt") or e.get("eph") or e.get("pf") \
-            or e.get("ephrv") or e.get("mcapse"):
+            or e.get("ephrv") or e.get("mcapse") or e.get("mctilt") or e.get("rvnoise"):
         return e["name"]
     if e.get("dcn") and e["name"]:
         return "%s: Gaia DR4 %s" % (e["name"], e["gaia_dr4_source_id"])
@@ -7198,6 +7549,14 @@ def render_blocks(entries):
             what = e["what"]
             obj = "[candidate list: {:,} systems, {:,} of grade A](#{})".format(
                 e["n_systems"], e["n_grade_a"], slug(heading(e)))
+        elif e.get("mctilt"):
+            what = e["what"]
+            obj = "[candidate list: %d systems, %d without a mark](#%s)" % (
+                e["n_systems"], e["n_clean"], slug(heading(e)))
+        elif e.get("rvnoise"):
+            what = e["what"]
+            obj = "[population: 1.34 million ordinary stars; test repeated for %s million](#%s)" % (
+                e["stars_in_file_million"], slug(heading(e)))
         elif e in dcn:
             what = "dark companion%s, %s Msun, %s d" % (
                 " (secondary list)" if e["note_table"] == DCN_TABLE["new_lower"] else "",
@@ -7324,6 +7683,7 @@ def render_blocks(entries):
             "- **Host:** %s" % e["host"],
             "- **Caveat:** %s" % e["main_caveat"],
             "- **Ephemeris:** %s" % e["ephemeris"],
+            erratum_line(e),
             "- **Status:** %s" % status_cell(e),
             "- **Papers:** %s" % papers(e),
             "",
@@ -7727,6 +8087,39 @@ def render_blocks(entries):
             "- **Papers:** %s" % papers(e),
         ]))
     b[MCAPSE["block"]] = (NL + NL).join(out)
+
+    for e in (x for x in entries if x.get("mctilt")):
+        b[MCTILT["block"]] = NL.join([
+            "### " + heading(e), "",
+            "- **Sample:** %s" % e["systems_text"],
+            "- **Result:** %s" % e["result"],
+            "- **Tests:** %s" % e["test"],
+            "- **Listed or known before:** %s" % e["earlier_mentions"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+        ])
+    for e in (x for x in entries if x.get("rvnoise")):
+        b[RVNOISE["block"]] = NL.join([
+            "### " + heading(e), "",
+            "- **Sample:** %s" % e["systems_text"],
+            "- **False alarms:** %s" % e["result"],
+            "- **Flagged stars that really vary:** %s" % e["real_share"],
+            "- **The flag with valid transits only:** %s" % e["test"],
+            "- **New:** %s" % e["new"],
+            "- **Not new:** %s" % e["earlier_mentions"],
+            "- **Caveat:** %s" % e["main_caveat"],
+            "- **Status:** %s" % status_cell(e),
+            "- **Papers:** %s" % papers(e),
+            "",
+            table(["G_RVS", "Trials with a \"5 sigma\" sinusoid", "Amplitude reached in 3 of 10,000 trials (km/s)"],
+                  e["false_alarms"]),
+            "",
+            table(["G_RVS", "Flags that survive", "No longer significant", "Fewer than 10 valid transits left"],
+                  e["flag_states"]),
+            "",
+            e["legend"],
+        ])
     return b
 
 
@@ -7806,6 +8199,8 @@ CSV_COLUMNS = [
     # pairs are in the record's data/PF_DR4_LIST.csv and are not entries.
     # The eclipse-ephemeris RV entry (record 25551665) is a population result too: one row with gaia_dr4_source_id
     # empty; its three samples are not entries.
+    # The velocity-noise entry (record 25892569) is a population result too, and the Magellanic entries (records 25863947
+    # and 25892460) are candidate lists: one row each with gaia_dr4_source_id empty; their stars are not entries.
     # The TIC 137580206 entry (record 25830632), a known eclipsing-binary candidate, uses t_mid_bjd_tdb and t_mid_err_d
     # for its primary mid-eclipse, and companion_mass_msun for its M-dwarf companion (model-dependent).
     "tic_ids", "tiers",
@@ -7840,30 +8235,36 @@ def write_readme(blocks, path):
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
-def keep_online_checks(key, meta, entries):
-    """--offline-add KEY: every record but KEY must come out as values.json has it, apart from the fields that say how
+def keep_online_checks(keys, meta, entries):
+    """--offline-add KEY ...: every record but those named must come out as values.json has it, apart from the fields that say how
     it was checked; those keep the last online run's text, as nothing was checked against Zenodo in this run."""
     old = json.loads((HERE / "values.json").read_text(encoding="utf-8"))
     how = ("checked_against_zenodo", "title", "live_utc")
 
+    names = " ".join(keys)
+
     def same(a, b, skip):
         return {k: x for k, x in a.items() if k not in skip} == {k: x for k, x in b.items() if k not in skip}
-    if set(old["packages"]) | {key} != set(meta):
-        die("--offline-add %s: the other records are not those of values.json" % key)
+    if set(old["packages"]) | set(keys) != set(meta):
+        die("--offline-add %s: the other records are not those of values.json" % names)
     for k in meta:
-        if k != key:
-            if not same(meta[k], old["packages"][k], how):
-                die("--offline-add %s: record %s differs from values.json" % (key, k))
+        if k not in keys:
+            if not same(meta[k], old["packages"][k], how + ("offline_note",)):
+                die("--offline-add %s: record %s differs from values.json" % (names, k))
             meta[k] = old["packages"][k]
-    doi = meta[key]["doi"]
-    before = [e for e in old["entries"] if e["zenodo_doi"] != doi]
-    others = [i for i, e in enumerate(entries) if e["zenodo_doi"] != doi]
+            meta[k] = old["packages"][k]
+        elif k in old["packages"] and meta[k]["files_md5"] == old["packages"][k]["files_md5"]:
+            # only its description changed: the last online check of files, title and time stands ("offline_note")
+            meta[k].update({h: old["packages"][k][h] for h in how})
+    dois = {meta[k]["doi"] for k in keys}
+    before = [e for e in old["entries"] if e["zenodo_doi"] not in dois]
+    others = [i for i, e in enumerate(entries) if e["zenodo_doi"] not in dois]
     if len(before) != len(others):
-        die("--offline-add %s: the number of other entries changed" % key)
+        die("--offline-add %s: the number of other entries changed" % names)
     for i, was in zip(others, before):
         now = json.loads(json.dumps(entries[i]))
         if not same(now, was, ("sources",)) or set(now["sources"]) != set(was["sources"]):
-            die("--offline-add %s: entry %s differs from values.json" % (key, was["id"]))
+            die("--offline-add %s: entry %s differs from values.json" % (names, was["id"]))
         entries[i]["sources"] = was["sources"]
 
 
@@ -7871,7 +8272,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--packages", type=Path, default=HERE / "_zenodo")
     ap.add_argument("--offline", action="store_true")
-    ap.add_argument("--offline-add", metavar="KEY", choices=sorted(FILE_RECORDS))
+    ap.add_argument("--offline-add", metavar="KEY", nargs="+", choices=sorted(FILE_RECORDS))
     ap.add_argument("--render-pdf-figures", action="store_true")
     a = ap.parse_args()
     a.offline = a.offline or bool(a.offline_add)
